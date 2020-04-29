@@ -29,9 +29,9 @@ test:
 deploy-test:
   stage: deploy
   script:
-    - twine upload -u $PYPI_USERNAME -p $PYPI_PASSWORD --repository-url https://test.pypi.org/legacy/ dist/*
-  except:
-    - master
+    - twine upload -u $PYPI_USERNAME -p $PYPI_PASSWORD --repository-url https://test.pypi.org/legacy/ dist/* || true
+  only:
+    - develop
 
 deploy:
   stage: deploy
