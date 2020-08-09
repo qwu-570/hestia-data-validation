@@ -9,7 +9,8 @@ pip install hestia_earth.validation
 ### Usage
 
 ```python
-from hestia_earth import validation
+from hestia_earth.validation import validate
 
-validation.validate(data) # returns True or False with errors/warnings
+# for each node, this will return a list containing all the errors (empty list if no errors)
+errors = validate(nodes)
 ```

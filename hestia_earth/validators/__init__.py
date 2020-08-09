@@ -1,8 +1,8 @@
-from importlib import import_module
+from .site import validate_site
 
-PKG = 'hestia_earth.validators'
+
 VALIDATE_NODE_TYPE = {
-    'Site': import_module('.site', package=PKG).validate
+    'Site': lambda v: validate_site(v)
 }
 
 

@@ -1,0 +1,20 @@
+import unittest
+from unittest.mock import patch
+
+from hestia_earth.validators import validate_node
+
+
+class TestValidators(unittest.TestCase):
+    @patch('hestia_earth.validators.validate_site')
+    def test_validate_node_type_validation(self, mock_validate_site):
+        node = {'@type': 'Site'}
+        validate_node(node)
+        mock_validate_site.assert_called_once_with(node)
+
+    def test_validate_node_no_validation(self):
+        node = {'@type': 'Actor'}
+        self.assertEqual(validate_node(node), True)
+
+
+if __name__ == '__main__':
+    unittest.main()
