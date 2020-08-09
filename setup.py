@@ -7,7 +7,6 @@ with open("README.md", "r") as fh:
 
 setup(
     name='hestia_earth.validation',
-    packages=find_packages(),
     version='0.0.0',
     description='Hestia Data Validation library',
     long_description=long_description,
@@ -17,7 +16,8 @@ setup(
     license='GPL-3.0-or-later',
     url='https://gitlab.com/hestia-earth/hestia-data-validation',
     keywords=['hestia', 'data', 'validation'],
+    packages=find_packages(exclude=("tests", "scripts")),
+    python_requires='>=3',
     classifiers=[],
-    install_requires=[],
-    python_requires='>=3'
+    install_requires=[]
 )
