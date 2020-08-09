@@ -11,7 +11,7 @@ class TestValidatorsSite(unittest.TestCase):
             site = json.load(jsonld_file)
 
         # no errors
-        self.assertListEqual(validate_site(site), [])
+        self.assertListEqual(validate_site(site), [True])
 
         # 90% - errors
         site['measurements'][0]['value'] = 30
@@ -22,7 +22,7 @@ class TestValidatorsSite(unittest.TestCase):
 
         # missing element - valid
         site['measurements'].pop()
-        self.assertListEqual(validate_site(site), [])
+        self.assertListEqual(validate_site(site), [True])
 
 
 if __name__ == '__main__':

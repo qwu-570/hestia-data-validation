@@ -10,8 +10,7 @@ def validate_measurements(measurements: List[dict]):
     }
 
 
-def validate_site(site: dict) -> bool:
-    validations = [
+def validate_site(site: dict):
+    return [
         validate_measurements(site['measurements'])
     ]
-    return list(filter(lambda v: v is not True, validations))

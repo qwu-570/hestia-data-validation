@@ -13,7 +13,7 @@ class TestValidators(unittest.TestCase):
 
     def test_validate_node_no_validation(self):
         node = {'@type': 'Actor'}
-        self.assertEqual(validate_node(node), True)
+        self.assertEqual(validate_node(node), [])
 
 
 if __name__ == '__main__':
