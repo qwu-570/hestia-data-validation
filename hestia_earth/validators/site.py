@@ -2,6 +2,9 @@ from typing import List
 from functools import reduce
 
 
+SOIL_TEXTURE_IDS = ['sandContent', 'siltContent', 'clayContent']
+
+
 def group_measurements_depth(measurements: List[dict]):
     def group_by(group: dict, measurement: dict):
         key = measurement['depthUpper'] + measurement['depthLower'] \
@@ -14,20 +17,20 @@ def group_measurements_depth(measurements: List[dict]):
     return reduce(group_by, measurements, {})
 
 
-def validate_measurements(measurements: List[dict]):
+def validate_soilTexture(measurements: List[dict]):
     def validate(values):
-        values = list(filter(lambda v: v['term']['@id'] in contents_ids, values))
-        return len(values) != len(contents_ids) or 99.5 < sum(map(lambda v: v['value'], values)) < 100.5 or {
+        values = list(filter(lambda v: v['term']['@id'] in SOIL_TEXTURE_IDS, values))
+        terms = list(map(lambda v: v['term']['@id'], values))
+        return len(set(terms)) != len(SOIL_TEXTURE_IDS) or 99.5 < sum(map(lambda v: v['value'], values)) < 100.5 or {
             'key': 'measurements',
-            'message': 'Sum of Sand, Silt, Clay should equal to 100%'
+            'message': 'The sum of Sand, Silt, and Clay content should equal 100% for each soil depth interval.'
         }
 
-    contents_ids = ['sandContent', 'siltContent', 'clayContent']
     results = list(map(validate, group_measurements_depth(measurements).values()))
     return next((x for x in results if x is not True), True)
 
 
 def validate_site(site: dict):
     return [
-        validate_measurements(site['measurements'])
+        validate_soilTexture(site['measurements'])
     ]

@@ -18,10 +18,21 @@ class TestValidatorsSite(unittest.TestCase):
             site = json.load(jsonld_file)
 
         # 90% on same depthUpper / depthLower
-        site['measurements'][0]['value'] = 30
-        self.assertListEqual(validate_site(site), [{
+        site_copy = copy.deepcopy(site)
+        site_copy['measurements'][0]['value'] = 30
+        self.assertListEqual(validate_site(site_copy), [{
             'key': 'measurements',
-            'message': 'Sum of Sand, Silt, Clay should equal to 100%'
+            'message': 'The sum of Sand, Silt, and Clay content should equal 100% for each soil depth interval.'
+        }])
+
+        # remove all depthUpper / depthLower
+        site_copy = copy.deepcopy(site)
+        for measurement in site_copy['measurements']:
+            del measurement['depthUpper']
+            del measurement['depthLower']
+        self.assertListEqual(validate_site(site_copy), [{
+            'key': 'measurements',
+            'message': 'The sum of Sand, Silt, and Clay content should equal 100% for each soil depth interval.'
         }])
 
     def test_validate_measurements_valid(self):
@@ -33,7 +44,7 @@ class TestValidatorsSite(unittest.TestCase):
         del site_copy['measurements'][0]
         self.assertListEqual(validate_site(site_copy), [True])
 
-        # remove all depthUpper / depthLower
+        # remove all depthUpper / depthLower and keep only valid combo
         site_copy = copy.deepcopy(site)
         for measurement in site_copy['measurements']:
             del measurement['depthUpper']
