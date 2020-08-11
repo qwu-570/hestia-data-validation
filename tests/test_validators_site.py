@@ -16,6 +16,7 @@ class TestValidatorsSite(unittest.TestCase):
         with open(f"{fixtures_path}/site/soilTexture/low-value.jsonld") as jsonld_file:
             site = json.load(jsonld_file)
         self.assertListEqual(validate_site(site), [{
+            'level': 'error',
             'key': 'measurements',
             'message': 'The sum of Sand, Silt, and Clay content should equal 100% for each soil depth interval.'
         }])
@@ -24,6 +25,7 @@ class TestValidatorsSite(unittest.TestCase):
         with open(f"{fixtures_path}/site/soilTexture/no-depth-high-value.jsonld") as jsonld_file:
             site = json.load(jsonld_file)
         self.assertListEqual(validate_site(site), [{
+            'level': 'error',
             'key': 'measurements',
             'message': 'The sum of Sand, Silt, and Clay content should equal 100% for each soil depth interval.'
         }])
