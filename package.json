@@ -1,0 +1,47 @@
+{
+  "name": "@hestia-earth/data-validation",
+  "version": "0.0.0",
+  "description": "Hestia Data Validation library",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "release": "standard-version -a",
+    "postrelease": "git push origin master --follow-tags"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@gitlab.com/hestia-earth/hestia-data-validation.git"
+  },
+  "keywords": [
+    "hestia",
+    "data",
+    "validaiton",
+    "error",
+    "warning"
+  ],
+  "author": "Guillaume Royer <guillaumeroyer@gmail.com>",
+  "license": "GPL-3.0-or-later",
+  "bugs": {
+    "url": "https://gitlab.com/hestia-earth/hestia-data-validation/issues"
+  },
+  "homepage": "https://gitlab.com/hestia-earth/hestia-data-validation#readme",
+  "devDependencies": {
+    "@commitlint/cli": "^9.1.2",
+    "@commitlint/config-conventional": "^8.3.4",
+    "husky": "^4.2.5",
+    "standard-version": "^8.0.2"
+  },
+  "standard-version": {
+    "scripts": {
+      "postchangelog": "node scripts/update-package-version.js && git add setup.py"
+    }
+  },
+  "husky": {
+    "hooks": {
+      "commit-msg": "commitlint -E HUSKY_GIT_PARAMS"
+    }
+  }
+}
