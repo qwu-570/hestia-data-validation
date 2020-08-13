@@ -7,5 +7,5 @@ VALIDATE_NODE_TYPE = {
 
 
 def validate_node(node: dict):
-    validations = VALIDATE_NODE_TYPE[node['@type']](node) if node['@type'] in VALIDATE_NODE_TYPE else []
+    validations = VALIDATE_NODE_TYPE[node['type']](node) if node['type'] in VALIDATE_NODE_TYPE else []
     return list(filter(lambda v: v is not True, validations))

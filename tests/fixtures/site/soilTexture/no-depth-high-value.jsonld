@@ -1,10 +1,9 @@
 {
-  "@context": "https://www-staging.hestia.earth/Site.jsonld",
-  "@id": "bbscc9",
-  "@type": "Site",
+  "id": "bbscc9",
+  "type": "Site",
   "measurements": [
     {
-      "@type": "Measurement",
+      "type": "Measurement",
       "term": {
         "@id": "sandContent",
         "@type": "Term",
@@ -13,7 +12,7 @@
       "value": 30
     },
     {
-      "@type": "Measurement",
+      "type": "Measurement",
       "term": {
         "@id": "siltContent",
         "@type": "Term",
@@ -22,7 +21,7 @@
       "value": 30
     },
     {
-      "@type": "Measurement",
+      "type": "Measurement",
       "term": {
         "@id": "clayContent",
         "@type": "Term",
@@ -31,7 +30,7 @@
       "value": 30
     },
     {
-      "@type": "Measurement",
+      "type": "Measurement",
       "term": {
         "@id": "clayContent",
         "@type": "Term",
