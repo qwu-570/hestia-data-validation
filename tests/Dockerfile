@@ -1,4 +1,4 @@
-FROM nikolaik/python-nodejs:python3.6-nodejs11
+FROM nikolaik/python-nodejs:python3.6-nodejs12
 
 WORKDIR /app
 

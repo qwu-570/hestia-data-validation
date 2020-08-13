@@ -8,6 +8,7 @@
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "gulp",
     "release": "standard-version -a",
     "postrelease": "git push origin master --follow-tags"
   },
@@ -31,6 +32,7 @@
   "devDependencies": {
     "@commitlint/cli": "^9.1.2",
     "@commitlint/config-conventional": "^8.3.4",
+    "gulp": "^4.0.2",
     "husky": "^4.2.5",
     "standard-version": "^8.0.2"
   },

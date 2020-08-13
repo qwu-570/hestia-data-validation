@@ -14,4 +14,6 @@ coverage/
 # distribution
 build/
 dist/
+samples/
+data/
 *.egg-info
