@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.0.2...v0.0.3) (2020-08-14)
+
+
+### Features
+
+* **validators:** handle recursive validation ([7e50335](https://gitlab.com/hestia-earth/hestia-data-validation/commit/7e5033511ed70d28def4bcae0b0ad4a9dd085292))
+
+
+### Bug Fixes
+
+* **site:** handle no 'measurements' key ([466ff48](https://gitlab.com/hestia-earth/hestia-data-validation/commit/466ff488f73d193f35bd878a8966de51aa7e4c91))
+* **validators:** handle both type and [@type](https://gitlab.com/type) ([cc6601e](https://gitlab.com/hestia-earth/hestia-data-validation/commit/cc6601e3cd096ef01c9adc7d75def28f856fc694))
+
 ### [0.0.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.0.1...v0.0.2) (2020-08-13)
 
 

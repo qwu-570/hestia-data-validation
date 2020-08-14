@@ -7,7 +7,7 @@ with open("README.md", "r") as fh:
 
 setup(
     name='hestia_earth.validation',
-    version='0.0.2',
+    version='0.0.3',
     description='Hestia Data Validation library',
     long_description=long_description,
     long_description_content_type="text/markdown",
