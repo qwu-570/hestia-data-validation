@@ -1,0 +1,407 @@
+{
+  "name": "Generic Crop, grain - Australia - 1968-2008",
+  "functionalUnitMeasure": "1 ha",
+  "defaultSource": {
+    "id": "1",
+    "type": "Source",
+    "bibliography": {
+      "id": "1",
+      "type": "Bibliography",
+      "title": "Nitrogen management is the key for low-emission wheat production in Australia: A life cycle perspective"
+    },
+    "intendedApplication": "Research",
+    "studyReasons": "(i) assess the global warming impacts of no-till (NT) vs. conventional till (CT), stubble retention (SR) vs. stubble burning (SB), and N fertilizer application (NF) vs. no N fertilization (N0); (ii) identify the major emission sources/sinks from a life cycle perspective; and (iii) revisit previous studies and suggest the most effective mitigation strategies for effectively reducing the GHG emissions from wheat production in Australia.",
+    "comparativeAssertions": true,
+    "intendedAudience": "Researchers",
+    "uploadDate": "2020-08-14",
+    "uploadBy": {
+      "@type": "Actor",
+      "name": "Guillaume Royer",
+      "@id": "slDAdTsKjv"
+    },
+    "name": "Wang & Dalal (2015)"
+  },
+  "treatment": "cCTSRN0",
+  "treatmentDescription": "Conventional tillage, Stubble retained, No nitrogen fertilization",
+  "site": {
+    "name": "sN0",
+    "dataPrivate": false,
+    "defaultSource": {
+      "id": "1",
+      "type": "Source",
+      "uploadDate": "2020-08-14",
+      "uploadBy": {
+        "@type": "Actor",
+        "name": "Guillaume Royer",
+        "@id": "slDAdTsKjv"
+      }
+    },
+    "latitude": 28.2,
+    "longitude": 156.1,
+    "country": {
+      "@type": "Term",
+      "name": "Australia",
+      "@id": "GADM-AUS"
+    },
+    "region": {
+      "@type": "Term",
+      "name": "Queensland",
+      "@id": "GADM-AUS.7_1"
+    },
+    "siteType": "cropland",
+    "organisation": {
+      "id": "1",
+      "type": "Organisation",
+      "name": "Hermitage Research Station",
+      "streetAddress": "Warwick Yangan Road",
+      "city": "Warwick",
+      "addressRegion": "Queensland",
+      "country": {
+        "@type": "Term",
+        "name": "Australia",
+        "@id": "GADM-AUS"
+      },
+      "postalCode": "QLD 4370",
+      "dataPrivate": false
+    },
+    "measurements": [
+      {
+        "type": "Measurement",
+        "term": {
+          "@type": "Term",
+          "name": "Sand content",
+          "@id": "sandContent"
+        },
+        "value": 11,
+        "depthUpper": 0,
+        "depthLower": 10
+      },
+      {
+        "type": "Measurement",
+        "term": {
+          "@type": "Term",
+          "name": "Silt content",
+          "@id": "siltContent"
+        },
+        "value": 24,
+        "depthUpper": 0,
+        "depthLower": 10
+      },
+      {
+        "type": "Measurement",
+        "term": {
+          "@type": "Term",
+          "name": "Clay content",
+          "@id": "clayContent"
+        },
+        "value": 65,
+        "depthUpper": 0,
+        "depthLower": 10
+      },
+      {
+        "type": "Measurement",
+        "term": {
+          "@type": "Term",
+          "name": "Soil bulk density",
+          "@id": "soilBulkDensity"
+        },
+        "value": 1,
+        "depthUpper": 0,
+        "depthLower": 10
+      },
+      {
+        "type": "Measurement",
+        "term": {
+          "@type": "Term",
+          "name": "Soil bulk density",
+          "@id": "soilBulkDensity"
+        },
+        "value": 1.12,
+        "depthUpper": 0,
+        "depthLower": 10
+      },
+      {
+        "type": "Measurement",
+        "term": {
+          "@type": "Term",
+          "name": "Annual mean temperature (long-term mean)",
+          "@id": "annualMeanTemperatureLong-TermMean"
+        },
+        "value": 17.1
+      },
+      {
+        "type": "Measurement",
+        "term": {
+          "@type": "Term",
+          "name": "Annual mean temperature (long-term mean)",
+          "@id": "annualMeanTemperatureLong-TermMean"
+        },
+        "value": 728
+      },
+      {
+        "type": "Measurement",
+        "term": {
+          "@type": "Term",
+          "name": "Annual areal actual evapotranspiration (long-term mean)",
+          "@id": "annualArealActualEvapotranspirationLong-TermMean"
+        },
+        "value": 700
+      },
+      {
+        "type": "Measurement",
+        "term": {
+          "@type": "Term",
+          "name": "Annual potential evapotranspiration (long-term mean)",
+          "@id": "annualPotentialEvapotranspirationLong-TermMean"
+        },
+        "value": 1400
+      },
+      {
+        "type": "Measurement",
+        "term": {
+          "@type": "Term",
+          "name": "Soil pH",
+          "@id": "soilPh"
+        },
+        "value": 7.6
+      }
+    ],
+    "id": "1",
+    "type": "Site"
+  },
+  "dataPrivate": false,
+  "dataCompleteness": {
+    "type": "Completeness",
+    "fertilizer": true,
+    "soilAmendments": true,
+    "pesticides": true,
+    "water": true,
+    "electricityFuel": true,
+    "productsCoProducts": true,
+    "cropResidue": true,
+    "manureCompostManagement": true
+  },
+  "startDate": "1968-12",
+  "endDate": "2008-12",
+  "inputs": [
+    {
+      "type": "Input",
+      "term": {
+        "@type": "Term",
+        "name": "Generic Seed",
+        "@id": "genericSeed"
+      },
+      "value": [
+        40
+      ]
+    },
+    {
+      "type": "Input",
+      "term": {
+        "@type": "Term",
+        "name": "Diesel",
+        "@id": "diesel"
+      },
+      "value": [
+        32.96
+      ]
+    }
+  ],
+  "emissions": [
+    {
+      "type": "Emission",
+      "term": {
+        "@type": "Term",
+        "name": "CO2, to air, soil carbon",
+        "@id": "co2ToAirSoilCarbon"
+      },
+      "value": [
+        258
+      ],
+      "methodDescription": "Annualised difference between the SOC stocks in 1968 and 2008. Soil organic carbon contents in the fine-ground samples were determined with a LECO CNS-2000 analyser. Corrected for soil bulk density.",
+      "methodTier": 3
+    },
+    {
+      "type": "Emission",
+      "term": {
+        "@type": "Term",
+        "name": "CH4, to air, soil",
+        "@id": "ch4ToAirSoil"
+      },
+      "value": [
+        0.2
+      ],
+      "methodDescription": "Manual sampling chambers. Samples taken about 2–3 times per week during the high emission periods. Sampling between July 2006 and June 2009.",
+      "methodTier": 3
+    },
+    {
+      "type": "Emission",
+      "term": {
+        "@type": "Term",
+        "name": "N2O, to air, crop residue decomposition, direct",
+        "@id": "n2OToAirCropResidueDecompositionDirect"
+      },
+      "value": [
+        0.03691
+      ],
+      "methodDescription": "Manual and automatic sampling chambers. Samples taken about 2–3 times per week during the high emission periods. Sampling between July 2006 and June 2009.",
+      "methodTier": 3
+    },
+    {
+      "type": "Emission",
+      "term": {
+        "@type": "Term",
+        "name": "CO2, to air, machinery fuel combustion",
+        "@id": "co2ToAirMachineryFuelCombustion"
+      },
+      "value": [
+        89
+      ],
+      "methodTier": 1
+    },
+    {
+      "type": "Emission",
+      "term": {
+        "@type": "Term",
+        "name": "CO2eq, machinery manufacture and transport to farm",
+        "@id": "co2EqMachineryManufactureAndTransportToFarm"
+      },
+      "value": [
+        34
+      ],
+      "methodTier": 1,
+      "characterisation": {
+        "@type": "Term",
+        "name": "IPCC 2007, GWP100",
+        "@id": "ipcc2007Gwp100"
+      }
+    },
+    {
+      "type": "Emission",
+      "term": {
+        "@type": "Term",
+        "name": "CO2eq, fuel manufacture and transport to farm",
+        "@id": "co2EqFuelManufactureAndTransportToFarm"
+      },
+      "value": [
+        13
+      ],
+      "methodTier": 1,
+      "characterisation": {
+        "@type": "Term",
+        "name": "IPCC 2007, GWP100",
+        "@id": "ipcc2007Gwp100"
+      }
+    },
+    {
+      "type": "Emission",
+      "term": {
+        "@type": "Term",
+        "name": "CO2eq, seed production and transport to farm",
+        "@id": "co2EqSeedProductionAndTransportToFarm"
+      },
+      "value": [
+        12
+      ],
+      "methodTier": 1,
+      "characterisation": {
+        "@type": "Term",
+        "name": "IPCC 2007, GWP100",
+        "@id": "ipcc2007Gwp100"
+      }
+    }
+  ],
+  "products": [
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "name": "Generic Crop, grain",
+        "@id": "genericCropGrain"
+      },
+      "description": "Wheat, grain; Barley, grain",
+      "value": [
+        2300
+      ],
+      "economicValueShare": 100,
+      "properties": [
+        {
+          "type": "Property",
+          "term": {
+            "@type": "Term",
+            "name": "Dry Matter",
+            "@id": "dryMatter"
+          },
+          "value": "87.5",
+          "source": {
+            "id": "0",
+            "type": "Source",
+            "name": "Personal communication with author",
+            "uploadDate": "2020-08-14",
+            "uploadBy": {
+              "@type": "Actor",
+              "name": "Guillaume Royer",
+              "@id": "slDAdTsKjv"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "name": "Generic Crop, straw",
+        "@id": "genericCropStraw"
+      },
+      "value": [
+        3450
+      ],
+      "properties": [
+        {
+          "type": "Property",
+          "term": {
+            "@type": "Term",
+            "name": "Dry Matter",
+            "@id": "dryMatter"
+          },
+          "value": "90"
+        },
+        {
+          "type": "Property",
+          "term": {
+            "@type": "Term",
+            "name": "Burning Efficiency",
+            "@id": "burningEfficiency"
+          },
+          "value": "90"
+        },
+        {
+          "type": "Property",
+          "term": {
+            "@type": "Term",
+            "name": "Nitrogen Content",
+            "@id": "nitrogenContent"
+          },
+          "value": "0.7"
+        },
+        {
+          "type": "Property",
+          "term": {
+            "@type": "Term",
+            "name": "Carbon Content",
+            "@id": "carbonContent"
+          },
+          "value": "40"
+        }
+      ],
+      "destination": {
+        "@type": "Term",
+        "name": "Left on field",
+        "@id": "leftOnField"
+      }
+    }
+  ],
+  "id": "3",
+  "type": "Cycle"
+}
