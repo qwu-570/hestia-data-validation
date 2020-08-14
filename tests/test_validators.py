@@ -12,7 +12,7 @@ class TestValidators(unittest.TestCase):
         mock_validate_site.assert_called_once_with(node)
 
     def test_validate_node_no_validation(self):
-        node = {'type': 'Actor'}
+        node = {'@type': 'Actor'}
         self.assertEqual(validate_node(node), [])
 
 
