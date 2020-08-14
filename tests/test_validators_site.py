@@ -17,7 +17,7 @@ class TestValidatorsSite(unittest.TestCase):
             site = json.load(jsonld_file)
         self.assertListEqual(validate_site(site), [{
             'level': 'error',
-            'key': 'measurements',
+            'dataPath': '.measurements',
             'message': 'The sum of Sand, Silt, and Clay content should equal 100% for each soil depth interval.'
         }])
 
@@ -26,7 +26,7 @@ class TestValidatorsSite(unittest.TestCase):
             site = json.load(jsonld_file)
         self.assertListEqual(validate_site(site), [{
             'level': 'error',
-            'key': 'measurements',
+            'dataPath': '.measurements',
             'message': 'The sum of Sand, Silt, and Clay content should equal 100% for each soil depth interval.'
         }])
 
