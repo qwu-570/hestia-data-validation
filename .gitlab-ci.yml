@@ -1,5 +1,5 @@
 default:
-  image: nikolaik/python-nodejs:python3.6-nodejs11
+  image: python:3.7
   before_script:
     - pip install twine
     - python setup.py sdist bdist_wheel
