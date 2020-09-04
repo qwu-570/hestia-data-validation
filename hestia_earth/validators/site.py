@@ -55,7 +55,7 @@ def validate_lifespan(infrastructure: List[dict]):
         return lifespan == round(value.get('lifespan'), 1) or {
             'level': 'error',
             'dataPath': f".infrastructure[{index}].lifespan",
-            'message': 'must equal to endDate - startDate in decimal years'
+            'message': f"must equal to endDate - startDate in decimal years (~{lifespan})"
         }
 
     results = list(map(validate, enumerate(list_has_props(infrastructure, ['lifespan', 'startDate', 'endDate']))))
