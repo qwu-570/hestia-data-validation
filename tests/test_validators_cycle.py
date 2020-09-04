@@ -2,14 +2,15 @@ import unittest
 import json
 
 from .utils import fixtures_path
-from hestia_earth.validators.cycle import validate_cycle, validate_cycle_dates, validate_cycleDuration
+from hestia_earth.validators.cycle import validate_cycle, validate_cycle_dates, validate_cycleDuration, \
+    validate_functionalUnitMeasure
 
 
 class TestValidatorscycle(unittest.TestCase):
     def test_validate_valid(self):
         with open(f"{fixtures_path}/cycle/valid.json") as f:
             cycle = json.load(f)
-        self.assertListEqual(validate_cycle(cycle), [True, True, True, True])
+        self.assertListEqual(validate_cycle(cycle), [True, True, True, True, True])
 
     def test_validate_cycle_dates_valid(self):
         cycle = {
@@ -47,6 +48,28 @@ class TestValidatorscycle(unittest.TestCase):
             'level': 'error',
             'dataPath': '.cycleDuration',
             'message': 'must equal to endDate - startDate in days (~365.0)'
+        })
+
+    def test_validate_functionalUnitMeasure_valid(self):
+        cycle = {
+            'functionalUnitMeasure': '1 ha',
+            'site': {
+                'siteType': 'cropland'
+            }
+        }
+        self.assertEqual(validate_functionalUnitMeasure(cycle), True)
+
+    def test_validate_functionalUnitMeasure_invalid(self):
+        cycle = {
+            'functionalUnitMeasure': 'relative',
+            'site': {
+                'siteType': 'cropland'
+            }
+        }
+        self.assertEqual(validate_functionalUnitMeasure(cycle), {
+            'level': 'error',
+            'dataPath': '.functionalUnitMeasure',
+            'message': 'must equal to 1 ha'
         })
 
 

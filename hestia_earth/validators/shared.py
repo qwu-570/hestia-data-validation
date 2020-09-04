@@ -1,4 +1,5 @@
 from typing import List
+from functools import reduce
 from dateutil.parser import parse
 
 
@@ -33,3 +34,8 @@ def diff_in_years(from_date: str, to_date: str):
 
 def list_has_props(values: List[dict], props: List[str]):
     return filter(lambda x: all(prop in x for prop in props), values)
+
+
+def get_dict_key(value: dict, key: str):
+    keys = key.split('.')
+    return reduce(lambda x, y: x if x is None else x.get(y), keys, value)
