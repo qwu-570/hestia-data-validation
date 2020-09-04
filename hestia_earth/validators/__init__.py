@@ -26,7 +26,7 @@ def validate_node_type(node: dict):
     if ntype is None:
         return []
     validations = flatten(
-        VALIDATE_NODE_TYPE[ntype](node) if ntype in VALIDATE_NODE_TYPE else [] + validate_node_children(node)
+        (VALIDATE_NODE_TYPE[ntype](node) if ntype in VALIDATE_NODE_TYPE else []) + validate_node_children(node)
     )
     return list(filter(lambda v: v is not True, validations))
 

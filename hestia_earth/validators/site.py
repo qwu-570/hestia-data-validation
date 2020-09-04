@@ -1,6 +1,8 @@
 from typing import List
 from functools import reduce
 
+from .shared import validate_dates
+
 
 SOIL_TEXTURE_IDS = ['sandContent', 'siltContent', 'clayContent']
 
@@ -45,8 +47,17 @@ def validate_depths(measurements: List[dict]):
     return next((x for x in results if x is not True), True)
 
 
+def validate_site_dates(site: dict):
+    return validate_dates(site) or {
+        'level': 'error',
+        'dataPath': '.endDate',
+        'message': 'must be greater than startDate'
+    }
+
+
 def validate_site(site: dict):
     return [
+        validate_site_dates(site),
         validate_soilTexture(site['measurements']) if 'measurements' in site else True,
         validate_depths(site['measurements']) if 'measurements' in site else True
     ]

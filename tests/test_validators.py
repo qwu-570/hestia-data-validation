@@ -19,8 +19,8 @@ class TestValidators(unittest.TestCase):
 
     @patch('hestia_earth.validators.validate_site')
     def test_validate_nested(self, mock_validate_site):
-        with open(f"{fixtures_path}/nested.json") as jsonld_file:
-            node = json.load(jsonld_file)
+        with open(f"{fixtures_path}/cycle/nested.json") as f:
+            node = json.load(f)
         self.assertEqual(validate_node(node), [])
         mock_validate_site.assert_called_once()
 
