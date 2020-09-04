@@ -35,10 +35,10 @@ def validate_depths(measurements: List[dict]):
     def validate(values):
         measurement = values[1]
         index = values[0]
-        return measurement['depthUpper'] > measurement['depthLower'] or {
+        return measurement['depthUpper'] < measurement['depthLower'] or {
             'level': 'error',
-            'dataPath': f".measurements[{index}]",
-            'message': 'depthUpper must be greater than depthLower'
+            'dataPath': f".measurements[{index}].depthLower",
+            'message': 'must be greater than depthUpper'
         }
 
     results = list(map(validate, enumerate(filter(lambda x: 'depthUpper' in x and 'depthLower' in x, measurements))))

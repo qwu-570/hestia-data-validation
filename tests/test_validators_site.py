@@ -51,8 +51,8 @@ class TestValidatorsSite(unittest.TestCase):
             site = json.load(f)
         self.assertEqual(validate_depths(site['measurements']), {
             'level': 'error',
-            'dataPath': '.measurements[1]',
-            'message': 'depthUpper must be greater than depthLower'
+            'dataPath': '.measurements[1].depthLower',
+            'message': 'must be greater than depthUpper'
         })
 
 
