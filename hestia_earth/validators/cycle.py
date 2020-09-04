@@ -1,0 +1,15 @@
+from .shared import validate_dates
+
+
+def validate_cycle_dates(cycle: dict):
+    return validate_dates(cycle) or {
+        'level': 'error',
+        'dataPath': '.endDate',
+        'message': 'must be greater than startDate'
+    }
+
+
+def validate_cycle(cycle: dict):
+    return [
+        validate_cycle_dates(cycle)
+    ]
