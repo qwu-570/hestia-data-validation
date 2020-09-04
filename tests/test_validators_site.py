@@ -10,7 +10,7 @@ class TestValidatorsSite(unittest.TestCase):
     def test_validate_valid(self):
         with open(f"{fixtures_path}/site/valid.json") as f:
             site = json.load(f)
-        self.assertListEqual(validate_site(site), [True] * 5)
+        self.assertListEqual(validate_site(site), [True] * 6)
 
     def test_validate_soilTexture_invalid(self):
         # 90% on same depthUpper / depthLower

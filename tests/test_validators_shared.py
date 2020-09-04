@@ -1,6 +1,7 @@
 import unittest
 
-from hestia_earth.validators.shared import validate_dates, validate_list_dates, diff_in_years, list_has_props
+from hestia_earth.validators.shared import validate_dates, validate_list_dates, diff_in_years, list_has_props, \
+    validate_list_duplicated
 
 
 class TestValidatorsShared(unittest.TestCase):
@@ -43,6 +44,39 @@ class TestValidatorsShared(unittest.TestCase):
             'level': 'error',
             'dataPath': '.list[0].endDate',
             'message': 'must be greater than startDate'
+        })
+
+    def test_validate_list_duplicated_valid(self):
+        node = {
+            'list': [{
+                'startDate': '2020-01-01',
+                'endDate': '2020-01-02',
+                'value': '1'
+            }, {
+                'startDate': '2020-01-01',
+                'endDate': '2020-01-03',
+                'value': '2'
+            }]
+        }
+        self.assertEqual(validate_list_duplicated(node, 'list', ['startDate', 'endDate']), True)
+
+    def test_validate_list_duplicated_invalid(self):
+        node = {
+            'list': [{
+                'startDate': '2020-01-01',
+                'endDate': '2020-01-02',
+                'value': '1'
+            }, {
+                'startDate': '2020-01-01',
+                'endDate': '2020-01-02',
+                'value': '2'
+            }]
+        }
+        self.assertEqual(validate_list_duplicated(node, 'list', ['startDate', 'endDate']), {
+            'level': 'error',
+            'dataPath': '.list[0]',
+            'message': 'Duplicates found. '
+            'Please make sure there is only one entry with the same startDate, endDate'
         })
 
     def test_diff_in_years(self):

@@ -2,7 +2,7 @@ from typing import List
 from functools import reduce
 
 from hestia_earth.geojson import get_geojson_area
-from .shared import list_has_props, validate_dates, validate_list_dates, diff_in_years
+from .shared import list_has_props, validate_dates, validate_list_dates, validate_list_duplicated, diff_in_years
 
 
 SOIL_TEXTURE_IDS = ['sandContent', 'siltContent', 'clayContent']
@@ -92,7 +92,16 @@ def validate_site(site: dict):
     ] + ([
         validate_list_dates(site, 'measurements'),
         validate_soilTexture(site['measurements']),
-        validate_depths(site['measurements'])
+        validate_depths(site['measurements']),
+        validate_list_duplicated(site, 'measurements', [
+            'term.@id',
+            'method.@id',
+            'methodDescription',
+            'startDate',
+            'endDate',
+            'depthUpper',
+            'depthLower'
+        ])
     ] if 'measurements' in site else []) + ([
         validate_list_dates(site, 'infrastructure'),
         validate_lifespan(site['infrastructure'])
