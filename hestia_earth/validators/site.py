@@ -59,6 +59,7 @@ def validate_site(site: dict):
     return [
         validate_site_dates(site),
         validate_list_dates(site, 'measurements'),
+        validate_list_dates(site, 'infrastructure'),
         validate_soilTexture(site['measurements']) if 'measurements' in site else True,
         validate_depths(site['measurements']) if 'measurements' in site else True
     ]
