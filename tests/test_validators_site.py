@@ -2,44 +2,44 @@ import unittest
 import json
 
 from .utils import fixtures_path
-from hestia_earth.validators.site import validate_site
+from hestia_earth.validators.site import validate_site, validate_soilTexture
 
 
 class TestValidatorsSite(unittest.TestCase):
     def test_validate_valid(self):
-        with open(f"{fixtures_path}/site/valid.jsonld") as jsonld_file:
-            site = json.load(jsonld_file)
-        self.assertListEqual(validate_site(site), [True])
+        with open(f"{fixtures_path}/site/valid.json") as f:
+            site = json.load(f)
+        self.assertListEqual(validate_site(site), [True, True])
 
     def test_validate_soilTexture_invalid(self):
         # 90% on same depthUpper / depthLower
-        with open(f"{fixtures_path}/site/soilTexture/low-value.jsonld") as jsonld_file:
-            site = json.load(jsonld_file)
-        self.assertListEqual(validate_site(site), [{
+        with open(f"{fixtures_path}/site/soilTexture/low-value.json") as f:
+            site = json.load(f)
+        self.assertEqual(validate_soilTexture(site['measurements']), {
             'level': 'error',
             'dataPath': '.measurements',
             'message': 'The sum of Sand, Silt, and Clay content should equal 100% for each soil depth interval.'
-        }])
+        })
 
         # remove all depthUpper / depthLower
-        with open(f"{fixtures_path}/site/soilTexture/no-depth-high-value.jsonld") as jsonld_file:
-            site = json.load(jsonld_file)
-        self.assertListEqual(validate_site(site), [{
+        with open(f"{fixtures_path}/site/soilTexture/no-depth-high-value.json") as f:
+            site = json.load(f)
+        self.assertEqual(validate_soilTexture(site['measurements']), {
             'level': 'error',
             'dataPath': '.measurements',
             'message': 'The sum of Sand, Silt, and Clay content should equal 100% for each soil depth interval.'
-        }])
+        })
 
     def test_validate_soilTexture_valid(self):
         # missing element same depthUpper / depthLower
-        with open(f"{fixtures_path}/site/soilTexture/missing-soil.jsonld") as jsonld_file:
-            site = json.load(jsonld_file)
-        self.assertListEqual(validate_site(site), [True])
+        with open(f"{fixtures_path}/site/soilTexture/missing-soil.json") as f:
+            site = json.load(f)
+        self.assertEqual(validate_soilTexture(site['measurements']), True)
 
         # simple no depth
-        with open(f"{fixtures_path}/site/soilTexture/no-depth-valid.jsonld") as jsonld_file:
-            site = json.load(jsonld_file)
-        self.assertListEqual(validate_site(site), [True])
+        with open(f"{fixtures_path}/site/soilTexture/no-depth-valid.json") as f:
+            site = json.load(f)
+        self.assertEqual(validate_soilTexture(site['measurements']), True)
 
 
 if __name__ == '__main__':

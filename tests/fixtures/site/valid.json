@@ -98,8 +98,8 @@
         "name": "Sand content"
       },
       "value": 40,
-      "depthUpper": 0,
-      "depthLower": 30
+      "depthUpper": 30,
+      "depthLower": 0
     },
     {
       "type": "Measurement",
@@ -109,8 +109,8 @@
         "name": "Silt content"
       },
       "value": 30,
-      "depthUpper": 0,
-      "depthLower": 30
+      "depthUpper": 30,
+      "depthLower": 0
     },
     {
       "type": "Measurement",
@@ -120,8 +120,8 @@
         "name": "Clay content"
       },
       "value": 30,
-      "depthUpper": 0,
-      "depthLower": 30
+      "depthUpper": 30,
+      "depthLower": 0
     },
     {
       "type": "Measurement",
@@ -131,8 +131,8 @@
         "name": "Clay content"
       },
       "value": 60,
-      "depthUpper": 30,
-      "depthLower": 50
+      "depthUpper": 50,
+      "depthLower": 30
     }
   ],
   "dataState": "original",
