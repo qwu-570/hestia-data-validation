@@ -2,14 +2,14 @@ import unittest
 import json
 
 from .utils import fixtures_path
-from hestia_earth.validators.cycle import validate_cycle, validate_cycle_dates
+from hestia_earth.validators.cycle import validate_cycle, validate_cycle_dates, validate_cycleDuration
 
 
 class TestValidatorscycle(unittest.TestCase):
     def test_validate_valid(self):
         with open(f"{fixtures_path}/cycle/valid.json") as f:
             cycle = json.load(f)
-        self.assertListEqual(validate_cycle(cycle), [True, True, True])
+        self.assertListEqual(validate_cycle(cycle), [True, True, True, True])
 
     def test_validate_cycle_dates_valid(self):
         cycle = {
@@ -27,6 +27,26 @@ class TestValidatorscycle(unittest.TestCase):
             'level': 'error',
             'dataPath': '.endDate',
             'message': 'must be greater than startDate'
+        })
+
+    def test_validate_cycleDuration_valid(self):
+        cycle = {
+            'startDate': '2020-01-02',
+            'endDate': '2021-01-01',
+            'cycleDuration': 365
+        }
+        self.assertEqual(validate_cycleDuration(cycle), True)
+
+    def test_validate_cycleDuration_invalid(self):
+        cycle = {
+            'startDate': '2020-01-02',
+            'endDate': '2021-01-01',
+            'cycleDuration': 200
+        }
+        self.assertEqual(validate_cycleDuration(cycle), {
+            'level': 'error',
+            'dataPath': '.cycleDuration',
+            'message': 'must equal to endDate - startDate in days (~365.0)'
         })
 
 

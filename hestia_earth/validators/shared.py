@@ -22,9 +22,13 @@ def validate_list_dates(node: dict, prop: str):
     return next((x for x in results if x is not True), True)
 
 
-def diff_in_years(from_date: str, to_date: str):
+def diff_in_days(from_date: str, to_date: str):
     difference = parse(to_date) - parse(from_date)
-    return round((difference.days + difference.seconds/86400)/365.2425, 1)
+    return round(difference.days + difference.seconds/86400, 1)
+
+
+def diff_in_years(from_date: str, to_date: str):
+    return round(diff_in_days(from_date, to_date)/365.2425, 1)
 
 
 def list_has_props(values: List[dict], props: List[str]):
