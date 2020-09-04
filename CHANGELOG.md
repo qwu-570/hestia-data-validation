@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.0.3...v0.0.4) (2020-09-04)
+
+
+### Features
+
+* **cycle:** valid emissions dates ([caa3b9f](https://gitlab.com/hestia-earth/hestia-data-validation/commit/caa3b9f79d22a67ffcaa3c97c1472a0de58a2d7a)), closes [#5](https://gitlab.com/hestia-earth/hestia-data-validation/issues/5)
+* **cycle:** validate cycleDuration ([01952c0](https://gitlab.com/hestia-earth/hestia-data-validation/commit/01952c0c2ef4c26226ed278215874eb75da5c218)), closes [#9](https://gitlab.com/hestia-earth/hestia-data-validation/issues/9)
+* **cycle:** validate endDate > startDate ([9538d61](https://gitlab.com/hestia-earth/hestia-data-validation/commit/9538d6111ca71276ab4758a1106785a0ca15e727))
+* **cycle:** validate functionalUnitMeasure ([ed180f5](https://gitlab.com/hestia-earth/hestia-data-validation/commit/ed180f5019115179cbf3735964a611b0dbf5c377)), closes [#10](https://gitlab.com/hestia-earth/hestia-data-validation/issues/10)
+* **cycle:** validate practices endDate > startDate ([df8fe14](https://gitlab.com/hestia-earth/hestia-data-validation/commit/df8fe14dc3ec979690a2bef7dd8706798169cfb1)), closes [#5](https://gitlab.com/hestia-earth/hestia-data-validation/issues/5)
+* **organisation:** validate endDate > startDate ([286e21e](https://gitlab.com/hestia-earth/hestia-data-validation/commit/286e21eb83bf8e7c7cd6b66e2674afaef6bc23d2)), closes [#5](https://gitlab.com/hestia-earth/hestia-data-validation/issues/5)
+* **site:** check lifespan for infrastructure ([0fa6e99](https://gitlab.com/hestia-earth/hestia-data-validation/commit/0fa6e99549642fbb3c4e651602c5be5edee1eecd)), closes [#8](https://gitlab.com/hestia-earth/hestia-data-validation/issues/8)
+* **site:** show calculated lifespan in error message ([d5097f3](https://gitlab.com/hestia-earth/hestia-data-validation/commit/d5097f332ca22cd5dc34e8772a9e63b4de22dad9))
+* **site:** valid measurements dates ([dc45c07](https://gitlab.com/hestia-earth/hestia-data-validation/commit/dc45c0709cb56ac929f34e703d4eb6c5ff8fcde3)), closes [#5](https://gitlab.com/hestia-earth/hestia-data-validation/issues/5)
+* **site:** validate depthUpper > depthLower ([8dc5524](https://gitlab.com/hestia-earth/hestia-data-validation/commit/8dc5524064f5e61298949b85a2175ea9f821a557)), closes [#6](https://gitlab.com/hestia-earth/hestia-data-validation/issues/6)
+* **site:** validate endDate > startDate ([0681986](https://gitlab.com/hestia-earth/hestia-data-validation/commit/06819864ce52edc8f031c92f11ed5b00cd1b7dda))
+* **site:** validate infrastructure endDate > startDate ([a201535](https://gitlab.com/hestia-earth/hestia-data-validation/commit/a201535f841b821356999962905f440dd5f414a5)), closes [#5](https://gitlab.com/hestia-earth/hestia-data-validation/issues/5)
+
+
+### Bug Fixes
+
+* **site:** fix check depthUpper < depthLower ([3d90848](https://gitlab.com/hestia-earth/hestia-data-validation/commit/3d90848f096f409d901ebfad5bab6d9a1eea8492)), closes [#6](https://gitlab.com/hestia-earth/hestia-data-validation/issues/6)
+
 ### [0.0.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.0.2...v0.0.3) (2020-08-14)
 
 
