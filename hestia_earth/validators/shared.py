@@ -1,3 +1,7 @@
+from dateutil.parser import parse
+from dateutil.relativedelta import relativedelta
+
+
 def validate_dates(node: dict):
     start = node.get('startDate')
     end = node.get('endDate')
@@ -16,3 +20,7 @@ def validate_list_dates(node: dict, prop: str):
 
     results = list(map(validate, enumerate(node[prop] if prop in node else [])))
     return next((x for x in results if x is not True), True)
+
+
+def diff_in_years(from_date: str, to_date: str):
+    return relativedelta(parse(to_date), parse(from_date)).years

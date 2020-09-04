@@ -2,14 +2,15 @@ import unittest
 import json
 
 from .utils import fixtures_path
-from hestia_earth.validators.site import validate_site, validate_soilTexture, validate_depths, validate_site_dates
+from hestia_earth.validators.site import validate_site, validate_soilTexture, validate_depths, validate_site_dates, \
+    validate_lifespan
 
 
 class TestValidatorsSite(unittest.TestCase):
     def test_validate_valid(self):
         with open(f"{fixtures_path}/site/valid.json") as f:
             site = json.load(f)
-        self.assertListEqual(validate_site(site), [True, True, True, True, True])
+        self.assertListEqual(validate_site(site), [True, True, True, True, True, True])
 
     def test_validate_soilTexture_invalid(self):
         # 90% on same depthUpper / depthLower
@@ -71,6 +72,20 @@ class TestValidatorsSite(unittest.TestCase):
             'level': 'error',
             'dataPath': '.endDate',
             'message': 'must be greater than startDate'
+        })
+
+    def test_validate_lifespan_valid(self):
+        with open(f"{fixtures_path}/site/lifespan/valid.json") as f:
+            site = json.load(f)
+        self.assertEqual(validate_lifespan(site['infrastructure']), True)
+
+    def test_validate_lifespan_invalid(self):
+        with open(f"{fixtures_path}/site/lifespan/invalid.json") as f:
+            site = json.load(f)
+        self.assertEqual(validate_lifespan(site['infrastructure']), {
+            'level': 'error',
+            'dataPath': '.infrastructure[0].lifespan',
+            'message': 'must equal to endDate - startDate'
         })
 
 

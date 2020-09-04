@@ -19,5 +19,7 @@ setup(
     packages=find_packages(exclude=("tests", "scripts")),
     python_requires='>=3',
     classifiers=[],
-    install_requires=[]
+    install_requires=[
+        'python-dateutil'
+    ]
 )

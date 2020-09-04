@@ -1,7 +1,7 @@
 from typing import List
 from functools import reduce
 
-from .shared import validate_dates, validate_list_dates
+from .shared import validate_dates, validate_list_dates, diff_in_years
 
 
 SOIL_TEXTURE_IDS = ['sandContent', 'siltContent', 'clayContent']
@@ -47,6 +47,22 @@ def validate_depths(measurements: List[dict]):
     return next((x for x in results if x is not True), True)
 
 
+def validate_lifespan(infrastructure: List[dict]):
+    def validate(values):
+        value = values[1]
+        index = values[0]
+        lifespan = diff_in_years(value.get('startDate'), value.get('endDate'))
+        return lifespan == value.get('lifespan') or {
+            'level': 'error',
+            'dataPath': f".infrastructure[{index}].lifespan",
+            'message': 'must equal to endDate - startDate'
+        }
+
+    results = list(map(validate, enumerate(filter(
+        lambda x: 'lifespan' in x and 'startDate' in x and 'endDate' in x, infrastructure))))
+    return next((x for x in results if x is not True), True)
+
+
 def validate_site_dates(site: dict):
     return validate_dates(site) or {
         'level': 'error',
@@ -61,5 +77,6 @@ def validate_site(site: dict):
         validate_list_dates(site, 'measurements'),
         validate_list_dates(site, 'infrastructure'),
         validate_soilTexture(site['measurements']) if 'measurements' in site else True,
-        validate_depths(site['measurements']) if 'measurements' in site else True
+        validate_depths(site['measurements']) if 'measurements' in site else True,
+        validate_lifespan(site['infrastructure']) if 'infrastructure' in site else True
     ]

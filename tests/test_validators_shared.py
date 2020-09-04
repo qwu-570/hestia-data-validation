@@ -1,6 +1,6 @@
 import unittest
 
-from hestia_earth.validators.shared import validate_dates, validate_list_dates
+from hestia_earth.validators.shared import validate_dates, validate_list_dates, diff_in_years
 
 
 class TestValidatorsShared(unittest.TestCase):
@@ -44,6 +44,9 @@ class TestValidatorsShared(unittest.TestCase):
             'dataPath': '.list[0].endDate',
             'message': 'must be greater than startDate'
         })
+
+    def test_diff_in_years(self):
+        self.assertEqual(diff_in_years('1990-01-01', '1999-02-01'), 9)
 
 
 if __name__ == '__main__':
