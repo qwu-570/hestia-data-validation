@@ -47,6 +47,20 @@ def validate_depths(measurements: List[dict]):
     return next((x for x in results if x is not True), True)
 
 
+def validate_measurements_dates(measurements: List[dict]):
+    def validate(values):
+        emission = values[1]
+        index = values[0]
+        return validate_dates(emission) or {
+            'level': 'error',
+            'dataPath': f".measurements[{index}].endDate",
+            'message': 'must be greater than startDate'
+        }
+
+    results = list(map(validate, enumerate(measurements)))
+    return next((x for x in results if x is not True), True)
+
+
 def validate_site_dates(site: dict):
     return validate_dates(site) or {
         'level': 'error',
@@ -58,6 +72,7 @@ def validate_site_dates(site: dict):
 def validate_site(site: dict):
     return [
         validate_site_dates(site),
+        validate_measurements_dates(site['measurements']) if 'measurements' in site else True,
         validate_soilTexture(site['measurements']) if 'measurements' in site else True,
         validate_depths(site['measurements']) if 'measurements' in site else True
     ]

@@ -1,0 +1,32 @@
+{
+  "id": "bbscc9",
+  "type": "Site",
+  "siteType": "cropland",
+  "name": "Field 1",
+  "defaultSource": {
+    "type": "Source",
+    "id": "1"
+  },
+  "country": {
+    "@id": "GADM-FRA",
+    "@type": "Term",
+    "name": "France"
+  },
+  "measurements": [
+    {
+      "type": "Measurement",
+      "term": {
+        "@id": "sandContent",
+        "@type": "Term",
+        "name": "Sand content"
+      },
+      "value": 40,
+      "depthUpper": 0,
+      "depthLower": 30,
+      "startDate": "2000-12-01",
+      "endDate": "1990-12-01"
+    }
+  ],
+  "dataState": "original",
+  "dataPrivate": false
+}
