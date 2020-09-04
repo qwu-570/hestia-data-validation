@@ -1,6 +1,5 @@
 from typing import List
 from dateutil.parser import parse
-from dateutil.relativedelta import relativedelta
 
 
 def validate_dates(node: dict):
@@ -24,7 +23,8 @@ def validate_list_dates(node: dict, prop: str):
 
 
 def diff_in_years(from_date: str, to_date: str):
-    return relativedelta(parse(to_date), parse(from_date)).years
+    difference = parse(to_date) - parse(from_date)
+    return round((difference.days + difference.seconds/86400)/365.2425, 1)
 
 
 def list_has_props(values: List[dict], props: List[str]):

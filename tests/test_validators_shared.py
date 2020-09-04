@@ -46,7 +46,7 @@ class TestValidatorsShared(unittest.TestCase):
         })
 
     def test_diff_in_years(self):
-        self.assertEqual(diff_in_years('1990-01-01', '1999-02-01'), 9)
+        self.assertEqual(diff_in_years('1990-01-01', '1999-02-01'), 9.1)
 
     def test_list_has_props(self):
         value1 = {'id': 1}

@@ -85,7 +85,7 @@ class TestValidatorsSite(unittest.TestCase):
         self.assertEqual(validate_lifespan(site['infrastructure']), {
             'level': 'error',
             'dataPath': '.infrastructure[0].lifespan',
-            'message': 'must equal to endDate - startDate'
+            'message': 'must equal to endDate - startDate in decimal years'
         })
 
 

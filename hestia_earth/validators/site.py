@@ -52,10 +52,10 @@ def validate_lifespan(infrastructure: List[dict]):
         value = values[1]
         index = values[0]
         lifespan = diff_in_years(value.get('startDate'), value.get('endDate'))
-        return lifespan == value.get('lifespan') or {
+        return lifespan == round(value.get('lifespan'), 1) or {
             'level': 'error',
             'dataPath': f".infrastructure[{index}].lifespan",
-            'message': 'must equal to endDate - startDate'
+            'message': 'must equal to endDate - startDate in decimal years'
         }
 
     results = list(map(validate, enumerate(list_has_props(infrastructure, ['lifespan', 'startDate', 'endDate']))))
