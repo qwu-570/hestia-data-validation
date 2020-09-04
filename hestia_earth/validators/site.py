@@ -1,7 +1,7 @@
 from typing import List
 from functools import reduce
 
-from .shared import validate_dates, validate_list_dates, diff_in_years
+from .shared import list_has_props, validate_dates, validate_list_dates, diff_in_years
 
 
 SOIL_TEXTURE_IDS = ['sandContent', 'siltContent', 'clayContent']
@@ -43,7 +43,7 @@ def validate_depths(measurements: List[dict]):
             'message': 'must be greater than depthUpper'
         }
 
-    results = list(map(validate, enumerate(filter(lambda x: 'depthUpper' in x and 'depthLower' in x, measurements))))
+    results = list(map(validate, enumerate(list_has_props(measurements, ['depthUpper', 'depthLower']))))
     return next((x for x in results if x is not True), True)
 
 
@@ -58,8 +58,7 @@ def validate_lifespan(infrastructure: List[dict]):
             'message': 'must equal to endDate - startDate'
         }
 
-    results = list(map(validate, enumerate(filter(
-        lambda x: 'lifespan' in x and 'startDate' in x and 'endDate' in x, infrastructure))))
+    results = list(map(validate, enumerate(list_has_props(infrastructure, ['lifespan', 'startDate', 'endDate']))))
     return next((x for x in results if x is not True), True)
 
 

@@ -1,6 +1,6 @@
 import unittest
 
-from hestia_earth.validators.shared import validate_dates, validate_list_dates, diff_in_years
+from hestia_earth.validators.shared import validate_dates, validate_list_dates, diff_in_years, list_has_props
 
 
 class TestValidatorsShared(unittest.TestCase):
@@ -47,6 +47,12 @@ class TestValidatorsShared(unittest.TestCase):
 
     def test_diff_in_years(self):
         self.assertEqual(diff_in_years('1990-01-01', '1999-02-01'), 9)
+
+    def test_list_has_props(self):
+        value1 = {'id': 1}
+        value2 = {'type': 'type'}
+        values = [value1, value2]
+        self.assertListEqual(list(list_has_props(values, ['id'])), [value1])
 
 
 if __name__ == '__main__':
