@@ -60,6 +60,8 @@
         "@id": "GADM-AUS"
       },
       "postalCode": "QLD 4370",
+      "startDate": "1968-12-01",
+      "endDate": "2008-12-01",
       "dataPrivate": false
     },
     "measurements": [
