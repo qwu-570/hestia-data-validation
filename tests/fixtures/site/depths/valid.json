@@ -1,0 +1,17 @@
+{
+  "id": "bbscc9",
+  "type": "Site",
+  "measurements": [
+    {
+      "type": "Measurement",
+      "term": {
+        "@id": "sandContent",
+        "@type": "Term",
+        "name": "Sand content"
+      },
+      "value": 30,
+      "depthUpper": 100,
+      "depthLower": 0
+    }
+  ]
+}

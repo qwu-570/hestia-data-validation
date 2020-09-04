@@ -31,7 +31,22 @@ def validate_soilTexture(measurements: List[dict]):
     return next((x for x in results if x is not True), True)
 
 
+def validate_depths(measurements: List[dict]):
+    def validate(values):
+        measurement = values[1]
+        index = values[0]
+        return measurement['depthUpper'] > measurement['depthLower'] or {
+            'level': 'error',
+            'dataPath': f".measurements[{index}]",
+            'message': 'depthUpper must be greater than depthLower'
+        }
+
+    results = list(map(validate, enumerate(filter(lambda x: 'depthUpper' in x and 'depthLower' in x, measurements))))
+    return next((x for x in results if x is not True), True)
+
+
 def validate_site(site: dict):
     return [
-        validate_soilTexture(site['measurements']) if 'measurements' in site else True
+        validate_soilTexture(site['measurements']) if 'measurements' in site else True,
+        validate_depths(site['measurements']) if 'measurements' in site else True
     ]

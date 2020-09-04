@@ -2,7 +2,7 @@ import unittest
 import json
 
 from .utils import fixtures_path
-from hestia_earth.validators.site import validate_site, validate_soilTexture
+from hestia_earth.validators.site import validate_site, validate_soilTexture, validate_depths
 
 
 class TestValidatorsSite(unittest.TestCase):
@@ -40,6 +40,20 @@ class TestValidatorsSite(unittest.TestCase):
         with open(f"{fixtures_path}/site/soilTexture/no-depth-valid.json") as f:
             site = json.load(f)
         self.assertEqual(validate_soilTexture(site['measurements']), True)
+
+    def test_validate_depths_valid(self):
+        with open(f"{fixtures_path}/site/depths/valid.json") as f:
+            site = json.load(f)
+        self.assertEqual(validate_depths(site['measurements']), True)
+
+    def test_validate_depths_invalid(self):
+        with open(f"{fixtures_path}/site/depths/invalid.json") as f:
+            site = json.load(f)
+        self.assertEqual(validate_depths(site['measurements']), {
+            'level': 'error',
+            'dataPath': '.measurements[1]',
+            'message': 'depthUpper must be greater than depthLower'
+        })
 
 
 if __name__ == '__main__':
