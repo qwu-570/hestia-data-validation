@@ -1,0 +1,17 @@
+{
+  "id": "orhaa1",
+  "type": "Organisation",
+  "name": "La Ferme du Grand Roc",
+  "latitude": 49.16472,
+  "longitude": 6.901544,
+  "city": "Œting",
+  "addressRegion": "Moselle",
+  "country": {
+    "@id": "GADM-FRA",
+    "@type": "Term",
+    "name": "France"
+  },
+  "startDate": "1989-06-01",
+  "endDate": "1991-06-01",
+  "dataPrivate": false
+}

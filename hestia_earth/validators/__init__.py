@@ -1,11 +1,13 @@
 from functools import reduce
 
 from .cycle import validate_cycle
+from .organisation import validate_organisation
 from .site import validate_site
 
 
 VALIDATE_NODE_TYPE = {
     'Cycle': lambda v: validate_cycle(v),
+    'Organisation': lambda v: validate_organisation(v),
     'Site': lambda v: validate_site(v)
 }
 
