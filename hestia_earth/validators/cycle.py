@@ -1,6 +1,7 @@
 from hestia_earth.schema import CycleFunctionalUnitMeasure, SiteSiteType
 
-from .shared import list_has_props, validate_dates, validate_list_dates, diff_in_days, get_dict_key
+from .shared import list_has_props, validate_dates, validate_list_dates, validate_list_duplicated, diff_in_days, \
+    get_dict_key
 
 
 SITE_TYPES_1ha = [
@@ -59,11 +60,37 @@ def validate_cycle(cycle: dict):
         and 'startDate' in cycle and 'endDate' in cycle and cycle.get('numberOfCycles') is None else True
     ] + ([
         validate_list_dates(cycle, 'emissions'),
-        validate_relDays(cycle, 'emissions')
+        validate_relDays(cycle, 'emissions'),
+        validate_list_duplicated(cycle, 'emissions', [
+            'term.@id',
+            'method.@id',
+            'source.id',
+            'methodDescription',
+            'startDate',
+            'endDate',
+            'relDays'
+        ])
+
     ] if 'emissions' in cycle else []) + ([
-        validate_relDays(cycle, 'inputs')
+        validate_relDays(cycle, 'inputs'),
+        validate_list_duplicated(cycle, 'inputs', [
+            'term.@id',
+            'destination.@id',
+            'source.id',
+            'methodDescription',
+            'startDate',
+            'endDate',
+            'relDays'
+        ])
     ] if 'inputs' in cycle else []) + ([
-        validate_relDays(cycle, 'products')
+        validate_relDays(cycle, 'products'),
+        validate_list_duplicated(cycle, 'products', [
+            'term.@id',
+            'destination.@id',
+            'source.id',
+            'methodDescription',
+            'relDays'
+        ])
     ] if 'products' in cycle else []) + ([
         validate_list_dates(cycle, 'practices')
     ] if 'practices' in cycle else []) + ([
