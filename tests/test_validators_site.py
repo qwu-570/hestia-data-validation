@@ -2,8 +2,7 @@ import unittest
 import json
 
 from .utils import fixtures_path
-from hestia_earth.validators.site import validate_site, validate_soilTexture, validate_depths, validate_site_dates, \
-    validate_measurements_dates
+from hestia_earth.validators.site import validate_site, validate_soilTexture, validate_depths, validate_site_dates
 
 
 class TestValidatorsSite(unittest.TestCase):
@@ -71,20 +70,6 @@ class TestValidatorsSite(unittest.TestCase):
         self.assertEqual(validate_site_dates(site), {
             'level': 'error',
             'dataPath': '.endDate',
-            'message': 'must be greater than startDate'
-        })
-
-    def test_validate_emissions_dates_valid(self):
-        with open(f"{fixtures_path}/site/valid.json") as f:
-            cycle = json.load(f)
-        self.assertEqual(validate_measurements_dates(cycle['measurements']), True)
-
-    def test_validate_emissions_dates_invalid(self):
-        with open(f"{fixtures_path}/site/dates/invalid-measurements.json") as f:
-            cycle = json.load(f)
-        self.assertEqual(validate_measurements_dates(cycle['measurements']), {
-            'level': 'error',
-            'dataPath': '.measurements[0].endDate',
             'message': 'must be greater than startDate'
         })
 
