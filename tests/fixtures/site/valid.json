@@ -3,6 +3,10 @@
   "type": "Site",
   "siteType": "cropland",
   "name": "Field 1",
+  "defaultSource": {
+    "type": "Source",
+    "id": "1"
+  },
   "organisation": {
     "@id": "orhaa1",
     "@type": "Organisation",

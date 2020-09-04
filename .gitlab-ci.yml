@@ -15,6 +15,16 @@ lint:
   script:
     - flake8
 
+validate-jsonld:
+  image: node:latest
+  stage: test
+  before_script:
+    - npm config set @hestia-earth:registry https://$GITLAB_NPM_URL
+    - npm install
+    - npm run build
+  script:
+    - npm test
+
 test:
   stage: test
   before_script:

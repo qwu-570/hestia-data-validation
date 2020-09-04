@@ -5,7 +5,6 @@
     "id": "1",
     "type": "Source",
     "bibliography": {
-      "id": "1",
       "type": "Bibliography",
       "title": "Nitrogen management is the key for low-emission wheat production in Australia: A life cycle perspective"
     },
@@ -21,8 +20,7 @@
     },
     "name": "Wang & Dalal (2015)"
   },
-  "treatment": "cCTSRN0",
-  "treatmentDescription": "Conventional tillage, Stubble retained, No nitrogen fertilization",
+  "description": "cCTSRN0",
   "site": {
     "name": "sN0",
     "dataPrivate": false,
@@ -219,7 +217,7 @@
         258
       ],
       "methodDescription": "Annualised difference between the SOC stocks in 1968 and 2008. Soil organic carbon contents in the fine-ground samples were determined with a LECO CNS-2000 analyser. Corrected for soil bulk density.",
-      "methodTier": 3
+      "methodTier": "tier 3"
     },
     {
       "type": "Emission",
@@ -232,7 +230,7 @@
         0.2
       ],
       "methodDescription": "Manual sampling chambers. Samples taken about 2–3 times per week during the high emission periods. Sampling between July 2006 and June 2009.",
-      "methodTier": 3
+      "methodTier": "tier 3"
     },
     {
       "type": "Emission",
@@ -245,7 +243,7 @@
         0.03691
       ],
       "methodDescription": "Manual and automatic sampling chambers. Samples taken about 2–3 times per week during the high emission periods. Sampling between July 2006 and June 2009.",
-      "methodTier": 3
+      "methodTier": "tier 3"
     },
     {
       "type": "Emission",
@@ -257,7 +255,7 @@
       "value": [
         89
       ],
-      "methodTier": 1
+      "methodTier": "tier 1"
     },
     {
       "type": "Emission",
@@ -269,7 +267,7 @@
       "value": [
         34
       ],
-      "methodTier": 1,
+      "methodTier": "tier 1",
       "characterisation": {
         "@type": "Term",
         "name": "IPCC 2007, GWP100",
@@ -286,7 +284,7 @@
       "value": [
         13
       ],
-      "methodTier": 1,
+      "methodTier": "tier 1",
       "characterisation": {
         "@type": "Term",
         "name": "IPCC 2007, GWP100",
@@ -303,7 +301,7 @@
       "value": [
         12
       ],
-      "methodTier": 1,
+      "methodTier": "tier 1",
       "characterisation": {
         "@type": "Term",
         "name": "IPCC 2007, GWP100",
