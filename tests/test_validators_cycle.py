@@ -3,14 +3,14 @@ import json
 
 from .utils import fixtures_path
 from hestia_earth.validators.cycle import validate_cycle, validate_cycle_dates, validate_cycleDuration, \
-    validate_functionalUnitMeasure
+    validate_functionalUnitMeasure, validate_relDays
 
 
 class TestValidatorscycle(unittest.TestCase):
     def test_validate_valid(self):
         with open(f"{fixtures_path}/cycle/valid.json") as f:
             cycle = json.load(f)
-        self.assertListEqual(validate_cycle(cycle), [True] * 4)
+        self.assertListEqual(validate_cycle(cycle), [True] * 7)
 
     def test_validate_cycle_dates_valid(self):
         cycle = {
@@ -70,6 +70,28 @@ class TestValidatorscycle(unittest.TestCase):
             'level': 'error',
             'dataPath': '.functionalUnitMeasure',
             'message': 'must equal to 1 ha'
+        })
+
+    def test_validate_relDays_valid(self):
+        cycle = {
+            'emissions': [{
+                'value': [1],
+                'relDays': [1]
+            }]
+        }
+        self.assertEqual(validate_relDays(cycle, 'emissions'), True)
+
+    def test_validate_relDays_invalid(self):
+        cycle = {
+            'emissions': [{
+                'value': [1],
+                'relDays': [1, 2]
+            }]
+        }
+        self.assertEqual(validate_relDays(cycle, 'emissions'), {
+            'level': 'error',
+            'dataPath': '.emissions[0].relDays',
+            'message': 'must contain 1 value'
         })
 
 

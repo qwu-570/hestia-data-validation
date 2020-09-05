@@ -1,6 +1,6 @@
 from hestia_earth.schema import CycleFunctionalUnitMeasure, SiteSiteType
 
-from .shared import validate_dates, validate_list_dates, diff_in_days, get_dict_key
+from .shared import list_has_props, validate_dates, validate_list_dates, diff_in_days, get_dict_key
 
 
 SITE_TYPES_1ha = [
@@ -37,14 +37,34 @@ def validate_functionalUnitMeasure(cycle: dict):
     }
 
 
+def validate_relDays(cycle: dict, prop: str):
+    def validate(values):
+        value = values[1]
+        index = values[0]
+        expected = len(value.get('value'))
+        return len(value.get('relDays')) == expected or {
+            'level': 'error',
+            'dataPath': f".{prop}[{index}].relDays",
+            'message': 'must contain ' + str(expected) + (' values' if expected > 1 else ' value')
+        }
+
+    results = list(map(validate, enumerate(list_has_props(cycle.get(prop), ['relDays', 'value']))))
+    return next((x for x in results if x is not True), True)
+
+
 def validate_cycle(cycle: dict):
     return [
         validate_cycle_dates(cycle),
         validate_cycleDuration(cycle) if 'cycleDuration' in cycle
         and 'startDate' in cycle and 'endDate' in cycle and cycle.get('numberOfCycles') is None else True
     ] + ([
-        validate_list_dates(cycle, 'emissions')
+        validate_list_dates(cycle, 'emissions'),
+        validate_relDays(cycle, 'emissions')
     ] if 'emissions' in cycle else []) + ([
+        validate_relDays(cycle, 'inputs')
+    ] if 'inputs' in cycle else []) + ([
+        validate_relDays(cycle, 'products')
+    ] if 'products' in cycle else []) + ([
         validate_list_dates(cycle, 'practices')
     ] if 'practices' in cycle else []) + ([
         validate_functionalUnitMeasure(cycle)
