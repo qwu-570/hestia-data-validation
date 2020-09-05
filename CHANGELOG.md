@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.0.4...v0.0.5) (2020-09-05)
+
+
+### Features
+
+* **cycle:** check for duplicates in emissions, inputs and products ([68ba87a](https://gitlab.com/hestia-earth/hestia-data-validation/commit/68ba87a9e6b8536a9886bd5f72d30538046c525d)), closes [#2](https://gitlab.com/hestia-earth/hestia-data-validation/issues/2)
+* **cycle:** validate children relDays and value length ([d581a60](https://gitlab.com/hestia-earth/hestia-data-validation/commit/d581a605cfa54d5ac67e4697e97d5ef1e5940c3f)), closes [#12](https://gitlab.com/hestia-earth/hestia-data-validation/issues/12)
+* **site:** check area from boundary ([bf0dae4](https://gitlab.com/hestia-earth/hestia-data-validation/commit/bf0dae4c070ad7f325a0909cc8ada07f90c43375)), closes [#11](https://gitlab.com/hestia-earth/hestia-data-validation/issues/11)
+* **site:** check for duplicates in measurements ([b4ca753](https://gitlab.com/hestia-earth/hestia-data-validation/commit/b4ca7531c3ebb31c14a4162fb595252e23f9c54d))
+
 ### [0.0.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.0.3...v0.0.4) (2020-09-04)
 
 
