@@ -41,8 +41,11 @@ def validate_cycle(cycle: dict):
     return [
         validate_cycle_dates(cycle),
         validate_cycleDuration(cycle) if 'cycleDuration' in cycle
-        and 'startDate' in cycle and 'endDate' in cycle and cycle.get('numberOfCycles') is None else True,
-        validate_functionalUnitMeasure(cycle) if 'functionalUnitMeasure' in cycle else True,
-        validate_list_dates(cycle, 'emissions'),
+        and 'startDate' in cycle and 'endDate' in cycle and cycle.get('numberOfCycles') is None else True
+    ] + ([
+        validate_list_dates(cycle, 'emissions')
+    ] if 'emissions' in cycle else []) + ([
         validate_list_dates(cycle, 'practices')
-    ]
+    ] if 'practices' in cycle else []) + ([
+        validate_functionalUnitMeasure(cycle)
+    ] if 'functionalUnitMeasure' in cycle else [])

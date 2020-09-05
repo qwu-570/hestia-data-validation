@@ -3,14 +3,14 @@ import json
 
 from .utils import fixtures_path
 from hestia_earth.validators.site import validate_site, validate_soilTexture, validate_depths, validate_site_dates, \
-    validate_lifespan
+    validate_lifespan, validate_area
 
 
 class TestValidatorsSite(unittest.TestCase):
     def test_validate_valid(self):
         with open(f"{fixtures_path}/site/valid.json") as f:
             site = json.load(f)
-        self.assertListEqual(validate_site(site), [True, True, True, True, True, True])
+        self.assertListEqual(validate_site(site), [True] * 5)
 
     def test_validate_soilTexture_invalid(self):
         # 90% on same depthUpper / depthLower
@@ -86,6 +86,24 @@ class TestValidatorsSite(unittest.TestCase):
             'level': 'error',
             'dataPath': '.infrastructure[0].lifespan',
             'message': 'must equal to endDate - startDate in decimal years (~2.6)'
+        })
+
+    def test_validate_area_valid(self):
+        with open(f"{fixtures_path}/site/area/valid.json") as f:
+            site = json.load(f)
+        self.assertEqual(validate_area(site), True)
+
+        # will return valid if the geojson is malformed
+        del site['boundary']['features'][0]['type']
+        self.assertEqual(validate_area(site), True)
+
+    def test_validate_area_invalid(self):
+        with open(f"{fixtures_path}/site/area/invalid.json") as f:
+            site = json.load(f)
+        self.assertEqual(validate_area(site), {
+            'level': 'error',
+            'dataPath': '.area',
+            'message': 'must be equal to boundary (~13.8)'
         })
 
 

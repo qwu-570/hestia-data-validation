@@ -1,6 +1,7 @@
 from typing import List
 from functools import reduce
 
+from hestia_earth.geojson import get_geojson_area
 from .shared import list_has_props, validate_dates, validate_list_dates, diff_in_years
 
 
@@ -70,12 +71,29 @@ def validate_site_dates(site: dict):
     }
 
 
+def validate_area(site: dict):
+    try:
+        area = get_geojson_area(site.get('boundary'))
+        return area == round(site.get('area'), 1) or {
+            'level': 'error',
+            'dataPath': '.area',
+            'message': f"must be equal to boundary (~{area})"
+        }
+    except KeyError:
+        # if getting the geojson fails, the geojson format is invalid
+        # and the schema validation step will detect it
+        return True
+
+
 def validate_site(site: dict):
     return [
         validate_site_dates(site),
+        validate_area(site) if 'area' in site and 'boundary' in site else True
+    ] + ([
         validate_list_dates(site, 'measurements'),
+        validate_soilTexture(site['measurements']),
+        validate_depths(site['measurements'])
+    ] if 'measurements' in site else []) + ([
         validate_list_dates(site, 'infrastructure'),
-        validate_soilTexture(site['measurements']) if 'measurements' in site else True,
-        validate_depths(site['measurements']) if 'measurements' in site else True,
-        validate_lifespan(site['infrastructure']) if 'infrastructure' in site else True
-    ]
+        validate_lifespan(site['infrastructure'])
+    ] if 'infrastructure' in site else [])

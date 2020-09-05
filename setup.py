@@ -21,6 +21,7 @@ setup(
     classifiers=[],
     install_requires=[
         'python-dateutil',
+        'area',
         'hestia_earth.schema>=0.1.2'
     ]
 )
