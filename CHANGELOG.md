@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.6](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.0.5...v0.0.6) (2020-09-15)
+
+
+### Bug Fixes
+
+* allow equal dates when day is not specified ([81fe065](https://gitlab.com/hestia-earth/hestia-data-validation/commit/81fe065006ebd6da09f9030f06baae1e390121f5))
+
 ### [0.0.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.0.4...v0.0.5) (2020-09-05)
 
 
