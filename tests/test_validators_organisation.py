@@ -5,7 +5,7 @@ from .utils import fixtures_path
 from hestia_earth.validators.organisation import validate_organisation, validate_organisation_dates
 
 
-class TestValidatorsorganisation(unittest.TestCase):
+class TestValidatorsOrganisation(unittest.TestCase):
     def test_validate_valid(self):
         with open(f"{fixtures_path}/organisation/valid.json") as f:
             organisation = json.load(f)

@@ -6,7 +6,7 @@ from dateutil.parser import parse
 def validate_dates(node: dict):
     start = node.get('startDate')
     end = node.get('endDate')
-    return start is None or end is None or end > start
+    return start is None or end is None or (len(start) <= 7 and len(end) <= 7 and end >= start) or end > start
 
 
 def validate_list_dates(node: dict, prop: str):
