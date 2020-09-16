@@ -1,0 +1,17 @@
+{
+  "id": "bbscc9",
+  "type": "Site",
+  "siteType": "cropland",
+  "latitude": 51.26414,
+  "longitude": -1.31173,
+  "country": {
+    "@id": "GADM-FRA",
+    "@type": "Term",
+    "name": "France"
+  },
+  "defaultSource": {
+    "type": "Source",
+    "id": "1"
+  },
+  "dataPrivate": false
+}

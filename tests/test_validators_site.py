@@ -3,14 +3,14 @@ import json
 
 from .utils import fixtures_path
 from hestia_earth.validators.site import validate_site, validate_soilTexture, validate_depths, validate_site_dates, \
-    validate_lifespan, validate_area, validate_region
+    validate_lifespan, validate_area, validate_region, validate_coordinates
 
 
 class TestValidatorsSite(unittest.TestCase):
     def test_validate_valid(self):
         with open(f"{fixtures_path}/site/valid.json") as f:
             site = json.load(f)
-        self.assertListEqual(validate_site(site), [True] * 7)
+        self.assertListEqual(validate_site(site), [True] * 8)
 
     def test_validate_soilTexture_invalid(self):
         # 90% on same depthUpper / depthLower
@@ -132,6 +132,20 @@ class TestValidatorsSite(unittest.TestCase):
             'level': 'error',
             'dataPath': '.region',
             'message': 'must be within Australia'
+        })
+
+    def test_validate_coordinates_valid(self):
+        with open(f"{fixtures_path}/site/coordinates/valid.json") as f:
+            site = json.load(f)
+        self.assertEqual(validate_coordinates(site), True)
+
+    def test_validate_coordinates_invalid(self):
+        with open(f"{fixtures_path}/site/coordinates/invalid.json") as f:
+            site = json.load(f)
+        self.assertEqual(validate_coordinates(site), {
+            'level': 'error',
+            'dataPath': '.country',
+            'message': 'does not contain latitude and longitude'
         })
 
 

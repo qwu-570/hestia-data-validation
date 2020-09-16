@@ -2,6 +2,7 @@ from typing import List
 from functools import reduce
 
 from hestia_earth.geojson import get_geojson_area
+from hestia_earth.gadm import exec_request
 from .shared import list_has_props, validate_dates, validate_list_dates, validate_list_duplicated, diff_in_years
 
 
@@ -95,10 +96,26 @@ def validate_region(site: dict):
     }
 
 
+def validate_coordinates(site: dict):
+    latitude = site.get('latitude')
+    longitude = site.get('longitude')
+    country = site.get('country')
+    region = site.get('region')
+    gadm_id = region.get('@id') if region else country.get('@id')
+    res = exec_request(gadm_id, latitude=latitude, longitude=longitude)
+    id = res.get('id')
+    return (region and region.get('@id') == id) or (country.get('@id') == id) or {
+        'level': 'error',
+        'dataPath': '.region' if region else '.country',
+        'message': 'does not contain latitude and longitude'
+    }
+
+
 def validate_site(site: dict):
     return [
         validate_site_dates(site),
         validate_region(site) if 'region' in site else True,
+        validate_coordinates(site) if 'latitude' in site and 'longitude' in site else True,
         validate_area(site) if 'area' in site and 'boundary' in site else True
     ] + ([
         validate_list_dates(site, 'measurements'),

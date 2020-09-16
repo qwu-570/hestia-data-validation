@@ -17,3 +17,4 @@ dist/
 samples/
 data/
 *.egg-info
+.env
