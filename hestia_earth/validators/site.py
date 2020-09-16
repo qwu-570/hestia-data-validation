@@ -85,9 +85,20 @@ def validate_area(site: dict):
         return True
 
 
+def validate_region(site: dict):
+    country = site.get('country')
+    region_id = site.get('region').get('@id')
+    return region_id[0:8] == country.get('@id') or {
+        'level': 'error',
+        'dataPath': '.region',
+        'message': f"must be within {country.get('name')}"
+    }
+
+
 def validate_site(site: dict):
     return [
         validate_site_dates(site),
+        validate_region(site) if 'region' in site else True,
         validate_area(site) if 'area' in site and 'boundary' in site else True
     ] + ([
         validate_list_dates(site, 'measurements'),
