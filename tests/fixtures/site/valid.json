@@ -83,16 +83,6 @@
     "@type": "Term",
     "name": "Grand Est"
   },
-  "subRegion": {
-    "@id": "GADM-FRA.6.9_1",
-    "@type": "Term",
-    "name": "Moselle"
-  },
-  "subSubRegion": {
-    "@id": "GADM-FRA.6.9.3_1",
-    "@type": "Term",
-    "name": "Forbach (Districts), Moselle (Department), Grand Est (Region), France"
-  },
   "measurements": [
     {
       "type": "Measurement",
