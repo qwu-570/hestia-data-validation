@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.7](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.0.6...v0.0.7) (2020-09-16)
+
+
+### Features
+
+* **site:** test region is within country ([6291ed1](https://gitlab.com/hestia-earth/hestia-data-validation/commit/6291ed1e0fdecc47cc5da92c88db88340c2219ed))
+* **site:** validate coordinates in country/region ([2eb2977](https://gitlab.com/hestia-earth/hestia-data-validation/commit/2eb2977ab67979822c879021c4a65ead45a81fde)), closes [#4](https://gitlab.com/hestia-earth/hestia-data-validation/issues/4)
+* **validation:** run each node in parallel ([e007eed](https://gitlab.com/hestia-earth/hestia-data-validation/commit/e007eedc25b44c7759670a6536db39afff333a96))
+
 ### [0.0.6](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.0.5...v0.0.6) (2020-09-15)
 
 
