@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.9](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.0.8...v0.0.9) (2020-09-17)
+
+
+### Features
+
+* **site:** skip validate coordinates for non-inland types ([15484b7](https://gitlab.com/hestia-earth/hestia-data-validation/commit/15484b7066dbb6af4604181dd5b28c731d521f96)), closes [#13](https://gitlab.com/hestia-earth/hestia-data-validation/issues/13)
+
 ### [0.0.8](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.0.7...v0.0.8) (2020-09-17)
 
 
