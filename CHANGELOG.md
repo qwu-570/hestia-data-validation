@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.8](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.0.7...v0.0.8) (2020-09-17)
+
+
+### Bug Fixes
+
+* **gadm:** fix parsing of level from id ([ed902e5](https://gitlab.com/hestia-earth/hestia-data-validation/commit/ed902e5b27579b82604d301a456395e67308b5a4))
+
 ### [0.0.7](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.0.6...v0.0.7) (2020-09-16)
 
 
