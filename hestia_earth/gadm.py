@@ -11,7 +11,7 @@ HEADERS = {
 }
 
 
-def id_to_level(id: str): return 0 if len(id) == 8 else int(id[9:10])
+def id_to_level(id: str): return id.count('.')
 
 
 def exec_request(id: str, **kwargs):
