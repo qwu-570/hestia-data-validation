@@ -1,9 +1,10 @@
 import unittest
 import json
+from hestia_earth.schema import SiteSiteType
 
 from .utils import fixtures_path
 from hestia_earth.validators.site import validate_site, validate_soilTexture, validate_depths, validate_site_dates, \
-    validate_lifespan, validate_area, validate_region, validate_coordinates
+    validate_lifespan, validate_area, validate_region, validate_coordinates, need_validate_coordinates
 
 
 class TestValidatorsSite(unittest.TestCase):
@@ -147,6 +148,15 @@ class TestValidatorsSite(unittest.TestCase):
             'dataPath': '.country',
             'message': 'does not contain latitude and longitude'
         })
+
+    def test_need_validate_coordinates(self):
+        site = {'siteType': SiteSiteType.CROPLAND.value}
+        self.assertEqual(need_validate_coordinates(site), False)
+        site['latitude'] = 0
+        site['longitude'] = 0
+        self.assertEqual(need_validate_coordinates(site), True)
+        site['siteType'] = SiteSiteType.AQUACULTURE_PENS
+        self.assertEqual(need_validate_coordinates(site), False)
 
 
 if __name__ == '__main__':

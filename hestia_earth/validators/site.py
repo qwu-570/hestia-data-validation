@@ -1,5 +1,6 @@
 from typing import List
 from functools import reduce
+from hestia_earth.schema import SiteSiteType
 
 from hestia_earth.geojson import get_geojson_area
 from hestia_earth.gadm import exec_request
@@ -7,6 +8,14 @@ from .shared import list_has_props, validate_dates, validate_list_dates, validat
 
 
 SOIL_TEXTURE_IDS = ['sandContent', 'siltContent', 'clayContent']
+INLAND_TYPES = [
+    SiteSiteType.CROPLAND.value,
+    SiteSiteType.PERMANENT_PASTURE.value,
+    SiteSiteType.POND.value,
+    SiteSiteType.BUILDING.value,
+    SiteSiteType.FOREST.value,
+    SiteSiteType.OTHER_NATURAL_VEGETATION.value
+]
 
 
 def group_measurements_depth(measurements: List[dict]):
@@ -96,6 +105,10 @@ def validate_region(site: dict):
     }
 
 
+def need_validate_coordinates(site: dict):
+    return 'latitude' in site and 'longitude' in site and site.get('siteType') in INLAND_TYPES
+
+
 def validate_coordinates(site: dict):
     latitude = site.get('latitude')
     longitude = site.get('longitude')
@@ -115,7 +128,7 @@ def validate_site(site: dict):
     return [
         validate_site_dates(site),
         validate_region(site) if 'region' in site else True,
-        validate_coordinates(site) if 'latitude' in site and 'longitude' in site else True,
+        validate_coordinates(site) if need_validate_coordinates(site) else True,
         validate_area(site) if 'area' in site and 'boundary' in site else True
     ] + ([
         validate_list_dates(site, 'measurements'),
