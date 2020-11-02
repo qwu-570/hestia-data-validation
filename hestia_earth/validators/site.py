@@ -101,7 +101,10 @@ def validate_region(site: dict):
     return region_id[0:8] == country.get('@id') or {
         'level': 'error',
         'dataPath': '.region',
-        'message': f"must be within {country.get('name')}"
+        'message': 'must be within the country',
+        'params': {
+            'country': country.get('name')
+        }
     }
 
 

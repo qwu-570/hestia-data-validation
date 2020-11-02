@@ -132,7 +132,10 @@ class TestValidatorsSite(unittest.TestCase):
         self.assertEqual(validate_region(site), {
             'level': 'error',
             'dataPath': '.region',
-            'message': 'must be within Australia'
+            'message': 'must be within the country',
+            'params': {
+                'country': 'Australia'
+            }
         })
 
     def test_validate_coordinates_valid(self):
