@@ -20,7 +20,7 @@ setup(
     python_requires='>=3',
     classifiers=[],
     install_requires=[
-        'hestia_earth.schema>=0.1.2',
+        'hestia_earth.schema>=0.1.8',
         'requests',
         'python-dateutil',
         'area',
