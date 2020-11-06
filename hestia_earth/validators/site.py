@@ -118,7 +118,8 @@ def validate_coordinates(site: dict):
     country = site.get('country')
     region = site.get('region')
     gadm_id = region.get('@id') if region else country.get('@id')
-    res = exec_request(gadm_id, latitude=latitude, longitude=longitude)
+    id = None if region else gadm_id  # pass in the id for a country for faster results
+    res = exec_request(gadm_id, id=id, latitude=latitude, longitude=longitude)
     id = res.get('id')
     return (region and region.get('@id') == id) or (country.get('@id') == id) or {
         'level': 'error',
