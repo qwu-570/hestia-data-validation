@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.11](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.0.10...v0.0.11) (2020-11-06)
+
+
+### Features
+
+* **validators site:** get faster results check coordinates in country ([82b009a](https://gitlab.com/hestia-earth/hestia-data-validation/commit/82b009a2886e73371c4fa94d45d16363f6b12e56))
+
 ### [0.0.10](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.0.9...v0.0.10) (2020-11-02)
 
 
