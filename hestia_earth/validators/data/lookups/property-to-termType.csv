@@ -4,7 +4,7 @@ Emission.method,model;method
 Emission.term,emission
 Infrastructure.term,building;cropProtection;cropSupport;irrigation;machinery
 Input.term,electricity;fuel;material;inorganicFertilizer;organicFertilizer;pesticideAI;pesticideBrandName;seed;soilAmendment;water;animalProduct;crop;liveAnimal;liveAquaticSpecies;processedFood
-Inventory.product,animalProduct;crop;liveAnimal;liveAquaticSpecies;processedFood;destination;electricity;fuel;material;inorganicFertilizer;organicFertilizer;pesticideAI;pesticideBrandName;seed;soilAmendment;water
+Inventory.product,animalProduct;crop;liveAnimal;liveAquaticSpecies;processedFood;electricity;fuel;material;inorganicFertilizer;organicFertilizer;pesticideAI;pesticideBrandName;seed;soilAmendment;water
 Measurement.term,measurement;soilTexture;soilType;usdaSoilType
 Measurement.method,method
 Product.term,animalProduct;crop;liveAnimal;liveAquaticSpecies;processedFood
