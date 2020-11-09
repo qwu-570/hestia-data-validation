@@ -5,6 +5,10 @@ with open("README.md", "r") as fh:
     long_description = fh.read()
 
 
+with open("requirements-ci.txt", "r") as fh:
+    REQUIRES = fh.read().splitlines()
+
+
 setup(
     name='hestia_earth.validation',
     version='0.0.11',
@@ -19,10 +23,5 @@ setup(
     packages=find_packages(exclude=("tests", "scripts")),
     python_requires='>=3',
     classifiers=[],
-    install_requires=[
-        'hestia_earth.schema>=0.1.8',
-        'requests',
-        'python-dateutil',
-        'area',
-    ]
+    install_requires=REQUIRES
 )
