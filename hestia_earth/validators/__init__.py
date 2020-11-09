@@ -3,6 +3,7 @@ from functools import reduce
 from .cycle import validate_cycle
 from .organisation import validate_organisation
 from .site import validate_site
+from .shared import validate_node_children_termType
 
 
 VALIDATE_NODE_TYPE = {
@@ -30,7 +31,9 @@ def validate_node_type(node: dict):
     if ntype is None:
         return []
     validations = flatten(
-        (VALIDATE_NODE_TYPE[ntype](node) if ntype in VALIDATE_NODE_TYPE else []) + validate_node_children(node)
+        (VALIDATE_NODE_TYPE[ntype](node) if ntype in VALIDATE_NODE_TYPE else []) +
+        validate_node_children_termType(node) +
+        validate_node_children(node)
     )
     return list(filter(lambda v: v is not True, validations))
 

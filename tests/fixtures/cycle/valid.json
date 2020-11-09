@@ -121,8 +121,8 @@
           "@id": "soilBulkDensity"
         },
         "value": 1.12,
-        "depthUpper": 0,
-        "depthLower": 10
+        "depthUpper": 10,
+        "depthLower": 20
       },
       {
         "type": "Measurement",
@@ -132,15 +132,6 @@
           "@id": "annualMeanTemperatureLong-TermMean"
         },
         "value": 17.1
-      },
-      {
-        "type": "Measurement",
-        "term": {
-          "@type": "Term",
-          "name": "Annual mean temperature (long-term mean)",
-          "@id": "annualMeanTemperatureLong-TermMean"
-        },
-        "value": 728
       },
       {
         "type": "Measurement",

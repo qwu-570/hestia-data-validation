@@ -1,7 +1,7 @@
 import unittest
 
 from hestia_earth.validators.shared import validate_dates, validate_list_dates, diff_in_years, list_has_props, \
-    validate_list_duplicated
+    validate_list_duplicated, validate_node_children_termType
 
 
 class TestValidatorsShared(unittest.TestCase):
@@ -87,6 +87,41 @@ class TestValidatorsShared(unittest.TestCase):
         value2 = {'type': 'type'}
         values = [value1, value2]
         self.assertListEqual(list(list_has_props(values, ['id'])), [value1])
+
+    def test_validate_node_children_termType_valid(self):
+        node = {
+            'type': 'Site',
+            'country': {
+                'type': 'Term',
+                'termType': 'region'
+            }
+        }
+        self.assertEqual(validate_node_children_termType(node), [True])
+        node = {
+            'type': 'Site',
+            'prop-without-restriction': {
+                'type': 'Term',
+                'termType': 'random type'
+            }
+        }
+        self.assertEqual(validate_node_children_termType(node), [True])
+
+    def test_validate_node_children_termType_invalid(self):
+        node = {
+            'type': 'Site',
+            'country': {
+                'type': 'Term',
+                'termType': 'model'
+            }
+        }
+        self.assertEqual(validate_node_children_termType(node), [{
+            'level': 'error',
+            'dataPath': '.country',
+            'message': 'invalid termType',
+            'params': {
+                'termType': ['region']
+            }
+        }])
 
 
 if __name__ == '__main__':

@@ -1,6 +1,9 @@
 from typing import List
 from functools import reduce
 from dateutil.parser import parse
+from hestia_earth.schema import NodeType
+
+from .data.lookups import import_lookup_table, get_table_value
 
 
 def validate_dates(node: dict):
@@ -63,3 +66,29 @@ def list_has_props(values: List[dict], props: List[str]):
 def get_dict_key(value: dict, key: str):
     keys = key.split('.')
     return reduce(lambda x, y: x if x is None else x.get(y), keys, value)
+
+
+def validate_node_children_termType(node: dict):
+    lookups = import_lookup_table('property-to-termType.csv')
+
+    def validate(key: str):
+        term = node.get(key)
+        term_type = term.get('termType')
+        values = get_table_value(lookups, 'schemaproperty', '.'.join([node.get('type'), key]), 'termtype')
+        values = values[0].split(';') if values else None
+        return term_type in values or {
+            'level': 'error',
+            'dataPath': f".{key}",
+            'message': 'invalid termType',
+            'params': {
+                'termType': values
+            }
+        } if values else True
+
+    def has_sub_term(key: str):
+        return isinstance(node.get(key), dict) and 'termType' in node.get(key) and \
+            node.get(key).get('type', node.get(key).get('@type')) == NodeType.TERM.value
+
+    # only check those who are Term
+    keys = list(filter(has_sub_term, node.keys()))
+    return list(map(validate, keys))

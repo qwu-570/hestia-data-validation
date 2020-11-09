@@ -16,5 +16,6 @@ build/
 dist/
 samples/
 data/
+!hestia_earth/**/data
 *.egg-info
 .env
