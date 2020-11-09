@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.12](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.0.11...v0.0.12) (2020-11-09)
+
+
+### Features
+
+* **validators:** add missing country termType checks ([bba0475](https://gitlab.com/hestia-earth/hestia-data-validation/commit/bba04759088778446b3bfe033e42baf0ac580e58))
+* **validators:** validate node children termType ([9de8d14](https://gitlab.com/hestia-earth/hestia-data-validation/commit/9de8d14c88124377fa5be7aaa2d586f0afc20bb2)), closes [#15](https://gitlab.com/hestia-earth/hestia-data-validation/issues/15)
+
+
+### Bug Fixes
+
+* **validators:** add missing Emission.input termType check ([e97058d](https://gitlab.com/hestia-earth/hestia-data-validation/commit/e97058db5fb9e3d56ffe9dd6bd6107814ac5fcf3)), closes [#15](https://gitlab.com/hestia-earth/hestia-data-validation/issues/15)
+* **validators:** handle dataPath on subchildren error ([8306a41](https://gitlab.com/hestia-earth/hestia-data-validation/commit/8306a41a46a89f4efd291c7ece7b0129d6afaafd))
+* **validators:** remove destination termType from Inventory.product ([ea0c58d](https://gitlab.com/hestia-earth/hestia-data-validation/commit/ea0c58d3877492ed2bc83b3a09c6343421f3d413)), closes [#15](https://gitlab.com/hestia-earth/hestia-data-validation/issues/15)
+
 ### [0.0.11](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.0.10...v0.0.11) (2020-11-06)
 
 
