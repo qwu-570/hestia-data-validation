@@ -26,6 +26,25 @@ class TestValidators(unittest.TestCase):
         mock_validate_cycle.assert_called_once()
         mock_validate_site.assert_called_once()
 
+    def test_validate_nested_keys(self):
+        with open(f"{fixtures_path}/cycle/invalid.json") as f:
+            node = json.load(f)
+        self.assertEqual(validate_node(node), [{
+            'level': 'error',
+            'dataPath': '.site.country',
+            'message': 'invalid termType',
+            'params': {
+                'termType': ['region']
+            }
+        }, {
+            'level': 'error',
+            'dataPath': '.site.measurements[0].term',
+            'message': 'invalid termType',
+            'params': {
+                'termType': ['measurement', 'soilTexture', 'soilType', 'usdaSoilType']
+            }
+        }])
+
 
 if __name__ == '__main__':
     unittest.main()
