@@ -21,6 +21,7 @@ setup(
     url='https://gitlab.com/hestia-earth/hestia-data-validation',
     keywords=['hestia', 'data', 'validation'],
     packages=find_packages(exclude=("tests", "scripts")),
+    include_package_data=True,
     python_requires='>=3',
     classifiers=[],
     install_requires=REQUIRES
