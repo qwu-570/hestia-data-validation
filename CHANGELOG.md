@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.13](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.0.12...v0.0.13) (2020-11-09)
+
+
+### Bug Fixes
+
+* add missing files in package ([92e2c42](https://gitlab.com/hestia-earth/hestia-data-validation/commit/92e2c4281e40da92b617f6b2ac13f450a8963c8a))
+
 ### [0.0.12](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.0.11...v0.0.12) (2020-11-09)
 
 
