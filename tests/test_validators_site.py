@@ -4,14 +4,14 @@ from hestia_earth.schema import SiteSiteType
 
 from .utils import fixtures_path
 from hestia_earth.validators.site import validate_site, validate_soilTexture, validate_depths, validate_site_dates, \
-    validate_lifespan, validate_area, validate_region, validate_coordinates, need_validate_coordinates
+    validate_lifespan, validate_area, validate_country, validate_region, validate_coordinates, need_validate_coordinates
 
 
 class TestValidatorsSite(unittest.TestCase):
     def test_validate_valid(self):
         with open(f"{fixtures_path}/site/valid.json") as f:
             site = json.load(f)
-        self.assertListEqual(validate_site(site), [True] * 8)
+        self.assertListEqual(validate_site(site), [True] * 9)
 
     def test_validate_soilTexture_invalid(self):
         # 90% on same depthUpper / depthLower
@@ -105,6 +105,28 @@ class TestValidatorsSite(unittest.TestCase):
             'level': 'error',
             'dataPath': '.area',
             'message': 'must be equal to boundary (~13.8)'
+        })
+
+    def test_validate_country_valid(self):
+        site = {
+            'country': {
+                '@id': 'GADM-AUS',
+                'name': 'Australia'
+            }
+        }
+        self.assertEqual(validate_country(site), True)
+
+    def test_validate_country_invalid(self):
+        site = {
+            'country': {
+                '@id': 'region-world',
+                'name': 'World'
+            }
+        }
+        self.assertEqual(validate_country(site), {
+            'level': 'error',
+            'dataPath': '.country',
+            'message': 'must be a country'
         })
 
     def test_validate_region_valid(self):
