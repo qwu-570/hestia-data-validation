@@ -1,6 +1,5 @@
 schema.property,termType
 Actor.country,region
-Emission.characterisation,characterisation
 Emission.input,electricity;fuel;material;inorganicFertilizer;organicFertilizer;pesticideAI;pesticideBrandName;other;soilAmendment;water;animalProduct;crop;liveAnimal;liveAquaticSpecies;processedFood
 Emission.method,model;method
 Emission.term,emission

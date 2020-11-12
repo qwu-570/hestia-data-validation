@@ -1,4 +1,4 @@
-hestia_earth.schema>=0.2.0
+hestia_earth.schema>=0.3.0
 requests
 python-dateutil
 area
