@@ -3,14 +3,14 @@ import json
 
 from .utils import fixtures_path
 from hestia_earth.validators.cycle import validate_cycle, validate_cycle_dates, validate_cycleDuration, \
-    validate_functionalUnitMeasure, validate_relDays, validate_startDate
+    validate_functionalUnitMeasure, validate_relDays, validate_altStartDate, validate_startDate
 
 
 class TestValidatorsCycle(unittest.TestCase):
     def test_validate_valid(self):
         with open(f"{fixtures_path}/cycle/valid.json") as f:
             cycle = json.load(f)
-        self.assertListEqual(validate_cycle(cycle), [True] * 11)
+        self.assertListEqual(validate_cycle(cycle), [True] * 12)
 
     def test_validate_cycle_dates_valid(self):
         cycle = {
@@ -111,6 +111,24 @@ class TestValidatorsCycle(unittest.TestCase):
             'level': 'error',
             'dataPath': '.emissions[0].relDays',
             'message': 'must contain 1 value'
+        })
+
+    def test_validate_altStartDate_valid(self):
+        cycle = {
+            'altStartDate': '2020-01-01',
+            'altStartDateDefinition': 'the defintion'
+        }
+        self.assertEqual(validate_altStartDate(cycle), True)
+
+    def test_validate_altStartDate_invalid(self):
+        cycle = {
+            'altStartDate': '2020-01-01',
+            'altStartDateDefinition': ''
+        }
+        self.assertEqual(validate_altStartDate(cycle), {
+            'level': 'error',
+            'dataPath': '.altStartDateDefinition',
+            'message': 'is required when using altStartDate'
         })
 
     def test_validate_startDate_valid(self):
