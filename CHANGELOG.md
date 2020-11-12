@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.1.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.0.14...v0.1.0) (2020-11-12)
+
+
+### Features
+
+* **cycle:** validate altStartDate not with startDate ([b08acab](https://gitlab.com/hestia-earth/hestia-data-validation/commit/b08acab90268ae779404b582809545062322e9cd))
+* **cycle:** validate must have altStartDateDefinition with altStartDate ([d4a92df](https://gitlab.com/hestia-earth/hestia-data-validation/commit/d4a92df4781a76de2411e4fe1f6b56f6e3c01f0e))
+* **site:** add validator on country ([66f98db](https://gitlab.com/hestia-earth/hestia-data-validation/commit/66f98db992777c4c96d5cef8747ae32745e1479d)), closes [#16](https://gitlab.com/hestia-earth/hestia-data-validation/issues/16)
+
+
+### Bug Fixes
+
+* **lookups:** update termTypes from schema 0.2.0 ([a9be63a](https://gitlab.com/hestia-earth/hestia-data-validation/commit/a9be63a6703543c7e2669ecaec49f6f5fb7d5565))
+
 ### [0.0.14](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.0.13...v0.0.14) (2020-11-09)
 
 
