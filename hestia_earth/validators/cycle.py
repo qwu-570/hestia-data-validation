@@ -18,6 +18,11 @@ def validate_cycle_dates(cycle: dict):
     }
 
 
+def should_validate_cycleDuration(cycle: dict):
+    return 'cycleDuration' in cycle and 'startDate' in cycle and 'endDate' in cycle \
+        and cycle.get('numberOfCycles') is None
+
+
 def validate_cycleDuration(cycle: dict):
     duration = diff_in_days(cycle.get('startDate'), cycle.get('endDate'))
     return duration == round(cycle.get('cycleDuration'), 1) or {
@@ -53,11 +58,19 @@ def validate_relDays(cycle: dict, prop: str):
     return next((x for x in results if x is not True), True)
 
 
+def validate_startDate(cycle: dict):
+    return len(cycle.get('altStartDate', '')) == 0 or {
+        'level': 'error',
+        'dataPath': '.altStartDate',
+        'message': 'cannot be used with startDate'
+    }
+
+
 def validate_cycle(cycle: dict):
     return [
         validate_cycle_dates(cycle),
-        validate_cycleDuration(cycle) if 'cycleDuration' in cycle
-        and 'startDate' in cycle and 'endDate' in cycle and cycle.get('numberOfCycles') is None else True
+        validate_cycleDuration(cycle) if should_validate_cycleDuration(cycle) else True,
+        validate_startDate(cycle) if 'startDate' in cycle else True
     ] + ([
         validate_list_dates(cycle, 'emissions'),
         validate_relDays(cycle, 'emissions'),
@@ -70,7 +83,6 @@ def validate_cycle(cycle: dict):
             'endDate',
             'relDays'
         ])
-
     ] if 'emissions' in cycle else []) + ([
         validate_relDays(cycle, 'inputs'),
         validate_list_duplicated(cycle, 'inputs', [
