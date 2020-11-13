@@ -1,7 +1,7 @@
 import unittest
 
-from hestia_earth.validators.shared import validate_dates, validate_list_dates, diff_in_years, list_has_props, \
-    validate_list_duplicated, validate_node_children_termType
+from hestia_earth.validation.validators.shared import validate_dates, validate_list_dates, diff_in_years, \
+    list_has_props, validate_list_duplicated, validate_node_children_termType
 
 
 class TestValidatorsShared(unittest.TestCase):

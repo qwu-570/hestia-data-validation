@@ -3,8 +3,9 @@ import json
 from hestia_earth.schema import SiteSiteType
 
 from .utils import fixtures_path
-from hestia_earth.validators.site import validate_site, validate_soilTexture, validate_depths, validate_site_dates, \
-    validate_lifespan, validate_area, validate_country, validate_region, validate_coordinates, need_validate_coordinates
+from hestia_earth.validation.validators.site import validate_site, validate_soilTexture, validate_depths, \
+    validate_site_dates, validate_lifespan, validate_area, validate_country, validate_region, validate_coordinates, \
+    need_validate_coordinates
 
 
 class TestValidatorsSite(unittest.TestCase):

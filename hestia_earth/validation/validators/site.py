@@ -3,8 +3,8 @@ from functools import reduce
 import re
 from hestia_earth.schema import SiteSiteType
 
-from hestia_earth.geojson import get_geojson_area
-from hestia_earth.gadm import exec_request
+from hestia_earth.validation.geojson import get_geojson_area
+from hestia_earth.validation.gadm import exec_request
 from .shared import list_has_props, validate_dates, validate_list_dates, validate_list_duplicated, diff_in_years
 
 

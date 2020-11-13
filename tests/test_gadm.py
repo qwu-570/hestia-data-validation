@@ -1,6 +1,6 @@
 import unittest
 
-from hestia_earth.gadm import id_to_level
+from hestia_earth.validation.gadm import id_to_level
 
 
 class TestGadm(unittest.TestCase):

@@ -1,5 +1,6 @@
 from setuptools import find_packages, setup
 
+from hestia_earth.validation.version import VERSION
 
 with open("README.md", "r") as fh:
     long_description = fh.read()
@@ -11,7 +12,7 @@ with open("requirements-ci.txt", "r") as fh:
 
 setup(
     name='hestia_earth.validation',
-    version='0.1.1',
+    version=VERSION,
     description='Hestia Data Validation library',
     long_description=long_description,
     long_description_content_type="text/markdown",

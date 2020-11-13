@@ -1,6 +1,6 @@
 import unittest
 
-from hestia_earth.geojson import get_geojson_area
+from hestia_earth.validation.geojson import get_geojson_area
 
 
 class TestGeosjon(unittest.TestCase):

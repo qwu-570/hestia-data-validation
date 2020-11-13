@@ -3,11 +3,11 @@ from unittest.mock import patch
 import json
 
 from .utils import fixtures_path
-from hestia_earth.validators import validate_node
+from hestia_earth.validation.validators import validate_node
 
 
 class TestValidators(unittest.TestCase):
-    @patch('hestia_earth.validators.validate_site')
+    @patch('hestia_earth.validation.validators.validate_site')
     def test_validate_node_type_validation(self, mock_validate_site):
         node = {'type': 'Site'}
         validate_node(node)
@@ -17,8 +17,8 @@ class TestValidators(unittest.TestCase):
         node = {'@type': 'Actor'}
         self.assertEqual(validate_node(node), [])
 
-    @patch('hestia_earth.validators.validate_cycle')
-    @patch('hestia_earth.validators.validate_site')
+    @patch('hestia_earth.validation.validators.validate_cycle')
+    @patch('hestia_earth.validation.validators.validate_site')
     def test_validate_nested(self, mock_validate_site, mock_validate_cycle):
         with open(f"{fixtures_path}/cycle/valid.json") as f:
             node = json.load(f)
