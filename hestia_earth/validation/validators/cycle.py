@@ -86,6 +86,7 @@ def validate_cycle(cycle: dict):
         validate_list_duplicated(cycle, 'emissions', [
             'term.@id',
             'method.@id',
+            'input.@id',
             'source.id',
             'methodDescription',
             'startDate',
