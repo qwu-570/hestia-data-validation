@@ -266,12 +266,7 @@
       "value": [
         34
       ],
-      "methodTier": "tier 1",
-      "characterisation": {
-        "@type": "Term",
-        "name": "IPCC 2007, GWP100",
-        "@id": "ipcc2007Gwp100"
-      }
+      "methodTier": "tier 1"
     },
     {
       "type": "Emission",
@@ -283,12 +278,7 @@
       "value": [
         13
       ],
-      "methodTier": "tier 1",
-      "characterisation": {
-        "@type": "Term",
-        "name": "IPCC 2007, GWP100",
-        "@id": "ipcc2007Gwp100"
-      }
+      "methodTier": "tier 1"
     },
     {
       "type": "Emission",
@@ -300,12 +290,7 @@
       "value": [
         12
       ],
-      "methodTier": "tier 1",
-      "characterisation": {
-        "@type": "Term",
-        "name": "IPCC 2007, GWP100",
-        "@id": "ipcc2007Gwp100"
-      }
+      "methodTier": "tier 1"
     }
   ],
   "products": [
