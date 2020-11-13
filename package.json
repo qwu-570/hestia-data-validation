@@ -1,6 +1,6 @@
 {
   "name": "@hestia-earth/data-validation",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Hestia Data Validation library",
   "main": "index.js",
   "directories": {
@@ -41,7 +41,7 @@
   },
   "standard-version": {
     "scripts": {
-      "postchangelog": "node scripts/update-package-version.js && git add setup.py"
+      "postchangelog": "node scripts/update-package-version.js && git add hestia_earth/validation/version.py"
     }
   },
   "husky": {
