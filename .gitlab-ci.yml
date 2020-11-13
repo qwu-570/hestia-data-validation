@@ -1,6 +1,7 @@
 default:
   image: python:3.7
   before_script:
+    - pip install -r requirements.txt
     - pip install twine
     - python setup.py sdist bdist_wheel
 
@@ -28,7 +29,7 @@ validate-jsonld:
 test:
   stage: test
   before_script:
-    - pip install -r requirements-ci.txt
+    - pip install -r requirements.txt
     - pip install pytest-cov
   script:
     - pytest --cov-config=.coveragerc --cov-report term --cov-report html --cov=./ --cov-fail-under=95

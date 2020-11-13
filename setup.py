@@ -6,7 +6,7 @@ with open("README.md", "r") as fh:
     long_description = fh.read()
 
 
-with open("requirements-ci.txt", "r") as fh:
+with open("requirements.txt", "r") as fh:
     REQUIRES = fh.read().splitlines()
 
 
