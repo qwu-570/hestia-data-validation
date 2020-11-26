@@ -22,7 +22,21 @@ def validate_list_dates(node: dict, prop: str):
             'message': 'must be greater than startDate'
         }
 
-    results = list(map(validate, enumerate(node[prop] if prop in node else [])))
+    results = list(map(validate, enumerate(node.get(prop, []))))
+    return next((x for x in results if x is not True), True)
+
+
+def validate_list_min_max(node: dict, prop: str):
+    def validate(values):
+        value = values[1]
+        index = values[0]
+        return value.get('min', 0) <= value.get('max', 0) or {
+            'level': 'error',
+            'dataPath': f".{prop}[{index}].max",
+            'message': 'must be greater than min'
+        }
+
+    results = list(map(validate, enumerate(node.get(prop, []))))
     return next((x for x in results if x is not True), True)
 
 
@@ -46,7 +60,7 @@ def validate_list_duplicated(node: dict, prop: str, props: List[str]):
             'message': f"Duplicates found. Please make sure there is only one entry with the same {', '.join(props)}"
         }
 
-    results = list(map(validate, enumerate(node[prop] if prop in node else [])))
+    results = list(map(validate, enumerate(node.get(prop, []))))
     return next((x for x in results if x is not True), True)
 
 

@@ -10,7 +10,7 @@ class TestValidatorsCycle(unittest.TestCase):
     def test_validate_valid(self):
         with open(f"{fixtures_path}/cycle/valid.json") as f:
             cycle = json.load(f)
-        self.assertListEqual(validate_cycle(cycle), [True] * 12)
+        self.assertListEqual(validate_cycle(cycle), [True] * 15)
 
     def test_validate_cycle_dates_valid(self):
         cycle = {

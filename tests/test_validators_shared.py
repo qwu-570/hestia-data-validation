@@ -1,7 +1,7 @@
 import unittest
 
 from hestia_earth.validation.validators.shared import validate_dates, validate_list_dates, diff_in_years, \
-    list_has_props, validate_list_duplicated, validate_node_children_termType
+    list_has_props, validate_list_duplicated, validate_node_children_termType, validate_list_min_max
 
 
 class TestValidatorsShared(unittest.TestCase):
@@ -122,6 +122,28 @@ class TestValidatorsShared(unittest.TestCase):
                 'termType': ['region']
             }
         }])
+
+    def test_validate_list_min_max_valid(self):
+        node = {
+            'list': [{
+                'min': 10,
+                'max': 100
+            }]
+        }
+        self.assertEqual(validate_list_min_max(node, 'list'), True)
+
+    def test_validate_list_min_max_invalid(self):
+        node = {
+            'list': [{
+                'min': 100,
+                'max': 10
+            }]
+        }
+        self.assertEqual(validate_list_min_max(node, 'list'), {
+            'level': 'error',
+            'dataPath': '.list[0].max',
+            'message': 'must be greater than min'
+        })
 
 
 if __name__ == '__main__':

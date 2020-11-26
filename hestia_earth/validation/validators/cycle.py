@@ -1,7 +1,7 @@
 from hestia_earth.schema import CycleFunctionalUnitMeasure, SiteSiteType
 
 from .shared import list_has_props, validate_dates, validate_list_dates, validate_list_duplicated, diff_in_days, \
-    get_dict_key
+    get_dict_key, validate_list_min_max
 
 
 SITE_TYPES_1ha = [
@@ -82,6 +82,7 @@ def validate_cycle(cycle: dict):
         validate_startDate(cycle) if 'startDate' in cycle else True
     ] + ([
         validate_list_dates(cycle, 'emissions'),
+        validate_list_min_max(cycle, 'emissions'),
         validate_relDays(cycle, 'emissions'),
         validate_list_duplicated(cycle, 'emissions', [
             'term.@id',
@@ -95,6 +96,7 @@ def validate_cycle(cycle: dict):
         ])
     ] if 'emissions' in cycle else []) + ([
         validate_relDays(cycle, 'inputs'),
+        validate_list_min_max(cycle, 'inputs'),
         validate_list_duplicated(cycle, 'inputs', [
             'term.@id',
             'destination.@id',
@@ -106,6 +108,7 @@ def validate_cycle(cycle: dict):
         ])
     ] if 'inputs' in cycle else []) + ([
         validate_relDays(cycle, 'products'),
+        validate_list_min_max(cycle, 'products'),
         validate_list_duplicated(cycle, 'products', [
             'term.@id',
             'destination.@id',
@@ -114,7 +117,8 @@ def validate_cycle(cycle: dict):
             'relDays'
         ])
     ] if 'products' in cycle else []) + ([
-        validate_list_dates(cycle, 'practices')
+        validate_list_dates(cycle, 'practices'),
+        validate_list_min_max(cycle, 'practices')
     ] if 'practices' in cycle else []) + ([
         validate_functionalUnitMeasure(cycle)
     ] if 'functionalUnitMeasure' in cycle else [])
