@@ -1,6 +1,7 @@
 from typing import List
 from functools import reduce
 from dateutil.parser import parse
+import re
 from hestia_earth.schema import NodeType
 
 from .data.lookups import import_lookup_table, get_table_value
@@ -84,11 +85,12 @@ def get_dict_key(value: dict, key: str):
 
 def validate_node_children_termType(node: dict):
     lookups = import_lookup_table('property-to-termType.csv')
+    node_type = node.get('type', node.get('@type'))
 
     def validate(key: str):
         term = node.get(key)
         term_type = term.get('termType')
-        values = get_table_value(lookups, 'schemaproperty', '.'.join([node.get('type'), key]), 'termtype')
+        values = get_table_value(lookups, 'schemaproperty', '.'.join([node_type, key]), 'termtype')
         values = values[0].split(';') if values else None
         return term_type in values or {
             'level': 'error',
@@ -106,3 +108,25 @@ def validate_node_children_termType(node: dict):
     # only check those who are Term
     keys = list(filter(has_sub_term, node.keys()))
     return list(map(validate, keys))
+
+
+def validate_region(node: dict):
+    country = node.get('country', {})
+    region_id = node.get('region', {}).get('@id', '')
+    return region_id[0:8] == country.get('@id') or {
+        'level': 'error',
+        'dataPath': '.region',
+        'message': 'must be within the country',
+        'params': {
+            'country': country.get('name')
+        }
+    }
+
+
+def validate_country(node: dict):
+    country_id = node.get('country', {}).get('@id', '')
+    return bool(re.search(r'GADM-[A-Z]{3}', country_id)) or {
+        'level': 'error',
+        'dataPath': '.country',
+        'message': 'must be a country'
+    }

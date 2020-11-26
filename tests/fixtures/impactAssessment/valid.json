@@ -1,0 +1,250 @@
+{
+  "id": "kKPI9-H1R_0",
+  "type": "ImpactAssessment",
+  "cycle": {
+    "id": "3",
+    "type": "Cycle",
+    "name": "Generic Crop, grain - Australia - 1968-2008",
+    "functionalUnitMeasure": "1 ha",
+    "defaultSource": {
+      "id": "1",
+      "type": "Source",
+      "bibliography": {
+        "type": "Bibliography",
+        "title": "Nitrogen management is the key for low-emission wheat production in Australia: A life cycle perspective",
+        "name": "Wang & Dalal (2015)",
+        "outlet": "",
+        "year": 0,
+        "authors": []
+      },
+      "intendedApplication": "Research",
+      "studyReasons": "(i) assess the global warming impacts of no-till (NT) vs. conventional till (CT), stubble retention (SR) vs. stubble burning (SB), and N fertilizer application (NF) vs. no N fertilization (N0); (ii) identify the major emission sources/sinks from a life cycle perspective; and (iii) revisit previous studies and suggest the most effective mitigation strategies for effectively reducing the GHG emissions from wheat production in Australia.",
+      "comparativeAssertions": true,
+      "intendedAudience": "Researchers",
+      "name": "Wang & Dalal (2015)"
+    },
+    "description": "cCTSRN0",
+    "site": {
+      "name": "sN0",
+      "dataPrivate": false,
+      "defaultSource": {
+        "id": "1",
+        "type": "Source",
+        "uploadDate": "2020-08-14"
+      },
+      "country": {
+        "@type": "Term",
+        "name": "Australia",
+        "@id": "GADM-AUS"
+      },
+      "region": {
+        "@type": "Term",
+        "name": "Queensland",
+        "@id": "GADM-AUS.7_1"
+      },
+      "siteType": "cropland",
+      "id": "1",
+      "type": "Site"
+    },
+    "dataPrivate": false,
+    "dataCompleteness": {
+      "type": "Completeness",
+      "fertilizer": true,
+      "soilAmendments": true,
+      "pesticides": true,
+      "water": true,
+      "electricityFuel": true,
+      "productsCoProducts": true,
+      "cropResidue": true,
+      "manureCompostManagement": true
+    },
+    "startDate": "1968-12",
+    "endDate": "2008-12"
+  },
+  "site": {
+    "name": "sN0",
+    "dataPrivate": false,
+    "defaultSource": {
+      "id": "1",
+      "type": "Source"
+    },
+    "country": {
+      "@type": "Term",
+      "name": "Australia",
+      "@id": "GADM-AUS"
+    },
+    "region": {
+      "@type": "Term",
+      "name": "Queensland",
+      "@id": "GADM-AUS.7_1"
+    },
+    "siteType": "cropland",
+    "id": "1",
+    "type": "Site"
+  },
+  "country": {
+    "@context": "https://www-staging.hestia.earth/Term.jsonld",
+    "@id": "GADM-BRA",
+    "@type": "Term",
+    "name": "Brazil",
+    "termType": "region"
+  },
+  "product": {
+    "@context": "https://www-staging.hestia.earth/Term.jsonld",
+    "@id": "maizeGrain",
+    "@type": "Term",
+    "name": "Maize, grain",
+    "units": "kg",
+    "termType": "crop"
+  },
+  "source": {
+    "@context": "https://www-staging.hestia.earth/Source.jsonld",
+    "@id": "qbawuv9qvg",
+    "@type": "Source",
+    "bibliography": {
+      "title": "Environmental impacts of French and Brazilian broiler chicken production scenarios: An LCA approach",
+      "name": "Prudêncio da Silva et al (2014)",
+      "authors": [
+        {
+          "@context": "https://www-staging.hestia.earth/Actor.jsonld",
+          "@id": "jpGbP-JZRl",
+          "@type": "Actor",
+          "name": "V Prudêncio da Silva",
+          "firstName": "Vamilson",
+          "lastName": "Prudêncio da Silva",
+          "scopusID": "36008851100",
+          "dataPrivate": false,
+          "originalId": "36008851100"
+        },
+        {
+          "@context": "https://www-staging.hestia.earth/Actor.jsonld",
+          "@id": "MNoWrWZPnE",
+          "@type": "Actor",
+          "name": "H van der Werf",
+          "firstName": "Hayo M.G.",
+          "lastName": "van der Werf",
+          "scopusID": "6603915186",
+          "dataPrivate": false,
+          "originalId": "6603915186"
+        },
+        {
+          "@context": "https://www-staging.hestia.earth/Actor.jsonld",
+          "@id": "LI4k1AOe5J",
+          "@type": "Actor",
+          "name": "S Soares",
+          "firstName": "Sebastião Roberto",
+          "lastName": "Soares",
+          "scopusID": "12142442100",
+          "dataPrivate": false,
+          "originalId": "12142442100"
+        },
+        {
+          "@context": "https://www-staging.hestia.earth/Actor.jsonld",
+          "@id": "BJor6HL0Ej",
+          "@type": "Actor",
+          "name": "M Corson",
+          "firstName": "Michael S.",
+          "lastName": "Corson",
+          "scopusID": "35095982000",
+          "dataPrivate": false,
+          "originalId": "35095982000"
+        }
+      ],
+      "outlet": "Journal of Environmental Management",
+      "year": 2014,
+      "documentType": "journal",
+      "mendeleyID": "28910905-07fc-3eb4-b204-9d285fed9cd0",
+      "documentDOI": "10.1016/j.jenvman.2013.12.011",
+      "scopus": "2-s2.0-84891471321",
+      "@type": "Bibliography"
+    },
+    "name": "Prudêncio da Silva et al (2014)",
+    "originalId": "2"
+  },
+  "functionalUnitMeasure": "kg",
+  "functionalUnitQuantity": 1,
+  "dataPrivate": false,
+  "allocationMethod": "economic",
+  "systemBoundary": true,
+  "endDate": "2008",
+  "impacts": [
+    {
+      "term": {
+        "@context": "https://www-staging.hestia.earth/Term.jsonld",
+        "@id": "po4-EqEutrophicationExcludingFateCml2001Baseline",
+        "@type": "Term",
+        "name": "PO4-eq (eutrophication, excluding fate, CML 2001 baseline)",
+        "units": "kg PO4-eq",
+        "termType": "characterisedIndicator"
+      },
+      "value": 0.0145,
+      "dataState": "original",
+      "@type": "Indicator"
+    },
+    {
+      "term": {
+        "@context": "https://www-staging.hestia.earth/Term.jsonld",
+        "@id": "so2EqTerrestrialAcidificationIncludingFateAverageEuropeCml2001Baseline",
+        "@type": "Term",
+        "name": "SO2eq (terrestrial acidification, including fate, average Europe, CML 2001 baseline)",
+        "units": "kg SO2eq",
+        "termType": "characterisedIndicator"
+      },
+      "value": 0.0050999999999999995,
+      "dataState": "original",
+      "@type": "Indicator"
+    },
+    {
+      "term": {
+        "@context": "https://www-staging.hestia.earth/Term.jsonld",
+        "@id": "co2EqGwp100Ipcc2007",
+        "@type": "Term",
+        "name": "CO2eq (GWP100, IPCC 2007)",
+        "units": "kg CO2eq",
+        "termType": "characterisedIndicator"
+      },
+      "value": 0.39,
+      "dataState": "original",
+      "@type": "Indicator"
+    },
+    {
+      "term": {
+        "@context": "https://www-staging.hestia.earth/Term.jsonld",
+        "@id": "14-DcbEqTerrestrialEcotoxicityCml2001Baseline",
+        "@type": "Term",
+        "name": "1,4-DCB eq (terrestrial ecotoxicity, CML 2001 baseline)",
+        "units": "kg 1,4-DCB eq",
+        "termType": "characterisedIndicator"
+      },
+      "value": 0.0021000000000000003,
+      "dataState": "original",
+      "@type": "Indicator"
+    },
+    {
+      "term": {
+        "@context": "https://www-staging.hestia.earth/Term.jsonld",
+        "@id": "landOccupation",
+        "@type": "Term",
+        "name": "Land occupation",
+        "units": "m2*year",
+        "termType": "resourceUse"
+      },
+      "value": 0.8,
+      "dataState": "original",
+      "@type": "Indicator"
+    },
+    {
+      "term": {
+        "@context": "https://www-staging.hestia.earth/Term.jsonld",
+        "@id": "mjTotalCumulativeEnergyDemandCml2001Baseline",
+        "@type": "Term",
+        "name": "MJ (total cumulative energy demand, CML 2001 baseline)",
+        "units": "MJ",
+        "termType": "characterisedIndicator"
+      },
+      "value": 3.53,
+      "dataState": "original",
+      "@type": "Indicator"
+    }
+  ]
+}

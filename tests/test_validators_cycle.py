@@ -9,8 +9,8 @@ from hestia_earth.validation.validators.cycle import validate_cycle, validate_cy
 class TestValidatorsCycle(unittest.TestCase):
     def test_validate_valid(self):
         with open(f"{fixtures_path}/cycle/valid.json") as f:
-            cycle = json.load(f)
-        self.assertListEqual(validate_cycle(cycle), [True] * 15)
+            node = json.load(f)
+        self.assertListEqual(validate_cycle(node), [True] * 15)
 
     def test_validate_cycle_dates_valid(self):
         cycle = {

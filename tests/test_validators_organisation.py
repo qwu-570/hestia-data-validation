@@ -8,8 +8,8 @@ from hestia_earth.validation.validators.organisation import validate_organisatio
 class TestValidatorsOrganisation(unittest.TestCase):
     def test_validate_valid(self):
         with open(f"{fixtures_path}/organisation/valid.json") as f:
-            organisation = json.load(f)
-        self.assertListEqual(validate_organisation(organisation), [True] * 1)
+            node = json.load(f)
+        self.assertListEqual(validate_organisation(node), [True] * 1)
 
     def test_validate_organisation_dates_valid(self):
         organisation = {

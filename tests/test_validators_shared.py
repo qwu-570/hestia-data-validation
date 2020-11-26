@@ -1,7 +1,8 @@
 import unittest
 
 from hestia_earth.validation.validators.shared import validate_dates, validate_list_dates, diff_in_years, \
-    list_has_props, validate_list_duplicated, validate_node_children_termType, validate_list_min_max
+    list_has_props, validate_list_duplicated, validate_node_children_termType, validate_list_min_max, \
+    validate_country, validate_region
 
 
 class TestValidatorsShared(unittest.TestCase):
@@ -143,6 +144,59 @@ class TestValidatorsShared(unittest.TestCase):
             'level': 'error',
             'dataPath': '.list[0].max',
             'message': 'must be greater than min'
+        })
+
+    def test_validate_country_valid(self):
+        node = {
+            'country': {
+                '@id': 'GADM-AUS',
+                'name': 'Australia'
+            }
+        }
+        self.assertEqual(validate_country(node), True)
+
+    def test_validate_country_invalid(self):
+        node = {
+            'country': {
+                '@id': 'region-world',
+                'name': 'World'
+            }
+        }
+        self.assertEqual(validate_country(node), {
+            'level': 'error',
+            'dataPath': '.country',
+            'message': 'must be a country'
+        })
+
+    def test_validate_region_valid(self):
+        node = {
+            'country': {
+                '@id': 'GADM-AUS',
+                'name': 'Australia'
+            },
+            'region': {
+                '@id': 'GADM-AUS.1_1'
+            }
+        }
+        self.assertEqual(validate_region(node), True)
+
+    def test_validate_region_invalid(self):
+        node = {
+            'country': {
+                '@id': 'GADM-AUS',
+                'name': 'Australia'
+            },
+            'region': {
+                '@id': 'GADM-FRA.1_1'
+            }
+        }
+        self.assertEqual(validate_region(node), {
+            'level': 'error',
+            'dataPath': '.region',
+            'message': 'must be within the country',
+            'params': {
+                'country': 'Australia'
+            }
         })
 
 

@@ -1,12 +1,11 @@
 from typing import List
 from functools import reduce
-import re
 from hestia_earth.schema import SiteSiteType
 
 from hestia_earth.validation.geojson import get_geojson_area
 from hestia_earth.validation.gadm import exec_request
 from .shared import list_has_props, validate_dates, validate_list_dates, validate_list_duplicated, diff_in_years, \
-    validate_list_min_max
+    validate_list_min_max, validate_region, validate_country
 
 
 SOIL_TEXTURE_IDS = ['sandContent', 'siltContent', 'clayContent']
@@ -97,28 +96,6 @@ def validate_area(site: dict):
         return True
 
 
-def validate_region(site: dict):
-    country = site.get('country')
-    region_id = site.get('region').get('@id')
-    return region_id[0:8] == country.get('@id') or {
-        'level': 'error',
-        'dataPath': '.region',
-        'message': 'must be within the country',
-        'params': {
-            'country': country.get('name')
-        }
-    }
-
-
-def validate_country(site: dict):
-    country_id = site.get('country').get('@id')
-    return bool(re.search(r'GADM-[A-Z]{3}', country_id)) or {
-        'level': 'error',
-        'dataPath': '.country',
-        'message': 'must be a country'
-    }
-
-
 def need_validate_coordinates(site: dict):
     return 'latitude' in site and 'longitude' in site and site.get('siteType') in INLAND_TYPES
 
@@ -126,7 +103,7 @@ def need_validate_coordinates(site: dict):
 def validate_coordinates(site: dict):
     latitude = site.get('latitude')
     longitude = site.get('longitude')
-    country = site.get('country')
+    country = site.get('country', {})
     region = site.get('region')
     gadm_id = region.get('@id') if region else country.get('@id')
     id = None if region else gadm_id  # pass in the id for a country for faster results

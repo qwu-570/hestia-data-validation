@@ -1,15 +1,18 @@
 from functools import reduce
+from hestia_earth.schema import NodeType
 
 from .cycle import validate_cycle
+from .impact_assessment import validate_impact_assessment
 from .organisation import validate_organisation
 from .site import validate_site
 from .shared import validate_node_children_termType
 
 
 VALIDATE_NODE_TYPE = {
-    'Cycle': lambda v: validate_cycle(v),
-    'Organisation': lambda v: validate_organisation(v),
-    'Site': lambda v: validate_site(v)
+    NodeType.CYCLE.value: lambda v: validate_cycle(v),
+    NodeType.IMPACTASSESSMENT.value: lambda v: validate_impact_assessment(v),
+    NodeType.ORGANISATION.value: lambda v: validate_organisation(v),
+    NodeType.SITE.value: lambda v: validate_site(v)
 }
 
 
