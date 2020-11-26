@@ -1,6 +1,6 @@
 schema.property,termType
 Actor.country,region
-Emission.input,electricity;fuel;material;inorganicFertilizer;organicFertilizer;pesticideAI;pesticideBrandName;other;soilAmendment;water;animalProduct;crop;liveAnimal;liveAquaticSpecies;processedFood
+Emission.inputs,electricity;fuel;material;inorganicFertilizer;organicFertilizer;pesticideAI;pesticideBrandName;other;soilAmendment;water;animalProduct;crop;liveAnimal;liveAquaticSpecies;processedFood
 Emission.method,model;method
 Emission.term,emission;characterisedIndicator;resourceUse
 Infrastructure.term,building;cropProtection;cropSupport;irrigation;machinery
