@@ -5,7 +5,8 @@ from hestia_earth.schema import SiteSiteType
 
 from hestia_earth.validation.geojson import get_geojson_area
 from hestia_earth.validation.gadm import exec_request
-from .shared import list_has_props, validate_dates, validate_list_dates, validate_list_duplicated, diff_in_years
+from .shared import list_has_props, validate_dates, validate_list_dates, validate_list_duplicated, diff_in_years, \
+    validate_list_min_max
 
 
 SOIL_TEXTURE_IDS = ['sandContent', 'siltContent', 'clayContent']
@@ -147,6 +148,7 @@ def validate_site(site: dict):
         validate_area(site) if 'area' in site and 'boundary' in site else True
     ] + ([
         validate_list_dates(site, 'measurements'),
+        validate_list_min_max(site, 'measurements'),
         validate_soilTexture(site['measurements']),
         validate_depths(site['measurements']),
         validate_list_duplicated(site, 'measurements', [
