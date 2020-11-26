@@ -167,6 +167,21 @@
   "allocationMethod": "economic",
   "systemBoundary": true,
   "endDate": "2008",
+  "emissionsResourceUse": [
+    {
+      "term": {
+        "@context": "https://www-staging.hestia.earth/Term.jsonld",
+        "@id": "co2EqGwp100Ipcc2007",
+        "@type": "Term",
+        "name": "CO2eq (GWP100, IPCC 2007)",
+        "units": "kg CO2eq",
+        "termType": "characterisedIndicator"
+      },
+      "value": 0.39,
+      "dataState": "original",
+      "@type": "Indicator"
+    }
+  ],
   "impacts": [
     {
       "term": {
