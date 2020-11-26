@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.3...v0.1.4) (2020-11-26)
+
+
+### Features
+
+* **cycle:** validate min/max on emissions, inputs, products and practices ([3240f83](https://gitlab.com/hestia-earth/hestia-data-validation/commit/3240f83139af523ecb8aed12b3e366a11f93819a))
+* **impact assessment:** add validators country, region and impacts ([12f29dc](https://gitlab.com/hestia-earth/hestia-data-validation/commit/12f29dc7973755b1db1ed40462bfd27acdf4f599))
+* **impact assessment:** validate duplicates in impacts/emissionsResourceUse ([c2d36dc](https://gitlab.com/hestia-earth/hestia-data-validation/commit/c2d36dcf3209e905a334569eb9b11296c720755a))
+* **site:** validate min/max on measurements ([2d4e8b4](https://gitlab.com/hestia-earth/hestia-data-validation/commit/2d4e8b44aab5528cf5c27f618bd43d0001789ba5))
+* **term:** handle termType check on lists ([adbe8ff](https://gitlab.com/hestia-earth/hestia-data-validation/commit/adbe8ff5b503d378b63a818776431b91e0acdcb0))
+
+
+### Bug Fixes
+
+* **property-to-termType.csv:** update termType matching ([524d292](https://gitlab.com/hestia-earth/hestia-data-validation/commit/524d2927d858082959220e005ee29d15e456b438))
+
 ### [0.1.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.2...v0.1.3) (2020-11-13)
 
 
