@@ -1,5 +1,6 @@
 import unittest
 
+from hestia_earth.validation.validators.data.lookups import import_lookup_table, get_table_value
 from hestia_earth.validation.validators.shared import validate_dates, validate_list_dates, diff_in_years, \
     list_has_props, validate_list_duplicated, validate_node_children_termType, validate_list_min_max, \
     validate_country, validate_region
@@ -106,6 +107,14 @@ class TestValidatorsShared(unittest.TestCase):
             }
         }
         self.assertEqual(validate_node_children_termType(node), [True])
+        node = {
+            'type': 'Emission',
+            'inputs': [{
+                'type': 'Term',
+                'termType': 'electricity'
+            }]
+        }
+        self.assertEqual(validate_node_children_termType(node), [True])
 
     def test_validate_node_children_termType_invalid(self):
         node = {
@@ -117,10 +126,27 @@ class TestValidatorsShared(unittest.TestCase):
         }
         self.assertEqual(validate_node_children_termType(node), [{
             'level': 'error',
-            'dataPath': '.country',
+            'dataPath': '.country.termType',
             'message': 'invalid termType',
             'params': {
                 'termType': ['region']
+            }
+        }])
+        node = {
+            'type': 'Emission',
+            'inputs': [{
+                'type': 'Term',
+                'termType': 'model'
+            }]
+        }
+        lookups = import_lookup_table('property-to-termType.csv')
+        values = get_table_value(lookups, 'schemaproperty', 'Emission.inputs', 'termtype')[0].split(';')
+        self.assertEqual(validate_node_children_termType(node), [{
+            'level': 'error',
+            'dataPath': '.inputs[0].termType',
+            'message': 'invalid termType',
+            'params': {
+                'termType': values
             }
         }])
 

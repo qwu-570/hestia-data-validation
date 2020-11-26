@@ -83,31 +83,48 @@ def get_dict_key(value: dict, key: str):
     return reduce(lambda x, y: x if x is None else x.get(y), keys, value)
 
 
+def is_term(node: dict):
+    return isinstance(node, dict) and node.get('type', node.get('@type')) == NodeType.TERM.value
+
+
+def has_terms_list(value):
+    return isinstance(value, list) and all(is_term(x) for x in value)
+
+
 def validate_node_children_termType(node: dict):
     lookups = import_lookup_table('property-to-termType.csv')
     node_type = node.get('type', node.get('@type'))
 
-    def validate(key: str):
-        term = node.get(key)
+    def validate_dict(key: str, term: dict):
         term_type = term.get('termType')
         values = get_table_value(lookups, 'schemaproperty', '.'.join([node_type, key]), 'termtype')
         values = values[0].split(';') if values else None
         return term_type in values or {
             'level': 'error',
-            'dataPath': f".{key}",
+            'dataPath': f".{key}.termType",
             'message': 'invalid termType',
             'params': {
                 'termType': values
             }
-        } if values else True
+        } if values and term_type else True
 
-    def has_sub_term(key: str):
-        return isinstance(node.get(key), dict) and 'termType' in node.get(key) and \
-            node.get(key).get('type', node.get(key).get('@type')) == NodeType.TERM.value
+    def validate_list(key: str):
+        def validate_list_item(values):
+            term = values[1]
+            index = values[0]
+            validation = validate_dict(key, term)
+            return True if validation is True else {
+                **validation,
+                'dataPath': f".{key}[{index}].termType"
+            }
+
+        return list(map(validate_list_item, enumerate(node.get(key, []))))
 
     # only check those who are Term
-    keys = list(filter(has_sub_term, node.keys()))
-    return list(map(validate, keys))
+    dict_keys = list(filter(lambda key: is_term(node.get(key)), node.keys()))
+    list_keys = list(filter(lambda key: has_terms_list(node.get(key)), node.keys()))
+    return list(map(lambda key: validate_dict(key, node.get(key, {})), dict_keys)) + \
+        list(reduce(lambda x, y: x + validate_list(y), list_keys, []))
 
 
 def validate_region(node: dict):

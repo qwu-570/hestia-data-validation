@@ -34,14 +34,14 @@ class TestValidators(unittest.TestCase):
             node = json.load(f)
         self.assertEqual(validate_node(node), [{
             'level': 'error',
-            'dataPath': '.site.country',
+            'dataPath': '.site.country.termType',
             'message': 'invalid termType',
             'params': {
                 'termType': ['region']
             }
         }, {
             'level': 'error',
-            'dataPath': '.site.measurements[0].term',
+            'dataPath': '.site.measurements[0].term.termType',
             'message': 'invalid termType',
             'params': {
                 'termType': ['measurement', 'soilTexture', 'soilType', 'usdaSoilType']
