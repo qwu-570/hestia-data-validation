@@ -12,7 +12,7 @@ Indicator.term,emission;characterisedIndicator;resourceUse
 Measurement.term,measurement;soilTexture;soilType;usdaSoilType
 Measurement.method,method
 Organisation.country,region
-Practice.term,aquacultureManagement;biodiversity;cropEstablishment;cropResidueManagement;animalManagement;landUseManagement;standardsLabels;waterRegime
+Practice.term,aquacultureManagement;biodiversity;cropEstablishment;cropResidueManagement;animalManagement;landUseManagement;standardsLabels;system;waterRegime
 Product.term,animalProduct;crop;liveAnimal;liveAquaticSpecies;processedFood
 Product.destination,destination
 Property.term,property
