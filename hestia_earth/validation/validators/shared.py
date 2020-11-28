@@ -4,8 +4,6 @@ from dateutil.parser import parse
 import re
 from hestia_earth.schema import NodeType
 
-from .data.lookups import import_lookup_table, get_table_value
-
 
 def validate_dates(node: dict):
     start = node.get('startDate')
@@ -89,42 +87,6 @@ def is_term(node: dict):
 
 def has_terms_list(value):
     return isinstance(value, list) and all(is_term(x) for x in value)
-
-
-def validate_node_children_termType(node: dict):
-    lookups = import_lookup_table('property-to-termType.csv')
-    node_type = node.get('type', node.get('@type'))
-
-    def validate_dict(key: str, term: dict):
-        term_type = term.get('termType')
-        values = get_table_value(lookups, 'schemaproperty', '.'.join([node_type, key]), 'termtype')
-        values = values[0].split(';') if values else None
-        return term_type in values or {
-            'level': 'error',
-            'dataPath': f".{key}.termType",
-            'message': 'invalid termType',
-            'params': {
-                'termType': values
-            }
-        } if values and term_type else True
-
-    def validate_list(key: str):
-        def validate_list_item(values):
-            term = values[1]
-            index = values[0]
-            validation = validate_dict(key, term)
-            return True if validation is True else {
-                **validation,
-                'dataPath': f".{key}[{index}].termType"
-            }
-
-        return list(map(validate_list_item, enumerate(node.get(key, []))))
-
-    # only check those who are Term
-    dict_keys = list(filter(lambda key: is_term(node.get(key)), node.keys()))
-    list_keys = list(filter(lambda key: has_terms_list(node.get(key)), node.keys()))
-    return list(map(lambda key: validate_dict(key, node.get(key, {})), dict_keys)) + \
-        list(reduce(lambda x, y: x + validate_list(y), list_keys, []))
 
 
 def validate_region(node: dict):
