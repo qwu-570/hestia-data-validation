@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.4...v0.1.5) (2020-11-29)
+
+
+### Features
+
+* remove checks on `termType` ([4ed008f](https://gitlab.com/hestia-earth/hestia-data-validation/commit/4ed008f5eb3e50934384402cad27106c5acd3bdd))
+* **validators:** add check `termType` = `system` to practice ([7311adf](https://gitlab.com/hestia-earth/hestia-data-validation/commit/7311adf6aef3f469714503eb3a9a3e01e5abb249))
+
+
+### Bug Fixes
+
+* **cycle:** handle duplicates in emissions.inputs.[@id](https://gitlab.com/id) ([19b88cd](https://gitlab.com/hestia-earth/hestia-data-validation/commit/19b88cdd4596ac06254e1ec75949816f7f2fa8b5))
+
 ### [0.1.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.3...v0.1.4) (2020-11-26)
 
 
