@@ -1,7 +1,7 @@
 import unittest
 
 from hestia_earth.validation.validators.shared import validate_dates, validate_list_dates, diff_in_years, \
-    list_has_props, validate_list_duplicated, validate_list_min_max, \
+    list_has_props, validate_list_duplicates, validate_list_min_max, \
     validate_country, validate_region
 
 
@@ -47,37 +47,51 @@ class TestValidatorsShared(unittest.TestCase):
             'message': 'must be greater than startDate'
         })
 
-    def test_validate_list_duplicated_valid(self):
+    def test_validate_list_duplicates_valid(self):
         node = {
             'list': [{
                 'startDate': '2020-01-01',
                 'endDate': '2020-01-02',
-                'value': '1'
+                'value': 1,
+                'nested': [{
+                    'value': 1
+                }]
             }, {
                 'startDate': '2020-01-01',
-                'endDate': '2020-01-03',
-                'value': '2'
+                'endDate': '2020-01-02',
+                'value': 2,
+                'nested': [{
+                    'value': 2
+                }]
             }]
         }
-        self.assertEqual(validate_list_duplicated(node, 'list', ['startDate', 'endDate']), True)
+        self.assertEqual(validate_list_duplicates(node, 'list', ['startDate', 'endDate', 'nested.value']), True)
 
-    def test_validate_list_duplicated_invalid(self):
+    def test_validate_list_duplicates_invalid(self):
         node = {
             'list': [{
                 'startDate': '2020-01-01',
                 'endDate': '2020-01-02',
-                'value': '1'
+                'value': 1,
+                'nested': [{
+                    'value': 1
+                }]
             }, {
                 'startDate': '2020-01-01',
                 'endDate': '2020-01-02',
-                'value': '2'
+                'value': 2,
+                'nested': [{
+                    'value': 1
+                }, {
+                    'value': 2
+                }]
             }]
         }
-        self.assertEqual(validate_list_duplicated(node, 'list', ['startDate', 'endDate']), {
+        self.assertEqual(validate_list_duplicates(node, 'list', ['startDate', 'endDate', 'nested.value']), {
             'level': 'error',
             'dataPath': '.list[0]',
             'message': 'Duplicates found. '
-            'Please make sure there is only one entry with the same startDate, endDate'
+            'Please make sure there is only one entry with the same startDate, endDate, nested.value'
         })
 
     def test_diff_in_years(self):

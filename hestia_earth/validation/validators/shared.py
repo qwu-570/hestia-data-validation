@@ -39,14 +39,18 @@ def validate_list_min_max(node: dict, prop: str):
     return next((x for x in results if x is not True), True)
 
 
+def compare_values(x, y):
+    return next((True for item in x if item in y), False) if isinstance(x, list) and isinstance(y, list) else x == y
+
+
 def same_properties(value: dict, props: List[str]):
     def identical(test: dict):
-        same_values = list(filter(lambda prop: get_dict_key(value, prop) == get_dict_key(test, prop), props))
+        same_values = list(filter(lambda x: compare_values(get_dict_key(value, x), get_dict_key(test, x)), props))
         return test if len(same_values) == len(props) else None
     return identical
 
 
-def validate_list_duplicated(node: dict, prop: str, props: List[str]):
+def validate_list_duplicates(node: dict, prop: str, props: List[str]):
     def validate(values):
         value = values[1]
         index = values[0]
@@ -76,9 +80,15 @@ def list_has_props(values: List[dict], props: List[str]):
     return filter(lambda x: all(prop in x for prop in props), values)
 
 
+def get_by_key(x, y):
+    return x if x is None else (
+        x.get(y) if isinstance(x, dict) else list(map(lambda v: get_dict_key(v, y), x))
+    )
+
+
 def get_dict_key(value: dict, key: str):
     keys = key.split('.')
-    return reduce(lambda x, y: x if x is None else x.get(y), keys, value)
+    return reduce(lambda x, y: get_by_key(x, y), keys, value)
 
 
 def is_term(node: dict):

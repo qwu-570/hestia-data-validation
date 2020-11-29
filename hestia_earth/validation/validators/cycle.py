@@ -1,6 +1,6 @@
 from hestia_earth.schema import CycleFunctionalUnitMeasure, SiteSiteType
 
-from .shared import list_has_props, validate_dates, validate_list_dates, validate_list_duplicated, diff_in_days, \
+from .shared import list_has_props, validate_dates, validate_list_dates, validate_list_duplicates, diff_in_days, \
     get_dict_key, validate_list_min_max
 
 
@@ -84,10 +84,10 @@ def validate_cycle(cycle: dict):
         validate_list_dates(cycle, 'emissions'),
         validate_list_min_max(cycle, 'emissions'),
         validate_relDays(cycle, 'emissions'),
-        validate_list_duplicated(cycle, 'emissions', [
+        validate_list_duplicates(cycle, 'emissions', [
             'term.@id',
             'method.@id',
-            'input.@id',
+            'inputs.@id',
             'source.id',
             'methodDescription',
             'startDate',
@@ -97,7 +97,7 @@ def validate_cycle(cycle: dict):
     ] if 'emissions' in cycle else []) + ([
         validate_relDays(cycle, 'inputs'),
         validate_list_min_max(cycle, 'inputs'),
-        validate_list_duplicated(cycle, 'inputs', [
+        validate_list_duplicates(cycle, 'inputs', [
             'term.@id',
             'destination.@id',
             'source.id',
@@ -109,7 +109,7 @@ def validate_cycle(cycle: dict):
     ] if 'inputs' in cycle else []) + ([
         validate_relDays(cycle, 'products'),
         validate_list_min_max(cycle, 'products'),
-        validate_list_duplicated(cycle, 'products', [
+        validate_list_duplicates(cycle, 'products', [
             'term.@id',
             'destination.@id',
             'source.id',
