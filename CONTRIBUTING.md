@@ -11,7 +11,7 @@ today! As a contributor, here are the guidelines we would like you to follow:
 
 ## <a name="issue"></a> Found a Bug?
 If you find a bug in the source code, you can help us by
-[submitting an issue](#submit-issue) to our [GitLab Repository][https://gitlab.com/hestia-earth/hestia-data-validation]. Even better, you can [submit a Merge Request](#submit-mr) with a fix.
+[submitting an issue](#submit-issue) to our [GitLab Repository](https://gitlab.com/hestia-earth/hestia-data-validation). Even better, you can [submit a Merge Request](#submit-mr) with a fix.
 
 ## <a name="feature"></a> Missing a Feature?
 You can *request* a new feature by [submitting an issue](#submit-issue) to our GitLab
@@ -69,7 +69,7 @@ Before you submit your Merge Request (MR) consider the following guidelines:
     git push origin my-fix-branch
     ```
 
-1. In GitLab, send a pull request to `schema:master`.
+1. In GitLab, send a pull request to the `hestia-data-validation:master` branch.
 * If we suggest changes then:
   * Make the required updates.
   * Re-run the Hestia test suites to ensure tests are still passing.
