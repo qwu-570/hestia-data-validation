@@ -47,8 +47,8 @@ def validate_soilTexture(measurements: List[dict]):
 
 def validate_depths(measurements: List[dict]):
     def validate(values):
-        measurement = values[1]
         index = values[0]
+        measurement = values[1]
         return measurement['depthUpper'] < measurement['depthLower'] or {
             'level': 'error',
             'dataPath': f".measurements[{index}].depthLower",
@@ -56,6 +56,34 @@ def validate_depths(measurements: List[dict]):
         }
 
     results = list(map(validate, enumerate(list_has_props(measurements, ['depthUpper', 'depthLower']))))
+    return next((x for x in results if x is not True), True)
+
+
+def value_range_error(value: int, minimum: int, maximum: int):
+    return 'minimum' if minimum is not None and value < minimum else \
+        'maximum' if maximum is not None and value > maximum else False
+
+
+def validate_measurements_value(measurements: List[dict]):
+    def validate(values):
+        index = values[0]
+        measurement = values[1]
+        props = measurement.get('term', {}).get('defaultProperties', [])
+        mininum = next((prop.get('value') for prop in props if prop.get('term', {}).get('@id') == 'minimum'), None)
+        maximum = next((prop.get('value') for prop in props if prop.get('term', {}).get('@id') == 'maximum'), None)
+        value = measurement.get('value')
+        error = value_range_error(value, mininum, maximum) if value is not None else False
+        return error is False or ({
+            'level': 'error',
+            'dataPath': f".measurements[{index}].value",
+            'message': f"should be above {mininum}"
+        } if error == 'minimum' else {
+            'level': 'error',
+            'dataPath': f".measurements[{index}].value",
+            'message': f"should be below {maximum}"
+        })
+
+    results = list(map(validate, enumerate(measurements)))
     return next((x for x in results if x is not True), True)
 
 
@@ -126,8 +154,9 @@ def validate_site(site: dict):
     ] + ([
         validate_list_dates(site, 'measurements'),
         validate_list_min_max(site, 'measurements'),
-        validate_soilTexture(site['measurements']),
-        validate_depths(site['measurements']),
+        validate_soilTexture(site.get('measurements')),
+        validate_depths(site.get('measurements')),
+        validate_measurements_value(site.get('measurements')),
         validate_list_duplicates(site, 'measurements', [
             'term.@id',
             'method.@id',
@@ -139,5 +168,5 @@ def validate_site(site: dict):
         ])
     ] if 'measurements' in site else []) + ([
         validate_list_dates(site, 'infrastructure'),
-        validate_lifespan(site['infrastructure'])
+        validate_lifespan(site.get('infrastructure'))
     ] if 'infrastructure' in site else [])

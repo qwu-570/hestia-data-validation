@@ -4,14 +4,15 @@ from hestia_earth.schema import SiteSiteType
 
 from .utils import fixtures_path
 from hestia_earth.validation.validators.site import validate_site, validate_soilTexture, validate_depths, \
-    validate_site_dates, validate_lifespan, validate_area, validate_coordinates, need_validate_coordinates
+    validate_site_dates, validate_lifespan, validate_area, validate_coordinates, need_validate_coordinates, \
+    validate_measurements_value
 
 
 class TestValidatorsSite(unittest.TestCase):
     def test_validate_valid(self):
         with open(f"{fixtures_path}/site/valid.json") as f:
             node = json.load(f)
-        self.assertListEqual(validate_site(node), [True] * 10)
+        self.assertListEqual(validate_site(node), [True] * 11)
 
     def test_validate_soilTexture_invalid(self):
         # 90% on same depthUpper / depthLower
@@ -129,6 +130,28 @@ class TestValidatorsSite(unittest.TestCase):
         self.assertEqual(need_validate_coordinates(site), True)
         site['siteType'] = SiteSiteType.AQUACULTURE_PENS
         self.assertEqual(need_validate_coordinates(site), False)
+
+    def test_validate_measurement_value_valid(self):
+        with open(f"{fixtures_path}/site/measurements/value-valid.json") as f:
+            site = json.load(f)
+        self.assertEqual(validate_measurements_value(site.get('measurements')), True)
+
+    def test_validate_measurement_value_invalid(self):
+        with open(f"{fixtures_path}/site/measurements/value-above.json") as f:
+            site = json.load(f)
+        self.assertEqual(validate_measurements_value(site.get('measurements')), {
+            'level': 'error',
+            'dataPath': '.measurements[0].value',
+            'message': 'should be below 12000'
+        })
+
+        with open(f"{fixtures_path}/site/measurements/value-below.json") as f:
+            site = json.load(f)
+        self.assertEqual(validate_measurements_value(site.get('measurements')), {
+            'level': 'error',
+            'dataPath': '.measurements[0].value',
+            'message': 'should be above 0'
+        })
 
 
 if __name__ == '__main__':
