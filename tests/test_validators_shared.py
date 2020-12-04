@@ -133,12 +133,14 @@ class TestValidatorsShared(unittest.TestCase):
             }
         }
         self.assertEqual(validate_country(node), True)
+        node['country']['@id'] = 'region-world'
+        self.assertEqual(validate_country(node), True)
 
     def test_validate_country_invalid(self):
         node = {
             'country': {
-                '@id': 'region-world',
-                'name': 'World'
+                '@id': 'random-term',
+                'name': 'Random'
             }
         }
         self.assertEqual(validate_country(node), {

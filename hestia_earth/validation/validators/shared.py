@@ -114,7 +114,9 @@ def validate_region(node: dict):
 
 def validate_country(node: dict):
     country_id = node.get('country', {}).get('@id', '')
-    return bool(re.search(r'GADM-[A-Z]{3}', country_id)) or {
+    # handle additional regions used as country, like region-world
+    is_region = country_id.startswith('region-')
+    return is_region or bool(re.search(r'GADM-[A-Z]{3}', country_id)) or {
         'level': 'error',
         'dataPath': '.country',
         'message': 'must be a country'
