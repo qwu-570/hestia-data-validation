@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.6](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.5...v0.1.6) (2020-12-07)
+
+
+### Features
+
+* **site:** validate measurements value between min and max ([d7fc3f6](https://gitlab.com/hestia-earth/hestia-data-validation/commit/d7fc3f61ead723b71bd0819e4c51144be9ad9c6e)), closes [#7](https://gitlab.com/hestia-earth/hestia-data-validation/issues/7)
+
+
+### Bug Fixes
+
+* **validators:** allow "region-" terms to be used as countries ([0a71c3d](https://gitlab.com/hestia-earth/hestia-data-validation/commit/0a71c3d59f42248ac6c0074a66572a7d78c22942))
+
 ### [0.1.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.4...v0.1.5) (2020-11-29)
 
 
