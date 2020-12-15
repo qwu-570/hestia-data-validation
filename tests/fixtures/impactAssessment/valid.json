@@ -163,11 +163,11 @@
   "emissionsResourceUse": [
     {
       "term": {
-        "@id": "co2EqGwp100Ipcc2007",
+        "@id": "greenWaterUse",
         "@type": "Term",
-        "name": "CO2eq (GWP100, IPCC 2007)",
-        "units": "kg CO2eq",
-        "termType": "characterisedIndicator"
+        "name": "Green water use",
+        "units": "L",
+        "termType": "resourceUse"
       },
       "value": 0.39,
       "dataState": "original",
