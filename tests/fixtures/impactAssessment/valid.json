@@ -83,14 +83,12 @@
     "type": "Site"
   },
   "country": {
-    "@context": "https://www-staging.hestia.earth/Term.jsonld",
     "@id": "GADM-BRA",
     "@type": "Term",
     "name": "Brazil",
     "termType": "region"
   },
   "product": {
-    "@context": "https://www-staging.hestia.earth/Term.jsonld",
     "@id": "maizeGrain",
     "@type": "Term",
     "name": "Maize, grain",
@@ -98,7 +96,6 @@
     "termType": "crop"
   },
   "source": {
-    "@context": "https://www-staging.hestia.earth/Source.jsonld",
     "@id": "qbawuv9qvg",
     "@type": "Source",
     "bibliography": {
@@ -106,7 +103,6 @@
       "name": "Prudêncio da Silva et al (2014)",
       "authors": [
         {
-          "@context": "https://www-staging.hestia.earth/Actor.jsonld",
           "@id": "jpGbP-JZRl",
           "@type": "Actor",
           "name": "V Prudêncio da Silva",
@@ -117,7 +113,6 @@
           "originalId": "36008851100"
         },
         {
-          "@context": "https://www-staging.hestia.earth/Actor.jsonld",
           "@id": "MNoWrWZPnE",
           "@type": "Actor",
           "name": "H van der Werf",
@@ -128,7 +123,6 @@
           "originalId": "6603915186"
         },
         {
-          "@context": "https://www-staging.hestia.earth/Actor.jsonld",
           "@id": "LI4k1AOe5J",
           "@type": "Actor",
           "name": "S Soares",
@@ -139,7 +133,6 @@
           "originalId": "12142442100"
         },
         {
-          "@context": "https://www-staging.hestia.earth/Actor.jsonld",
           "@id": "BJor6HL0Ej",
           "@type": "Actor",
           "name": "M Corson",
@@ -170,7 +163,6 @@
   "emissionsResourceUse": [
     {
       "term": {
-        "@context": "https://www-staging.hestia.earth/Term.jsonld",
         "@id": "co2EqGwp100Ipcc2007",
         "@type": "Term",
         "name": "CO2eq (GWP100, IPCC 2007)",
@@ -185,7 +177,6 @@
   "impacts": [
     {
       "term": {
-        "@context": "https://www-staging.hestia.earth/Term.jsonld",
         "@id": "po4-EqEutrophicationExcludingFateCml2001Baseline",
         "@type": "Term",
         "name": "PO4-eq (eutrophication, excluding fate, CML 2001 baseline)",
@@ -198,7 +189,6 @@
     },
     {
       "term": {
-        "@context": "https://www-staging.hestia.earth/Term.jsonld",
         "@id": "so2EqTerrestrialAcidificationIncludingFateAverageEuropeCml2001Baseline",
         "@type": "Term",
         "name": "SO2eq (terrestrial acidification, including fate, average Europe, CML 2001 baseline)",
@@ -211,7 +201,6 @@
     },
     {
       "term": {
-        "@context": "https://www-staging.hestia.earth/Term.jsonld",
         "@id": "co2EqGwp100Ipcc2007",
         "@type": "Term",
         "name": "CO2eq (GWP100, IPCC 2007)",
@@ -224,7 +213,6 @@
     },
     {
       "term": {
-        "@context": "https://www-staging.hestia.earth/Term.jsonld",
         "@id": "14-DcbEqTerrestrialEcotoxicityCml2001Baseline",
         "@type": "Term",
         "name": "1,4-DCB eq (terrestrial ecotoxicity, CML 2001 baseline)",
@@ -237,7 +225,6 @@
     },
     {
       "term": {
-        "@context": "https://www-staging.hestia.earth/Term.jsonld",
         "@id": "landOccupation",
         "@type": "Term",
         "name": "Land occupation",
@@ -250,7 +237,6 @@
     },
     {
       "term": {
-        "@context": "https://www-staging.hestia.earth/Term.jsonld",
         "@id": "mjTotalCumulativeEnergyDemandCml2001Baseline",
         "@type": "Term",
         "name": "MJ (total cumulative energy demand, CML 2001 baseline)",
