@@ -4,8 +4,7 @@ from hestia_earth.schema import SiteSiteType
 
 from .utils import fixtures_path
 from hestia_earth.validation.validators.site import validate_site, validate_soilTexture, validate_depths, \
-    validate_site_dates, validate_lifespan, validate_area, validate_coordinates, need_validate_coordinates, \
-    validate_measurements_value
+    validate_site_dates, validate_lifespan, validate_site_coordinates, validate_measurements_value
 
 
 class TestValidatorsSite(unittest.TestCase):
@@ -90,46 +89,14 @@ class TestValidatorsSite(unittest.TestCase):
             'message': 'must equal to endDate - startDate in decimal years (~2.6)'
         })
 
-    def test_validate_area_valid(self):
-        with open(f"{fixtures_path}/site/area/valid.json") as f:
-            site = json.load(f)
-        self.assertEqual(validate_area(site), True)
-
-        # will return valid if the geojson is malformed
-        del site['boundary']['features'][0]['type']
-        self.assertEqual(validate_area(site), True)
-
-    def test_validate_area_invalid(self):
-        with open(f"{fixtures_path}/site/area/invalid.json") as f:
-            site = json.load(f)
-        self.assertEqual(validate_area(site), {
-            'level': 'error',
-            'dataPath': '.area',
-            'message': 'must be equal to boundary (~13.8)'
-        })
-
-    def test_validate_coordinates_valid(self):
-        with open(f"{fixtures_path}/site/coordinates/valid.json") as f:
-            site = json.load(f)
-        self.assertEqual(validate_coordinates(site), True)
-
-    def test_validate_coordinates_invalid(self):
-        with open(f"{fixtures_path}/site/coordinates/invalid.json") as f:
-            site = json.load(f)
-        self.assertEqual(validate_coordinates(site), {
-            'level': 'error',
-            'dataPath': '.country',
-            'message': 'does not contain latitude and longitude'
-        })
-
     def test_need_validate_coordinates(self):
         site = {'siteType': SiteSiteType.CROPLAND.value}
-        self.assertEqual(need_validate_coordinates(site), False)
+        self.assertEqual(validate_site_coordinates(site), False)
         site['latitude'] = 0
         site['longitude'] = 0
-        self.assertEqual(need_validate_coordinates(site), True)
+        self.assertEqual(validate_site_coordinates(site), True)
         site['siteType'] = SiteSiteType.AQUACULTURE_PENS
-        self.assertEqual(need_validate_coordinates(site), False)
+        self.assertEqual(validate_site_coordinates(site), False)
 
     def test_validate_measurement_value_valid(self):
         with open(f"{fixtures_path}/site/measurements/value-valid.json") as f:

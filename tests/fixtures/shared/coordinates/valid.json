@@ -2,12 +2,13 @@
   "id": "bbscc9",
   "type": "Site",
   "siteType": "cropland",
+  "name": "Field 1",
   "latitude": 51.26414,
   "longitude": -1.31173,
   "country": {
-    "@id": "GADM-FRA",
+    "@id": "GADM-GBR",
     "@type": "Term",
-    "name": "France"
+    "name": "United Kingdom"
   },
   "defaultSource": {
     "type": "Source",

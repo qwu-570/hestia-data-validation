@@ -4,6 +4,9 @@ from dateutil.parser import parse
 import re
 from hestia_earth.schema import NodeType
 
+from hestia_earth.validation.geojson import get_geojson_area
+from hestia_earth.validation.gadm import exec_request
+
 
 def validate_dates(node: dict):
     start = node.get('startDate')
@@ -99,12 +102,12 @@ def has_terms_list(value):
     return isinstance(value, list) and all(is_term(x) for x in value)
 
 
-def validate_region(node: dict):
+def validate_region(node: dict, region_key='region'):
     country = node.get('country', {})
-    region_id = node.get('region', {}).get('@id', '')
+    region_id = node.get(region_key, {}).get('@id', '')
     return region_id[0:8] == country.get('@id') or {
         'level': 'error',
-        'dataPath': '.region',
+        'dataPath': f".{region_key}",
         'message': 'must be within the country',
         'params': {
             'country': country.get('name')
@@ -121,3 +124,39 @@ def validate_country(node: dict):
         'dataPath': '.country',
         'message': 'must be a country'
     }
+
+
+def need_validate_coordinates(node: dict): return 'latitude' in node and 'longitude' in node
+
+
+def validate_coordinates(node: dict, region_key='region'):
+    latitude = node.get('latitude')
+    longitude = node.get('longitude')
+    country = node.get('country', {})
+    region = node.get(region_key)
+    gadm_id = region.get('@id') if region else country.get('@id')
+    id = None if region else gadm_id  # pass in the id for a country for faster results
+    res = exec_request(gadm_id, id=id, latitude=latitude, longitude=longitude)
+    id = res.get('id')
+    return (region and region.get('@id') == id) or (country.get('@id') == id) or {
+        'level': 'error',
+        'dataPath': f".{region_key}" if region else '.country',
+        'message': 'does not contain latitude and longitude'
+    }
+
+
+def need_validate_area(node: dict): return 'area' in node and 'boundary' in node
+
+
+def validate_area(node: dict):
+    try:
+        area = get_geojson_area(node.get('boundary'))
+        return area == round(node.get('area'), 1) or {
+            'level': 'error',
+            'dataPath': '.area',
+            'message': f"must be equal to boundary (~{area})"
+        }
+    except KeyError:
+        # if getting the geojson fails, the geojson format is invalid
+        # and the schema validation step will detect it
+        return True

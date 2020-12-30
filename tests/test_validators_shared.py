@@ -1,8 +1,10 @@
 import unittest
+import json
 
+from .utils import fixtures_path
 from hestia_earth.validation.validators.shared import validate_dates, validate_list_dates, diff_in_years, \
     list_has_props, validate_list_duplicates, validate_list_min_max, \
-    validate_country, validate_region
+    validate_country, validate_region, validate_area, validate_coordinates, need_validate_coordinates
 
 
 class TestValidatorsShared(unittest.TestCase):
@@ -179,6 +181,45 @@ class TestValidatorsShared(unittest.TestCase):
                 'country': 'Australia'
             }
         })
+
+    def test_validate_area_valid(self):
+        with open(f"{fixtures_path}/shared/area/valid.json") as f:
+            node = json.load(f)
+        self.assertEqual(validate_area(node), True)
+
+        # will return valid if the geojson is malformed
+        del node['boundary']['features'][0]['type']
+        self.assertEqual(validate_area(node), True)
+
+    def test_validate_area_invalid(self):
+        with open(f"{fixtures_path}/shared/area/invalid.json") as f:
+            node = json.load(f)
+        self.assertEqual(validate_area(node), {
+            'level': 'error',
+            'dataPath': '.area',
+            'message': 'must be equal to boundary (~13.8)'
+        })
+
+    def test_validate_coordinates_valid(self):
+        with open(f"{fixtures_path}/shared/coordinates/valid.json") as f:
+            node = json.load(f)
+        self.assertEqual(validate_coordinates(node), True)
+
+    def test_validate_coordinates_invalid(self):
+        with open(f"{fixtures_path}/shared/coordinates/invalid.json") as f:
+            node = json.load(f)
+        self.assertEqual(validate_coordinates(node), {
+            'level': 'error',
+            'dataPath': '.country',
+            'message': 'does not contain latitude and longitude'
+        })
+
+    def test_need_validate_coordinates(self):
+        node = {}
+        self.assertEqual(need_validate_coordinates(node), False)
+        node['latitude'] = 0
+        node['longitude'] = 0
+        self.assertEqual(need_validate_coordinates(node), True)
 
 
 if __name__ == '__main__':
