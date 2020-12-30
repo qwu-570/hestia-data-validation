@@ -2,6 +2,7 @@
   "id": "bbscc9",
   "type": "Site",
   "siteType": "cropland",
+  "name": "Field 1",
   "country": {
     "@id": "GADM-FRA",
     "@type": "Term",
