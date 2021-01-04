@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.7](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.6...v0.1.7) (2021-01-04)
+
+
+### Features
+
+* **organisation:** validate `country`, `area` and coordinates ([4abbcef](https://gitlab.com/hestia-earth/hestia-data-validation/commit/4abbcef26b48ac6c9300bbfe9bbd0f6e590b41ac))
+
+
+### Bug Fixes
+
+* **shared:** improve speed validate coordinates by region ([bdf4746](https://gitlab.com/hestia-earth/hestia-data-validation/commit/bdf47468b1eee8f172a96fd17a004e73a6d80b78))
+
 ### [0.1.6](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.5...v0.1.6) (2020-12-07)
 
 
