@@ -5,7 +5,7 @@ import re
 from hestia_earth.schema import NodeType
 
 from hestia_earth.validation.geojson import get_geojson_area
-from hestia_earth.validation.gadm import exec_request
+from hestia_earth.validation.gadm import get_gadm_data
 
 
 def validate_dates(node: dict):
@@ -135,9 +135,7 @@ def validate_coordinates(node: dict, region_key='region'):
     country = node.get('country', {})
     region = node.get(region_key)
     gadm_id = region.get('@id') if region else country.get('@id')
-    id = None if region else gadm_id  # pass in the id for a country for faster results
-    res = exec_request(gadm_id, id=id, latitude=latitude, longitude=longitude)
-    id = res.get('id')
+    id = get_gadm_data(gadm_id, id=gadm_id, latitude=latitude, longitude=longitude).get('id')
     return (region and region.get('@id') == id) or (country.get('@id') == id) or {
         'level': 'error',
         'dataPath': f".{region_key}" if region else '.country',
