@@ -1,0 +1,53 @@
+{
+  "id": "bbscc9",
+  "type": "Site",
+  "siteType": "cropland",
+  "name": "Field 1",
+  "country": {
+    "@id": "GADM-FRA",
+    "@type": "Term",
+    "name": "France"
+  },
+  "defaultSource": {
+    "type": "Source",
+    "id": "1"
+  },
+  "measurements": [
+    {
+      "type": "Measurement",
+      "term": {
+        "@id": "sandContent",
+        "@type": "Term",
+        "name": "Sand content"
+      }
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@id": "siltContent",
+        "@type": "Term",
+        "name": "Silt content"
+      },
+      "value": 100
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@id": "clayContent",
+        "@type": "Term",
+        "name": "Clay content"
+      },
+      "value": 100
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@id": "clayContent",
+        "@type": "Term",
+        "name": "Clay content"
+      },
+      "value": 100
+    }
+  ],
+  "dataPrivate": false
+}

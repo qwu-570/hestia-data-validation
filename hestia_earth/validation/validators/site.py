@@ -33,8 +33,9 @@ def group_measurements_depth(measurements: List[dict]):
 def validate_soilTexture(measurements: List[dict]):
     def validate(values):
         values = list(filter(lambda v: v['term']['@id'] in SOIL_TEXTURE_IDS, values))
+        values = list(filter(lambda v: 'value' in v, values))
         terms = list(map(lambda v: v['term']['@id'], values))
-        sum_values = sum(map(lambda v: v.get('value', 0), values))
+        sum_values = sum(map(lambda v: v['value'], values))
         return len(set(terms)) != len(SOIL_TEXTURE_IDS) or 99.5 < sum_values < 100.5 or {
             'level': 'error',
             'dataPath': '.measurements',

@@ -43,6 +43,11 @@ class TestValidatorsSite(unittest.TestCase):
             site = json.load(f)
         self.assertEqual(validate_soilTexture(site['measurements']), True)
 
+        # missing at least 1 value
+        with open(f"{fixtures_path}/site/soilTexture/missing-values.json") as f:
+            site = json.load(f)
+        self.assertEqual(validate_soilTexture(site['measurements']), True)
+
     def test_validate_depths_valid(self):
         with open(f"{fixtures_path}/site/depths/valid.json") as f:
             site = json.load(f)
