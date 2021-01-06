@@ -5,7 +5,11 @@
   "latitude": 49.16472,
   "longitude": 6.901544,
   "city": "Œting",
-  "addressRegion": "Moselle",
+  "region": {
+    "@type": "Term",
+    "@id": "GADM-FRA.6.9_1",
+    "name": "Moselle"
+  },
   "country": {
     "@id": "GADM-FRA",
     "@type": "Term",

@@ -57,7 +57,11 @@
       "name": "Hermitage Research Station",
       "streetAddress": "Warwick Yangan Road",
       "city": "Warwick",
-      "addressRegion": "Queensland",
+      "region": {
+        "@type": "Term",
+        "name": "Queensland",
+        "@id": "GADM-AUS.7_1"
+      },
       "country": {
         "@type": "Term",
         "name": "Australia",
