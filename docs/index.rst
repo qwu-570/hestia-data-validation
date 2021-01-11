@@ -11,7 +11,7 @@ package manager for Python.
 
 .. code-block:: bash
 
-    pip install hestia_earth.data_validation
+    pip install hestia_earth.validation
 
 
 Requirements
@@ -31,7 +31,7 @@ Contents
    :template: custom-module-template.rst
    :recursive:
 
-   hestia_earth.data_validation
+   hestia_earth.validation
 
 
 Indices and tables
