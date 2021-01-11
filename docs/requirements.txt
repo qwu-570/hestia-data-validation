@@ -1,0 +1,5 @@
+hestia_earth.data_validation
+sphinx==3.3.1
+sphinx-rtd-theme==0.5.0
+sphinx-autodoc-typehints
+recommonmark

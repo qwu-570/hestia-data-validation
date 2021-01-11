@@ -50,3 +50,19 @@ deploy:
     - twine upload -u $PYPI_USERNAME -p $PYPI_PASSWORD --skip-existing dist/*
   only:
     - tags
+
+docs-python:
+  stage: deploy
+  artifacts:
+    paths:
+      - public/
+  before_script:
+    - cd docs
+    - pip install -r requirements.txt
+  script:
+    - make html
+    - cd ../
+    - mv docs/_build/html public
+  only:
+    - develop
+    - tags

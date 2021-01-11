@@ -2,6 +2,10 @@
 *.DS_Store
 .vscode
 
+# documentation
+docs/_autosummary
+docs/_build
+
 # node
 node_modules/
 
