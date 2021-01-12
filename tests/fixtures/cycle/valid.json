@@ -80,7 +80,7 @@
           "name": "Sand content",
           "@id": "sandContent"
         },
-        "value": 11,
+        "value": [11],
         "depthUpper": 0,
         "depthLower": 10
       },
@@ -91,7 +91,7 @@
           "name": "Silt content",
           "@id": "siltContent"
         },
-        "value": 24,
+        "value": [24],
         "depthUpper": 0,
         "depthLower": 10
       },
@@ -102,7 +102,7 @@
           "name": "Clay content",
           "@id": "clayContent"
         },
-        "value": 65,
+        "value": [65],
         "depthUpper": 0,
         "depthLower": 10
       },
@@ -113,7 +113,7 @@
           "name": "Soil bulk density",
           "@id": "soilBulkDensity"
         },
-        "value": 1,
+        "value": [1],
         "depthUpper": 0,
         "depthLower": 10
       },
@@ -124,7 +124,7 @@
           "name": "Soil bulk density",
           "@id": "soilBulkDensity"
         },
-        "value": 1.12,
+        "value": [1.12],
         "depthUpper": 10,
         "depthLower": 20
       },
@@ -135,7 +135,7 @@
           "name": "Annual mean temperature (long-term mean)",
           "@id": "annualMeanTemperatureLong-TermMean"
         },
-        "value": 17.1
+        "value": [17.1]
       },
       {
         "type": "Measurement",
@@ -144,7 +144,7 @@
           "name": "Annual areal actual evapotranspiration (long-term mean)",
           "@id": "annualArealActualEvapotranspirationLong-TermMean"
         },
-        "value": 700
+        "value": [700]
       },
       {
         "type": "Measurement",
@@ -153,7 +153,7 @@
           "name": "Annual potential evapotranspiration (long-term mean)",
           "@id": "annualPotentialEvapotranspirationLong-TermMean"
         },
-        "value": 1400
+        "value": [1400]
       },
       {
         "type": "Measurement",
@@ -162,7 +162,7 @@
           "name": "Soil pH",
           "@id": "soilPh"
         },
-        "value": 7.6
+        "value": [7.6]
       }
     ],
     "id": "1",
@@ -378,12 +378,7 @@
           },
           "value": "40"
         }
-      ],
-      "destination": {
-        "@type": "Term",
-        "name": "Left on field",
-        "@id": "leftOnField"
-      }
+      ]
     }
   ],
   "id": "3",

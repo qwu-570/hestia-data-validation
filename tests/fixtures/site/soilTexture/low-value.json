@@ -20,7 +20,7 @@
         "@type": "Term",
         "name": "Sand content"
       },
-      "value": 30,
+      "value": [30],
       "depthUpper": 0,
       "depthLower": 30
     },
@@ -31,7 +31,7 @@
         "@type": "Term",
         "name": "Silt content"
       },
-      "value": 30,
+      "value": [30],
       "depthUpper": 0,
       "depthLower": 30
     },
@@ -42,7 +42,7 @@
         "@type": "Term",
         "name": "Clay content"
       },
-      "value": 30,
+      "value": [30],
       "depthUpper": 0,
       "depthLower": 30
     },
@@ -53,7 +53,7 @@
         "@type": "Term",
         "name": "Clay content"
       },
-      "value": 60,
+      "value": [60],
       "depthUpper": 30,
       "depthLower": 50
     }

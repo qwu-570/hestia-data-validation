@@ -42,7 +42,7 @@
           }
         ]
       },
-      "value": 13000,
+      "value": [13000],
       "@type": "Measurement"
     }
   ],

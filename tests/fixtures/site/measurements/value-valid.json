@@ -42,7 +42,7 @@
           }
         ]
       },
-      "value": 200,
+      "value": [200],
       "@type": "Measurement"
     }
   ],

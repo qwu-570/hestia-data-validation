@@ -20,7 +20,7 @@
         "@type": "Term",
         "name": "Sand content"
       },
-      "value": 40
+      "value": [40]
     },
     {
       "type": "Measurement",
@@ -29,7 +29,7 @@
         "@type": "Term",
         "name": "Silt content"
       },
-      "value": 30
+      "value": [30]
     },
     {
       "type": "Measurement",
@@ -38,7 +38,7 @@
         "@type": "Term",
         "name": "Clay content"
       },
-      "value": 30
+      "value": [30]
     }
   ],
   "dataPrivate": false

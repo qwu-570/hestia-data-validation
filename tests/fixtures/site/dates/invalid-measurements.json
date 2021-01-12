@@ -20,7 +20,7 @@
         "@type": "Term",
         "name": "Sand content"
       },
-      "value": 40,
+      "value": [40],
       "depthUpper": 0,
       "depthLower": 30,
       "startDate": "2000-12-01",

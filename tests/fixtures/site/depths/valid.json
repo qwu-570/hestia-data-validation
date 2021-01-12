@@ -20,7 +20,7 @@
         "@type": "Term",
         "name": "Sand content"
       },
-      "value": 30,
+      "value": [30],
       "depthUpper": 0,
       "depthLower": 100
     }

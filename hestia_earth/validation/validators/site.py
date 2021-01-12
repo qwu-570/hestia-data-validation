@@ -1,5 +1,6 @@
 from typing import List
 from functools import reduce
+from statistics import mean
 from hestia_earth.schema import SiteSiteType
 
 from .shared import list_has_props, validate_dates, validate_list_dates, validate_list_duplicates, diff_in_years, \
@@ -16,6 +17,9 @@ INLAND_TYPES = [
     SiteSiteType.FOREST.value,
     SiteSiteType.OTHER_NATURAL_VEGETATION.value
 ]
+
+
+def measurement_value_average(measurement: dict): return mean(measurement.get('value', [0]))
 
 
 def group_measurements_depth(measurements: List[dict]):
@@ -35,7 +39,7 @@ def validate_soilTexture(measurements: List[dict]):
         values = list(filter(lambda v: v['term']['@id'] in SOIL_TEXTURE_IDS, values))
         values = list(filter(lambda v: 'value' in v, values))
         terms = list(map(lambda v: v['term']['@id'], values))
-        sum_values = sum(map(lambda v: v['value'], values))
+        sum_values = sum(map(lambda v: measurement_value_average(v), values))
         return len(set(terms)) != len(SOIL_TEXTURE_IDS) or 99.5 < sum_values < 100.5 or {
             'level': 'error',
             'dataPath': '.measurements',
@@ -72,7 +76,7 @@ def validate_measurements_value(measurements: List[dict]):
         props = measurement.get('term', {}).get('defaultProperties', [])
         mininum = next((prop.get('value') for prop in props if prop.get('term', {}).get('@id') == 'minimum'), None)
         maximum = next((prop.get('value') for prop in props if prop.get('term', {}).get('@id') == 'maximum'), None)
-        value = measurement.get('value')
+        value = measurement_value_average(measurement)
         error = value_range_error(value, mininum, maximum) if value is not None else False
         return error is False or ({
             'level': 'error',
