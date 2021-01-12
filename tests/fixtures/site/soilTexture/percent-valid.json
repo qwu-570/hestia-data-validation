@@ -19,7 +19,7 @@
         "@id": "sandContent",
         "@type": "Term"
       },
-      "value": [80],
+      "value": [90],
       "depthUpper": 0,
       "depthLower": 30
     },
@@ -29,7 +29,7 @@
         "@id": "siltContent",
         "@type": "Term"
       },
-      "value": [10],
+      "value": [5],
       "depthUpper": 0,
       "depthLower": 30
     },
@@ -39,7 +39,7 @@
         "@id": "clayContent",
         "@type": "Term"
       },
-      "value": [10],
+      "value": [5],
       "depthUpper": 0,
       "depthLower": 30
     },
@@ -49,7 +49,6 @@
         "@id": "sandSoilTexture",
         "@type": "Term"
       },
-      "value": [70],
       "depthUpper": 0,
       "depthLower": 30
     },
@@ -89,7 +88,6 @@
         "@id": "clayLoamSoilTexture",
         "@type": "Term"
       },
-      "value": [15],
       "depthUpper": 30,
       "depthLower": 50
     }

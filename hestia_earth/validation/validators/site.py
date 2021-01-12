@@ -54,16 +54,15 @@ def _validate_soilTexture_percent(lookup):
         texture = find_term_match(measurements, texture_id, {})
         texture_value = _measurement_value_average(texture)
         term_id = measurement['term']['@id']
-        min = texture_value / 100 * get_table_value(lookup, 'termid', term_id, column_name(f"{texture_id}min"))
-        max = texture_value / 100 * get_table_value(lookup, 'termid', term_id, column_name(f"{texture_id}max"))
-        value = _measurement_value_average(measurement)
-        return min <= value <= max or {
+        min = get_table_value(lookup, 'termid', term_id, column_name(f"{texture_id}min"))
+        max = get_table_value(lookup, 'termid', term_id, column_name(f"{texture_id}max"))
+        return min <= texture_value <= max or {
             'level': 'error',
             'dataPath': '.measurements',
-            'message': f"does not match the possible ranges of {', '.join(SOIL_TEXTURE_IDS)}",
+            'message': 'is outside the allowed range',
             'params': {
-                'term': measurement['term'],
-                'range': {'term': texture['term'], 'min': min, 'max': max}
+                'term': texture['term'],
+                'range': {'min': min, 'max': max}
             }
         }
 

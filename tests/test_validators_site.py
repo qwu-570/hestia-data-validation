@@ -38,10 +38,10 @@ class TestValidatorsSite(unittest.TestCase):
         self.assertEqual(validate_soilTexture(site['measurements']), {
             'level': 'error',
             'dataPath': '.measurements',
-            'message': 'does not match the possible ranges of sandContent, siltContent, clayContent',
+            'message': 'is outside the allowed range',
             'params': {
-                'term': {'@id': 'sandSoilTexture', '@type': 'Term'},
-                'range': {'term': {'@id': 'sandContent', '@type': 'Term'}, 'min': 68.8, 'max': 80}
+                'term': {'@id': 'sandContent', '@type': 'Term'},
+                'range': {'min': 86, 'max': 100}
             }
         })
 

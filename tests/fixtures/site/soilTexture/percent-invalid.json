@@ -49,7 +49,6 @@
         "@id": "sandSoilTexture",
         "@type": "Term"
       },
-      "value": [90],
       "depthUpper": 0,
       "depthLower": 30
     },
@@ -89,7 +88,6 @@
         "@id": "clayLoamSoilTexture",
         "@type": "Term"
       },
-      "value": [15],
       "depthUpper": 30,
       "depthLower": 50
     }
