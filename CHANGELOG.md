@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.9](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.8...v0.1.9) (2021-01-12)
+
+
+### Features
+
+* **organisation:** validate coordinates in `region` ([a3f3d53](https://gitlab.com/hestia-earth/hestia-data-validation/commit/a3f3d53e2cd7ecd066368e7ece72bb7c6bf9a774))
+* **site:** validate soil texture percentages ([355d60c](https://gitlab.com/hestia-earth/hestia-data-validation/commit/355d60c4f1e54238556be23e1865a97b63976f43)), closes [#28](https://gitlab.com/hestia-earth/hestia-data-validation/issues/28)
+
+
+### Bug Fixes
+
+* **site:** fix validate min/max soil texture ([0969c75](https://gitlab.com/hestia-earth/hestia-data-validation/commit/0969c7574f17b6df9e2169841bbfa4d43eebea4d))
+
 ### [0.1.8](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.7...v0.1.8) (2021-01-05)
 
 
