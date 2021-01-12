@@ -220,7 +220,3 @@ class TestValidatorsShared(unittest.TestCase):
         node['latitude'] = 0
         node['longitude'] = 0
         self.assertEqual(need_validate_coordinates(node), True)
-
-
-if __name__ == '__main__':
-    unittest.main()

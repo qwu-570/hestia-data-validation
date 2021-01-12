@@ -147,7 +147,3 @@ class TestValidatorsCycle(unittest.TestCase):
             'dataPath': '.altStartDate',
             'message': 'cannot be used with startDate'
         })
-
-
-if __name__ == '__main__':
-    unittest.main()

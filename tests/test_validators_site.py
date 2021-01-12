@@ -20,7 +20,7 @@ class TestValidatorsSite(unittest.TestCase):
         self.assertEqual(validate_soilTexture(site['measurements']), {
             'level': 'error',
             'dataPath': '.measurements',
-            'message': 'The sum of Sand, Silt, and Clay content should equal 100% for each soil depth interval.'
+            'message': 'sum not equal to 100% for sandContent, siltContent, clayContent'
         })
 
         # remove all depthUpper / depthLower
@@ -29,7 +29,20 @@ class TestValidatorsSite(unittest.TestCase):
         self.assertEqual(validate_soilTexture(site['measurements']), {
             'level': 'error',
             'dataPath': '.measurements',
-            'message': 'The sum of Sand, Silt, and Clay content should equal 100% for each soil depth interval.'
+            'message': 'sum not equal to 100% for sandContent, siltContent, clayContent'
+        })
+
+        # invalid percent
+        with open(f"{fixtures_path}/site/soilTexture/percent-invalid.json") as f:
+            site = json.load(f)
+        self.assertEqual(validate_soilTexture(site['measurements']), {
+            'level': 'error',
+            'dataPath': '.measurements',
+            'message': 'does not match the possible ranges of sandContent, siltContent, clayContent',
+            'params': {
+                'term': {'@id': 'sandSoilTexture', '@type': 'Term'},
+                'range': {'term': {'@id': 'sandContent', '@type': 'Term'}, 'min': 68.8, 'max': 80}
+            }
         })
 
     def test_validate_soilTexture_valid(self):
@@ -45,6 +58,11 @@ class TestValidatorsSite(unittest.TestCase):
 
         # missing at least 1 value
         with open(f"{fixtures_path}/site/soilTexture/missing-values.json") as f:
+            site = json.load(f)
+        self.assertEqual(validate_soilTexture(site['measurements']), True)
+
+        # valid percent
+        with open(f"{fixtures_path}/site/soilTexture/percent-valid.json") as f:
             site = json.load(f)
         self.assertEqual(validate_soilTexture(site['measurements']), True)
 
@@ -124,7 +142,3 @@ class TestValidatorsSite(unittest.TestCase):
             'dataPath': '.measurements[0].value',
             'message': 'should be above 0'
         })
-
-
-if __name__ == '__main__':
-    unittest.main()

@@ -2,8 +2,12 @@ from typing import List
 from functools import reduce
 from statistics import mean
 from hestia_earth.schema import SiteSiteType
+from hestia_earth.utils.model import find_term_match
+from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
+from hestia_earth.utils.tools import non_empty_list
 
-from .shared import list_has_props, validate_dates, validate_list_dates, validate_list_duplicates, diff_in_years, \
+from .shared import flatten, list_has_props
+from .shared import validate_dates, validate_list_dates, validate_list_duplicates, diff_in_years, \
     validate_list_min_max, validate_region, validate_country, validate_coordinates, need_validate_coordinates, \
     validate_area, need_validate_area
 
@@ -19,13 +23,22 @@ INLAND_TYPES = [
 ]
 
 
-def measurement_value_average(measurement: dict): return mean(measurement.get('value', [0]))
+def _measurement_value_average(measurement: dict): return mean(measurement.get('value', [0]))
 
 
-def group_measurements_depth(measurements: List[dict]):
+def _group_measurement_key(measurement: dict):
+    keys = non_empty_list([
+        str(measurement.get('depthUpper', '')),
+        str(measurement.get('depthLower', '')),
+        measurement.get('startDate'),
+        measurement.get('endDate')
+    ])
+    return '-'.join(keys) if len(keys) > 0 else 'default'
+
+
+def _group_measurements_depth(measurements: List[dict]):
     def group_by(group: dict, measurement: dict):
-        key = measurement['depthUpper'] + measurement['depthLower'] \
-            if 'depthUpper' in measurement and 'depthLower' in measurement else 'default'
+        key = _group_measurement_key(measurement)
         if key not in group:
             group[key] = []
         group[key].extend([measurement])
@@ -34,20 +47,56 @@ def group_measurements_depth(measurements: List[dict]):
     return reduce(group_by, measurements, {})
 
 
-def validate_soilTexture(measurements: List[dict]):
-    def validate(values):
-        values = list(filter(lambda v: v['term']['@id'] in SOIL_TEXTURE_IDS, values))
-        values = list(filter(lambda v: 'value' in v, values))
-        terms = list(map(lambda v: v['term']['@id'], values))
-        sum_values = sum(map(lambda v: measurement_value_average(v), values))
-        return len(set(terms)) != len(SOIL_TEXTURE_IDS) or 99.5 < sum_values < 100.5 or {
+def _validate_soilTexture_percent(lookup):
+    soil_texture_ids = list(lookup.termid)
+
+    def validate_single(measurements: List[dict], measurement: dict, texture_id: str):
+        texture = find_term_match(measurements, texture_id, {})
+        texture_value = _measurement_value_average(texture)
+        term_id = measurement['term']['@id']
+        min = texture_value / 100 * get_table_value(lookup, 'termid', term_id, column_name(f"{texture_id}min"))
+        max = texture_value / 100 * get_table_value(lookup, 'termid', term_id, column_name(f"{texture_id}max"))
+        value = _measurement_value_average(measurement)
+        return min <= value <= max or {
             'level': 'error',
             'dataPath': '.measurements',
-            'message': 'The sum of Sand, Silt, and Clay content should equal 100% for each soil depth interval.'
+            'message': f"does not match the possible ranges of {', '.join(SOIL_TEXTURE_IDS)}",
+            'params': {
+                'term': measurement['term'],
+                'range': {'term': texture['term'], 'min': min, 'max': max}
+            }
         }
 
-    results = list(map(validate, group_measurements_depth(measurements).values()))
-    return next((x for x in results if x is not True), True)
+    def validate_all(measurements: List[dict]):
+        values = list(filter(lambda v: v['term']['@id'] in soil_texture_ids, measurements))
+        return len(values) == 0 or flatten(map(
+            lambda measurement: list(map(lambda id: validate_single(measurements, measurement, id), SOIL_TEXTURE_IDS)),
+            values
+        ))
+
+    return validate_all
+
+
+def _validate_soiltTexture_sum(measurements: List[dict]):
+    measurements = list(filter(lambda v: v['term']['@id'] in SOIL_TEXTURE_IDS, measurements))
+    measurements = list(filter(lambda v: 'value' in v, measurements))
+    terms = list(map(lambda v: v['term']['@id'], measurements))
+    sum_values = sum(map(lambda v: _measurement_value_average(v), measurements))
+    return len(set(terms)) != len(SOIL_TEXTURE_IDS) or 99.5 < sum_values < 100.5 or {
+        'level': 'error',
+        'dataPath': '.measurements',
+        'message': f"sum not equal to 100% for {', '.join(SOIL_TEXTURE_IDS)}"
+    }
+
+
+def validate_soilTexture(measurements: List[dict]):
+    soilTexture = download_lookup('soilTexture.csv')
+    groupped_measurements = _group_measurements_depth(measurements).values()
+    results_sum = list(map(_validate_soiltTexture_sum, groupped_measurements))
+    valid_sum = next((x for x in results_sum if x is not True), True)
+    results_percent = flatten(map(_validate_soilTexture_percent(soilTexture), groupped_measurements))
+    valid_percent = next((x for x in results_percent if x is not True), True)
+    return valid_sum if valid_sum is not True else valid_percent
 
 
 def validate_depths(measurements: List[dict]):
@@ -76,7 +125,7 @@ def validate_measurements_value(measurements: List[dict]):
         props = measurement.get('term', {}).get('defaultProperties', [])
         mininum = next((prop.get('value') for prop in props if prop.get('term', {}).get('@id') == 'minimum'), None)
         maximum = next((prop.get('value') for prop in props if prop.get('term', {}).get('@id') == 'maximum'), None)
-        value = measurement_value_average(measurement)
+        value = _measurement_value_average(measurement)
         error = value_range_error(value, mininum, maximum) if value is not None else False
         return error is False or ({
             'level': 'error',

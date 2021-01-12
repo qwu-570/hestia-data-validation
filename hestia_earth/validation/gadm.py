@@ -11,8 +11,9 @@ HEADERS = {
 }
 
 
-def id_to_level(id: str): return id.count('.')
+def _id_to_level(id: str): return id.count('.')
 
 
-def get_gadm_data(gid: str, **kwargs):
-    return requests.post(f"{API_URL}/{id_to_level(gid)}", json.dumps(kwargs), headers=HEADERS).json() if API_URL else {}
+def _get_gadm_data(gid: str, **kwargs):
+    url = f"{API_URL}/{_id_to_level(gid)}"
+    return requests.post(url, json.dumps(kwargs), headers=HEADERS).json() if API_URL else {}

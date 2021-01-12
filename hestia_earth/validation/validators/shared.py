@@ -4,8 +4,11 @@ from dateutil.parser import parse
 import re
 from hestia_earth.schema import NodeType
 
-from hestia_earth.validation.geojson import get_geojson_area
-from hestia_earth.validation.gadm import get_gadm_data
+from hestia_earth.validation.geojson import _get_geojson_area
+from hestia_earth.validation.gadm import _get_gadm_data
+
+
+def flatten(values: list): return list(reduce(lambda x, y: x + (y if isinstance(y, list) else [y]), values, []))
 
 
 def validate_dates(node: dict):
@@ -135,7 +138,7 @@ def validate_coordinates(node: dict, region_key='region'):
     country = node.get('country', {})
     region = node.get(region_key)
     gadm_id = region.get('@id') if region else country.get('@id')
-    id = get_gadm_data(gadm_id, id=gadm_id, latitude=latitude, longitude=longitude).get('id')
+    id = _get_gadm_data(gadm_id, id=gadm_id, latitude=latitude, longitude=longitude).get('id')
     return (region and region.get('@id') == id) or (country.get('@id') == id) or {
         'level': 'error',
         'dataPath': f".{region_key}" if region else '.country',
@@ -148,7 +151,7 @@ def need_validate_area(node: dict): return 'area' in node and 'boundary' in node
 
 def validate_area(node: dict):
     try:
-        area = get_geojson_area(node.get('boundary'))
+        area = _get_geojson_area(node.get('boundary'))
         return area == round(node.get('area'), 1) or {
             'level': 'error',
             'dataPath': '.area',

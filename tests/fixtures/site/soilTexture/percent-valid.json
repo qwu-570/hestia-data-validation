@@ -1,0 +1,98 @@
+{
+  "id": "bbscc9",
+  "type": "Site",
+  "siteType": "cropland",
+  "name": "Field 1",
+  "country": {
+    "@id": "GADM-FRA",
+    "@type": "Term",
+    "name": "France"
+  },
+  "defaultSource": {
+    "type": "Source",
+    "id": "1"
+  },
+  "measurements": [
+    {
+      "@type": "Measurement",
+      "term": {
+        "@id": "sandContent",
+        "@type": "Term"
+      },
+      "value": [80],
+      "depthUpper": 0,
+      "depthLower": 30
+    },
+    {
+      "@type": "Measurement",
+      "term": {
+        "@id": "siltContent",
+        "@type": "Term"
+      },
+      "value": [10],
+      "depthUpper": 0,
+      "depthLower": 30
+    },
+    {
+      "@type": "Measurement",
+      "term": {
+        "@id": "clayContent",
+        "@type": "Term"
+      },
+      "value": [10],
+      "depthUpper": 0,
+      "depthLower": 30
+    },
+    {
+      "@type": "Measurement",
+      "term": {
+        "@id": "sandSoilTexture",
+        "@type": "Term"
+      },
+      "value": [70],
+      "depthUpper": 0,
+      "depthLower": 30
+    },
+    {
+      "@type": "Measurement",
+      "term": {
+        "@id": "sandContent",
+        "@type": "Term"
+      },
+      "value": [60],
+      "depthUpper": 30,
+      "depthLower": 50
+    },
+    {
+      "@type": "Measurement",
+      "term": {
+        "@id": "siltContent",
+        "@type": "Term"
+      },
+      "value": [20],
+      "depthUpper": 30,
+      "depthLower": 50
+    },
+    {
+      "@type": "Measurement",
+      "term": {
+        "@id": "clayContent",
+        "@type": "Term"
+      },
+      "value": [20],
+      "depthUpper": 30,
+      "depthLower": 50
+    },
+    {
+      "@type": "Measurement",
+      "term": {
+        "@id": "clayLoamSoilTexture",
+        "@type": "Term"
+      },
+      "value": [15],
+      "depthUpper": 30,
+      "depthLower": 50
+    }
+  ],
+  "dataPrivate": false
+}

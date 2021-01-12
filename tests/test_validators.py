@@ -28,7 +28,3 @@ class TestValidators(unittest.TestCase):
         self.assertEqual(mock_validate_cycle.call_count, 1)
         self.assertEqual(mock_validate_impact_assessment.call_count, 1)
         self.assertEqual(mock_validate_site.call_count, 2)
-
-
-if __name__ == '__main__':
-    unittest.main()

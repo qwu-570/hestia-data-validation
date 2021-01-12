@@ -1,6 +1,6 @@
-from functools import reduce
 from hestia_earth.schema import NodeType
 
+from .shared import flatten
 from .cycle import validate_cycle
 from .impact_assessment import validate_impact_assessment
 from .organisation import validate_organisation
@@ -13,10 +13,6 @@ VALIDATE_NODE_TYPE = {
     NodeType.ORGANISATION.value: lambda v: validate_organisation(v),
     NodeType.SITE.value: lambda v: validate_site(v)
 }
-
-
-def flatten(values: list):
-    return list(reduce(lambda x, y: x + (y if isinstance(y, list) else [y]), values, []))
 
 
 def update_error(error: dict, key: str, index=None):

@@ -10,7 +10,3 @@ class TestValidation(unittest.TestCase):
         node = {'type': 'Site'}
         validate([node])
         mock_validate_node.assert_called_once_with(node)
-
-
-if __name__ == '__main__':
-    unittest.main()

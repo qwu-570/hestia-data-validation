@@ -1,6 +1,6 @@
 import unittest
 
-from hestia_earth.validation.geojson import get_geojson_area
+from hestia_earth.validation.geojson import _get_geojson_area
 
 
 class TestGeosjon(unittest.TestCase):
@@ -8,17 +8,17 @@ class TestGeosjon(unittest.TestCase):
         expected = 51120789339.6
         coordinates = [[[-180, -90], [-180, 90], [180, 90], [180, -90], [-180, -90]]]
 
-        self.assertEqual(get_geojson_area({
+        self.assertEqual(_get_geojson_area({
             'type': 'Polygon',
             'coordinates': coordinates
         }), expected)
 
-        self.assertEqual(get_geojson_area({
+        self.assertEqual(_get_geojson_area({
             'type': 'MultiPolygon',
             'coordinates': [coordinates]
         }), expected)
 
-        self.assertEqual(get_geojson_area({
+        self.assertEqual(_get_geojson_area({
             'type': 'FeatureCollection',
             'features': [{
                 'type': 'Feature',
@@ -29,7 +29,7 @@ class TestGeosjon(unittest.TestCase):
             }]
         }), expected)
 
-        self.assertEqual(get_geojson_area({
+        self.assertEqual(_get_geojson_area({
             'type': 'GeometryCollection',
             'geometries': [{
                 'type': 'Feature',
@@ -39,7 +39,3 @@ class TestGeosjon(unittest.TestCase):
                 }
             }]
         }), expected)
-
-
-if __name__ == '__main__':
-    unittest.main()

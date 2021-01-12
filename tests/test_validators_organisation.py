@@ -28,7 +28,3 @@ class TestValidatorsOrganisation(unittest.TestCase):
             'dataPath': '.endDate',
             'message': 'must be greater than startDate'
         })
-
-
-if __name__ == '__main__':
-    unittest.main()
