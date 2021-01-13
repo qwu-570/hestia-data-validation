@@ -1,0 +1,31 @@
+{
+  "id": "bbscc9",
+  "type": "Site",
+  "siteType": "cropland",
+  "name": "Field 1",
+  "latitude": 51.26414,
+  "longitude": -1.31173,
+  "country": {
+    "@id": "GADM-GBR",
+    "@type": "Term",
+    "name": "United Kingdom"
+  },
+  "defaultSource": {
+    "type": "Source",
+    "id": "1"
+  },
+  "measurements": [
+    {
+      "@type": "Measurement",
+      "term": {
+        "@id": "soilOrganicMatterContent",
+        "@type": "Term",
+        "name": "Soil organic matter content",
+        "units": "% (0-100)",
+        "termType": "measurement"
+      },
+      "value": [498]
+    }
+  ],
+  "dataPrivate": false
+}

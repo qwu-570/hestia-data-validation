@@ -1,4 +1,5 @@
-from .shared import validate_list_duplicates, validate_list_min_max, validate_region, validate_country
+from .shared import validate_list_duplicates, validate_list_min_max, validate_region, validate_country, \
+    validate_list_term_percent
 
 
 def validate_impact_assessment(impact_assessment: dict):
@@ -20,11 +21,13 @@ def validate_impact_assessment(impact_assessment: dict):
         validate_region(impact_assessment) if 'region' in impact_assessment else True
     ] + ([
         validate_list_min_max(impact_assessment, 'impacts'),
+        validate_list_term_percent(impact_assessment, 'impacts'),
         validate_list_duplicates(impact_assessment, 'impacts', [
             'term.@id'
         ])
     ] if 'impacts' in impact_assessment else []) + ([
         validate_list_min_max(impact_assessment, 'emissionsResourceUse'),
+        validate_list_term_percent(impact_assessment, 'emissionsResourceUse'),
         validate_list_duplicates(impact_assessment, 'emissionsResourceUse', [
             'term.@id'
         ])

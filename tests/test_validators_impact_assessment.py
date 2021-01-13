@@ -9,4 +9,4 @@ class TestValidatorsImpactAssessment(unittest.TestCase):
     def test_validate_valid(self):
         with open(f"{fixtures_path}/impactAssessment/valid.json") as f:
             node = json.load(f)
-        self.assertListEqual(validate_impact_assessment(node), [True] * 6)
+        self.assertListEqual(validate_impact_assessment(node), [True] * 8)

@@ -4,7 +4,7 @@ import json
 from .utils import fixtures_path
 from hestia_earth.validation.validators.shared import validate_dates, validate_list_dates, validate_list_duplicates, \
     validate_list_min_max, validate_country, validate_region, validate_area, validate_coordinates, \
-    need_validate_coordinates
+    need_validate_coordinates, validate_list_term_percent
 
 
 class TestValidatorsShared(unittest.TestCase):
@@ -211,3 +211,17 @@ class TestValidatorsShared(unittest.TestCase):
         node['latitude'] = 0
         node['longitude'] = 0
         self.assertEqual(need_validate_coordinates(node), True)
+
+    def test_validate_list_term_percent_valid(self):
+        with open(f"{fixtures_path}/shared/unit-percent/valid.json") as f:
+            node = json.load(f)
+        self.assertEqual(validate_list_term_percent(node, 'measurements'), True)
+
+    def test_validate_list_term_percent_invalid(self):
+        with open(f"{fixtures_path}/shared/unit-percent/invalid.json") as f:
+            node = json.load(f)
+        self.assertEqual(validate_list_term_percent(node, 'measurements'), {
+            'level': 'error',
+            'dataPath': '.measurements[0].value',
+            'message': 'should be between 0 and 100 (percentage)'
+        })

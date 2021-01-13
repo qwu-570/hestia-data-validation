@@ -3,7 +3,7 @@ import re
 
 from hestia_earth.validation.geojson import _get_geojson_area
 from hestia_earth.validation.gadm import _get_gadm_data
-from hestia_earth.validation.utils import _same_properties
+from hestia_earth.validation.utils import _same_properties, _value_average
 
 
 def validate_dates(node: dict):
@@ -51,6 +51,22 @@ def validate_list_duplicates(node: dict, list_key: str, props: List[str]):
             'level': 'error',
             'dataPath': f".{list_key}[{index}]",
             'message': f"Duplicates found. Please make sure there is only one entry with the same {', '.join(props)}"
+        }
+
+    results = list(map(validate, enumerate(node.get(list_key, []))))
+    return next((x for x in results if x is not True), True)
+
+
+def validate_list_term_percent(node: dict, list_key: str):
+    def validate(values):
+        index = values[0]
+        value = values[1]
+        units = value.get('term', {}).get('units', '')
+        value = _value_average(value)
+        return units != '% (0-100)' or value is None or (0 <= value and value <= 100) or {
+            'level': 'error',
+            'dataPath': f".{list_key}[{index}].value",
+            'message': 'should be between 0 and 100 (percentage)'
         }
 
     results = list(map(validate, enumerate(node.get(list_key, []))))
