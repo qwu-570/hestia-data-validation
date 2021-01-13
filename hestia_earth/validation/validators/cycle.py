@@ -3,6 +3,7 @@ from hestia_earth.schema import CycleFunctionalUnitMeasure, SiteSiteType
 from hestia_earth.validation.utils import _list_has_props, _diff_in_days, _get_dict_key
 from .shared import validate_dates, validate_list_dates, validate_list_duplicates, validate_list_min_max
 from .practice import validate_cropResidueManagement
+from .product import validate_economicValueShare
 
 
 SITE_TYPES_1ha = [
@@ -133,7 +134,8 @@ def validate_cycle(cycle: dict):
         validate_economicValueShare(cycle.get('products'))
     ] if 'products' in cycle else []) + ([
         validate_list_dates(cycle, 'practices'),
-        validate_list_min_max(cycle, 'practices')
+        validate_list_min_max(cycle, 'practices'),
+        validate_cropResidueManagement(cycle.get('practices'))
     ] if 'practices' in cycle else []) + ([
         validate_functionalUnitMeasure(cycle)
     ] if 'functionalUnitMeasure' in cycle else [])
