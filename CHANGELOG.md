@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.10](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.9...v0.1.10) (2021-01-13)
+
+
+### Features
+
+* validate value in percentage ([18249b7](https://gitlab.com/hestia-earth/hestia-data-validation/commit/18249b71b7a51c55b860677a5055b950c5fd36a4)), closes [#18](https://gitlab.com/hestia-earth/hestia-data-validation/issues/18)
+* **cycle:** validate `products.economicValueShare` ([18d6e97](https://gitlab.com/hestia-earth/hestia-data-validation/commit/18d6e972d7a515c5813f5376774dd072c9ea4f96))
+* **cycle:** validate sum `practices.value` for crop residue management ([b08a8a2](https://gitlab.com/hestia-earth/hestia-data-validation/commit/b08a8a2942aa81f37c6e3700771029338c52acfa)), closes [#25](https://gitlab.com/hestia-earth/hestia-data-validation/issues/25)
+
 ### [0.1.9](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.8...v0.1.9) (2021-01-12)
 
 
