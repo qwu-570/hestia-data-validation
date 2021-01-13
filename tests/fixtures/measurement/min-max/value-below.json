@@ -1,18 +1,5 @@
 {
-  "id": "bbscc9",
-  "type": "Site",
-  "siteType": "cropland",
-  "name": "Field 1",
-  "country": {
-    "@id": "GADM-FRA",
-    "@type": "Term",
-    "name": "France"
-  },
-  "defaultSource": {
-    "type": "Source",
-    "id": "1"
-  },
-  "measurements": [
+  "nodes": [
     {
       "term": {
         "@id": "rainfallLong-TermAnnualMean",
@@ -45,6 +32,5 @@
       "value": [-100],
       "@type": "Measurement"
     }
-  ],
-  "dataPrivate": false
+  ]
 }

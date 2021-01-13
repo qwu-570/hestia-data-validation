@@ -1,0 +1,15 @@
+{
+  "nodes": [
+    {
+      "type": "Measurement",
+      "term": {
+        "@id": "sandContent",
+        "@type": "Term",
+        "name": "Sand content"
+      },
+      "value": [30],
+      "depthUpper": 0,
+      "depthLower": 100
+    }
+  ]
+}

@@ -40,20 +40,20 @@ def validate_list_min_max(node: dict, list_key: str):
     return next((x for x in results if x is not True), True)
 
 
-def validate_list_duplicates(node: dict, prop: str, props: List[str]):
+def validate_list_duplicates(node: dict, list_key: str, props: List[str]):
     def validate(values):
         value = values[1]
         index = values[0]
-        values = node[prop].copy()
+        values = node[list_key].copy()
         values.pop(index)
         duplicates = list(filter(_same_properties(value, props), values))
         return len(duplicates) == 0 or {
             'level': 'error',
-            'dataPath': f".{prop}[{index}]",
+            'dataPath': f".{list_key}[{index}]",
             'message': f"Duplicates found. Please make sure there is only one entry with the same {', '.join(props)}"
         }
 
-    results = list(map(validate, enumerate(node.get(prop, []))))
+    results = list(map(validate, enumerate(node.get(list_key, []))))
     return next((x for x in results if x is not True), True)
 
 

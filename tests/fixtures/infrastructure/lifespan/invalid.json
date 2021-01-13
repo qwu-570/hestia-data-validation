@@ -1,0 +1,11 @@
+{
+  "term": {
+    "@id": "tractor",
+    "@type": "Term"
+  },
+  "lifespan": 10,
+  "startDate": "1968-05-04",
+  "endDate": "1970-12-01",
+  "mass": 2500,
+  "@type": "Infrastructure"
+}

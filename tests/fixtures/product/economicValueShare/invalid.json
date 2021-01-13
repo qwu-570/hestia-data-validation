@@ -1,0 +1,31 @@
+{
+  "nodes": [
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "name": "Generic Crop, straw",
+        "@id": "genericCropStraw"
+      },
+      "economicValueShare": 10
+    },
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "name": "Generic Crop, grain",
+        "@id": "genericCropGrain"
+      },
+      "economicValueShare": 90
+    },
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "name": "Wheat, grain",
+        "@id": "wheatGrain"
+      },
+      "economicValueShare": 10
+    }
+  ]
+}

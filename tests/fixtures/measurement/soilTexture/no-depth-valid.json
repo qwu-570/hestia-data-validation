@@ -1,18 +1,5 @@
 {
-  "id": "bbscc9",
-  "type": "Site",
-  "siteType": "cropland",
-  "name": "Field 1",
-  "country": {
-    "@id": "GADM-FRA",
-    "@type": "Term",
-    "name": "France"
-  },
-  "defaultSource": {
-    "type": "Source",
-    "id": "1"
-  },
-  "measurements": [
+  "nodes": [
     {
       "type": "Measurement",
       "term": {
@@ -20,7 +7,7 @@
         "@type": "Term",
         "name": "Sand content"
       },
-      "value": [30]
+      "value": [40]
     },
     {
       "type": "Measurement",
@@ -39,16 +26,6 @@
         "name": "Clay content"
       },
       "value": [30]
-    },
-    {
-      "type": "Measurement",
-      "term": {
-        "@id": "clayContent",
-        "@type": "Term",
-        "name": "Clay content"
-      },
-      "value": [60]
     }
-  ],
-  "dataPrivate": false
+  ]
 }

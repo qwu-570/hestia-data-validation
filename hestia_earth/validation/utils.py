@@ -1,6 +1,7 @@
 from typing import List
 from functools import reduce
 from dateutil.parser import parse
+from statistics import mean
 
 
 def _flatten(values: list): return list(reduce(lambda x, y: x + (y if isinstance(y, list) else [y]), values, []))
@@ -47,3 +48,8 @@ def _same_properties(value: dict, props: List[str]):
         same_values = list(filter(lambda x: _compare_values(_get_dict_key(value, x), _get_dict_key(test, x)), props))
         return test if len(same_values) == len(props) else None
     return identical
+
+
+def _value_average(node: dict):
+    value = node.get('value')
+    return mean(value) if value is not None and isinstance(value, list) else value

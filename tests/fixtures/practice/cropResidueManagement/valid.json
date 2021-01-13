@@ -1,0 +1,26 @@
+{
+  "nodes": [
+    {
+      "type": "Practice",
+      "value": 10,
+      "term": {
+        "@id": "residueIncorporated",
+        "@type": "Term",
+        "name": "Residue incorporated",
+        "termType": "cropResidueManagement",
+        "units": "percent"
+      }
+    },
+    {
+      "type": "Practice",
+      "value": 80,
+      "term": {
+        "@id": "residueLeftOnField",
+        "@type": "Term",
+        "name": "Residue left on field",
+        "termType": "cropResidueManagement",
+        "units": "percent"
+      }
+    }
+  ]
+}
