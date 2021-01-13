@@ -17,32 +17,35 @@ def validate_dates(node: dict):
     return start is None or end is None or (len(start) <= 7 and len(end) <= 7 and end >= start) or end > start
 
 
-def validate_list_dates(node: dict, prop: str):
+def validate_list_dates(node: dict, list_key: str):
     def validate(values):
         value = values[1]
         index = values[0]
         return validate_dates(value) or {
             'level': 'error',
-            'dataPath': f".{prop}[{index}].endDate",
+            'dataPath': f".{list_key}[{index}].endDate",
             'message': 'must be greater than startDate'
         }
 
-    results = list(map(validate, enumerate(node.get(prop, []))))
+    results = list(map(validate, enumerate(node.get(list_key, []))))
     return next((x for x in results if x is not True), True)
 
 
-def validate_list_min_max(node: dict, prop: str):
+def validate_list_min_max(node: dict, list_key: str):
     def validate(values):
         value = values[1]
         index = values[0]
         return value.get('min', 0) <= value.get('max', 0) or {
             'level': 'error',
-            'dataPath': f".{prop}[{index}].max",
+            'dataPath': f".{list_key}[{index}].max",
             'message': 'must be greater than min'
         }
 
-    results = list(map(validate, enumerate(node.get(prop, []))))
+    results = list(map(validate, enumerate(node.get(list_key, []))))
     return next((x for x in results if x is not True), True)
+
+
+def _list_sum(values: list, prop: str): return sum(map(lambda v: v.get(prop, 0), values))
 
 
 def compare_values(x, y):

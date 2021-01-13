@@ -3,14 +3,15 @@ import json
 
 from .utils import fixtures_path
 from hestia_earth.validation.validators.cycle import validate_cycle, validate_cycle_dates, validate_cycleDuration, \
-    validate_functionalUnitMeasure, validate_relDays, validate_altStartDate, validate_startDate
+    validate_functionalUnitMeasure, validate_relDays, validate_altStartDate, validate_startDate, \
+    validate_economicValueShare
 
 
 class TestValidatorsCycle(unittest.TestCase):
     def test_validate_valid(self):
         with open(f"{fixtures_path}/cycle/valid.json") as f:
             node = json.load(f)
-        self.assertListEqual(validate_cycle(node), [True] * 15)
+        self.assertListEqual(validate_cycle(node), [True] * 16)
 
     def test_validate_cycle_dates_valid(self):
         cycle = {
@@ -146,4 +147,29 @@ class TestValidatorsCycle(unittest.TestCase):
             'level': 'error',
             'dataPath': '.altStartDate',
             'message': 'cannot be used with startDate'
+        })
+
+    def test_validate_economicValueShare_valid(self):
+        products = [{
+            'economicValueShare': 10
+        }, {
+            'economicValueShare': 80
+        }]
+        self.assertEqual(validate_economicValueShare(products), True)
+
+    def test_validate_economicValueShare_invalid(self):
+        products = [{
+            'economicValueShare': 10
+        }, {
+            'economicValueShare': 90
+        }, {
+            'economicValueShare': 10
+        }]
+        self.assertEqual(validate_economicValueShare(products), {
+            'level': 'error',
+            'dataPath': '.products',
+            'message': 'economicValueShare should sum to 100 or less across all products',
+            'params': {
+                'sum': 110
+            }
         })
