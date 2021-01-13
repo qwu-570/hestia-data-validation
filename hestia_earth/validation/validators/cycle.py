@@ -18,7 +18,7 @@ def validate_cycle_dates(cycle: dict):
     }
 
 
-def should_validate_cycleDuration(cycle: dict):
+def _should_validate_cycleDuration(cycle: dict):
     return 'cycleDuration' in cycle and 'startDate' in cycle and 'endDate' in cycle \
         and cycle.get('numberOfCycles') is None
 
@@ -87,9 +87,22 @@ def validate_economicValueShare(products: list):
 
 
 def validate_cycle(cycle: dict):
+    """
+    Validates a single `Cycle`.
+
+    Parameters
+    ----------
+    cycle : dict
+        The `Cycle` to validate.
+
+    Returns
+    -------
+    List
+        The list of errors for the `Cycle`, which can be empty if no errors detected.
+    """
     return [
         validate_cycle_dates(cycle),
-        validate_cycleDuration(cycle) if should_validate_cycleDuration(cycle) else True,
+        validate_cycleDuration(cycle) if _should_validate_cycleDuration(cycle) else True,
         validate_altStartDate(cycle) if 'altStartDate' in cycle else True,
         validate_startDate(cycle) if 'startDate' in cycle else True
     ] + ([

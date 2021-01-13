@@ -2,6 +2,19 @@ from .shared import validate_list_duplicates, validate_list_min_max, validate_re
 
 
 def validate_impact_assessment(impact_assessment: dict):
+    """
+    Validates a single `ImpactAssessment`.
+
+    Parameters
+    ----------
+    impact_assessment : dict
+        The `ImpactAssessment` to validate.
+
+    Returns
+    -------
+    List
+        The list of errors for the `ImpactAssessment`, which can be empty if no errors detected.
+    """
     return [
         validate_country(impact_assessment) if 'country' in impact_assessment else True,
         validate_region(impact_assessment) if 'region' in impact_assessment else True

@@ -160,6 +160,19 @@ def validate_site_coordinates(site: dict):
 
 
 def validate_site(site: dict):
+    """
+    Validates a single `Site`.
+
+    Parameters
+    ----------
+    site : dict
+        The `Site` to validate.
+
+    Returns
+    -------
+    List
+        The list of errors for the `Site`, which can be empty if no errors detected.
+    """
     return [
         validate_site_dates(site),
         validate_country(site) if 'country' in site else True,

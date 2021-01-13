@@ -12,6 +12,19 @@ def validate_organisation_dates(organisation: dict):
 
 
 def validate_organisation(organisation: dict):
+    """
+    Validates a single `Organisation`.
+
+    Parameters
+    ----------
+    organisation : dict
+        The `Organisation` to validate.
+
+    Returns
+    -------
+    List
+        The list of errors for the `Organisation`, which can be empty if no errors detected.
+    """
     return [
         validate_organisation_dates(organisation),
         validate_country(organisation) if 'country' in organisation else True,
