@@ -1,7 +1,7 @@
 from hestia_earth.schema import CycleFunctionalUnitMeasure, SiteSiteType
 
-from .shared import list_has_props, validate_dates, validate_list_dates, validate_list_duplicates, diff_in_days, \
-    get_dict_key, validate_list_min_max, _list_sum
+from hestia_earth.validation.utils import _list_has_props, _diff_in_days, _get_dict_key, _list_sum
+from .shared import validate_dates, validate_list_dates, validate_list_duplicates, validate_list_min_max
 
 
 SITE_TYPES_1ha = [
@@ -24,7 +24,7 @@ def should_validate_cycleDuration(cycle: dict):
 
 
 def validate_cycleDuration(cycle: dict):
-    duration = diff_in_days(cycle.get('startDate'), cycle.get('endDate'))
+    duration = _diff_in_days(cycle.get('startDate'), cycle.get('endDate'))
     return duration == round(cycle.get('cycleDuration'), 1) or {
         'level': 'error',
         'dataPath': '.cycleDuration',
@@ -33,7 +33,7 @@ def validate_cycleDuration(cycle: dict):
 
 
 def validate_functionalUnitMeasure(cycle: dict):
-    site_type = get_dict_key(cycle, 'site.siteType')
+    site_type = _get_dict_key(cycle, 'site.siteType')
     value = cycle.get('functionalUnitMeasure')
     expected = CycleFunctionalUnitMeasure._1_HA.value
     return site_type not in SITE_TYPES_1ha or value == expected or {
@@ -54,7 +54,7 @@ def validate_relDays(cycle: dict, prop: str):
             'message': 'must contain ' + str(expected) + (' values' if expected > 1 else ' value')
         }
 
-    results = list(map(validate, enumerate(list_has_props(cycle.get(prop), ['relDays', 'value']))))
+    results = list(map(validate, enumerate(_list_has_props(cycle.get(prop), ['relDays', 'value']))))
     return next((x for x in results if x is not True), True)
 
 

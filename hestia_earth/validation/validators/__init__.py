@@ -1,6 +1,6 @@
 from hestia_earth.schema import NodeType
 
-from .shared import flatten
+from hestia_earth.validation.utils import _flatten
 from .cycle import validate_cycle
 from .impact_assessment import validate_impact_assessment
 from .organisation import validate_organisation
@@ -27,7 +27,7 @@ def validate_node_children(node: dict):
             validations.extend([validate_node_child(key, value, index) for index, value in enumerate(value)])
         if isinstance(value, dict):
             validations.append(validate_node_child(key, value))
-    return flatten(validations)
+    return _flatten(validations)
 
 
 def validate_node_child(key: str, value: dict, index=None):
@@ -39,7 +39,7 @@ def validate_node(node: dict):
     ntype = node.get('type', node.get('@type')) if isinstance(node, dict) else None
     if ntype is None:
         return []
-    validations = flatten(
+    validations = _flatten(
         (VALIDATE_NODE_TYPE[ntype](node) if ntype in VALIDATE_NODE_TYPE else []) +
         validate_node_children(node)
     )

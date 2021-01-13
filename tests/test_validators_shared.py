@@ -2,9 +2,9 @@ import unittest
 import json
 
 from .utils import fixtures_path
-from hestia_earth.validation.validators.shared import validate_dates, validate_list_dates, diff_in_years, \
-    list_has_props, validate_list_duplicates, validate_list_min_max, \
-    validate_country, validate_region, validate_area, validate_coordinates, need_validate_coordinates
+from hestia_earth.validation.validators.shared import validate_dates, validate_list_dates, validate_list_duplicates, \
+    validate_list_min_max, validate_country, validate_region, validate_area, validate_coordinates, \
+    need_validate_coordinates
 
 
 class TestValidatorsShared(unittest.TestCase):
@@ -95,15 +95,6 @@ class TestValidatorsShared(unittest.TestCase):
             'message': 'Duplicates found. '
             'Please make sure there is only one entry with the same startDate, endDate, nested.value'
         })
-
-    def test_diff_in_years(self):
-        self.assertEqual(diff_in_years('1990-01-01', '1999-02-01'), 9.1)
-
-    def test_list_has_props(self):
-        value1 = {'id': 1}
-        value2 = {'type': 'type'}
-        values = [value1, value2]
-        self.assertListEqual(list(list_has_props(values, ['id'])), [value1])
 
     def test_validate_list_min_max_valid(self):
         node = {

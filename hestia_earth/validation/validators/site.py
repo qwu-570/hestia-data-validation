@@ -1,15 +1,15 @@
 from typing import List
 from functools import reduce
-from statistics import mean
 from hestia_earth.schema import SiteSiteType
 from hestia_earth.utils.model import find_term_match
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 from hestia_earth.utils.tools import non_empty_list
 
-from .shared import flatten, list_has_props
-from .shared import validate_dates, validate_list_dates, validate_list_duplicates, diff_in_years, \
+from hestia_earth.validation.utils import _flatten, _list_has_props, _diff_in_years, _value_range_error
+from .shared import validate_dates, validate_list_dates, validate_list_duplicates, \
     validate_list_min_max, validate_region, validate_country, validate_coordinates, need_validate_coordinates, \
     validate_area, need_validate_area
+from .measurement import _measurement_value_average
 
 
 SOIL_TEXTURE_IDS = ['sandContent', 'siltContent', 'clayContent']
@@ -21,9 +21,6 @@ INLAND_TYPES = [
     SiteSiteType.FOREST.value,
     SiteSiteType.OTHER_NATURAL_VEGETATION.value
 ]
-
-
-def _measurement_value_average(measurement: dict): return mean(measurement.get('value', [0]))
 
 
 def _group_measurement_key(measurement: dict):
@@ -68,7 +65,7 @@ def _validate_soilTexture_percent(lookup):
 
     def validate_all(measurements: List[dict]):
         values = list(filter(lambda v: v['term']['@id'] in soil_texture_ids, measurements))
-        return len(values) == 0 or flatten(map(
+        return len(values) == 0 or _flatten(map(
             lambda measurement: list(map(lambda id: validate_single(measurements, measurement, id), SOIL_TEXTURE_IDS)),
             values
         ))
@@ -93,7 +90,7 @@ def validate_soilTexture(measurements: List[dict]):
     groupped_measurements = _group_measurements_depth(measurements).values()
     results_sum = list(map(_validate_soiltTexture_sum, groupped_measurements))
     valid_sum = next((x for x in results_sum if x is not True), True)
-    results_percent = flatten(map(_validate_soilTexture_percent(soilTexture), groupped_measurements))
+    results_percent = _flatten(map(_validate_soilTexture_percent(soilTexture), groupped_measurements))
     valid_percent = next((x for x in results_percent if x is not True), True)
     return valid_sum if valid_sum is not True else valid_percent
 
@@ -108,13 +105,8 @@ def validate_depths(measurements: List[dict]):
             'message': 'must be greater than depthUpper'
         }
 
-    results = list(map(validate, enumerate(list_has_props(measurements, ['depthUpper', 'depthLower']))))
+    results = list(map(validate, enumerate(_list_has_props(measurements, ['depthUpper', 'depthLower']))))
     return next((x for x in results if x is not True), True)
-
-
-def value_range_error(value: int, minimum: int, maximum: int):
-    return 'minimum' if minimum is not None and value < minimum else \
-        'maximum' if maximum is not None and value > maximum else False
 
 
 def validate_measurements_value(measurements: List[dict]):
@@ -125,7 +117,7 @@ def validate_measurements_value(measurements: List[dict]):
         mininum = next((prop.get('value') for prop in props if prop.get('term', {}).get('@id') == 'minimum'), None)
         maximum = next((prop.get('value') for prop in props if prop.get('term', {}).get('@id') == 'maximum'), None)
         value = _measurement_value_average(measurement)
-        error = value_range_error(value, mininum, maximum) if value is not None else False
+        error = _value_range_error(value, mininum, maximum) if value is not None else False
         return error is False or ({
             'level': 'error',
             'dataPath': f".measurements[{index}].value",
@@ -144,14 +136,14 @@ def validate_lifespan(infrastructure: List[dict]):
     def validate(values):
         value = values[1]
         index = values[0]
-        lifespan = diff_in_years(value.get('startDate'), value.get('endDate'))
+        lifespan = _diff_in_years(value.get('startDate'), value.get('endDate'))
         return lifespan == round(value.get('lifespan'), 1) or {
             'level': 'error',
             'dataPath': f".infrastructure[{index}].lifespan",
             'message': f"must equal to endDate - startDate in decimal years (~{lifespan})"
         }
 
-    results = list(map(validate, enumerate(list_has_props(infrastructure, ['lifespan', 'startDate', 'endDate']))))
+    results = list(map(validate, enumerate(_list_has_props(infrastructure, ['lifespan', 'startDate', 'endDate']))))
     return next((x for x in results if x is not True), True)
 
 

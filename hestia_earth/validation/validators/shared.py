@@ -1,14 +1,9 @@
 from typing import List
-from functools import reduce
-from dateutil.parser import parse
 import re
-from hestia_earth.schema import NodeType
 
 from hestia_earth.validation.geojson import _get_geojson_area
 from hestia_earth.validation.gadm import _get_gadm_data
-
-
-def flatten(values: list): return list(reduce(lambda x, y: x + (y if isinstance(y, list) else [y]), values, []))
+from hestia_earth.validation.utils import _same_properties
 
 
 def validate_dates(node: dict):
@@ -45,27 +40,13 @@ def validate_list_min_max(node: dict, list_key: str):
     return next((x for x in results if x is not True), True)
 
 
-def _list_sum(values: list, prop: str): return sum(map(lambda v: v.get(prop, 0), values))
-
-
-def compare_values(x, y):
-    return next((True for item in x if item in y), False) if isinstance(x, list) and isinstance(y, list) else x == y
-
-
-def same_properties(value: dict, props: List[str]):
-    def identical(test: dict):
-        same_values = list(filter(lambda x: compare_values(get_dict_key(value, x), get_dict_key(test, x)), props))
-        return test if len(same_values) == len(props) else None
-    return identical
-
-
 def validate_list_duplicates(node: dict, prop: str, props: List[str]):
     def validate(values):
         value = values[1]
         index = values[0]
         values = node[prop].copy()
         values.pop(index)
-        duplicates = list(filter(same_properties(value, props), values))
+        duplicates = list(filter(_same_properties(value, props), values))
         return len(duplicates) == 0 or {
             'level': 'error',
             'dataPath': f".{prop}[{index}]",
@@ -74,38 +55,6 @@ def validate_list_duplicates(node: dict, prop: str, props: List[str]):
 
     results = list(map(validate, enumerate(node.get(prop, []))))
     return next((x for x in results if x is not True), True)
-
-
-def diff_in_days(from_date: str, to_date: str):
-    difference = parse(to_date) - parse(from_date)
-    return round(difference.days + difference.seconds/86400, 1)
-
-
-def diff_in_years(from_date: str, to_date: str):
-    return round(diff_in_days(from_date, to_date)/365.2425, 1)
-
-
-def list_has_props(values: List[dict], props: List[str]):
-    return filter(lambda x: all(prop in x for prop in props), values)
-
-
-def get_by_key(x, y):
-    return x if x is None else (
-        x.get(y) if isinstance(x, dict) else list(map(lambda v: get_dict_key(v, y), x))
-    )
-
-
-def get_dict_key(value: dict, key: str):
-    keys = key.split('.')
-    return reduce(lambda x, y: get_by_key(x, y), keys, value)
-
-
-def is_term(node: dict):
-    return isinstance(node, dict) and node.get('type', node.get('@type')) == NodeType.TERM.value
-
-
-def has_terms_list(value):
-    return isinstance(value, list) and all(is_term(x) for x in value)
 
 
 def validate_region(node: dict, region_key='region'):
