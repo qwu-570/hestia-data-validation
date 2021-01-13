@@ -1,7 +1,8 @@
 from hestia_earth.schema import CycleFunctionalUnitMeasure, SiteSiteType
 
-from hestia_earth.validation.utils import _list_has_props, _diff_in_days, _get_dict_key, _list_sum
+from hestia_earth.validation.utils import _list_has_props, _diff_in_days, _get_dict_key
 from .shared import validate_dates, validate_list_dates, validate_list_duplicates, validate_list_min_max
+from .practice import validate_cropResidueManagement
 
 
 SITE_TYPES_1ha = [
@@ -71,18 +72,6 @@ def validate_startDate(cycle: dict):
         'level': 'error',
         'dataPath': '.altStartDate',
         'message': 'cannot be used with startDate'
-    }
-
-
-def validate_economicValueShare(products: list):
-    sum = _list_sum(products, 'economicValueShare')
-    return sum <= 100.5 or {
-        'level': 'error',
-        'dataPath': '.products',
-        'message': 'economicValueShare should sum to 100 or less across all products',
-        'params': {
-            'sum': sum
-        }
     }
 
 

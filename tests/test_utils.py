@@ -3,7 +3,7 @@ import unittest
 from hestia_earth.validation.utils import _diff_in_years, _list_has_props
 
 
-class TestValidatorsShared(unittest.TestCase):
+class TestUtils(unittest.TestCase):
     def test_diff_in_years(self):
         self.assertEqual(_diff_in_years('1990-01-01', '1999-02-01'), 9.1)
 
