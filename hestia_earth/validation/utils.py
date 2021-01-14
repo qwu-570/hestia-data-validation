@@ -33,7 +33,7 @@ def _list_has_props(values: List[dict], props: List[str]):
     return filter(lambda x: all(prop in x for prop in props), values)
 
 
-def _list_sum(values: list, prop: str): return sum(map(lambda v: v.get(prop, 0), values))
+def _list_sum(values: list, prop: str): return sum(map(lambda v: float(v.get(prop, 0)), values))
 
 
 def _filter_list(values: list, key: str, value): return list(filter(lambda v: _get_dict_key(v, key) == value, values))
