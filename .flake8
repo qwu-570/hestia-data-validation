@@ -1,3 +1,4 @@
 [flake8]
+exclude = run.py
 max-line-length = 120
 max-complexity = 4
