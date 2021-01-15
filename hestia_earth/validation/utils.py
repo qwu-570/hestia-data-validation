@@ -7,6 +7,13 @@ from statistics import mean
 def _flatten(values: list): return list(reduce(lambda x, y: x + (y if isinstance(y, list) else [y]), values, []))
 
 
+def _safe_cast(val, to_type, default=None):
+    try:
+        return to_type(val)
+    except (ValueError, TypeError):
+        return default
+
+
 def _get_by_key(x, y):
     return x if x is None else (
         x.get(y) if isinstance(x, dict) else list(map(lambda v: _get_dict_key(v, y), x))
@@ -33,7 +40,7 @@ def _list_has_props(values: List[dict], props: List[str]):
     return filter(lambda x: all(prop in x for prop in props), values)
 
 
-def _list_sum(values: list, prop: str): return sum(map(lambda v: float(v.get(prop, 0)), values))
+def _list_sum(values: list, prop: str): return sum(map(lambda v: _safe_cast(v.get(prop, 0), float, 0.0), values))
 
 
 def _filter_list(values: list, key: str, value): return list(filter(lambda v: _get_dict_key(v, key) == value, values))
