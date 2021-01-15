@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.12](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.11...v0.1.12) (2021-01-15)
+
+
+### Bug Fixes
+
+* **utils:** handle sum float / str ([a3a1c5f](https://gitlab.com/hestia-earth/hestia-data-validation/commit/a3a1c5fed8de85f4c75ba4616416198e372700f8))
+
 ### [0.1.11](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.10...v0.1.11) (2021-01-14)
 
 ### [0.1.10](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.9...v0.1.10) (2021-01-13)
