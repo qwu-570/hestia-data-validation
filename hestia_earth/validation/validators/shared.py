@@ -63,7 +63,7 @@ def validate_list_term_percent(node: dict, list_key: str):
         value = values[1]
         units = value.get('term', {}).get('units', '')
         value = _value_average(value)
-        return units != '% (0-100)' or value is None or (0 <= value and value <= 100) or {
+        return units != '% (0-100)' or value is None or type(value) == str or (0 <= value and value <= 100) or {
             'level': 'error',
             'dataPath': f".{list_key}[{index}].value",
             'message': 'should be between 0 and 100 (percentage)'
