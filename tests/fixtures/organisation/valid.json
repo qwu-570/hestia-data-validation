@@ -17,5 +17,10 @@
   },
   "startDate": "1989-06-01",
   "endDate": "1991-06-01",
+  "uploadBy": {
+    "@type": "Actor",
+    "name": "Hestia Team",
+    "@id": "slDAdTsKjv"
+  },
   "dataPrivate": false
 }
