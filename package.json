@@ -8,8 +8,8 @@
   },
   "scripts": {
     "postinstall": "npm run build",
-    "build": "hestia-json-schema 'https://hestia.earth' true",
-    "test": "hestia-validate-jsonld 'https://hestia.earth' tests/fixtures",
+    "build": "hestia-json-schema 'https://www.hestia.earth' true",
+    "test": "hestia-validate-jsonld 'https://www.hestia.earth' tests/fixtures",
     "start": "gulp",
     "release": "standard-version -a",
     "postrelease": "git push origin master --follow-tags"
@@ -34,7 +34,7 @@
   "devDependencies": {
     "@commitlint/cli": "^11.0.0",
     "@commitlint/config-conventional": "^11.0.0",
-    "@hestia-earth/schema": "^0.6.5",
+    "@hestia-earth/schema": "^1.0.0",
     "gulp": "^4.0.2",
     "husky": "^4.3.0",
     "standard-version": "^9.0.0"

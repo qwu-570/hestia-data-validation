@@ -72,7 +72,7 @@ def _validate_soiltTexture_sum(measurements: list):
 
 
 def validate_soilTexture(measurements: list):
-    soilTexture = download_lookup('soilTexture.csv')
+    soilTexture = download_lookup('soilTexture.csv', True)
     groupped_measurements = _group_measurements_depth(measurements).values()
     results_sum = list(map(_validate_soiltTexture_sum, groupped_measurements))
     valid_sum = next((x for x in results_sum if x is not True), True)
