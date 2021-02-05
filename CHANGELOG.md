@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.14](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.13...v0.1.14) (2021-02-05)
+
+
+### Bug Fixes
+
+* **measurement:** handle no texture value validate percent ([48b5df6](https://gitlab.com/hestia-earth/hestia-data-validation/commit/48b5df67fd351f2b471b6b582dd1b9b197137402)), closes [#31](https://gitlab.com/hestia-earth/hestia-data-validation/issues/31)
+
 ### [0.1.13](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.12...v0.1.13) (2021-01-29)
 
 
