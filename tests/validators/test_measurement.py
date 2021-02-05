@@ -59,6 +59,11 @@ class TestValidatorsMeasurement(unittest.TestCase):
             data = json.load(f)
         self.assertEqual(validate_soilTexture(data.get('nodes')), True)
 
+        # missing value - cannot validate
+        with open(f"{fixtures_path}/measurement/soilTexture/percent-missing-value.json") as f:
+            data = json.load(f)
+        self.assertEqual(validate_soilTexture(data.get('nodes')), True)
+
     def test_validate_depths_valid(self):
         with open(f"{fixtures_path}/measurement/depths/valid.json") as f:
             data = json.load(f)

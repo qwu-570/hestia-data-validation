@@ -1,7 +1,7 @@
 from functools import reduce
 from hestia_earth.utils.model import find_term_match
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
-from hestia_earth.utils.tools import non_empty_list
+from hestia_earth.utils.tools import non_empty_list, safe_parse_float
 
 from hestia_earth.validation.utils import _flatten, _list_has_props, _value_range_error, _value_average
 
@@ -35,10 +35,11 @@ def _validate_soilTexture_percent(lookup):
 
     def validate_single(measurements: list, measurement: dict, texture_id: str):
         texture = find_term_match(measurements, texture_id, {})
-        texture_value = _value_average(texture)
         term_id = measurement['term']['@id']
-        min = get_table_value(lookup, 'termid', term_id, column_name(f"{texture_id}min"))
-        max = get_table_value(lookup, 'termid', term_id, column_name(f"{texture_id}max"))
+        min = safe_parse_float(get_table_value(lookup, 'termid', term_id, column_name(f"{texture_id}min")), 0)
+        max = safe_parse_float(get_table_value(lookup, 'termid', term_id, column_name(f"{texture_id}max")), 100)
+        # set default value to min so if no value then passes validation
+        texture_value = _value_average(texture, min)
         return min <= texture_value <= max or {
             'level': 'error',
             'dataPath': '.measurements',

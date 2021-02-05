@@ -1,0 +1,33 @@
+{
+  "nodes": [
+    {
+      "@type": "Measurement",
+      "term": {
+        "@id": "sandContent",
+        "@type": "Term"
+      },
+      "value": [90],
+      "depthUpper": 0,
+      "depthLower": 30
+    },
+    {
+      "@type": "Measurement",
+      "term": {
+        "@id": "siltContent",
+        "@type": "Term"
+      },
+      "value": [5],
+      "depthUpper": 0,
+      "depthLower": 30
+    },
+    {
+      "@type": "Measurement",
+      "term": {
+        "@id": "sandSoilTexture",
+        "@type": "Term"
+      },
+      "depthUpper": 0,
+      "depthLower": 30
+    }
+  ]
+}
