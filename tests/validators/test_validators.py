@@ -3,7 +3,7 @@ from unittest.mock import patch
 import json
 from hestia_earth.schema import NodeType
 
-from .utils import fixtures_path
+from tests.utils import fixtures_path
 from hestia_earth.validation.validators import validate_node
 
 

@@ -1,7 +1,7 @@
 import unittest
 import json
 
-from .utils import fixtures_path
+from tests.utils import fixtures_path
 from hestia_earth.validation.validators.measurement import validate_soilTexture, validate_depths, validate_value_min_max
 
 

@@ -2,7 +2,7 @@ import unittest
 import json
 from hestia_earth.schema import SiteSiteType
 
-from .utils import fixtures_path
+from tests.utils import fixtures_path
 from hestia_earth.validation.validators.site import validate_site, validate_site_dates, validate_site_coordinates
 
 

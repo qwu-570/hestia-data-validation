@@ -1,7 +1,7 @@
 import unittest
 import json
 
-from .utils import fixtures_path
+from tests.utils import fixtures_path
 from hestia_earth.validation.validators.shared import validate_dates, validate_list_dates, validate_list_duplicates, \
     validate_list_min_max, validate_country, validate_region, validate_area, validate_coordinates, \
     need_validate_coordinates, validate_list_term_percent

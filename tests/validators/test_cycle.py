@@ -1,7 +1,7 @@
 import unittest
 import json
 
-from .utils import fixtures_path
+from tests.utils import fixtures_path
 from hestia_earth.validation.validators.cycle import validate_cycle, validate_cycle_dates, validate_cycleDuration, \
     validate_functionalUnitMeasure, validate_relDays, validate_altStartDate, validate_startDate, \
     validate_economicValueShare
