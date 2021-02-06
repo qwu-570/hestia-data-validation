@@ -7,8 +7,6 @@
     "test": "tests"
   },
   "scripts": {
-    "postinstall": "npm run build",
-    "build": "hestia-json-schema 'https://www.hestia.earth'",
     "test": "hestia-validate-jsonld 'https://www.hestia.earth' tests/fixtures",
     "start": "gulp",
     "release": "standard-version -a",
