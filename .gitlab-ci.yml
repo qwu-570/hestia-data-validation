@@ -22,7 +22,6 @@ validate-jsonld:
   before_script:
     - npm config set @hestia-earth:registry https://$GITLAB_NPM_URL
     - npm install
-    - npm run build
   script:
     - npm test
 
