@@ -8,7 +8,7 @@
   },
   "scripts": {
     "postinstall": "npm run build",
-    "build": "hestia-json-schema 'https://www.hestia.earth' true",
+    "build": "hestia-json-schema 'https://www.hestia.earth'",
     "test": "hestia-validate-jsonld 'https://www.hestia.earth' tests/fixtures",
     "start": "gulp",
     "release": "standard-version -a",
@@ -34,7 +34,8 @@
   "devDependencies": {
     "@commitlint/cli": "^11.0.0",
     "@commitlint/config-conventional": "^11.0.0",
-    "@hestia-earth/schema": "^1.2.0",
+    "@hestia-earth/schema": "^1.2.2",
+    "@hestia-earth/schema-validation": "^1.2.2",
     "gulp": "^4.0.2",
     "husky": "^4.3.0",
     "standard-version": "^9.0.0"
