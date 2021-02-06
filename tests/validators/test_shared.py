@@ -108,8 +108,8 @@ class TestValidatorsShared(unittest.TestCase):
     def test_validate_list_min_max_invalid(self):
         node = {
             'list': [{
-                'min': 100,
-                'max': 10
+                'min': [100, 120],
+                'max': [10, 20]
             }]
         }
         self.assertEqual(validate_list_min_max(node, 'list'), {

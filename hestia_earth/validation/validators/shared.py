@@ -3,7 +3,7 @@ import re
 
 from hestia_earth.validation.geojson import _get_geojson_area
 from hestia_earth.validation.gadm import _get_gadm_data
-from hestia_earth.validation.utils import _same_properties, _value_average
+from hestia_earth.validation.utils import _same_properties, _average, _value_average
 
 
 def validate_dates(node: dict):
@@ -30,7 +30,9 @@ def validate_list_min_max(node: dict, list_key: str):
     def validate(values):
         value = values[1]
         index = values[0]
-        return value.get('min', 0) <= value.get('max', 0) or {
+        min = value.get('min', 0)
+        max = value.get('max', 0)
+        return _average(min, min) <= _average(max, max) or {
             'level': 'error',
             'dataPath': f".{list_key}[{index}].max",
             'message': 'must be greater than min'

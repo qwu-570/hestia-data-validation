@@ -57,6 +57,7 @@ def _same_properties(value: dict, props: List[str]):
     return identical
 
 
-def _value_average(node: dict, default=0):
-    value = node.get('value')
-    return mean(value) if value is not None and isinstance(value, list) else default
+def _average(value, default=0): return mean(value) if value is not None and isinstance(value, list) else default
+
+
+def _value_average(node: dict, default=0): return _average(node.get('value'), default)
