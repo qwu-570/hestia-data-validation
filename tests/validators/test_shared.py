@@ -104,11 +104,35 @@ class TestValidatorsShared(unittest.TestCase):
             }]
         }
         self.assertEqual(validate_list_min_max(node, 'list'), True)
+        node = {
+            'list': [{
+                'min': [
+                    50,
+                    10
+                ],
+                'max': [
+                    60,
+                    20
+                ]
+            }]
+        }
+        self.assertEqual(validate_list_min_max(node, 'list'), True)
 
     def test_validate_list_min_max_invalid(self):
         node = {
             'list': [{
-                'min': [100, 120],
+                'min': 100,
+                'max': 10
+            }]
+        }
+        self.assertEqual(validate_list_min_max(node, 'list'), {
+            'level': 'error',
+            'dataPath': '.list[0].max',
+            'message': 'must be greater than min'
+        })
+        node = {
+            'list': [{
+                'min': [1, 120],
                 'max': [10, 20]
             }]
         }

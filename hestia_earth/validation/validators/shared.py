@@ -3,7 +3,7 @@ import re
 
 from hestia_earth.validation.geojson import _get_geojson_area
 from hestia_earth.validation.gadm import _get_gadm_data
-from hestia_earth.validation.utils import _same_properties, _average, _value_average
+from hestia_earth.validation.utils import _same_properties, _value_average
 
 
 def validate_dates(node: dict):
@@ -26,13 +26,27 @@ def validate_list_dates(node: dict, list_key: str):
     return next((x for x in results if x is not True), True)
 
 
+def _compare_min_max(value1, value2): return value1 <= value2
+
+
+def _compare_list_min_max(list1: list, list2: list):
+    def compare_enum(index: int):
+        valid = _compare_min_max(list1[index], list2[index])
+        return True if valid is True else index
+
+    return len(list1) != len(list2) or \
+        next((x for x in list(map(compare_enum, range(len(list1)))) if x is not True), True)
+
+
 def validate_list_min_max(node: dict, list_key: str):
     def validate(values):
         value = values[1]
         index = values[0]
         min = value.get('min', 0)
         max = value.get('max', 0)
-        return _average(min, min) <= _average(max, max) or {
+        compare_lists = isinstance(min, list) and isinstance(max, list)
+        is_valid = _compare_list_min_max(min, max) if compare_lists else _compare_min_max(min, max)
+        return is_valid is True or {
             'level': 'error',
             'dataPath': f".{list_key}[{index}].max",
             'message': 'must be greater than min'
