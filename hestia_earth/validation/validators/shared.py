@@ -3,7 +3,7 @@ import re
 
 from hestia_earth.validation.geojson import _get_geojson_area
 from hestia_earth.validation.gadm import _get_gadm_data
-from hestia_earth.validation.utils import _same_properties, _value_average
+from hestia_earth.validation.utils import _filter_list_errors, _next_error, _same_properties, _value_average
 
 
 def validate_dates(node: dict):
@@ -22,8 +22,7 @@ def validate_list_dates(node: dict, list_key: str):
             'message': 'must be greater than startDate'
         }
 
-    results = list(map(validate, enumerate(node.get(list_key, []))))
-    return next((x for x in results if x is not True), True)
+    return _filter_list_errors(list(map(validate, enumerate(node.get(list_key, [])))))
 
 
 def _compare_min_max(value1, value2): return value1 <= value2
@@ -52,8 +51,7 @@ def validate_list_min_max(node: dict, list_key: str):
             'message': 'must be greater than min'
         }
 
-    results = list(map(validate, enumerate(node.get(list_key, []))))
-    return next((x for x in results if x is not True), True)
+    return _next_error(list(map(validate, enumerate(node.get(list_key, [])))))
 
 
 def validate_list_duplicates(node: dict, list_key: str, props: List[str]):
@@ -69,8 +67,7 @@ def validate_list_duplicates(node: dict, list_key: str, props: List[str]):
             'message': f"Duplicates found. Please make sure there is only one entry with the same {', '.join(props)}"
         }
 
-    results = list(map(validate, enumerate(node.get(list_key, []))))
-    return next((x for x in results if x is not True), True)
+    return _next_error(list(map(validate, enumerate(node.get(list_key, [])))))
 
 
 def validate_list_term_percent(node: dict, list_key: str):
@@ -85,8 +82,7 @@ def validate_list_term_percent(node: dict, list_key: str):
             'message': 'should be between 0 and 100 (percentage)'
         }
 
-    results = list(map(validate, enumerate(node.get(list_key, []))))
-    return next((x for x in results if x is not True), True)
+    return _filter_list_errors(list(map(validate, enumerate(node.get(list_key, [])))))
 
 
 def validate_region(node: dict, region_key='region'):

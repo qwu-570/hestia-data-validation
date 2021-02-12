@@ -8,6 +8,14 @@ import re
 def _flatten(values: list): return list(reduce(lambda x, y: x + (y if isinstance(y, list) else [y]), values, []))
 
 
+def _next_error(values: list): return next((x for x in values if x is not True), True)
+
+
+def _filter_list_errors(values: list):
+    values = list(filter(lambda x: x is not True, values))
+    return True if len(values) == 0 else (values[0] if len(values) == 1 else values)
+
+
 def _safe_cast(val, to_type, default=None):
     try:
         return to_type(val)

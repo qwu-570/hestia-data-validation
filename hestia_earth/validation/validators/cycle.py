@@ -1,6 +1,6 @@
 from hestia_earth.schema import CycleFunctionalUnitMeasure, SiteSiteType
 
-from hestia_earth.validation.utils import _list_has_props, _is_in_days, _diff_in_days, _get_dict_key
+from hestia_earth.validation.utils import _list_has_props, _is_in_days, _diff_in_days, _get_dict_key, _flatten
 from .shared import validate_dates, validate_list_dates, validate_list_duplicates, validate_list_min_max, \
     validate_list_term_percent
 from .practice import validate_cropResidueManagement
@@ -95,7 +95,7 @@ def validate_cycle(cycle: dict):
         validate_cycleDuration(cycle) if _should_validate_cycleDuration(cycle) else True,
         validate_altStartDate(cycle) if 'altStartDate' in cycle else True,
         validate_startDate(cycle) if 'startDate' in cycle else True
-    ] + ([
+    ] + _flatten([
         validate_list_dates(cycle, 'emissions'),
         validate_list_min_max(cycle, 'emissions'),
         validate_list_term_percent(cycle, 'emissions'),
@@ -110,7 +110,7 @@ def validate_cycle(cycle: dict):
             'endDate',
             'relDays'
         ])
-    ] if 'emissions' in cycle else []) + ([
+    ] if 'emissions' in cycle else []) + _flatten([
         validate_relDays(cycle, 'inputs'),
         validate_list_min_max(cycle, 'inputs'),
         validate_list_term_percent(cycle, 'inputs'),
@@ -123,7 +123,7 @@ def validate_cycle(cycle: dict):
             'endDate',
             'relDays'
         ])
-    ] if 'inputs' in cycle else []) + ([
+    ] if 'inputs' in cycle else []) + _flatten([
         validate_relDays(cycle, 'products'),
         validate_list_min_max(cycle, 'products'),
         validate_list_term_percent(cycle, 'products'),
@@ -135,11 +135,11 @@ def validate_cycle(cycle: dict):
             'relDays'
         ]),
         validate_economicValueShare(cycle.get('products'))
-    ] if 'products' in cycle else []) + ([
+    ] if 'products' in cycle else []) + _flatten([
         validate_list_dates(cycle, 'practices'),
         validate_list_min_max(cycle, 'practices'),
         validate_list_term_percent(cycle, 'practices'),
         validate_cropResidueManagement(cycle.get('practices'))
-    ] if 'practices' in cycle else []) + ([
+    ] if 'practices' in cycle else []) + _flatten([
         validate_functionalUnitMeasure(cycle)
     ] if 'functionalUnitMeasure' in cycle else [])
