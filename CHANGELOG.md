@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.15](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.14...v0.1.15) (2021-02-12)
+
+
+### Features
+
+* return more than 1 error for lists ([e9d26e7](https://gitlab.com/hestia-earth/hestia-data-validation/commit/e9d26e76cc2b76ba9a63c763a2047f1107d9a102))
+* **shared:** add warning for percent value ([8fd6eeb](https://gitlab.com/hestia-earth/hestia-data-validation/commit/8fd6eeb6a1a41b3584242fd66ea8657479a13f63)), closes [#18](https://gitlab.com/hestia-earth/hestia-data-validation/issues/18)
+* **validators:** handle min/max as arrays ([885f399](https://gitlab.com/hestia-earth/hestia-data-validation/commit/885f399dbcb166b244759201b8927950272143fe))
+
+
+### Bug Fixes
+
+* **cycle:** validate duration only if start/end dates are in days ([6c3f248](https://gitlab.com/hestia-earth/hestia-data-validation/commit/6c3f248adffe66b9b9ecf4c6640d1941f044db63))
+* **shared:** handle list of values for validation min/max ([6438e0a](https://gitlab.com/hestia-earth/hestia-data-validation/commit/6438e0a9568baa523fc01814db91ccdb08575f8e))
+
 ### [0.1.14](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.13...v0.1.14) (2021-02-05)
 
 
