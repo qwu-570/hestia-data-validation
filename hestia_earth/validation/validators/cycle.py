@@ -1,6 +1,6 @@
 from hestia_earth.schema import CycleFunctionalUnitMeasure, SiteSiteType
 
-from hestia_earth.validation.utils import _list_has_props, _diff_in_days, _get_dict_key
+from hestia_earth.validation.utils import _list_has_props, _is_in_days, _diff_in_days, _get_dict_key
 from .shared import validate_dates, validate_list_dates, validate_list_duplicates, validate_list_min_max, \
     validate_list_term_percent
 from .practice import validate_cropResidueManagement
@@ -22,8 +22,7 @@ def validate_cycle_dates(cycle: dict):
 
 
 def _should_validate_cycleDuration(cycle: dict):
-    return 'cycleDuration' in cycle and 'startDate' in cycle and 'endDate' in cycle \
-        and cycle.get('numberOfCycles') is None
+    return 'cycleDuration' in cycle and _is_in_days(cycle.get('startDate')) and _is_in_days(cycle.get('endDate'))
 
 
 def validate_cycleDuration(cycle: dict):
