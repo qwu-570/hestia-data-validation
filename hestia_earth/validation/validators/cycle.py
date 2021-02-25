@@ -127,13 +127,6 @@ def validate_cycle(cycle: dict):
         validate_relDays(cycle, 'products'),
         validate_list_min_max(cycle, 'products'),
         validate_list_term_percent(cycle, 'products'),
-        validate_list_duplicates(cycle, 'products', [
-            'term.@id',
-            'destination.@id',
-            'source.id',
-            'methodDescription',
-            'relDays'
-        ]),
         validate_economicValueShare(cycle.get('products'))
     ] if 'products' in cycle else []) + _flatten([
         validate_list_dates(cycle, 'practices'),
