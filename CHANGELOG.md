@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.16](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.15...v0.1.16) (2021-02-26)
+
+
+### Features
+
+* **data completeness:** add warning all keys set to `false` ([333d2d3](https://gitlab.com/hestia-earth/hestia-data-validation/commit/333d2d31164382f7522a93f561b80aaf2f114938))
+* **site:** validate coordinates with `siteType` ([909f840](https://gitlab.com/hestia-earth/hestia-data-validation/commit/909f840d49daac7c2ec4d2ae03e55506ad0b5015))
+
+
+### Bug Fixes
+
+* **cycle:** allow duplicated `products` ([bd64bf8](https://gitlab.com/hestia-earth/hestia-data-validation/commit/bd64bf896950d82295c7e3aabd11f0b65801738d)), closes [#33](https://gitlab.com/hestia-earth/hestia-data-validation/issues/33)
+
 ### [0.1.15](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.14...v0.1.15) (2021-02-12)
 
 
