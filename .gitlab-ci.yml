@@ -28,7 +28,7 @@ validate-jsonld:
 test:
   stage: test
   before_script:
-    - source envs/.${CI_COMMIT_REF_NAME}.env || source envs/.dev.env
+    - source envs/.dev.env
     - pip install -r requirements.txt
     - pip install pytest-cov
   script:
