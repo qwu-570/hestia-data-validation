@@ -1,9 +1,9 @@
 import unittest
 
-from hestia_earth.validation.gadm import _id_to_level
+from hestia_earth.validation.gee import _id_to_level
 
 
-class TestGadm(unittest.TestCase):
+class TestGEE(unittest.TestCase):
     def test_id_to_level(self):
         self.assertEqual(_id_to_level('GADM-ITA'), 0)
         self.assertEqual(_id_to_level('GADM-ITA.16_1'), 1)
