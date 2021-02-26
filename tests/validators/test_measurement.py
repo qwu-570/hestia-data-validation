@@ -89,7 +89,7 @@ class TestValidatorsMeasurement(unittest.TestCase):
         self.assertEqual(validate_value_min_max(data.get('nodes')), {
             'level': 'error',
             'dataPath': '.measurements[0].value',
-            'message': 'should be below 12000'
+            'message': 'should be below 12000.0'
         })
 
         with open(f"{fixtures_path}/measurement/min-max/value-below.json") as f:
@@ -97,5 +97,5 @@ class TestValidatorsMeasurement(unittest.TestCase):
         self.assertEqual(validate_value_min_max(data.get('nodes')), {
             'level': 'error',
             'dataPath': '.measurements[0].value',
-            'message': 'should be above 0'
+            'message': 'should be above 0.0'
         })

@@ -98,12 +98,14 @@ def validate_depths(measurements: list):
 
 
 def validate_value_min_max(measurements: list):
+    lookup = download_lookup('measurement.csv', True)
+
     def validate(values):
         index = values[0]
         measurement = values[1]
-        props = measurement.get('term', {}).get('defaultProperties', [])
-        mininum = next((prop.get('value') for prop in props if prop.get('term', {}).get('@id') == 'minimum'), None)
-        maximum = next((prop.get('value') for prop in props if prop.get('term', {}).get('@id') == 'maximum'), None)
+        term_id = measurement.get('term', {}).get('@id')
+        mininum = safe_parse_float(get_table_value(lookup, 'termid', term_id, 'minimum'), 0)
+        maximum = safe_parse_float(get_table_value(lookup, 'termid', term_id, 'maximum'), 0)
         value = _value_average(measurement)
         error = _value_range_error(value, mininum, maximum) if value is not None else False
         return error is False or ({
