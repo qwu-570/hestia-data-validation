@@ -1,0 +1,11 @@
+{
+  "type": "Completeness",
+  "fertilizer": false,
+  "soilAmendments": false,
+  "pesticides": false,
+  "water": false,
+  "electricityFuel": false,
+  "productsCoProducts": false,
+  "cropResidue": false,
+  "manureCompostManagement": false
+}
