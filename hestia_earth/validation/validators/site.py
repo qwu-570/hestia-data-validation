@@ -1,6 +1,7 @@
 from hestia_earth.schema import SiteSiteType
 
 from hestia_earth.validation.utils import _flatten
+from hestia_earth.validation.gee import _fetch_data
 from .shared import validate_dates, validate_list_dates, validate_list_duplicates, \
     validate_list_min_max, validate_region, validate_country, validate_coordinates, need_validate_coordinates, \
     validate_area, need_validate_area, validate_list_term_percent
@@ -18,6 +19,11 @@ INLAND_TYPES = [
     SiteSiteType.OTHER_NATURAL_VEGETATION.value
 ]
 
+SITE_TYPES_VALID_VALUES = {
+    SiteSiteType.CROPLAND.value: [25, 35, 36],
+    SiteSiteType.FOREST.value: [10, 20, 25]
+}
+
 
 def validate_site_dates(site: dict):
     return validate_dates(site) or {
@@ -29,6 +35,31 @@ def validate_site_dates(site: dict):
 
 def validate_site_coordinates(site: dict):
     return need_validate_coordinates(site) and site.get('siteType') in INLAND_TYPES
+
+
+def validate_siteType(site: dict):
+    site_type = site.get('siteType')
+    values = SITE_TYPES_VALID_VALUES[site_type] if site_type in SITE_TYPES_VALID_VALUES else []
+    values_str = ', '.join(map(lambda v: str(v), values))
+
+    def validate():
+        value = _fetch_data(collection='MODIS/006/MCD12Q1',
+                            ee_type='raster_by_period',
+                            band_name='LC_Prop2',
+                            year='2019',
+                            latitude=site.get('latitude'),
+                            longitude=site.get('longitude')).get('mean')
+        return value in values
+
+    return len(values) == 0 or validate() or {
+        'level': 'warning',
+        'dataPath': '.siteType',
+        'message': ' '.join([
+            'The coordinates you have provided are not in a known',
+            site_type,
+            f"area according to the MODIS Land Cover classification (MCD12Q1.006, LCCS2, bands {values_str})."
+        ])
+    }
 
 
 def validate_site(site: dict):
@@ -47,6 +78,7 @@ def validate_site(site: dict):
     """
     return [
         validate_site_dates(site),
+        validate_siteType(site) if need_validate_coordinates(site) else True,
         validate_country(site) if 'country' in site else True,
         validate_region(site) if 'region' in site else True,
         validate_coordinates(site) if validate_site_coordinates(site) else True,
