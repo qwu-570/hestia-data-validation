@@ -4,7 +4,7 @@ import json
 
 
 API_URL_SUFFIX = 'coordinates'
-API_URL = f"{os.getenv('GEE_API_URL').replace(API_URL_SUFFIX, '')}{API_URL_SUFFIX}"
+API_URL = f"{os.environ.get('GEE_API_URL', '').replace(API_URL_SUFFIX, '')}{API_URL_SUFFIX}"
 API_KEY = os.getenv('GEE_API_KEY')
 HEADERS = {
     'Content-Type': 'application/json',
