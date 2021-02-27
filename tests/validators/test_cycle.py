@@ -3,15 +3,14 @@ import json
 
 from tests.utils import fixtures_path
 from hestia_earth.validation.validators.cycle import validate_cycle, validate_cycle_dates, validate_cycleDuration, \
-    validate_functionalUnitMeasure, validate_relDays, validate_altStartDate, validate_startDate, \
-    validate_economicValueShare
+    validate_functionalUnitMeasure, validate_relDays, validate_economicValueShare
 
 
 class TestValidatorsCycle(unittest.TestCase):
     def test_validate_valid(self):
         with open(f"{fixtures_path}/cycle/valid.json") as f:
             node = json.load(f)
-        self.assertListEqual(validate_cycle(node), [True] * 19)
+        self.assertListEqual(validate_cycle(node), [True] * 17)
 
     def test_validate_cycle_dates_valid(self):
         cycle = {
@@ -112,41 +111,6 @@ class TestValidatorsCycle(unittest.TestCase):
             'level': 'error',
             'dataPath': '.emissions[0].relDays',
             'message': 'must contain 1 value'
-        })
-
-    def test_validate_altStartDate_valid(self):
-        cycle = {
-            'altStartDate': '2020-01-01',
-            'altStartDateDefinition': 'the defintion'
-        }
-        self.assertEqual(validate_altStartDate(cycle), True)
-
-    def test_validate_altStartDate_invalid(self):
-        cycle = {
-            'altStartDate': '2020-01-01',
-            'altStartDateDefinition': ''
-        }
-        self.assertEqual(validate_altStartDate(cycle), {
-            'level': 'error',
-            'dataPath': '.altStartDateDefinition',
-            'message': 'is required when using altStartDate'
-        })
-
-    def test_validate_startDate_valid(self):
-        cycle = {
-            'startDate': '2020-01-01'
-        }
-        self.assertEqual(validate_startDate(cycle), True)
-
-    def test_validate_startDate_invalid(self):
-        cycle = {
-            'startDate': '2020-01-01',
-            'altStartDate': '2020-01-01'
-        }
-        self.assertEqual(validate_startDate(cycle), {
-            'level': 'error',
-            'dataPath': '.altStartDate',
-            'message': 'cannot be used with startDate'
         })
 
     def test_validate_economicValueShare_valid(self):
