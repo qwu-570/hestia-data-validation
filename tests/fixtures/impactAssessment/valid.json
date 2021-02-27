@@ -4,81 +4,12 @@
   "cycle": {
     "id": "3",
     "type": "Cycle",
-    "name": "Generic Crop, grain - Australia - 1968-2008",
-    "functionalUnitMeasure": "1 ha",
-    "defaultSource": {
-      "id": "1",
-      "type": "Source",
-      "bibliography": {
-        "type": "Bibliography",
-        "title": "Nitrogen management is the key for low-emission wheat production in Australia: A life cycle perspective",
-        "name": "Wang & Dalal (2015)",
-        "outlet": "",
-        "year": 0,
-        "authors": []
-      },
-      "intendedApplication": "Research",
-      "studyReasons": "(i) assess the global warming impacts of no-till (NT) vs. conventional till (CT), stubble retention (SR) vs. stubble burning (SB), and N fertilizer application (NF) vs. no N fertilization (N0); (ii) identify the major emission sources/sinks from a life cycle perspective; and (iii) revisit previous studies and suggest the most effective mitigation strategies for effectively reducing the GHG emissions from wheat production in Australia.",
-      "comparativeAssertions": true,
-      "intendedAudience": "Researchers",
-      "name": "Wang & Dalal (2015)"
-    },
-    "description": "cCTSRN0",
     "site": {
-      "name": "sN0",
-      "dataPrivate": false,
-      "defaultSource": {
-        "id": "1",
-        "type": "Source",
-        "uploadDate": "2020-08-14"
-      },
-      "country": {
-        "@type": "Term",
-        "name": "Australia",
-        "@id": "GADM-AUS"
-      },
-      "region": {
-        "@type": "Term",
-        "name": "Queensland",
-        "@id": "GADM-AUS.7_1"
-      },
-      "siteType": "cropland",
       "id": "1",
       "type": "Site"
-    },
-    "dataPrivate": false,
-    "dataCompleteness": {
-      "type": "Completeness",
-      "fertilizer": true,
-      "soilAmendments": true,
-      "pesticides": true,
-      "water": true,
-      "electricityFuel": true,
-      "productsCoProducts": true,
-      "cropResidue": true,
-      "manureCompostManagement": true
-    },
-    "startDate": "1968-12",
-    "endDate": "2008-12"
+    }
   },
   "site": {
-    "name": "sN0",
-    "dataPrivate": false,
-    "defaultSource": {
-      "id": "1",
-      "type": "Source"
-    },
-    "country": {
-      "@type": "Term",
-      "name": "Australia",
-      "@id": "GADM-AUS"
-    },
-    "region": {
-      "@type": "Term",
-      "name": "Queensland",
-      "@id": "GADM-AUS.7_1"
-    },
-    "siteType": "cropland",
     "id": "1",
     "type": "Site"
   },
@@ -97,62 +28,7 @@
   },
   "source": {
     "@id": "qbawuv9qvg",
-    "@type": "Source",
-    "bibliography": {
-      "title": "Environmental impacts of French and Brazilian broiler chicken production scenarios: An LCA approach",
-      "name": "Prudêncio da Silva et al (2014)",
-      "authors": [
-        {
-          "@id": "jpGbP-JZRl",
-          "@type": "Actor",
-          "name": "V Prudêncio da Silva",
-          "firstName": "Vamilson",
-          "lastName": "Prudêncio da Silva",
-          "scopusID": "36008851100",
-          "dataPrivate": false,
-          "originalId": "36008851100"
-        },
-        {
-          "@id": "MNoWrWZPnE",
-          "@type": "Actor",
-          "name": "H van der Werf",
-          "firstName": "Hayo M.G.",
-          "lastName": "van der Werf",
-          "scopusID": "6603915186",
-          "dataPrivate": false,
-          "originalId": "6603915186"
-        },
-        {
-          "@id": "LI4k1AOe5J",
-          "@type": "Actor",
-          "name": "S Soares",
-          "firstName": "Sebastião Roberto",
-          "lastName": "Soares",
-          "scopusID": "12142442100",
-          "dataPrivate": false,
-          "originalId": "12142442100"
-        },
-        {
-          "@id": "BJor6HL0Ej",
-          "@type": "Actor",
-          "name": "M Corson",
-          "firstName": "Michael S.",
-          "lastName": "Corson",
-          "scopusID": "35095982000",
-          "dataPrivate": false,
-          "originalId": "35095982000"
-        }
-      ],
-      "outlet": "Journal of Environmental Management",
-      "year": 2014,
-      "documentType": "journal",
-      "mendeleyID": "28910905-07fc-3eb4-b204-9d285fed9cd0",
-      "documentDOI": "10.1016/j.jenvman.2013.12.011",
-      "scopus": "2-s2.0-84891471321",
-      "@type": "Bibliography"
-    },
-    "name": "Prudêncio da Silva et al (2014)",
-    "originalId": "2"
+    "@type": "Source"
   },
   "functionalUnitMeasure": "kg",
   "functionalUnitQuantity": 1,

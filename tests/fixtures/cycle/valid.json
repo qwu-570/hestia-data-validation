@@ -171,16 +171,18 @@
   "dataPrivate": false,
   "dataCompleteness": {
     "type": "Completeness",
-    "fertilizer": true,
-    "soilAmendments": true,
-    "pesticides": true,
-    "water": true,
     "electricityFuel": true,
-    "productsCoProducts": true,
+    "material": true,
+    "fertilizer": true,
+    "other": true,
+    "pesticidesAntibiotics": true,
+    "soilAmendments": true,
+    "water": true,
+    "products": true,
+    "coProducts": true,
     "cropResidue": true,
-    "manureCompostManagement": true
+    "manureManagement": true
   },
-  "startDate": "1968-12",
   "endDate": "2008-12",
   "inputs": [
     {
@@ -316,18 +318,7 @@
             "name": "Dry Matter",
             "@id": "dryMatter"
           },
-          "value": "87.5",
-          "source": {
-            "id": "0",
-            "type": "Source",
-            "name": "Personal communication with author",
-            "uploadDate": "2020-08-14",
-            "uploadBy": {
-              "@type": "Actor",
-              "name": "Guillaume Royer",
-              "@id": "slDAdTsKjv"
-            }
-          }
+          "value": 87.5
         }
       ]
     },
@@ -349,7 +340,7 @@
             "name": "Dry Matter",
             "@id": "dryMatter"
           },
-          "value": "90"
+          "value": 90
         },
         {
           "type": "Property",
@@ -358,7 +349,7 @@
             "name": "Burning Efficiency",
             "@id": "burningEfficiency"
           },
-          "value": "90"
+          "value": 90
         },
         {
           "type": "Property",
@@ -367,7 +358,7 @@
             "name": "Nitrogen Content",
             "@id": "nitrogenContent"
           },
-          "value": "0.7"
+          "value": 0.7
         },
         {
           "type": "Property",
@@ -376,7 +367,7 @@
             "name": "Carbon Content",
             "@id": "carbonContent"
           },
-          "value": "40"
+          "value": 40
         }
       ]
     }

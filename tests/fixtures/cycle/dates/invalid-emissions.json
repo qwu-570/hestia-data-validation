@@ -21,16 +21,18 @@
   "dataPrivate": false,
   "dataCompleteness": {
     "type": "Completeness",
-    "fertilizer": true,
-    "soilAmendments": true,
-    "pesticides": true,
-    "water": true,
     "electricityFuel": true,
-    "productsCoProducts": true,
+    "material": true,
+    "fertilizer": true,
+    "other": true,
+    "pesticidesAntibiotics": true,
+    "soilAmendments": true,
+    "water": true,
+    "products": true,
+    "coProducts": true,
     "cropResidue": true,
-    "manureCompostManagement": true
+    "manureManagement": true
   },
-  "startDate": "1968-12",
   "endDate": "2008-12",
   "emissions": [
     {
