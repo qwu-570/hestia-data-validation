@@ -1,8 +1,6 @@
 from typing import List
 from functools import reduce
-from dateutil.parser import parse
 from statistics import mean
-import re
 
 
 def _flatten(values: list): return list(reduce(lambda x, y: x + (y if isinstance(y, list) else [y]), values, []))
@@ -30,17 +28,6 @@ def _get_by_key(x, y):
 
 
 def _get_dict_key(value: dict, key: str): return reduce(lambda x, y: _get_by_key(x, y), key.split('.'), value)
-
-
-def _diff_in_years(from_date: str, to_date: str): return round(_diff_in_days(from_date, to_date)/365.2425, 1)
-
-
-def _diff_in_days(from_date: str, to_date: str):
-    difference = parse(to_date) - parse(from_date)
-    return round(difference.days + difference.seconds/86400, 1)
-
-
-def _is_in_days(date: str): return date is not None and re.compile(r'^[\d]{4}\-[\d]{2}\-[\d]{2}').match(date)
 
 
 def _value_range_error(value: int, minimum: int, maximum: int):
