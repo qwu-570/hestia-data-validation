@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.17](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.16...v0.1.17) (2021-02-27)
+
+
+### Bug Fixes
+
+* **cycle:** remove unused validation of alStartDate ([d980e9f](https://gitlab.com/hestia-earth/hestia-data-validation/commit/d980e9f6badc42274aa8662a43299fd62221655c))
+
 ### [0.1.16](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.15...v0.1.16) (2021-02-26)
 
 
