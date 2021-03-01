@@ -79,7 +79,7 @@ def validate_cycle(cycle: dict):
     return [
         validate_cycle_dates(cycle),
         validate_cycleDuration(cycle) if _should_validate_cycleDuration(cycle) else True,
-        validate_dataCompleteness(cycle.get('dataCompleteness', {})) if 'dataCompleteness' else True
+        validate_dataCompleteness(cycle.get('dataCompleteness', {})) if 'dataCompleteness' in cycle else True
     ] + _flatten([
         validate_list_dates(cycle, 'emissions'),
         validate_list_min_max(cycle, 'emissions'),
