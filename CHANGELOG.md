@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.20](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.19...v0.1.20) (2021-03-01)
+
+
+### Features
+
+* **measurement:** validate unique terms ([d8fc7b6](https://gitlab.com/hestia-earth/hestia-data-validation/commit/d8fc7b6ae5b0e5200d9171bfd7522f4c964b5282)), closes [#35](https://gitlab.com/hestia-earth/hestia-data-validation/issues/35)
+
 ### [0.1.19](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.18...v0.1.19) (2021-03-01)
 
 
