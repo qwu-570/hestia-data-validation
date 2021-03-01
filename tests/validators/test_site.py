@@ -11,7 +11,7 @@ class TestValidatorsSite(unittest.TestCase):
     def test_validate_valid(self):
         with open(f"{fixtures_path}/site/valid.json") as f:
             node = json.load(f)
-        self.assertListEqual(validate_site(node), [True] * 13)
+        self.assertListEqual(validate_site(node), [True] * 14)
 
     def test_validate_site_dates_valid(self):
         site = {

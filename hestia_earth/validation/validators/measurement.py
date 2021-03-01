@@ -84,7 +84,7 @@ def validate_soilTexture(measurements: list):
 
 
 def validate_depths(measurements: list):
-    def validate(values):
+    def validate(values: list):
         index = values[0]
         measurement = values[1]
         return measurement['depthUpper'] < measurement['depthLower'] or {
@@ -100,7 +100,7 @@ def validate_depths(measurements: list):
 def validate_value_min_max(measurements: list):
     lookup = download_lookup('measurement.csv', True)
 
-    def validate(values):
+    def validate(values: list):
         index = values[0]
         measurement = values[1]
         term_id = measurement.get('term', {}).get('@id')
@@ -117,5 +117,26 @@ def validate_value_min_max(measurements: list):
             'dataPath': f".measurements[{index}].value",
             'message': f"should be below {maximum}"
         })
+
+    return _filter_list_errors(list(map(validate, enumerate(measurements))))
+
+
+def validate_term_unique(measurements: list):
+    lookup = download_lookup('measurement.csv', True)
+
+    def count_same_term(term_id: str):
+        return len(list(filter(lambda x: x.get('term', {}).get('@id') == term_id, measurements)))
+
+    def validate(values: list):
+        index = values[0]
+        measurement = values[1]
+        term_id = measurement.get('term', {}).get('@id')
+        unique = get_table_value(lookup, 'termid', term_id, 'onemeasurementpersite')
+        unique = False if unique is None or unique == '-' else bool(unique)
+        return not unique or count_same_term(term_id) == 1 or {
+            'level': 'error',
+            'dataPath': f".measurements[{index}].term.name",
+            'message': 'must be unique'
+        }
 
     return _filter_list_errors(list(map(validate, enumerate(measurements))))

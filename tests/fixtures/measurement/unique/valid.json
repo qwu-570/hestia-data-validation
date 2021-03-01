@@ -1,0 +1,13 @@
+{
+  "nodes": [
+    {
+      "type": "Measurement",
+      "term": {
+        "@id": "altitude",
+        "@type": "Term",
+        "name": "Altitude"
+      },
+      "value": [10]
+    }
+  ]
+}

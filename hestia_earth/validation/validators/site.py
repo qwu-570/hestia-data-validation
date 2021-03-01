@@ -6,7 +6,7 @@ from .shared import validate_dates, validate_list_dates, validate_list_duplicate
     validate_list_min_max, validate_region, validate_country, validate_coordinates, need_validate_coordinates, \
     validate_area, need_validate_area, validate_list_term_percent
 from .infrastructure import validate_lifespan
-from .measurement import validate_soilTexture, validate_depths, validate_value_min_max
+from .measurement import validate_soilTexture, validate_depths, validate_value_min_max, validate_term_unique
 from .practice import validate_cropResidueManagement
 
 
@@ -98,7 +98,8 @@ def validate_site(site: dict):
             'endDate',
             'depthUpper',
             'depthLower'
-        ])
+        ]),
+        validate_term_unique(site.get('measurements'))
     ] if 'measurements' in site else []) + _flatten([
         validate_list_dates(site, 'infrastructure'),
         validate_lifespan(site.get('infrastructure'))
