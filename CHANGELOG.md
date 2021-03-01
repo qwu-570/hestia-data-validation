@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.19](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.18...v0.1.19) (2021-03-01)
+
+
+### Bug Fixes
+
+* **cycle:** skip warning dataCompleteness related cycle ([a79daa4](https://gitlab.com/hestia-earth/hestia-data-validation/commit/a79daa43623c051a511ef919fc6270f2cf4dfcaf))
+* **shared:** handle value average as single value ([512e483](https://gitlab.com/hestia-earth/hestia-data-validation/commit/512e483493dbadc3d009e386c1edf50d62d3f054))
+
 ### [0.1.18](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.17...v0.1.18) (2021-03-01)
 
 
