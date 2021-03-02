@@ -1,5 +1,6 @@
 {
   "type": "Completeness",
+  "dataState": "original",
   "electricityFuel": false,
   "material": false,
   "fertilizer": false,

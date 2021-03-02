@@ -1,15 +1,15 @@
 {
   "type": "Completeness",
   "dataState": "original",
-  "electricityFuel": true,
-  "material": true,
-  "fertilizer": true,
-  "other": true,
+  "electricityFuel": false,
+  "material": false,
+  "fertilizer": false,
+  "other": false,
   "pesticidesAntibiotics": false,
-  "soilAmendments": true,
-  "water": true,
-  "products": true,
-  "coProducts": true,
-  "cropResidue": true,
-  "manureManagement": false
+  "soilAmendments": false,
+  "water": false,
+  "products": false,
+  "coProducts": false,
+  "cropResidue": false,
+  "manureManagement": true
 }
