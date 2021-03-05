@@ -9,9 +9,9 @@ def _flatten(values: list): return list(reduce(lambda x, y: x + (y if isinstance
 def _next_error(values: list): return next((x for x in values if x is not True), True)
 
 
-def _filter_list_errors(values: list):
+def _filter_list_errors(values: list, return_single=True):
     values = list(filter(lambda x: x is not True, values))
-    return True if len(values) == 0 else (values[0] if len(values) == 1 else values)
+    return True if return_single and len(values) == 0 else (values[0] if return_single and len(values) == 1 else values)
 
 
 def _update_error_path(error: dict, key: str, index=None):

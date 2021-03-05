@@ -153,3 +153,27 @@ def validate_area(node: dict):
         # if getting the geojson fails, the geojson format is invalid
         # and the schema validation step will detect it
         return True
+
+
+N_A_VALUES = [
+    '#n/a',
+    '#na',
+    'n/a',
+    'na',
+    'n.a',
+    'nodata',
+    'no data'
+]
+
+
+def validate_empty_fields(node: dict):
+    keys = list(filter(lambda key: isinstance(node.get(key), str), node.keys()))
+
+    def validate(key: str):
+        return not node.get(key).lower() in N_A_VALUES or {
+            'level': 'warning',
+            'dataPath': f".{key}",
+            'message': 'may not be empty'
+        }
+
+    return _filter_list_errors(list(map(validate, keys)), False)

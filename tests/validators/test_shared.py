@@ -4,7 +4,7 @@ import json
 from tests.utils import fixtures_path
 from hestia_earth.validation.validators.shared import validate_dates, validate_list_dates, validate_list_duplicates, \
     validate_list_min_max, validate_country, validate_region, validate_area, validate_coordinates, \
-    need_validate_coordinates, validate_list_term_percent
+    need_validate_coordinates, validate_list_term_percent, validate_empty_fields
 
 
 class TestValidatorsShared(unittest.TestCase):
@@ -264,4 +264,26 @@ class TestValidatorsShared(unittest.TestCase):
             'level': 'warning',
             'dataPath': '.measurements[1].value',
             'message': 'may be between 0 and 100'
+        }])
+
+    def test_validate_empty_fields_valid(self):
+        node = {
+            'value': 'correct string'
+        }
+        self.assertEqual(validate_empty_fields(node), [])
+
+    def test_validate_empty_fields_warning(self):
+        node = {
+            'value1': 'N/A',
+            'value2': 'no data',
+            'test': None
+        }
+        self.assertEqual(validate_empty_fields(node), [{
+            'level': 'warning',
+            'dataPath': '.value1',
+            'message': 'may not be empty'
+        }, {
+            'level': 'warning',
+            'dataPath': '.value2',
+            'message': 'may not be empty'
         }])

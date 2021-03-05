@@ -1,6 +1,7 @@
 from hestia_earth.schema import SchemaType
 
 from hestia_earth.validation.utils import _flatten, _update_error_path
+from .shared import validate_empty_fields
 from .cycle import validate_cycle
 from .impact_assessment import validate_impact_assessment
 from .organisation import validate_organisation
@@ -16,7 +17,9 @@ VALIDATE_TYPE = {
 
 
 def _validate_node_type(ntype: str, node: dict):
-    return VALIDATE_TYPE[ntype](node) if ntype in VALIDATE_TYPE else []
+    validations = VALIDATE_TYPE[ntype](node) if ntype in VALIDATE_TYPE else []
+    empty_warnings = validate_empty_fields(node)
+    return validations + empty_warnings
 
 
 def _validate_node_children(node: dict):
