@@ -15,7 +15,12 @@ class TestValidators(unittest.TestCase):
         mock_validate_site.assert_called_once_with(node)
 
     def test_validate_node_no_validation(self):
-        node = {'@type': NodeType.ACTOR.value}
+        # no validation on uploaded Actor
+        node = {'type': NodeType.ACTOR.value}
+        self.assertEqual(validate_node(node), [])
+
+        # no validation on existing Node
+        node = {'@type': NodeType.SITE.value}
         self.assertEqual(validate_node(node), [])
 
     @patch('hestia_earth.validation.validators.validate_cycle')

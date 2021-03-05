@@ -1,4 +1,4 @@
-from hestia_earth.schema import NodeType
+from hestia_earth.schema import SchemaType
 
 from hestia_earth.validation.utils import _flatten, _update_error_path
 from .cycle import validate_cycle
@@ -7,12 +7,16 @@ from .organisation import validate_organisation
 from .site import validate_site
 
 
-VALIDATE_NODE_TYPE = {
-    NodeType.CYCLE.value: lambda v: validate_cycle(v),
-    NodeType.IMPACTASSESSMENT.value: lambda v: validate_impact_assessment(v),
-    NodeType.ORGANISATION.value: lambda v: validate_organisation(v),
-    NodeType.SITE.value: lambda v: validate_site(v)
+VALIDATE_TYPE = {
+    SchemaType.CYCLE.value: lambda v: validate_cycle(v),
+    SchemaType.IMPACTASSESSMENT.value: lambda v: validate_impact_assessment(v),
+    SchemaType.ORGANISATION.value: lambda v: validate_organisation(v),
+    SchemaType.SITE.value: lambda v: validate_site(v)
 }
+
+
+def _validate_node_type(ntype: str, node: dict):
+    return VALIDATE_TYPE[ntype](node) if ntype in VALIDATE_TYPE else []
 
 
 def _validate_node_children(node: dict):
@@ -42,13 +46,9 @@ def validate_node(node: dict):
     Returns
     -------
     List
-        The list of errors for the node, which can be empty if no errors detected.
+        The list of errors/warnings for the node, which can be empty if no errors/warnings detected.
     """
-    ntype = node.get('type', node.get('@type')) if isinstance(node, dict) else None
-    if ntype is None:
-        return []
-    validations = _flatten(
-        (VALIDATE_NODE_TYPE[ntype](node) if ntype in VALIDATE_NODE_TYPE else []) +
-        _validate_node_children(node)
-    )
-    return list(filter(lambda v: v is not True, validations))
+    ntype = node.get('type') if isinstance(node, dict) else None
+    return [] if ntype is None else list(filter(lambda v: v is not True, _flatten(
+        _validate_node_type(ntype, node) + _validate_node_children(node)
+    )))
