@@ -1,6 +1,6 @@
 from hestia_earth.schema import NodeType
 
-from hestia_earth.validation.utils import _flatten
+from hestia_earth.validation.utils import _flatten, _update_error_path
 from .cycle import validate_cycle
 from .impact_assessment import validate_impact_assessment
 from .organisation import validate_organisation
@@ -15,11 +15,6 @@ VALIDATE_NODE_TYPE = {
 }
 
 
-def _update_error(error: dict, key: str, index=None):
-    path = f".{key}[{index}]{error.get('dataPath')}" if index is not None else f".{key}{error.get('dataPath')}"
-    return {**error, **{'dataPath': path}}
-
-
 def _validate_node_children(node: dict):
     validations = []
     for key, value in node.items():
@@ -32,7 +27,7 @@ def _validate_node_children(node: dict):
 
 def _validate_node_child(key: str, value: dict, index=None):
     values = validate_node(value)
-    return list(map(lambda error: _update_error(error, key, index) if isinstance(error, dict) else error, values))
+    return list(map(lambda error: _update_error_path(error, key, index) if isinstance(error, dict) else error, values))
 
 
 def validate_node(node: dict):

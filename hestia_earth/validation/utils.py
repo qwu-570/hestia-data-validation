@@ -14,6 +14,11 @@ def _filter_list_errors(values: list):
     return True if len(values) == 0 else (values[0] if len(values) == 1 else values)
 
 
+def _update_error_path(error: dict, key: str, index=None):
+    path = f".{key}[{index}]{error.get('dataPath')}" if index is not None else f".{key}{error.get('dataPath')}"
+    return {**error, **{'dataPath': path}}
+
+
 def _safe_cast(val, to_type, default=None):
     try:
         return to_type(val)

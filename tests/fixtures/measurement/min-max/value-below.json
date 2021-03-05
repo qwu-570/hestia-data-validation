@@ -2,32 +2,10 @@
   "nodes": [
     {
       "term": {
-        "@id": "rainfallLong-TermAnnualMean",
+        "@id": "rainfallAnnual",
         "@type": "Term",
-        "name": "Rainfall (long-term annual mean)",
-        "units": "mm",
-        "defaultProperties": [
-          {
-            "term": {
-              "@id": "minimum",
-              "@type": "Term",
-              "name": "Minimum"
-            },
-            "value": 0,
-            "dataState": "original",
-            "@type": "Property"
-          },
-          {
-            "term": {
-              "@id": "maximum",
-              "@type": "Term",
-              "name": "Maximum"
-            },
-            "value": 12000,
-            "dataState": "original",
-            "@type": "Property"
-          }
-        ]
+        "name": "Rainfall (annual)",
+        "units": "mm"
       },
       "value": [-100],
       "@type": "Measurement"
