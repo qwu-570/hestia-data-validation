@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.23](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.22...v0.1.23) (2021-03-17)
+
+
+### Features
+
+* **validators:** valid empty fields on every node ([20b44ae](https://gitlab.com/hestia-earth/hestia-data-validation/commit/20b44ae48615857d1bc62cfe4d3e93c9835007bc))
+
+
+### Bug Fixes
+
+* **measurements:** ignore min/max if not defined ([5bdeb74](https://gitlab.com/hestia-earth/hestia-data-validation/commit/5bdeb7456594828b96a6548d8ac2353bc46ace48)), closes [#37](https://gitlab.com/hestia-earth/hestia-data-validation/issues/37)
+* **validators:** only validate uploaded nodes ([828fb8e](https://gitlab.com/hestia-earth/hestia-data-validation/commit/828fb8ed37bd983de8c38c5b3c7341aa55be1c84))
+
 ### [0.1.22](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.21...v0.1.22) (2021-03-02)
 
 
