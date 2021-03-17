@@ -9,6 +9,16 @@
       },
       "value": [200],
       "@type": "Measurement"
+    },
+    {
+      "term": {
+        "@id": "nitrogenInRainfall",
+        "@type": "Term",
+        "name": "Nitrogen in rainfall",
+        "units": "kg N"
+      },
+      "value": [200],
+      "@type": "Measurement"
     }
   ]
 }

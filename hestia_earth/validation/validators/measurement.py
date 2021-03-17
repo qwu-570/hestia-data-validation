@@ -104,8 +104,8 @@ def validate_value_min_max(measurements: list):
         index = values[0]
         measurement = values[1]
         term_id = measurement.get('term', {}).get('@id')
-        mininum = safe_parse_float(get_table_value(lookup, 'termid', term_id, 'minimum'), 0)
-        maximum = safe_parse_float(get_table_value(lookup, 'termid', term_id, 'maximum'), 0)
+        mininum = safe_parse_float(get_table_value(lookup, 'termid', term_id, 'minimum'), None)
+        maximum = safe_parse_float(get_table_value(lookup, 'termid', term_id, 'maximum'), None)
         value = _value_average(measurement)
         error = _value_range_error(value, mininum, maximum) if value is not None else False
         return error is False or ({
