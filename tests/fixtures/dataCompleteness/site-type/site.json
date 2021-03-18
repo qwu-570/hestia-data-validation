@@ -1,0 +1,16 @@
+{
+  "id": "bbscc9",
+  "type": "Site",
+  "siteType": "cropland",
+  "name": "Field 1",
+  "defaultSource": {
+    "type": "Source",
+    "id": "1"
+  },
+  "country": {
+    "@id": "GADM-FRA",
+    "@type": "Term",
+    "name": "France"
+  },
+  "dataPrivate": false
+}

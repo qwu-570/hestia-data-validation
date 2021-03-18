@@ -79,11 +79,11 @@ def validate_cycle(cycle: dict, nodes=[]):
         The list of errors for the `Cycle`, which can be empty if no errors detected.
     """
     site = _find_linked_node(nodes, cycle.get('site', {}))
-    return [
+    return _flatten([
         validate_cycle_dates(cycle),
         validate_cycleDuration(cycle) if _should_validate_cycleDuration(cycle) else True,
-        validate_dataCompleteness(cycle.get('dataCompleteness', {})) if 'dataCompleteness' in cycle else True
-    ] + _flatten([
+        validate_dataCompleteness(cycle.get('dataCompleteness', {}), site) if 'dataCompleteness' in cycle else True
+    ]) + _flatten([
         validate_list_dates(cycle, 'emissions'),
         validate_list_min_max(cycle, 'emissions'),
         validate_list_term_percent(cycle, 'emissions'),
