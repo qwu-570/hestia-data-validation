@@ -71,21 +71,21 @@ class TestValidatorsCycle(unittest.TestCase):
 
     def test_validate_functionalUnitMeasure_valid(self):
         cycle = {
-            'functionalUnitMeasure': '1 ha',
-            'site': {
-                'siteType': 'cropland'
-            }
+            'functionalUnitMeasure': '1 ha'
         }
-        self.assertEqual(validate_functionalUnitMeasure(cycle), True)
+        site = {
+            'siteType': 'cropland'
+        }
+        self.assertEqual(validate_functionalUnitMeasure(cycle, site), True)
 
     def test_validate_functionalUnitMeasure_invalid(self):
         cycle = {
-            'functionalUnitMeasure': 'relative',
-            'site': {
-                'siteType': 'cropland'
-            }
+            'functionalUnitMeasure': 'relative'
         }
-        self.assertEqual(validate_functionalUnitMeasure(cycle), {
+        site = {
+            'siteType': 'cropland'
+        }
+        self.assertEqual(validate_functionalUnitMeasure(cycle, site), {
             'level': 'error',
             'dataPath': '.functionalUnitMeasure',
             'message': 'must equal to 1 ha'

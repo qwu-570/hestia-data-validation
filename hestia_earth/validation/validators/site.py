@@ -62,7 +62,7 @@ def validate_siteType(site: dict):
     }
 
 
-def validate_site(site: dict):
+def validate_site(site: dict, nodes=[]):
     """
     Validates a single `Site`.
 
@@ -70,6 +70,8 @@ def validate_site(site: dict):
     ----------
     site : dict
         The `Site` to validate.
+    nodes : list
+        The list of all nodes to do cross-validation.
 
     Returns
     -------

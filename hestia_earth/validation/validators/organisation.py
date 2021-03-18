@@ -11,7 +11,7 @@ def validate_organisation_dates(organisation: dict):
     }
 
 
-def validate_organisation(organisation: dict):
+def validate_organisation(organisation: dict, nodes=[]):
     """
     Validates a single `Organisation`.
 
@@ -19,6 +19,8 @@ def validate_organisation(organisation: dict):
     ----------
     organisation : dict
         The `Organisation` to validate.
+    nodes : list
+        The list of all nodes to do cross-validation.
 
     Returns
     -------

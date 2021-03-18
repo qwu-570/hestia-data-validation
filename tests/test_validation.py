@@ -9,4 +9,4 @@ class TestValidation(unittest.TestCase):
     def test_validate_call_validate_node(self, mock_validate_node):
         node = {'type': 'Site'}
         validate([node])
-        mock_validate_node.assert_called_once_with(node)
+        mock_validate_node.assert_called_once_with([node])

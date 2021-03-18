@@ -9,49 +9,51 @@ from .site import validate_site
 
 
 VALIDATE_TYPE = {
-    SchemaType.CYCLE.value: lambda v: validate_cycle(v),
-    SchemaType.IMPACTASSESSMENT.value: lambda v: validate_impact_assessment(v),
-    SchemaType.ORGANISATION.value: lambda v: validate_organisation(v),
-    SchemaType.SITE.value: lambda v: validate_site(v)
+    SchemaType.CYCLE.value: lambda n, nodes: validate_cycle(n, nodes),
+    SchemaType.IMPACTASSESSMENT.value: lambda n, nodes: validate_impact_assessment(n, nodes),
+    SchemaType.ORGANISATION.value: lambda n, nodes: validate_organisation(n, nodes),
+    SchemaType.SITE.value: lambda n, nodes: validate_site(n, nodes)
 }
 
 
-def _validate_node_type(ntype: str, node: dict):
-    validations = VALIDATE_TYPE[ntype](node) if ntype in VALIDATE_TYPE else []
+def _validate_node_type(nodes: list, ntype: str, node: dict):
+    validations = VALIDATE_TYPE[ntype](node, nodes) if ntype in VALIDATE_TYPE else []
     empty_warnings = validate_empty_fields(node)
     return validations + empty_warnings
 
 
-def _validate_node_children(node: dict):
+def _validate_node_children(nodes: list, node: dict):
     validations = []
     for key, value in node.items():
         if isinstance(value, list):
-            validations.extend([_validate_node_child(key, value, index) for index, value in enumerate(value)])
+            validations.extend([_validate_node_child(nodes, key, value, index) for index, value in enumerate(value)])
         if isinstance(value, dict):
-            validations.append(_validate_node_child(key, value))
+            validations.append(_validate_node_child(nodes, key, value))
     return _flatten(validations)
 
 
-def _validate_node_child(key: str, value: dict, index=None):
-    values = validate_node(value)
+def _validate_node_child(nodes: list, key: str, value: dict, index=None):
+    values = validate_node(nodes)(value)
     return list(map(lambda error: _update_error_path(error, key, index) if isinstance(error, dict) else error, values))
 
 
-def validate_node(node: dict):
-    """
-    Validates a single Node.
+def validate_node(nodes: list):
+    def validate(node: dict):
+        """
+        Validates a single Node.
 
-    Parameters
-    ----------
-    node : dict
-        The JSON-Node to validate.
+        Parameters
+        ----------
+        node : dict
+            The JSON-Node to validate.
 
-    Returns
-    -------
-    List
-        The list of errors/warnings for the node, which can be empty if no errors/warnings detected.
-    """
-    ntype = node.get('type') if isinstance(node, dict) else None
-    return [] if ntype is None else list(filter(lambda v: v is not True, _flatten(
-        _validate_node_type(ntype, node) + _validate_node_children(node)
-    )))
+        Returns
+        -------
+        List
+            The list of errors/warnings for the node, which can be empty if no errors/warnings detected.
+        """
+        ntype = node.get('type') if isinstance(node, dict) else None
+        return [] if ntype is None else list(filter(lambda v: v is not True, _flatten(
+            _validate_node_type(nodes, ntype, node) + _validate_node_children(nodes, node)
+        )))
+    return validate

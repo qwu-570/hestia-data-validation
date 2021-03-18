@@ -3,7 +3,7 @@ from .shared import validate_list_duplicates, validate_list_min_max, validate_re
     validate_list_term_percent
 
 
-def validate_impact_assessment(impact_assessment: dict):
+def validate_impact_assessment(impact_assessment: dict, nodes=[]):
     """
     Validates a single `ImpactAssessment`.
 
@@ -11,6 +11,8 @@ def validate_impact_assessment(impact_assessment: dict):
     ----------
     impact_assessment : dict
         The `ImpactAssessment` to validate.
+    nodes : list
+        The list of all nodes to do cross-validation.
 
     Returns
     -------

@@ -1,7 +1,7 @@
 from hestia_earth.schema import CycleFunctionalUnitMeasure, SiteSiteType
 from hestia_earth.utils.date import diff_in_days, is_in_days
 
-from hestia_earth.validation.utils import _list_has_props, _get_dict_key, _flatten
+from hestia_earth.validation.utils import _list_has_props, _flatten, _find_linked_node
 from .shared import validate_dates, validate_list_dates, validate_list_duplicates, validate_list_min_max, \
     validate_list_term_percent
 from .practice import validate_cropResidueManagement
@@ -36,8 +36,8 @@ def validate_cycleDuration(cycle: dict):
     }
 
 
-def validate_functionalUnitMeasure(cycle: dict):
-    site_type = _get_dict_key(cycle, 'site.siteType')
+def validate_functionalUnitMeasure(cycle: dict, site: dict):
+    site_type = site.get('siteType')
     value = cycle.get('functionalUnitMeasure')
     expected = CycleFunctionalUnitMeasure._1_HA.value
     return site_type not in SITE_TYPES_1ha or value == expected or {
@@ -62,7 +62,7 @@ def validate_relDays(cycle: dict, prop: str):
     return next((x for x in results if x is not True), True)
 
 
-def validate_cycle(cycle: dict):
+def validate_cycle(cycle: dict, nodes=[]):
     """
     Validates a single `Cycle`.
 
@@ -70,12 +70,15 @@ def validate_cycle(cycle: dict):
     ----------
     cycle : dict
         The `Cycle` to validate.
+    nodes : list
+        The list of all nodes to do cross-validation.
 
     Returns
     -------
     List
         The list of errors for the `Cycle`, which can be empty if no errors detected.
     """
+    site = _find_linked_node(nodes, cycle.get('site', {}))
     return [
         validate_cycle_dates(cycle),
         validate_cycleDuration(cycle) if _should_validate_cycleDuration(cycle) else True,
@@ -119,5 +122,5 @@ def validate_cycle(cycle: dict):
         validate_list_term_percent(cycle, 'practices'),
         validate_cropResidueManagement(cycle.get('practices'))
     ] if 'practices' in cycle else []) + _flatten([
-        validate_functionalUnitMeasure(cycle)
-    ] if 'functionalUnitMeasure' in cycle else [])
+        validate_functionalUnitMeasure(cycle, site)
+    ] if 'functionalUnitMeasure' in cycle and site else [])

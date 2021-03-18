@@ -22,4 +22,4 @@ def validate(nodes: List[dict]):
         The list of errors for each node, which can be empty if no errors detected.
     """
     with ThreadPoolExecutor() as executor:
-        return list(executor.map(validate_node, nodes))
+        return list(executor.map(validate_node(nodes), nodes))
