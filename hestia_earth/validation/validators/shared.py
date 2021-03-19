@@ -4,6 +4,7 @@ import re
 from hestia_earth.validation.geojson import _get_geojson_area
 from hestia_earth.validation.gee import _get_region_id
 from hestia_earth.validation.utils import _filter_list_errors, _next_error, _same_properties, _value_average
+from hestia_earth.validation.utils import _find_linked_node
 
 
 def validate_dates(node: dict):
@@ -177,3 +178,20 @@ def validate_empty_fields(node: dict):
         }
 
     return _filter_list_errors(list(map(validate, keys)), False)
+
+
+def validate_linked_source_privacy(node: dict, key: str, nodes:list):
+    related_source = _find_linked_node(nodes, node.get(key, {}))
+    node_privacy = node.get('dataPrivate')
+    related_source_privacy = related_source.get('dataPrivate') if related_source else None
+    return related_source_privacy is None or node_privacy == related_source_privacy or {
+        'level': 'error',
+        'dataPath': '.dataPrivate',
+        'message': 'should have the same privacy as the related source',
+        'params': {
+            'dataPrivate': node_privacy,
+            'source': {
+                'dataPrivate': related_source_privacy
+            }
+        }
+    }

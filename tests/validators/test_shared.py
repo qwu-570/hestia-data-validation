@@ -4,7 +4,7 @@ import json
 from tests.utils import fixtures_path
 from hestia_earth.validation.validators.shared import validate_dates, validate_list_dates, validate_list_duplicates, \
     validate_list_min_max, validate_country, validate_region, validate_area, validate_coordinates, \
-    need_validate_coordinates, validate_list_term_percent, validate_empty_fields
+    need_validate_coordinates, validate_list_term_percent, validate_empty_fields, validate_linked_source_privacy
 
 
 class TestValidatorsShared(unittest.TestCase):
@@ -287,3 +287,37 @@ class TestValidatorsShared(unittest.TestCase):
             'dataPath': '.value2',
             'message': 'may not be empty'
         }])
+
+    def validate_linked_source_privacy_valid(self):
+        node = {
+            'source': {
+                'id': '1',
+                'dataPrivate': True
+            }
+        }
+        # valid if no connected source
+        self.assertEqual(validate_linked_source_privacy(node, 'source', []), True)
+        source = {
+            'id': '1',
+            'dataPrivate': True
+        }
+        self.assertEqual(validate_linked_source_privacy(node, 'source', [source]), True)
+        node['source']['dataPrivate'] = False
+        source['dataPrivate'] = False
+        self.assertEqual(validate_linked_source_privacy(node, 'source', [source]), True)
+
+    def validate_linked_source_privacy_invalid(self):
+        node = {
+            'source': {
+                'id': '1',
+                'dataPrivate': False
+            }
+        }
+        source = {
+            'id': '1',
+            'dataPrivate': True
+        }
+        self.assertEqual(validate_linked_source_privacy(node, 'source', [source]), False)
+        node['source']['dataPrivate'] = False
+        source['dataPrivate'] = True
+        self.assertEqual(validate_linked_source_privacy(node, 'source', [source]), False)

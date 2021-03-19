@@ -2,8 +2,8 @@ from hestia_earth.schema import CycleFunctionalUnitMeasure, SiteSiteType
 from hestia_earth.utils.date import diff_in_days, is_in_days
 
 from hestia_earth.validation.utils import _list_has_props, _flatten, _find_linked_node
-from .shared import validate_dates, validate_list_dates, validate_list_duplicates, validate_list_min_max, \
-    validate_list_term_percent
+from .shared import validate_dates, validate_list_dates, validate_list_duplicates, validate_list_min_max
+from .shared import validate_list_term_percent, validate_linked_source_privacy
 from .practice import validate_cropResidueManagement
 from .product import validate_economicValueShare
 from .data_completeness import validate_dataCompleteness
@@ -81,6 +81,7 @@ def validate_cycle(cycle: dict, nodes=[]):
     site = _find_linked_node(nodes, cycle.get('site', {}))
     return _flatten([
         validate_cycle_dates(cycle),
+        validate_linked_source_privacy(cycle, 'defaultSource', nodes),
         validate_cycleDuration(cycle) if _should_validate_cycleDuration(cycle) else True,
         validate_dataCompleteness(cycle.get('dataCompleteness', {}), site) if 'dataCompleteness' in cycle else True
     ]) + _flatten([
