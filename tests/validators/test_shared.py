@@ -288,36 +288,60 @@ class TestValidatorsShared(unittest.TestCase):
             'message': 'may not be empty'
         }])
 
-    def validate_linked_source_privacy_valid(self):
+    def test_validate_linked_source_privacy_valid(self):
         node = {
             'source': {
-                'id': '1',
-                'dataPrivate': True
-            }
+                'type': 'Source',
+                'id': '1'
+            },
+            'dataPrivate': True
         }
         # valid if no connected source
         self.assertEqual(validate_linked_source_privacy(node, 'source', []), True)
         source = {
+            'type': 'Source',
             'id': '1',
             'dataPrivate': True
         }
         self.assertEqual(validate_linked_source_privacy(node, 'source', [source]), True)
-        node['source']['dataPrivate'] = False
+        node['dataPrivate'] = False
         source['dataPrivate'] = False
         self.assertEqual(validate_linked_source_privacy(node, 'source', [source]), True)
 
-    def validate_linked_source_privacy_invalid(self):
+    def test_validate_linked_source_privacy_invalid(self):
         node = {
             'source': {
-                'id': '1',
-                'dataPrivate': False
-            }
+                'type': 'Source',
+                'id': '1'
+            },
+            'dataPrivate': False
         }
         source = {
+            'type': 'Source',
             'id': '1',
             'dataPrivate': True
         }
-        self.assertEqual(validate_linked_source_privacy(node, 'source', [source]), False)
-        node['source']['dataPrivate'] = False
-        source['dataPrivate'] = True
-        self.assertEqual(validate_linked_source_privacy(node, 'source', [source]), False)
+        self.assertEqual(validate_linked_source_privacy(node, 'source', [source]), {
+            'level': 'error',
+            'dataPath': '.dataPrivate',
+            'message': 'should have the same privacy as the related source',
+            'params': {
+                'dataPrivate': False,
+                'source': {
+                    'dataPrivate': True
+                }
+            }
+        })
+        node['dataPrivate'] = True
+        source['dataPrivate'] = False
+        self.assertEqual(validate_linked_source_privacy(node, 'source', [source]), {
+            'level': 'error',
+            'dataPath': '.dataPrivate',
+            'message': 'should have the same privacy as the related source',
+            'params': {
+                'dataPrivate': True,
+                'source': {
+                    'dataPrivate': False
+                }
+            }
+        })

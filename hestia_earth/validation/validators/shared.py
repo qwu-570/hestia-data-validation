@@ -190,7 +190,7 @@ def validate_linked_source_privacy(node: dict, key: str, nodes: list):
         'message': 'should have the same privacy as the related source',
         'params': {
             'dataPrivate': node_privacy,
-            'source': {
+            key: {
                 'dataPrivate': related_source_privacy
             }
         }
