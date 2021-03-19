@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.24](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.23...v0.1.24) (2021-03-19)
+
+
+### Features
+
+* **cycle:** validate `defaultSource` same privacy ([b219e2f](https://gitlab.com/hestia-earth/hestia-data-validation/commit/b219e2f8b83a3b6cc1e7bcfa3824727b7340efa2)), closes [#36](https://gitlab.com/hestia-earth/hestia-data-validation/issues/36)
+* **impact assessment:** validate `source` same privacy ([0185f69](https://gitlab.com/hestia-earth/hestia-data-validation/commit/0185f6942564e7fe290c3cf7886511d33de38ecd)), closes [#36](https://gitlab.com/hestia-earth/hestia-data-validation/issues/36)
+* **site:** validate `defaultSource` same privacy ([4680466](https://gitlab.com/hestia-earth/hestia-data-validation/commit/4680466643899943833296e3e16f590fdcc87a65)), closes [#36](https://gitlab.com/hestia-earth/hestia-data-validation/issues/36)
+
+
+### Bug Fixes
+
+* **cycle:** get linked site to validate `functionalUnitMeasure` ([e665ec9](https://gitlab.com/hestia-earth/hestia-data-validation/commit/e665ec9d4a29cf726b5ad2db19cdb3f36108dd90))
+* **cycle datacompleteness:** validate manureManagement with site cropland ([6182adf](https://gitlab.com/hestia-earth/hestia-data-validation/commit/6182adf0b2d9065c8e86af3bc8f98c91c3a774c7))
+
 ### [0.1.23](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.22...v0.1.23) (2021-03-17)
 
 
