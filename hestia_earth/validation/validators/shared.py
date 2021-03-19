@@ -180,7 +180,7 @@ def validate_empty_fields(node: dict):
     return _filter_list_errors(list(map(validate, keys)), False)
 
 
-def validate_linked_source_privacy(node: dict, key: str, nodes:list):
+def validate_linked_source_privacy(node: dict, key: str, nodes: list):
     related_source = _find_linked_node(nodes, node.get(key, {}))
     node_privacy = node.get('dataPrivate')
     related_source_privacy = related_source.get('dataPrivate') if related_source else None
