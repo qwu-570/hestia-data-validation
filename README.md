@@ -11,7 +11,7 @@
 pip install hestia_earth.validation
 ```
 
-### Usage
+## Usage
 
 ```python
 from hestia_earth.validation import validate

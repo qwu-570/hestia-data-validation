@@ -1,5 +1,53 @@
 # Contributing to Hestia
 
+## <a name="local-setup"></a> Local Development
+
+1. You will need to be using python 3 and we recommand python `3.7`
+1. Install the requirements: `pip install -r requirements.txt`
+1. Create a `.env` file and copy-paste the following content:
+```
+WEB_URL=https://www.hestia.earth
+```
+
+**Note**: the environment variables described here are to use the production version of the data.
+For development version, please contact us at [community@hestia.earth](mailto:community@hestia.earth)
+
+### Running validation on samples
+
+1. Follow the setup steps above
+2. Create a json file under `samples` folder with your content in it. For testing, you can use the samples available on the [schema pages](https://www.hestia.earth/schema/Cycle):
+```json
+{
+  "nodes": [
+    // my json node here
+  ]
+}
+```
+3. Run the validations on your file: `python run.py samples/my-json-file.json`
+
+## Running the tests
+
+1. Follow the setup steps above
+1. Install pytest: `pip install pytest-cov`
+1. Run the tests:
+```bash
+pytest --cov-config=.coveragerc --cov-report term --cov-report html --cov=./ --cov-fail-under=95
+```
+
+This will run all the tests with coverage report.
+
+**Note**: some unit tests require additional configuration to run some queries against Hestia private Earth Engine API.
+If you want access to run the full tests, please contact us at [community@hestia.earth](mailto:community@hestia.earth).
+
+### Running with Docker
+
+If you do not have Python 3.7 installed or don't want to work with virtual env, you can also run the unit tests using Docker and Docker Compose:
+```bash
+./run-docker-test.sh
+```
+
+# General Contribution Guidelines
+
 We would love for you to contribute to Hestia and help make it even better than it is
 today! As a contributor, here are the guidelines we would like you to follow:
 
