@@ -1,7 +1,7 @@
 from hestia_earth.schema import CycleFunctionalUnitMeasure, SiteSiteType
 from hestia_earth.utils.date import diff_in_days, is_in_days
 
-from hestia_earth.validation.utils import _list_has_props, _flatten, _find_linked_node
+from hestia_earth.validation.utils import _list_has_props, _flatten, _find_linked_node, _value_average
 from .shared import validate_dates, validate_list_dates, validate_list_duplicates, validate_list_min_max
 from .shared import validate_list_term_percent, validate_linked_source_privacy
 from .practice import validate_cropResidueManagement
@@ -62,6 +62,24 @@ def validate_relDays(cycle: dict, prop: str):
     return next((x for x in results if x is not True), True)
 
 
+def validate_sum_aboveGroundCropResidue(products: list):
+    prefix = 'aboveGroundCropResidue'
+    total_residue_index = next((n for n in range(len(products)) if 'Total' in products[n].get(
+        'term').get('@id') and products[n].get('term').get('@id').startswith(prefix)), None)
+    total_residue = None if total_residue_index is None else _value_average(products[total_residue_index])
+
+    other_residues = list(filter(lambda n: n.get('term').get('@id').startswith(prefix)
+                                 and 'Total' not in n.get('term').get('@id'), products))
+    other_residues_ids = list(map(lambda n: n.get('term').get('@id'), other_residues))
+    other_sum = sum([_value_average(node) for node in other_residues])
+
+    return total_residue_index is None or len(other_residues) == 0 or (total_residue * 1.01) >= other_sum or {
+        'level': 'error',
+        'dataPath': f".products[{total_residue_index}].value",
+        'message': f"must be more than or equal to ({' + '.join(other_residues_ids)})"
+    }
+
+
 def validate_cycle(cycle: dict, nodes=[]):
     """
     Validates a single `Cycle`.
@@ -116,7 +134,8 @@ def validate_cycle(cycle: dict, nodes=[]):
         validate_relDays(cycle, 'products'),
         validate_list_min_max(cycle, 'products'),
         validate_list_term_percent(cycle, 'products'),
-        validate_economicValueShare(cycle.get('products'))
+        validate_economicValueShare(cycle.get('products')),
+        validate_sum_aboveGroundCropResidue(cycle.get('products'))
     ] if 'products' in cycle else []) + _flatten([
         validate_list_dates(cycle, 'practices'),
         validate_list_min_max(cycle, 'practices'),
