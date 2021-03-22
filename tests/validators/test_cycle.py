@@ -150,5 +150,5 @@ class TestValidatorsCycle(unittest.TestCase):
             'level': 'error',
             'dataPath': '.products[0].value',
             'message': 'must be more than or equal to '
-            '(aboveGroundCropResidueBurntDryMatter + aboveGroundCropResidueLeftOnFieldDryMatter)'
+            '(aboveGroundCropResidueBurnt + aboveGroundCropResidueLeftOnField)'
         })

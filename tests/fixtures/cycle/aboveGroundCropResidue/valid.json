@@ -34,7 +34,7 @@
       "term": {
         "@type": "Term",
         "name": "Above Ground Crop Residue Total",
-        "@id": "aboveGroundCropResidueTotalDryMatter"
+        "@id": "aboveGroundCropResidueTotal"
       },
       "value": [
         120
@@ -45,7 +45,7 @@
       "term": {
         "@type": "Term",
         "name": "Above Ground Crop Residue Burnt",
-        "@id": "aboveGroundCropResidueBurntDryMatter"
+        "@id": "aboveGroundCropResidueBurnt"
       },
       "value": [
         50
@@ -56,7 +56,7 @@
       "term": {
         "@type": "Term",
         "name": "Above Ground Crop Residue Left On Field",
-        "@id": "aboveGroundCropResidueLeftOnFieldDryMatter"
+        "@id": "aboveGroundCropResidueLeftOnField"
       },
       "value": [
         50
