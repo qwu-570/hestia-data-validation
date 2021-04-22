@@ -2,7 +2,7 @@ import unittest
 import json
 
 from tests.utils import fixtures_path
-from hestia_earth.validation.validators.product import validate_economicValueShare
+from hestia_earth.validation.validators.product import validate_economicValueShare, validate_value
 
 
 class TestValidatorsProduct(unittest.TestCase):
@@ -21,4 +21,18 @@ class TestValidatorsProduct(unittest.TestCase):
             'params': {
                 'sum': 110
             }
+        })
+
+    def test_validate_value_valid(self):
+        with open(f"{fixtures_path}/product/value/valid.json") as f:
+            data = json.load(f)
+        self.assertEqual(validate_value(data.get('nodes')), True)
+
+    def test_validate_value_warning(self):
+        with open(f"{fixtures_path}/product/value/warning.json") as f:
+            data = json.load(f)
+        self.assertEqual(validate_value(data.get('nodes')), {
+            'level': 'warning',
+            'dataPath': '.products[1].value',
+            'message': 'may not be 0'
         })

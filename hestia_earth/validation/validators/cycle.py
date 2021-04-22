@@ -5,7 +5,7 @@ from hestia_earth.validation.utils import _list_has_props, _flatten, _find_linke
 from .shared import validate_dates, validate_list_dates, validate_list_duplicates, validate_list_min_max
 from .shared import validate_list_term_percent, validate_linked_source_privacy
 from .practice import validate_cropResidueManagement
-from .product import validate_economicValueShare
+from .product import validate_economicValueShare, validate_value as validate_product_value
 from .data_completeness import validate_dataCompleteness
 
 
@@ -135,8 +135,9 @@ def validate_cycle(cycle: dict, nodes=[]):
         validate_list_min_max(cycle, 'products'),
         validate_list_term_percent(cycle, 'products'),
         validate_economicValueShare(cycle.get('products')),
-        validate_sum_aboveGroundCropResidue(cycle.get('products'))
-    ] if 'products' in cycle else []) + _flatten([
+        validate_sum_aboveGroundCropResidue(cycle.get('products')),
+        validate_product_value(cycle.get('products'))
+    ] if len(cycle.get('products', [])) > 0 else []) + _flatten([
         validate_list_dates(cycle, 'practices'),
         validate_list_min_max(cycle, 'practices'),
         validate_list_term_percent(cycle, 'practices'),
