@@ -32,7 +32,7 @@
   "devDependencies": {
     "@commitlint/cli": "^12.0.1",
     "@commitlint/config-conventional": "^12.0.1",
-    "@hestia-earth/schema-validation": "^2.13.0",
+    "@hestia-earth/schema-validation": "^3.0.0",
     "gulp": "^4.0.2",
     "husky": "^4.3.0",
     "standard-version": "^9.1.1"

@@ -96,17 +96,6 @@
     },
     {
       "term": {
-        "@id": "landOccupation",
-        "@type": "Term",
-        "name": "Land occupation",
-        "units": "m2*year",
-        "termType": "resourceUse"
-      },
-      "value": 0.8,
-      "@type": "Indicator"
-    },
-    {
-      "term": {
         "@id": "mjTotalCumulativeEnergyDemandCml2001Baseline",
         "@type": "Term",
         "name": "MJ (total cumulative energy demand, CML 2001 baseline)",

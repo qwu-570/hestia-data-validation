@@ -133,7 +133,7 @@
         "term": {
           "@type": "Term",
           "name": "Annual mean temperature (long-term mean)",
-          "@id": "annualMeanTemperatureLong-TermMean"
+          "@id": "temperatureAnnual"
         },
         "value": [17.1]
       },
@@ -219,7 +219,7 @@
       "value": [
         258
       ],
-      "methodDescription": "Annualised difference between the SOC stocks in 1968 and 2008. Soil organic carbon contents in the fine-ground samples were determined with a LECO CNS-2000 analyser. Corrected for soil bulk density.",
+      "methodModelDescription": "Annualised difference between the SOC stocks in 1968 and 2008. Soil organic carbon contents in the fine-ground samples were determined with a LECO CNS-2000 analyser. Corrected for soil bulk density.",
       "methodTier": "tier 3"
     },
     {
@@ -232,7 +232,7 @@
       "value": [
         0.2
       ],
-      "methodDescription": "Manual sampling chambers. Samples taken about 2–3 times per week during the high emission periods. Sampling between July 2006 and June 2009.",
+      "methodModelDescription": "Manual sampling chambers. Samples taken about 2–3 times per week during the high emission periods. Sampling between July 2006 and June 2009.",
       "methodTier": "tier 3"
     },
     {
@@ -245,7 +245,7 @@
       "value": [
         0.03691
       ],
-      "methodDescription": "Manual and automatic sampling chambers. Samples taken about 2–3 times per week during the high emission periods. Sampling between July 2006 and June 2009.",
+      "methodModelDescription": "Manual and automatic sampling chambers. Samples taken about 2–3 times per week during the high emission periods. Sampling between July 2006 and June 2009.",
       "methodTier": "tier 3"
     },
     {

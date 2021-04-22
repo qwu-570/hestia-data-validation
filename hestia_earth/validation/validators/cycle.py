@@ -109,10 +109,10 @@ def validate_cycle(cycle: dict, nodes=[]):
         validate_relDays(cycle, 'emissions'),
         validate_list_duplicates(cycle, 'emissions', [
             'term.@id',
-            'method.@id',
             'inputs.@id',
             'source.id',
-            'methodDescription',
+            'methodModel.@id',
+            'methodModelDescription',
             'startDate',
             'endDate',
             'relDays'
@@ -125,7 +125,7 @@ def validate_cycle(cycle: dict, nodes=[]):
             'term.@id',
             'destination.@id',
             'source.id',
-            'methodDescription',
+            'methodModelDescription',
             'startDate',
             'endDate',
             'relDays'
