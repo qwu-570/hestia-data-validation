@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.25](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.24...v0.1.25) (2021-04-22)
+
+
+### Features
+
+* **cycles:** validate sum of `aboveGroundCropResidue` values ([4502ee8](https://gitlab.com/hestia-earth/hestia-data-validation/commit/4502ee8398eac619ca03edd7ba878d30258843f0))
+* **product:** set warning when `value` is not set ([86faade](https://gitlab.com/hestia-earth/hestia-data-validation/commit/86faade7365ca3045d53f010346d13d3acd47c40))
+* **requirements:** use schema 3.0.0 ([f6bbadf](https://gitlab.com/hestia-earth/hestia-data-validation/commit/f6bbadf766c692891a5f20d43530a119500860fa))
+
 ### [0.1.24](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.23...v0.1.24) (2021-03-19)
 
 
