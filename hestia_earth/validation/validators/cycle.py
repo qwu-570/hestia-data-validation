@@ -128,4 +128,8 @@ def validate_cycle(cycle: dict, nodes=[]):
         validate_cropResidueManagement(cycle.get('practices'))
     ] if 'practices' in cycle else []) + _flatten([
         validate_functionalUnitMeasure(cycle, site)
-    ] if 'functionalUnitMeasure' in cycle and site else [])
+    ] if 'functionalUnitMeasure' in cycle and site else []) + _flatten([
+        validate_list_duplicates(cycle, 'transformations', [
+            'term.@id'
+        ])
+    ] if 'transformations' in cycle else [])
