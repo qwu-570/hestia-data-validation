@@ -3,7 +3,7 @@ import json
 
 from tests.utils import fixtures_path
 from hestia_earth.validation.validators.cycle import validate_cycle, validate_cycle_dates, validate_cycleDuration, \
-    validate_functionalUnitMeasure, validate_relDays, validate_economicValueShare, validate_sum_aboveGroundCropResidue
+    validate_functionalUnitMeasure, validate_economicValueShare, validate_sum_aboveGroundCropResidue
 
 
 class TestValidatorsCycle(unittest.TestCase):
@@ -89,28 +89,6 @@ class TestValidatorsCycle(unittest.TestCase):
             'level': 'error',
             'dataPath': '.functionalUnitMeasure',
             'message': 'must equal to 1 ha'
-        })
-
-    def test_validate_relDays_valid(self):
-        cycle = {
-            'emissions': [{
-                'value': [1],
-                'relDays': [1]
-            }]
-        }
-        self.assertEqual(validate_relDays(cycle, 'emissions'), True)
-
-    def test_validate_relDays_invalid(self):
-        cycle = {
-            'emissions': [{
-                'value': [1],
-                'relDays': [1, 2]
-            }]
-        }
-        self.assertEqual(validate_relDays(cycle, 'emissions'), {
-            'level': 'error',
-            'dataPath': '.emissions[0].relDays',
-            'message': 'must contain 1 value'
         })
 
     def test_validate_economicValueShare_valid(self):

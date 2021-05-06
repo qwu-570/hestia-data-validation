@@ -1,9 +1,9 @@
 from hestia_earth.schema import CycleFunctionalUnitMeasure, SiteSiteType
 from hestia_earth.utils.date import diff_in_days, is_in_days
 
-from hestia_earth.validation.utils import _list_has_props, _flatten, _find_linked_node, _value_average
+from hestia_earth.validation.utils import _flatten, _find_linked_node, _value_average
 from .shared import validate_dates, validate_list_dates, validate_list_duplicates, validate_list_min_max
-from .shared import validate_list_term_percent, validate_linked_source_privacy
+from .shared import validate_list_term_percent, validate_linked_source_privacy, validate_list_dates_length
 from .practice import validate_cropResidueManagement
 from .product import validate_economicValueShare, validate_value as validate_product_value
 from .data_completeness import validate_dataCompleteness
@@ -45,21 +45,6 @@ def validate_functionalUnitMeasure(cycle: dict, site: dict):
         'dataPath': '.functionalUnitMeasure',
         'message': f"must equal to {expected}"
     }
-
-
-def validate_relDays(cycle: dict, prop: str):
-    def validate(values):
-        value = values[1]
-        index = values[0]
-        expected = len(value.get('value'))
-        return len(value.get('relDays')) == expected or {
-            'level': 'error',
-            'dataPath': f".{prop}[{index}].relDays",
-            'message': 'must contain ' + str(expected) + (' values' if expected > 1 else ' value')
-        }
-
-    results = list(map(validate, enumerate(_list_has_props(cycle.get(prop), ['relDays', 'value']))))
-    return next((x for x in results if x is not True), True)
 
 
 def validate_sum_aboveGroundCropResidue(products: list):
@@ -106,7 +91,7 @@ def validate_cycle(cycle: dict, nodes=[]):
         validate_list_dates(cycle, 'emissions'),
         validate_list_min_max(cycle, 'emissions'),
         validate_list_term_percent(cycle, 'emissions'),
-        validate_relDays(cycle, 'emissions'),
+        validate_list_dates_length(cycle, 'emissions'),
         validate_list_duplicates(cycle, 'emissions', [
             'term.@id',
             'inputs.@id',
@@ -115,23 +100,22 @@ def validate_cycle(cycle: dict, nodes=[]):
             'methodModelDescription',
             'startDate',
             'endDate',
-            'relDays'
+            'dates'
         ])
     ] if 'emissions' in cycle else []) + _flatten([
-        validate_relDays(cycle, 'inputs'),
+        validate_list_dates_length(cycle, 'inputs'),
         validate_list_min_max(cycle, 'inputs'),
         validate_list_term_percent(cycle, 'inputs'),
         validate_list_duplicates(cycle, 'inputs', [
             'term.@id',
-            'destination.@id',
             'source.id',
             'methodModelDescription',
             'startDate',
             'endDate',
-            'relDays'
+            'dates'
         ])
     ] if 'inputs' in cycle else []) + _flatten([
-        validate_relDays(cycle, 'products'),
+        validate_list_dates_length(cycle, 'products'),
         validate_list_min_max(cycle, 'products'),
         validate_list_term_percent(cycle, 'products'),
         validate_economicValueShare(cycle.get('products')),
