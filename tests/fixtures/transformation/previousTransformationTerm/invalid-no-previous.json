@@ -1,0 +1,95 @@
+{
+  "nodes": [
+    {
+      "@type": "Transformation",
+      "term": {
+        "@id": "dryLot",
+        "@type": "Term",
+        "name": "Dry lot",
+        "termType": "excretaManagement"
+      },
+      "transformationDuration": 300
+    },
+    {
+      "@type": "Transformation",
+      "term": {
+        "@id": "compostingInVessel",
+        "@type": "Term",
+        "name": "Composting - In Vessel",
+        "termType": "excretaManagement"
+      },
+      "transformationDuration": 300,
+      "previousTransformationTerm": {
+        "@id": "compostingStaticPile",
+        "@type": "Term",
+        "name": "Composting - Static Pile",
+        "termType": "excretaManagement"
+      },
+      "inputs": [
+        {
+          "@type": "Input",
+          "term": {
+            "@id": "beefCattleExcretaAsN",
+            "@type": "Term",
+            "name": "Beef cattle, excreta (as N)",
+            "units": "kg N",
+            "termType": "excreta"
+          },
+          "value": [
+            150
+          ]
+        },
+        {
+          "@type": "Input",
+          "term": {
+            "@id": "rapeseedStraw",
+            "@type": "Term",
+            "name": "Rapeseed, straw",
+            "units": "kg",
+            "termType": "crop"
+          },
+          "value": [
+            25
+          ]
+        }
+      ],
+      "emissions": [
+        {
+          "@type": "Emission",
+          "term": {
+            "@id": "ch4ToAirExcretaManagement",
+            "@type": "Term",
+            "name": "CH4, to air, manure management",
+            "units": "kg CH4",
+            "termType": "emission"
+          },
+          "value": [
+            8.7
+          ],
+          "methodModel": {
+            "@id": "emeaEea2019",
+            "@type": "Term",
+            "name": "EMEA-EEA (2019)",
+            "termType": "model"
+          },
+          "methodTier": "tier 2"
+        }
+      ],
+      "products": [
+        {
+          "@type": "Product",
+          "term": {
+            "@id": "excretaMixturesAsN",
+            "@type": "Term",
+            "name": "Excreta mixtures (as N)",
+            "units": "kg N",
+            "termType": "excreta"
+          },
+          "value": [
+            160
+          ]
+        }
+      ]
+    }
+  ]
+}
