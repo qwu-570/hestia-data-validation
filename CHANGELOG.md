@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.26](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.25...v0.1.26) (2021-05-06)
+
+
+### Features
+
+* **requirements:** use schema 3.2.0 ([aa50712](https://gitlab.com/hestia-earth/hestia-data-validation/commit/aa50712b30e2d937b46b94ebb917c7b709a163cc))
+
+
+### Bug Fixes
+
+* **cycle:** replace `relDays` with `dates` ([ff4fcdb](https://gitlab.com/hestia-earth/hestia-data-validation/commit/ff4fcdb24b0d38209201427d057eae3eac14c212))
+
 ### [0.1.25](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.24...v0.1.25) (2021-04-22)
 
 
