@@ -46,6 +46,10 @@
         258
       ],
       "methodModelDescription": "Annualised difference between the SOC stocks in 1968 and 2008. Soil organic carbon contents in the fine-ground samples were determined with a LECO CNS-2000 analyser. Corrected for soil bulk density.",
+      "methodModel": {
+        "@type": "Term",
+        "@id": "model"
+      },
       "methodTier": "tier 3",
       "startDate": "2000-12-01",
       "endDate": "1990-01-01"

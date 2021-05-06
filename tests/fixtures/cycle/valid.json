@@ -220,6 +220,10 @@
         258
       ],
       "methodModelDescription": "Annualised difference between the SOC stocks in 1968 and 2008. Soil organic carbon contents in the fine-ground samples were determined with a LECO CNS-2000 analyser. Corrected for soil bulk density.",
+      "methodModel": {
+        "@type": "Term",
+        "@id": "model"
+      },
       "methodTier": "tier 3"
     },
     {
@@ -233,6 +237,10 @@
         0.2
       ],
       "methodModelDescription": "Manual sampling chambers. Samples taken about 2–3 times per week during the high emission periods. Sampling between July 2006 and June 2009.",
+      "methodModel": {
+        "@type": "Term",
+        "@id": "model"
+      },
       "methodTier": "tier 3"
     },
     {
@@ -246,6 +254,10 @@
         0.03691
       ],
       "methodModelDescription": "Manual and automatic sampling chambers. Samples taken about 2–3 times per week during the high emission periods. Sampling between July 2006 and June 2009.",
+      "methodModel": {
+        "@type": "Term",
+        "@id": "model"
+      },
       "methodTier": "tier 3"
     },
     {
@@ -258,6 +270,10 @@
       "value": [
         89
       ],
+      "methodModel": {
+        "@type": "Term",
+        "@id": "model"
+      },
       "methodTier": "tier 1"
     },
     {
@@ -270,6 +286,10 @@
       "value": [
         34
       ],
+      "methodModel": {
+        "@type": "Term",
+        "@id": "model"
+      },
       "methodTier": "tier 1"
     },
     {
@@ -282,6 +302,10 @@
       "value": [
         13
       ],
+      "methodModel": {
+        "@type": "Term",
+        "@id": "model"
+      },
       "methodTier": "tier 1"
     },
     {
@@ -294,6 +318,10 @@
       "value": [
         12
       ],
+      "methodModel": {
+        "@type": "Term",
+        "@id": "model"
+      },
       "methodTier": "tier 1"
     }
   ],
