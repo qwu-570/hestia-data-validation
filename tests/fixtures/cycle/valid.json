@@ -181,7 +181,7 @@
     "products": true,
     "coProducts": true,
     "cropResidue": true,
-    "manureManagement": true
+    "excretaManagement": true
   },
   "endDate": "2008-12",
   "inputs": [

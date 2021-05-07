@@ -10,5 +10,5 @@
   "products": false,
   "coProducts": false,
   "cropResidue": false,
-  "manureManagement": true
+  "excretaManagement": true
 }
