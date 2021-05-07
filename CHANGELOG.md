@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.27](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.26...v0.1.27) (2021-05-07)
+
+
+### Features
+
+* **cycle:** validate duplicate `term.[@id](https://gitlab.com/id)` in `transformations` ([ff297ea](https://gitlab.com/hestia-earth/hestia-data-validation/commit/ff297ea4b5b28252f7fc96a966d0ef39cc1c9564))
+* **requirements:** use schema 3.3.0 ([670daf5](https://gitlab.com/hestia-earth/hestia-data-validation/commit/670daf5042ee04ca381ceb29120e23fb1c90f999))
+* **transformation:** validate previous transformation index ([e2a0454](https://gitlab.com/hestia-earth/hestia-data-validation/commit/e2a0454d168f62129ac269df7d6be97cb236d5e7))
+
 ### [0.1.26](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.25...v0.1.26) (2021-05-06)
 
 
