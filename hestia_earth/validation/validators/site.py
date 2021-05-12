@@ -39,7 +39,7 @@ def validate_site_coordinates(site: dict):
 
 def validate_siteType(site: dict):
     site_type = site.get('siteType')
-    values = SITE_TYPES_VALID_VALUES[site_type] if site_type in SITE_TYPES_VALID_VALUES else []
+    values = SITE_TYPES_VALID_VALUES.get(site_type, [])
     values_str = ', '.join(map(lambda v: str(v), values))
 
     def validate():
