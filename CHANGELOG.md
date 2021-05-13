@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.28](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.27...v0.1.28) (2021-05-13)
+
+
+### Features
+
+* **cycle:** allow different `operation` for identical `inputs` ([3c31d3d](https://gitlab.com/hestia-earth/hestia-data-validation/commit/3c31d3d0b09fde9870a3b76b17d780dd416fef8c))
+* **cycle:** validate sum above ground / below ground for cropland ([61d2c97](https://gitlab.com/hestia-earth/hestia-data-validation/commit/61d2c97355340c608e1cbb54f9207ba06778979b))
+
 ### [0.1.27](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.26...v0.1.27) (2021-05-07)
 
 
