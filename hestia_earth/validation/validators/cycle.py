@@ -134,6 +134,7 @@ def validate_cycle(cycle: dict, nodes=[]):
             'term.@id',
             'source.id',
             'methodModelDescription',
+            'operation',
             'startDate',
             'endDate',
             'dates'
