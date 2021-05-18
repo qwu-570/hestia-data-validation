@@ -21,7 +21,7 @@
         "@id": "soilOrganicMatterContent",
         "@type": "Term",
         "name": "Soil organic matter content",
-        "units": "% (0-100)",
+        "units": "%",
         "termType": "measurement"
       },
       "value": [4.98]
