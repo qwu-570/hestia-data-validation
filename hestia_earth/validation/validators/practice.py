@@ -1,6 +1,19 @@
 from hestia_earth.schema import TermTermType
+from hestia_earth.utils.model import find_term_match
 
 from hestia_earth.validation.utils import _filter_list, _list_sum
+
+
+def validate_longFallowPeriod(practices: list):
+    longFallowPeriod = find_term_match(practices, 'longFallowPeriod')
+    longFallowPeriod_index = practices.index(longFallowPeriod)
+    value = longFallowPeriod.get('value', 0)
+    rotationDuration = find_term_match(practices, 'rotationDuration').get('value', 0)
+    return value == 0 or ((rotationDuration - value) / value) < 5 or {
+        'level': 'error',
+        'dataPath': f".practices[{longFallowPeriod_index}].value",
+        'message': 'longFallowPeriod must be lower than 5 years'
+    }
 
 
 def validate_cropResidueManagement(practices: list):

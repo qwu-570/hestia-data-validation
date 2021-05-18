@@ -5,7 +5,7 @@ from hestia_earth.utils.api import find_node
 from hestia_earth.validation.utils import _flatten, _find_linked_node, _value_average, _list_sum_terms
 from .shared import validate_dates, validate_list_dates, validate_list_duplicates, validate_list_min_max
 from .shared import validate_list_term_percent, validate_linked_source_privacy, validate_list_dates_length
-from .practice import validate_cropResidueManagement
+from .practice import validate_cropResidueManagement, validate_longFallowPeriod
 from .product import validate_economicValueShare, validate_value as validate_product_value
 from .data_completeness import validate_dataCompleteness
 from .transformation import validate_previous_transformation
@@ -151,7 +151,8 @@ def validate_cycle(cycle: dict, nodes=[]):
         validate_list_dates(cycle, 'practices'),
         validate_list_min_max(cycle, 'practices'),
         validate_list_term_percent(cycle, 'practices'),
-        validate_cropResidueManagement(cycle.get('practices'))
+        validate_cropResidueManagement(cycle.get('practices')),
+        validate_longFallowPeriod(cycle.get('practices'))
     ] if len(cycle.get('practices', [])) > 0 else []) + _flatten([
         validate_functionalUnitMeasure(cycle, site)
     ] if 'functionalUnitMeasure' in cycle and site else []) + _flatten([
