@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.29](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.28...v0.1.29) (2021-05-18)
+
+
+### Features
+
+* **practice:** validate `longFallowPeriod` less than 5 years ([37bb3bb](https://gitlab.com/hestia-earth/hestia-data-validation/commit/37bb3bb5857860940fc57041e2ec02b488a3f8e3))
+
+
+### Bug Fixes
+
+* rename percent units to `%` ([0e4b166](https://gitlab.com/hestia-earth/hestia-data-validation/commit/0e4b166919e29837b63ce95e4a81f275a171e32c)), closes [#52](https://gitlab.com/hestia-earth/hestia-data-validation/issues/52)
+
 ### [0.1.28](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.27...v0.1.28) (2021-05-13)
 
 
