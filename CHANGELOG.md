@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.30](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.29...v0.1.30) (2021-05-19)
+
+
+### Bug Fixes
+
+* **practice:** handle no practice for fallow period ([ff15af2](https://gitlab.com/hestia-earth/hestia-data-validation/commit/ff15af225b3a7bfb9079f64c876ae304ced1e873))
+
 ### [0.1.29](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.28...v0.1.29) (2021-05-18)
 
 
