@@ -1,3 +1,4 @@
+import os
 from hestia_earth.schema import SchemaType
 from hestia_earth.utils.tools import flatten
 
@@ -8,7 +9,8 @@ from .impact_assessment import validate_impact_assessment
 from .organisation import validate_organisation
 from .site import validate_site
 
-
+# disable validation based on `@type`
+VALIDATE_EXISTING_NODES = os.environ.get('VALIDATE_EXISTING_NODES', 'false') == 'true'
 VALIDATE_TYPE = {
     SchemaType.CYCLE.value: lambda n, nodes: validate_cycle(n, nodes),
     SchemaType.IMPACTASSESSMENT.value: lambda n, nodes: validate_impact_assessment(n, nodes),
@@ -53,7 +55,9 @@ def validate_node(nodes: list):
         List
             The list of errors/warnings for the node, which can be empty if no errors/warnings detected.
         """
-        ntype = node.get('type') if isinstance(node, dict) else None
+        ntype = node.get(
+            'type', node.get('@type') if VALIDATE_EXISTING_NODES else None
+        ) if isinstance(node, dict) else None
         return [] if ntype is None else list(filter(lambda v: v is not True, flatten(
             _validate_node_type(nodes, ntype, node) + _validate_node_children(nodes, node)
         )))

@@ -9,6 +9,8 @@ from hestia_earth.validation import validate
 
 # disable GEE_API
 os.environ['GEE_API_ENABLED'] = 'false'
+# enable validation on all nodes
+os.environ['VALIDATE_EXISTING_NODES'] = 'true'
 EXTENSIONS = [
   'jsonld',
   'json',
