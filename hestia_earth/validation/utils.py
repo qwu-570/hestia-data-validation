@@ -1,6 +1,6 @@
 from typing import List
 from functools import reduce
-from statistics import mean
+from hestia_earth.utils.tools import list_average
 
 
 def _next_error(values: list): return next((x for x in values if x is not True), True)
@@ -62,13 +62,10 @@ def _same_properties(value: dict, props: List[str]):
     return identical
 
 
-def _average(value, default=0): return mean(value) if value is not None and isinstance(value, list) else default
-
-
 def _value_average(node: dict, default=0):
     value = node.get('value')
     is_number = value is not None and (isinstance(value, float) or isinstance(value, int))
-    return value if is_number else _average(value, default)
+    return value if is_number else list_average(value, default)
 
 
 def _find_linked_node(nodes: list, linked_node: dict):
