@@ -1,6 +1,7 @@
 from hestia_earth.schema import SchemaType
+from hestia_earth.utils.tools import flatten
 
-from hestia_earth.validation.utils import _flatten, _update_error_path
+from hestia_earth.validation.utils import _update_error_path
 from .shared import validate_empty_fields
 from .cycle import validate_cycle
 from .impact_assessment import validate_impact_assessment
@@ -29,7 +30,7 @@ def _validate_node_children(nodes: list, node: dict):
             validations.extend([_validate_node_child(nodes, key, value, index) for index, value in enumerate(value)])
         if isinstance(value, dict):
             validations.append(_validate_node_child(nodes, key, value))
-    return _flatten(validations)
+    return flatten(validations)
 
 
 def _validate_node_child(nodes: list, key: str, value: dict, index=None):
@@ -53,7 +54,7 @@ def validate_node(nodes: list):
             The list of errors/warnings for the node, which can be empty if no errors/warnings detected.
         """
         ntype = node.get('type') if isinstance(node, dict) else None
-        return [] if ntype is None else list(filter(lambda v: v is not True, _flatten(
+        return [] if ntype is None else list(filter(lambda v: v is not True, flatten(
             _validate_node_type(nodes, ntype, node) + _validate_node_children(nodes, node)
         )))
     return validate

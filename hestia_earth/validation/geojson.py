@@ -13,4 +13,4 @@ GEOMETRY_BY_TYPE = {
 def _get_geometry_by_type(geojson): return GEOMETRY_BY_TYPE[geojson.get('type')](geojson)
 
 
-def _get_geojson_area(geojson: dict): return round(area(_get_geometry_by_type(geojson)) / 10000, 1)
+def get_geojson_area(geojson: dict): return round(area(_get_geometry_by_type(geojson)) / 10000, 1)

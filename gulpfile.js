@@ -8,8 +8,8 @@ const watchJsonFiles = () => {
   ];
   watch(files).on('add', file => {
     const now = new Date();
-    console.log('validateData', file);
-    const process = spawn('python', ['validateData.py', file]);
+    console.log('validating', file);
+    const process = spawn('python', ['run.py', file]);
     process.stdout.on('data', data => console.log(data.toString()));
     process.stderr.on('data', data => {
       console.error('Error when validating file', file, data.toString());

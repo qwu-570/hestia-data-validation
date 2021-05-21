@@ -3,9 +3,6 @@ from functools import reduce
 from statistics import mean
 
 
-def _flatten(values: list): return list(reduce(lambda x, y: x + (y if isinstance(y, list) else [y]), values, []))
-
-
 def _next_error(values: list): return next((x for x in values if x is not True), True)
 
 

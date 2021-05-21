@@ -1,7 +1,7 @@
 from hestia_earth.schema import SiteSiteType
+from hestia_earth.utils.tools import flatten
 
-from hestia_earth.validation.utils import _flatten
-from hestia_earth.validation.gee import _fetch_data
+from hestia_earth.validation.gee import is_enabled, fetch_data
 from .shared import validate_dates, validate_list_dates, validate_list_duplicates, validate_list_min_max
 from .shared import validate_region, validate_country, validate_coordinates, need_validate_coordinates
 from .shared import validate_area, need_validate_area, validate_list_term_percent, validate_linked_source_privacy
@@ -43,12 +43,12 @@ def validate_siteType(site: dict):
     values_str = ', '.join(map(lambda v: str(v), values))
 
     def validate():
-        value = _fetch_data(collection='MODIS/006/MCD12Q1',
-                            ee_type='raster_by_period',
-                            band_name='LC_Prop2',
-                            year='2019',
-                            latitude=site.get('latitude'),
-                            longitude=site.get('longitude')).get('mean')
+        value = fetch_data(collection='MODIS/006/MCD12Q1',
+                           ee_type='raster_by_period',
+                           band_name='LC_Prop2',
+                           year='2019',
+                           latitude=site.get('latitude'),
+                           longitude=site.get('longitude')).get('mean')
         return value in values
 
     return len(values) == 0 or validate() or {
@@ -82,11 +82,11 @@ def validate_site(site: dict, nodes=[]):
         validate_site_dates(site),
         validate_linked_source_privacy(site, 'defaultSource', nodes),
         validate_siteType(site) if need_validate_coordinates(site) else True,
-        validate_country(site) if 'country' in site else True,
-        validate_region(site) if 'region' in site else True,
+        validate_country(site) if is_enabled() and 'country' in site else True,
+        validate_region(site) if is_enabled() and 'region' in site else True,
         validate_coordinates(site) if validate_site_coordinates(site) else True,
         validate_area(site) if need_validate_area(site) else True
-    ] + _flatten([
+    ] + flatten([
         validate_list_dates(site, 'measurements'),
         validate_list_min_max(site, 'measurements'),
         validate_list_term_percent(site, 'measurements'),
@@ -103,10 +103,10 @@ def validate_site(site: dict, nodes=[]):
             'depthLower'
         ]),
         validate_term_unique(site.get('measurements'))
-    ] if 'measurements' in site else []) + _flatten([
+    ] if 'measurements' in site else []) + flatten([
         validate_list_dates(site, 'infrastructure'),
         validate_lifespan(site.get('infrastructure'))
-    ] if 'infrastructure' in site else []) + _flatten([
+    ] if 'infrastructure' in site else []) + flatten([
         validate_list_dates(site, 'practices'),
         validate_list_min_max(site, 'practices'),
         validate_list_term_percent(site, 'practices'),
