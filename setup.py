@@ -25,5 +25,6 @@ setup(
     include_package_data=True,
     python_requires='>=3',
     classifiers=[],
-    install_requires=REQUIRES
+    install_requires=REQUIRES,
+    scripts=['bin/hestia-validate-data']
 )

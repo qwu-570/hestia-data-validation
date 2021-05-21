@@ -9,6 +9,7 @@ RUN npm install
 
 COPY requirements.txt requirements.txt
 RUN pip install -r requirements.txt
+RUN pip install hestia_earth.validation
 
 COPY hestia_earth ./hestia_earth
 COPY gulpfile.js .
