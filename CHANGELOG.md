@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.2.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.30...v0.2.0) (2021-05-21)
+
+
+### Features
+
+* **bin:** add script to validate data from folder ([36ae36f](https://gitlab.com/hestia-earth/hestia-data-validation/commit/36ae36fe9c3e570e0336b27a0511dedbdd751ac4))
+* **gee:** add env var to disable API ([0ee51b7](https://gitlab.com/hestia-earth/hestia-data-validation/commit/0ee51b73b7aeec50138fcfa62a0fa128cf77d380))
+
 ### [0.1.30](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.1.29...v0.1.30) (2021-05-19)
 
 
