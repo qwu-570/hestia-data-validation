@@ -1,7 +1,9 @@
 from hestia_earth.utils.tools import flatten
 
-from .shared import validate_list_duplicates, validate_list_min_max, validate_region, validate_country
-from .shared import validate_list_term_percent, validate_linked_source_privacy
+from .shared import (
+    validate_list_duplicates, validate_list_min_max, validate_region, validate_country,
+    validate_list_term_percent, validate_linked_source_privacy, validate_date_lt_today
+)
 
 
 def validate_impact_assessment(impact_assessment: dict, nodes=[]):
@@ -21,6 +23,8 @@ def validate_impact_assessment(impact_assessment: dict, nodes=[]):
         The list of errors for the `ImpactAssessment`, which can be empty if no errors detected.
     """
     return [
+        validate_date_lt_today(impact_assessment, 'startDate'),
+        validate_date_lt_today(impact_assessment, 'endDate'),
         validate_linked_source_privacy(impact_assessment, 'source', nodes),
         validate_country(impact_assessment) if 'country' in impact_assessment else True,
         validate_region(impact_assessment) if 'region' in impact_assessment else True

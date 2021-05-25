@@ -2,9 +2,12 @@ from hestia_earth.schema import SiteSiteType
 from hestia_earth.utils.tools import flatten
 
 from hestia_earth.validation.gee import is_enabled, fetch_data
-from .shared import validate_dates, validate_list_dates, validate_list_duplicates, validate_list_min_max
-from .shared import validate_region, validate_country, validate_coordinates, need_validate_coordinates
-from .shared import validate_area, need_validate_area, validate_list_term_percent, validate_linked_source_privacy
+from .shared import (
+    validate_dates, validate_list_dates, validate_list_duplicates, validate_list_min_max,
+    validate_region, validate_country, validate_coordinates, need_validate_coordinates,
+    validate_area, need_validate_area, validate_list_term_percent, validate_linked_source_privacy,
+    validate_list_date_lt_today, validate_date_lt_today
+)
 from .infrastructure import validate_lifespan
 from .measurement import validate_soilTexture, validate_depths, validate_value_min_max, validate_term_unique
 from .practice import validate_cropResidueManagement, validate_longFallowPeriod
@@ -80,6 +83,8 @@ def validate_site(site: dict, nodes=[]):
     """
     return [
         validate_site_dates(site),
+        validate_date_lt_today(site, 'startDate'),
+        validate_date_lt_today(site, 'endDate'),
         validate_linked_source_privacy(site, 'defaultSource', nodes),
         validate_siteType(site) if need_validate_coordinates(site) else True,
         validate_country(site) if is_enabled() and 'country' in site else True,
@@ -88,6 +93,7 @@ def validate_site(site: dict, nodes=[]):
         validate_area(site) if need_validate_area(site) else True
     ] + flatten([
         validate_list_dates(site, 'measurements'),
+        validate_list_date_lt_today(site, 'measurements', ['startDate', 'endDate']),
         validate_list_min_max(site, 'measurements'),
         validate_list_term_percent(site, 'measurements'),
         validate_soilTexture(site.get('measurements')),
@@ -105,9 +111,11 @@ def validate_site(site: dict, nodes=[]):
         validate_term_unique(site.get('measurements'))
     ] if 'measurements' in site else []) + flatten([
         validate_list_dates(site, 'infrastructure'),
+        validate_list_date_lt_today(site, 'infrastructure', ['startDate', 'endDate']),
         validate_lifespan(site.get('infrastructure'))
     ] if 'infrastructure' in site else []) + flatten([
         validate_list_dates(site, 'practices'),
+        validate_list_date_lt_today(site, 'practices', ['startDate', 'endDate']),
         validate_list_min_max(site, 'practices'),
         validate_list_term_percent(site, 'practices'),
         validate_cropResidueManagement(site.get('practices')),

@@ -1,6 +1,7 @@
 from typing import List
 from functools import reduce
-from hestia_earth.utils.tools import list_average
+from datetime import datetime
+from hestia_earth.utils.tools import list_average, safe_parse_date
 
 
 def _next_error(values: list): return next((x for x in values if x is not True), True)
@@ -72,3 +73,6 @@ def _find_linked_node(nodes: list, linked_node: dict):
     type = linked_node.get('type')
     id = linked_node.get('id')
     return next((node for node in nodes if node['type'] == type and node['id'] == id), None) if type and id else None
+
+
+def _is_before_today(date: str): return safe_parse_date(date).date() < datetime.now().date()

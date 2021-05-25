@@ -1,10 +1,33 @@
 from typing import List
 import re
+from hestia_earth.utils.tools import flatten
 
 from hestia_earth.validation.geojson import get_geojson_area
 from hestia_earth.validation.gee import is_enabled, get_region_id
-from hestia_earth.validation.utils import _filter_list_errors, _next_error, _same_properties, _value_average
-from hestia_earth.validation.utils import _find_linked_node, _list_has_props
+from hestia_earth.validation.utils import (
+    _update_error_path, _filter_list_errors, _next_error, _same_properties, _value_average,
+    _find_linked_node, _list_has_props, _is_before_today
+)
+
+
+def validate_date_lt_today(node: dict, key: str):
+    return node.get(key) is None or _is_before_today(node.get(key)) or {
+        'level': 'error',
+        'dataPath': f".{key}",
+        'message': "must be lower than today's date"
+    }
+
+
+def validate_list_date_lt_today(node: dict, list_key: str, node_keys: list):
+    def validate(values):
+        index = values[0]
+        value = values[1]
+        errors = list(map(lambda key: {'key': key, 'error': validate_date_lt_today(value, key)}, node_keys))
+        return _filter_list_errors(
+            [_update_error_path(error['error'], list_key, index) for error in errors if error['error'] is not True]
+        )
+
+    return _filter_list_errors(flatten(map(validate, enumerate(node.get(list_key, [])))))
 
 
 def validate_dates(node: dict):

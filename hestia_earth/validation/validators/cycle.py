@@ -4,8 +4,10 @@ from hestia_earth.utils.date import diff_in_days, is_in_days
 from hestia_earth.utils.api import find_node
 
 from hestia_earth.validation.utils import _find_linked_node, _value_average, _list_sum_terms
-from .shared import validate_dates, validate_list_dates, validate_list_duplicates, validate_list_min_max
-from .shared import validate_list_term_percent, validate_linked_source_privacy, validate_list_dates_length
+from .shared import (
+    validate_dates, validate_list_dates, validate_date_lt_today, validate_list_duplicates, validate_list_min_max,
+    validate_list_term_percent, validate_linked_source_privacy, validate_list_dates_length, validate_list_date_lt_today
+)
 from .practice import validate_cropResidueManagement, validate_longFallowPeriod
 from .product import validate_economicValueShare, validate_value as validate_product_value
 from .data_completeness import validate_dataCompleteness
@@ -109,6 +111,8 @@ def validate_cycle(cycle: dict, nodes=[]):
     site = _find_linked_node(nodes, cycle.get('site', {}))
     return flatten([
         validate_cycle_dates(cycle),
+        validate_date_lt_today(cycle, 'startDate'),
+        validate_date_lt_today(cycle, 'endDate'),
         validate_linked_source_privacy(cycle, 'defaultSource', nodes),
         validate_cycleDuration(cycle) if _should_validate_cycleDuration(cycle) else True,
         validate_dataCompleteness(cycle.get('dataCompleteness', {}), site) if 'dataCompleteness' in cycle else True
@@ -117,6 +121,7 @@ def validate_cycle(cycle: dict, nodes=[]):
         validate_list_min_max(cycle, 'emissions'),
         validate_list_term_percent(cycle, 'emissions'),
         validate_list_dates_length(cycle, 'emissions'),
+        validate_list_date_lt_today(cycle, 'emissions', ['startDate', 'endDate']),
         validate_list_duplicates(cycle, 'emissions', [
             'term.@id',
             'inputs.@id',
@@ -129,6 +134,7 @@ def validate_cycle(cycle: dict, nodes=[]):
         ])
     ] if len(cycle.get('emissions', [])) > 0 else []) + flatten([
         validate_list_dates_length(cycle, 'inputs'),
+        validate_list_date_lt_today(cycle, 'inputs', ['startDate', 'endDate']),
         validate_list_min_max(cycle, 'inputs'),
         validate_list_term_percent(cycle, 'inputs'),
         validate_list_duplicates(cycle, 'inputs', [
@@ -142,6 +148,7 @@ def validate_cycle(cycle: dict, nodes=[]):
         ])
     ] if len(cycle.get('inputs', [])) > 0 else []) + flatten([
         validate_list_dates_length(cycle, 'products'),
+        validate_list_date_lt_today(cycle, 'products', ['startDate', 'endDate']),
         validate_list_min_max(cycle, 'products'),
         validate_list_term_percent(cycle, 'products'),
         validate_economicValueShare(cycle.get('products')),
@@ -150,6 +157,7 @@ def validate_cycle(cycle: dict, nodes=[]):
         validate_crop_residue_completeness(cycle, site) if 'dataCompleteness' in cycle and site else True
     ] if len(cycle.get('products', [])) > 0 else []) + flatten([
         validate_list_dates(cycle, 'practices'),
+        validate_list_date_lt_today(cycle, 'practices', ['startDate', 'endDate']),
         validate_list_min_max(cycle, 'practices'),
         validate_list_term_percent(cycle, 'practices'),
         validate_cropResidueManagement(cycle.get('practices')),
@@ -157,6 +165,7 @@ def validate_cycle(cycle: dict, nodes=[]):
     ] if len(cycle.get('practices', [])) > 0 else []) + flatten([
         validate_functionalUnitMeasure(cycle, site)
     ] if 'functionalUnitMeasure' in cycle and site else []) + flatten([
+        validate_list_date_lt_today(cycle, 'transformations', ['startDate', 'endDate']),
         validate_previous_transformation(cycle.get('transformations')),
         validate_list_duplicates(cycle, 'transformations', [
             'term.@id'
