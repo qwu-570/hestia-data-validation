@@ -31,7 +31,8 @@
     "products": true,
     "coProducts": true,
     "cropResidue": true,
-    "excretaManagement": true
+    "excretaManagement": true,
+    "animalFeed": true
   },
   "endDate": "2008-12",
   "emissions": [
