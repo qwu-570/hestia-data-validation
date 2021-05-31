@@ -6,7 +6,7 @@ from .shared import (
     validate_dates, validate_list_dates, validate_list_duplicates, validate_list_min_max,
     validate_region, validate_country, validate_coordinates, need_validate_coordinates,
     validate_area, need_validate_area, validate_list_term_percent, validate_linked_source_privacy,
-    validate_list_date_lt_today, validate_date_lt_today
+    validate_list_date_lt_today, validate_date_lt_today, validate_properties_default_value
 )
 from .infrastructure import validate_lifespan
 from .measurement import validate_soilTexture, validate_depths, validate_value_min_max, validate_term_unique
@@ -108,7 +108,8 @@ def validate_site(site: dict, nodes=[]):
             'depthUpper',
             'depthLower'
         ]),
-        validate_term_unique(site.get('measurements'))
+        validate_term_unique(site.get('measurements')),
+        validate_properties_default_value(site, 'measurements', 'properties')
     ] if 'measurements' in site else []) + flatten([
         validate_list_dates(site, 'infrastructure'),
         validate_list_date_lt_today(site, 'infrastructure', ['startDate', 'endDate']),
@@ -119,5 +120,6 @@ def validate_site(site: dict, nodes=[]):
         validate_list_min_max(site, 'practices'),
         validate_list_term_percent(site, 'practices'),
         validate_cropResidueManagement(site.get('practices')),
-        validate_longFallowPeriod(site.get('practices'))
+        validate_longFallowPeriod(site.get('practices')),
+        validate_properties_default_value(site, 'practices', 'properties')
     ] if 'practices' in site else [])

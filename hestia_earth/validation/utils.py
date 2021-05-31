@@ -12,7 +12,7 @@ def _filter_list_errors(values: list, return_single=True):
     return True if return_single and len(values) == 0 else (values[0] if return_single and len(values) == 1 else values)
 
 
-def _update_error_path(error: dict, key: str, index=None):
+def update_error_path(error: dict, key: str, index=None):
     path = f".{key}[{index}]{error.get('dataPath')}" if index is not None else f".{key}{error.get('dataPath')}"
     return {**error, **{'dataPath': path}}
 

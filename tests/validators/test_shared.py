@@ -5,7 +5,7 @@ from hestia_earth.validation.validators.shared import (
     validate_dates, validate_list_dates, validate_list_duplicates,
     validate_list_min_max, validate_country, validate_region, validate_area, validate_coordinates,
     need_validate_coordinates, validate_list_term_percent, validate_empty_fields, validate_linked_source_privacy,
-    validate_list_dates_length, validate_date_lt_today, validate_list_date_lt_today
+    validate_list_dates_length, validate_date_lt_today, validate_list_date_lt_today, validate_properties_default_value
 )
 
 
@@ -445,4 +445,25 @@ def test_validate_list_date_lt_today_invalid():
         'level': 'error',
         'dataPath': '.list[1].date2',
         'message': "must be lower than today's date"
+    }
+
+
+def test_validate_properties_default_value_valid():
+    with open(f"{fixtures_path}/shared/properties-default-value/valid.json") as f:
+        node = json.load(f)
+    assert validate_properties_default_value(node, 'inputs', 'properties')
+
+
+def test_validate_properties_default_value_warning():
+    with open(f"{fixtures_path}/shared/properties-default-value/warning.json") as f:
+        node = json.load(f)
+    assert validate_properties_default_value(node, 'inputs', 'properties') == {
+        'level': 'warning',
+        'dataPath': '.inputs[0].properties[0].value',
+        'message': 'should be within 25% of default value',
+        'params': {
+            'current': 67.0,
+            'default': 52.87673036,
+            'delta': 26.71
+        }
     }

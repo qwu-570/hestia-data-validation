@@ -2,7 +2,7 @@ import os
 from hestia_earth.schema import SchemaType
 from hestia_earth.utils.tools import flatten
 
-from hestia_earth.validation.utils import _update_error_path
+from hestia_earth.validation.utils import update_error_path
 from .shared import validate_empty_fields
 from .cycle import validate_cycle
 from .impact_assessment import validate_impact_assessment
@@ -37,7 +37,7 @@ def _validate_node_children(nodes: list, node: dict):
 
 def _validate_node_child(nodes: list, key: str, value: dict, index=None):
     values = validate_node(nodes)(value)
-    return list(map(lambda error: _update_error_path(error, key, index) if isinstance(error, dict) else error, values))
+    return list(map(lambda error: update_error_path(error, key, index) if isinstance(error, dict) else error, values))
 
 
 def validate_node(nodes: list):

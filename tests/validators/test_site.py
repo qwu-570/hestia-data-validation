@@ -10,7 +10,7 @@ from hestia_earth.validation.validators.site import (
 def test_validate_valid():
     with open(f"{fixtures_path}/site/valid.json") as f:
         node = json.load(f)
-    assert validate_site(node) == [True] * 18
+    assert validate_site(node) == [True] * 19
 
 
 def test_validate_site_dates_valid():

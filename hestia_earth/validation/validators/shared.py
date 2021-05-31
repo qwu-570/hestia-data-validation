@@ -1,11 +1,13 @@
 from typing import List
 import re
-from hestia_earth.utils.tools import flatten
+from hestia_earth.utils.tools import flatten, safe_parse_float
+from hestia_earth.utils.api import download_hestia
+from hestia_earth.utils.model import find_term_match
 
 from hestia_earth.validation.geojson import get_geojson_area
 from hestia_earth.validation.gee import is_enabled, get_region_id
 from hestia_earth.validation.utils import (
-    _update_error_path, _filter_list_errors, _next_error, _same_properties, _value_average,
+    update_error_path, _filter_list_errors, _next_error, _same_properties, _value_average,
     _find_linked_node, _list_has_props, _is_before_today
 )
 
@@ -24,7 +26,7 @@ def validate_list_date_lt_today(node: dict, list_key: str, node_keys: list):
         value = values[1]
         errors = list(map(lambda key: {'key': key, 'error': validate_date_lt_today(value, key)}, node_keys))
         return _filter_list_errors(
-            [_update_error_path(error['error'], list_key, index) for error in errors if error['error'] is not True]
+            [update_error_path(error['error'], list_key, index) for error in errors if error['error'] is not True]
         )
 
     return _filter_list_errors(flatten(map(validate, enumerate(node.get(list_key, [])))))
@@ -233,3 +235,41 @@ def validate_linked_source_privacy(node: dict, key: str, nodes: list):
             }
         }
     }
+
+
+def _property_default_value(term_id: str, property: dict):
+    # load the term defaultProperties and find the matching property
+    term = download_hestia(term_id)
+    return safe_parse_float(
+        find_term_match(term.get('defaultProperties', []), property.get('term', {}).get('@id')).get('value')
+    )
+
+
+def validate_properties_default_value(node: dict, list_key: str, properties_key: str):
+    def validate_properties(term_id: str, values: list):
+        index = values[0]
+        prop = values[1]
+        value = safe_parse_float(prop.get('value'))
+        default_value = _property_default_value(term_id, prop)
+        delta = abs(100 - value / default_value * 100) if default_value > 0 else 0
+        return delta < 25 or {
+            'level': 'warning',
+            'dataPath': f".{properties_key}[{index}].value",
+            'message': 'should be within 25% of default value',
+            'params': {
+                'current': value,
+                'default': default_value,
+                'delta': round(delta, 2)
+            }
+        }
+
+    def validate_nodes(values):
+        index = values[0]
+        value = values[1]
+        term_id = value.get('term', {}).get('@id')
+        errors = _filter_list_errors(
+            flatten(map(lambda v: validate_properties(term_id, v), enumerate(value.get(properties_key, [])))), False
+        )
+        return [update_error_path(error, list_key, index) for error in errors]
+
+    return _filter_list_errors(flatten(map(validate_nodes, enumerate(node.get(list_key, [])))))
