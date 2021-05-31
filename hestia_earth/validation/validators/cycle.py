@@ -148,7 +148,7 @@ def validate_cycle(cycle: dict, nodes=[]):
             'endDate',
             'dates'
         ]),
-        validate_properties_default_value(cycle, 'emissions', 'properties')
+        validate_properties_default_value(cycle, 'inputs', 'properties')
     ] if len(cycle.get('inputs', [])) > 0 else []) + flatten([
         validate_list_dates_length(cycle, 'products'),
         validate_list_date_lt_today(cycle, 'products', ['startDate', 'endDate']),
