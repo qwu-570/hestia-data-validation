@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.3.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.2.1...v0.3.0) (2021-06-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* **requirements:** require version `4.0.0` of the schema
+
+### Features
+
+* validate `properties` default values delta less than 25% ([935a5fa](https://gitlab.com/hestia-earth/hestia-data-validation/commit/935a5fa81faef0ab29a738daf12c82b8ce321458))
+* validate dates earlier than today for `startDate` / `endDate` ([90e3a62](https://gitlab.com/hestia-earth/hestia-data-validation/commit/90e3a624d8e24837deecdb17c7f8ee69008f44cc))
+* **requirements:** use schema `3.7.0` ([dcfef43](https://gitlab.com/hestia-earth/hestia-data-validation/commit/dcfef43a9175b1cba62e79cf0942ab722482aea6))
+* **requirements:** use schema `4.0.0` ([6d97591](https://gitlab.com/hestia-earth/hestia-data-validation/commit/6d975911639191b995bf34c3d3f3fa12b7998790))
+
+
+### Bug Fixes
+
+* **cycle:** fix error in key `inputs` ([0f56c2a](https://gitlab.com/hestia-earth/hestia-data-validation/commit/0f56c2a2c8b4d56c6af4cf9f443137b4407f30de))
+
 ### [0.2.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.2.0...v0.2.1) (2021-05-21)
 
 
