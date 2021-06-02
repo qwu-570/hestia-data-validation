@@ -17,7 +17,8 @@ INLAND_TYPES = [
     SiteSiteType.CROPLAND.value,
     SiteSiteType.PERMANENT_PASTURE.value,
     SiteSiteType.POND.value,
-    SiteSiteType.BUILDING.value,
+    SiteSiteType.ANIMAL_HOUSING.value,
+    SiteSiteType.FACTORY.value,
     SiteSiteType.FOREST.value,
     SiteSiteType.OTHER_NATURAL_VEGETATION.value
 ]
