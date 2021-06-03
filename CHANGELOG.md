@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.3.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.3.0...v0.3.1) (2021-06-03)
+
+
+### Bug Fixes
+
+* **shared:** handle comparing min/max with only one of them ([f41d182](https://gitlab.com/hestia-earth/hestia-data-validation/commit/f41d182062e59a58aebe9639799eee831b8b31ed))
+
 ## [0.3.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.2.1...v0.3.0) (2021-06-02)
 
 
