@@ -84,8 +84,14 @@ def validate_list_min_max(node: dict, list_key: str):
         index = values[0]
         min = value.get('min', 0)
         max = value.get('max', 0)
+        skip_compare = (
+            isinstance(min, list) and not isinstance(max, list)
+        ) or (
+            isinstance(max, list) and not isinstance(min, list)
+        )
         compare_lists = isinstance(min, list) and isinstance(max, list)
-        is_valid = _compare_list_min_max(min, max) if compare_lists else _compare_min_max(min, max)
+        is_valid = True if skip_compare else \
+            _compare_list_min_max(min, max) if compare_lists else _compare_min_max(min, max)
         return is_valid is True or {
             'level': 'error',
             'dataPath': f".{list_key}[{index}].max",
