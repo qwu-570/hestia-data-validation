@@ -40,32 +40,32 @@ def test_validate_soilTexture_invalid():
 
 def test_validate_soilTexture_valid():
     # no measurements should be valid
-    assert validate_soilTexture([])
+    assert validate_soilTexture([]) is True
 
     # missing element same depthUpper / depthLower
     with open(f"{fixtures_path}/measurement/soilTexture/missing-soil.json") as f:
         data = json.load(f)
-    assert validate_soilTexture(data.get('nodes'))
+    assert validate_soilTexture(data.get('nodes')) is True
 
     # simple no depth
     with open(f"{fixtures_path}/measurement/soilTexture/no-depth-valid.json") as f:
         data = json.load(f)
-    assert validate_soilTexture(data.get('nodes'))
+    assert validate_soilTexture(data.get('nodes')) is True
 
     # missing at least 1 value
     with open(f"{fixtures_path}/measurement/soilTexture/missing-values.json") as f:
         data = json.load(f)
-    assert validate_soilTexture(data.get('nodes'))
+    assert validate_soilTexture(data.get('nodes')) is True
 
     # valid percent
     with open(f"{fixtures_path}/measurement/soilTexture/percent-valid.json") as f:
         data = json.load(f)
-    assert validate_soilTexture(data.get('nodes'))
+    assert validate_soilTexture(data.get('nodes')) is True
 
     # missing value - cannot validate
     with open(f"{fixtures_path}/measurement/soilTexture/percent-missing-value.json") as f:
         data = json.load(f)
-    assert validate_soilTexture(data.get('nodes'))
+    assert validate_soilTexture(data.get('nodes')) is True
 
 
 def test_validate_depths_valid():
@@ -74,7 +74,7 @@ def test_validate_depths_valid():
 
     with open(f"{fixtures_path}/measurement/depths/valid.json") as f:
         data = json.load(f)
-    assert validate_depths(data.get('nodes'))
+    assert validate_depths(data.get('nodes')) is True
 
 
 def test_validate_depths_invalid():
@@ -93,7 +93,7 @@ def test_validate_measurement_value_valid():
 
     with open(f"{fixtures_path}/measurement/min-max/value-valid.json") as f:
         data = json.load(f)
-    assert validate_value_min_max(data.get('nodes'))
+    assert validate_value_min_max(data.get('nodes')) is True
 
 
 def test_validate_measurement_value_invalid():
@@ -120,7 +120,7 @@ def test_validate_term_unique_valid():
 
     with open(f"{fixtures_path}/measurement/unique/valid.json") as f:
         data = json.load(f)
-    assert validate_term_unique(data.get('nodes'))
+    assert validate_term_unique(data.get('nodes')) is True
 
 
 def test_validate_term_unique_invalid():

@@ -10,7 +10,7 @@ def test_validate_cropResidueManagement_valid():
 
     with open(f"{fixtures_path}/practice/cropResidueManagement/valid.json") as f:
         data = json.load(f)
-    assert validate_cropResidueManagement(data.get('nodes'))
+    assert validate_cropResidueManagement(data.get('nodes')) is True
 
 
 def test_validate_cropResidueManagement_invalid():
@@ -32,7 +32,7 @@ def test_validate_longFallowPeriod_valid():
 
     with open(f"{fixtures_path}/practice/longFallowPeriod/valid.json") as f:
         data = json.load(f)
-    assert validate_longFallowPeriod(data.get('nodes'))
+    assert validate_longFallowPeriod(data.get('nodes')) is True
 
 
 def test_validate_longFallowPeriod_invalid():

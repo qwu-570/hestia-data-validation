@@ -16,7 +16,7 @@ def test_validate_dataCompleteness_valid():
 def test_validate_all_values_valid():
     with open(f"{fixtures_path}/dataCompleteness/valid.json") as f:
         data = json.load(f)
-    assert _validate_all_values(data)
+    assert _validate_all_values(data) is True
 
 
 def test_validate_all_values_warning():
@@ -34,12 +34,12 @@ def test_validate_site_type_valid():
         site = json.load(f)
     with open(f"{fixtures_path}/dataCompleteness/site-type/valid.json") as f:
         data = json.load(f)
-    assert _validate_site_type(data, site)
+    assert _validate_site_type(data, site) is True
 
     # also works if siteType is not cropland
     site['siteType'] = SiteSiteType.POND.value
     data[TermTermType.EXCRETAMANAGEMENT.value] = False
-    assert _validate_site_type(data, site)
+    assert _validate_site_type(data, site) is True
 
 
 def test_validate_site_type_warning():

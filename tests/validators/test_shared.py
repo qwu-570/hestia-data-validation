@@ -5,23 +5,24 @@ from hestia_earth.validation.validators.shared import (
     validate_dates, validate_list_dates, validate_list_duplicates,
     validate_list_min_max, validate_country, validate_region, validate_area, validate_coordinates,
     need_validate_coordinates, validate_list_term_percent, validate_empty_fields, validate_linked_source_privacy,
-    validate_list_dates_length, validate_date_lt_today, validate_list_date_lt_today, validate_properties_default_value
+    validate_list_dates_length, validate_date_lt_today, validate_list_date_lt_today, validate_properties_default_value,
+    value_difference, is_value_different
 )
 
 
 def test_validate_dates():
     assert validate_dates({
         'startDate': '2020-01-01'
-    })
+    }) is True
 
     assert validate_dates({
         'endDate': '2020-01-02'
-    })
+    }) is True
 
     assert validate_dates({
         'startDate': '2020-01-01',
         'endDate': '2020-01-02'
-    })
+    }) is True
 
     assert not validate_dates({
         'startDate': '2020-01-02',
@@ -36,7 +37,7 @@ def test_validate_list_dates_length_valid():
             'dates': [1]
         }]
     }
-    assert validate_list_dates_length(cycle, 'emissions')
+    assert validate_list_dates_length(cycle, 'emissions') is True
 
 
 def test_validate_list_dates_length_invalid():
@@ -60,7 +61,7 @@ def test_validate_emissions_dates_valid():
             'endDate': '2020-01-02'
         }]
     }
-    assert validate_list_dates(node, 'list')
+    assert validate_list_dates(node, 'list') is True
 
 
 def test_validate_emissions_dates_invalid():
@@ -95,7 +96,7 @@ def test_validate_list_duplicates_valid():
             }]
         }]
     }
-    assert validate_list_duplicates(node, 'list', ['startDate', 'endDate', 'nested.value'])
+    assert validate_list_duplicates(node, 'list', ['startDate', 'endDate', 'nested.value']) is True
 
 
 def test_validate_list_duplicates_invalid():
@@ -133,7 +134,7 @@ def test_validate_list_min_max_valid():
             'max': 100
         }]
     }
-    assert validate_list_min_max(node, 'list')
+    assert validate_list_min_max(node, 'list') is True
     node = {
         'list': [{
             'min': [
@@ -146,7 +147,7 @@ def test_validate_list_min_max_valid():
             ]
         }]
     }
-    assert validate_list_min_max(node, 'list')
+    assert validate_list_min_max(node, 'list') is True
 
 
 def test_validate_list_min_max_invalid():
@@ -181,9 +182,9 @@ def test_validate_country_valid():
             'name': 'Australia'
         }
     }
-    assert validate_country(node)
+    assert validate_country(node) is True
     node['country']['@id'] = 'region-world'
-    assert validate_country(node)
+    assert validate_country(node) is True
 
 
 def test_validate_country_invalid():
@@ -210,7 +211,7 @@ def test_validate_region_valid():
             '@id': 'GADM-AUS.1_1'
         }
     }
-    assert validate_region(node)
+    assert validate_region(node) is True
 
 
 def test_validate_region_invalid():
@@ -236,11 +237,11 @@ def test_validate_region_invalid():
 def test_validate_area_valid():
     with open(f"{fixtures_path}/shared/area/valid.json") as f:
         node = json.load(f)
-    assert validate_area(node)
+    assert validate_area(node) is True
 
     # will return valid if the geojson is malformed
     del node['boundary']['features'][0]['type']
-    assert validate_area(node)
+    assert validate_area(node) is True
 
 
 def test_validate_area_invalid():
@@ -256,7 +257,7 @@ def test_validate_area_invalid():
 def test_validate_coordinates_valid():
     with open(f"{fixtures_path}/shared/coordinates/valid.json") as f:
         node = json.load(f)
-    assert validate_coordinates(node)
+    assert validate_coordinates(node) is True
 
 
 def test_validate_coordinates_invalid():
@@ -274,17 +275,17 @@ def test_validate_coordinates_invalid():
 
 def test_need_validate_coordinates():
     node = {}
-    assert not need_validate_coordinates(node)
+    assert not need_validate_coordinates(node) is True
 
     node['latitude'] = 0
     node['longitude'] = 0
-    assert need_validate_coordinates(node)
+    assert need_validate_coordinates(node) is True
 
 
 def test_validate_list_term_percent_valid():
     with open(f"{fixtures_path}/shared/unit-percent/valid.json") as f:
         node = json.load(f)
-    assert validate_list_term_percent(node, 'measurements')
+    assert validate_list_term_percent(node, 'measurements') is True
 
 
 def test_validate_list_term_percent_invalid():
@@ -344,18 +345,18 @@ def test_validate_linked_source_privacy_valid():
         'dataPrivate': True
     }
     # valid if no connected source
-    assert validate_linked_source_privacy(node, 'source', [])
+    assert validate_linked_source_privacy(node, 'source', []) is True
 
     source = {
         'type': 'Source',
         'id': '1',
         'dataPrivate': True
     }
-    assert validate_linked_source_privacy(node, 'source', [source])
+    assert validate_linked_source_privacy(node, 'source', [source]) is True
 
     node['dataPrivate'] = False
     source['dataPrivate'] = False
-    assert validate_linked_source_privacy(node, 'source', [source])
+    assert validate_linked_source_privacy(node, 'source', [source]) is True
 
 
 def test_validate_linked_source_privacy_invalid():
@@ -401,7 +402,7 @@ def test_validate_linked_source_privacy_invalid():
 def test_validate_date_lt_today_valid():
     key = 'date'
     node = {key: '2000-01-01'}
-    assert validate_date_lt_today(node, key)
+    assert validate_date_lt_today(node, key) is True
 
 
 def test_validate_date_lt_today_invalid():
@@ -426,7 +427,7 @@ def test_validate_list_date_lt_today_valid():
         ]
     }
     keys = ['date1', 'date2', 'date3']
-    assert validate_list_date_lt_today(node, 'list', keys)
+    assert validate_list_date_lt_today(node, 'list', keys) is True
 
 
 def test_validate_list_date_lt_today_invalid():
@@ -451,7 +452,7 @@ def test_validate_list_date_lt_today_invalid():
 def test_validate_properties_default_value_valid():
     with open(f"{fixtures_path}/shared/properties-default-value/valid.json") as f:
         node = json.load(f)
-    assert validate_properties_default_value(node, 'inputs', 'properties')
+    assert validate_properties_default_value(node, 'inputs', 'properties') is True
 
 
 def test_validate_properties_default_value_warning():
@@ -460,10 +461,27 @@ def test_validate_properties_default_value_warning():
     assert validate_properties_default_value(node, 'inputs', 'properties') == {
         'level': 'warning',
         'dataPath': '.inputs[0].properties[0].value',
-        'message': 'should be within 25% of default value',
+        'message': 'should be within percentage of default value',
         'params': {
             'current': 67.0,
             'default': 52.87673036,
-            'delta': 26.71
+            'percentage': 26.71
         }
     }
+
+
+def test_value_difference():
+    assert value_difference(125, 100) == 0.25
+    assert value_difference(75, 100) == 0.25
+    assert value_difference(0, 50) == 1
+    assert value_difference(50, 0) == 0
+    assert value_difference(67.0, 52.87673036) == 0.2671
+
+
+def test_is_value_different():
+    # default detla is 5%
+    assert is_value_different(106, 100) is True
+    assert not is_value_different(105, 100)
+
+    assert is_value_different(111, 100, 0.1) is True
+    assert not is_value_different(110, 100, 0.1)

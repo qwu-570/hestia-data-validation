@@ -1,0 +1,92 @@
+{
+  "@id": "fake-cycle",
+  "@type": "Cycle",
+  "dataPrivate": false,
+  "functionalUnitMeasure": "1 ha",
+  "site": {
+    "id": "1",
+    "type": "Site"
+  },
+  "dataCompleteness": {
+    "electricityFuel": true,
+    "material": true,
+    "fertilizer": true,
+    "other": true,
+    "soilAmendments": true,
+    "pesticidesAntibiotics": true,
+    "water": true,
+    "products": true,
+    "coProducts": true,
+    "cropResidue": false,
+    "excretaManagement": true,
+    "animalFeed": true,
+    "@type": "Completeness"
+  },
+  "endDate": "2012",
+  "startDate": "2020-12-10",
+  "startDateDefinition": "sowing date",
+  "numberOfCycles": 2,
+  "cycleDuration": 182.5,
+  "description": "Conventional tillage",
+  "defaultSource": {
+    "@id": "myhyzt8sct",
+    "@type": "Source"
+  },
+  "inputs": [
+    {
+      "term": {
+        "@id": "seed",
+        "@type": "Term",
+        "name": "Seed",
+        "units": "kg",
+        "definition": "The seed of a crop.",
+        "termType": "other"
+      },
+      "value": [
+        120
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@id": "ureaAsN",
+        "@type": "Term",
+        "name": "Urea (as N)",
+        "units": "kg N",
+        "synonyms": [
+          "CO(NH2)2",
+          "Carbamide"
+        ],
+        "termType": "inorganicFertilizer"
+      },
+      "value": [
+        50,
+        25,
+        25
+      ],
+      "@type": "Input"
+    }
+  ],
+  "emissions": [
+    {
+      "@type": "Emission",
+      "term": {
+        "@type": "Term",
+        "@id": "co2ToAirUreaHydrolysis",
+        "name": "CO2, to air, urea hydrolysis",
+        "units": "kg CO2",
+        "termType": "emission"
+      },
+      "methodModel": {
+        "@type": "Term",
+        "@id": "ipcc2019",
+        "name": "IPCC (2019)",
+        "termType": "model"
+      },
+      "value": [
+        200
+      ],
+      "methodTier": "tier 1"
+    }
+  ]
+}

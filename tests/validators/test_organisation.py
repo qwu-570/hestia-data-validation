@@ -15,7 +15,7 @@ def test_validate_organisation_dates_valid():
         'startDate': '2020-01-01',
         'endDate': '2020-01-02'
     }
-    assert validate_organisation_dates(organisation)
+    assert validate_organisation_dates(organisation) is True
 
 
 def test_validate_organisation_dates_invalid():

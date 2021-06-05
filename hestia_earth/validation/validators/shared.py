@@ -251,21 +251,61 @@ def _property_default_value(term_id: str, property: dict):
     )
 
 
+def value_difference(value: float, expected_value: float):
+    """
+    Get the difference in percentage between a value and the expected value.
+
+    Parameters
+    ----------
+    value : float
+        The value to check.
+    expected_value : float
+        The expected value.
+
+    Returns
+    -------
+    bool
+        The difference in percentage between the value and the expected value.
+    """
+    return 0 if expected_value == 0 else round(abs(value - expected_value) / expected_value, 4)
+
+
+def is_value_different(value: float, expected_value: float, delta: float = 0.05) -> bool:
+    """
+    Check the difference in percentage between a value and the expected value.
+
+    Parameters
+    ----------
+    value : float
+        The value to check.
+    expected_value : float
+        The value it should be close to.
+    delta : float
+        The accepted difference between the value and the expected one. Defaults to `5%`.
+
+    Returns
+    -------
+    bool
+        `True` if the value is within the percentage of the expected value, `False` otherwise.
+    """
+    return value_difference(value, expected_value) > delta
+
+
 def validate_properties_default_value(node: dict, list_key: str, properties_key: str):
     def validate_properties(term_id: str, values: list):
         index = values[0]
         prop = values[1]
         value = safe_parse_float(prop.get('value'))
         default_value = _property_default_value(term_id, prop)
-        delta = abs(100 - value / default_value * 100) if default_value > 0 else 0
-        return delta < 25 or {
+        delta = value_difference(value, default_value)
+        return delta < 0.25 or {
             'level': 'warning',
             'dataPath': f".{properties_key}[{index}].value",
-            'message': 'should be within 25% of default value',
+            'message': 'should be within percentage of default value',
             'params': {
                 'current': value,
                 'default': default_value,
-                'delta': round(delta, 2)
+                'percentage': delta * 100
             }
         }
 

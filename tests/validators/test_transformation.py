@@ -12,7 +12,7 @@ def test_validate_previous_transformation_valid():
 
     with open(f"{fixtures_folder}/previousTransformationTerm/valid.json") as f:
         data = json.load(f)
-    assert validate_previous_transformation(data.get('nodes'))
+    assert validate_previous_transformation(data.get('nodes')) is True
 
 
 def test_validate_previous_transformation_invalid():

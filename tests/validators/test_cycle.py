@@ -15,7 +15,7 @@ from hestia_earth.validation.validators.cycle import (
 def test_validate_valid():
     with open(f"{fixtures_path}/cycle/valid.json") as f:
         node = json.load(f)
-    assert validate_cycle(node) == [True] * 29
+    assert validate_cycle(node) == [True] * 30
 
 
 def test_validate_cycle_dates_valid():
@@ -23,17 +23,17 @@ def test_validate_cycle_dates_valid():
         'startDate': '2020-01-01',
         'endDate': '2020-01-02'
     }
-    assert validate_cycle_dates(cycle)
+    assert validate_cycle_dates(cycle) is True
     cycle = {
         'startDate': '2020-01',
         'endDate': '2020-01'
     }
-    assert validate_cycle_dates(cycle)
+    assert validate_cycle_dates(cycle) is True
     cycle = {
         'startDate': '2020',
         'endDate': '2020'
     }
-    assert validate_cycle_dates(cycle)
+    assert validate_cycle_dates(cycle) is True
 
 
 def test_validate_cycle_dates_invalid():
@@ -63,7 +63,7 @@ def test_validate_cycleDuration_valid():
         'endDate': '2021-01-01',
         'cycleDuration': 365
     }
-    assert validate_cycleDuration(cycle)
+    assert validate_cycleDuration(cycle) is True
 
 
 def test_validate_cycleDuration_invalid():
@@ -86,7 +86,7 @@ def test_validate_functionalUnitMeasure_valid():
     site = {
         'siteType': 'cropland'
     }
-    assert validate_functionalUnitMeasure(cycle, site)
+    assert validate_functionalUnitMeasure(cycle, site) is True
 
 
 def test_validate_functionalUnitMeasure_invalid():
@@ -109,7 +109,7 @@ def test_validate_economicValueShare_valid():
     }, {
         'economicValueShare': 80
     }]
-    assert validate_economicValueShare(products)
+    assert validate_economicValueShare(products) is True
 
 
 def test_validate_economicValueShare_invalid():
@@ -133,7 +133,7 @@ def test_validate_economicValueShare_invalid():
 def test_validate_sum_aboveGroundCropResidue_valid():
     with open(f"{fixtures_path}/cycle/aboveGroundCropResidue/valid.json") as f:
         data = json.load(f)
-    assert validate_sum_aboveGroundCropResidue(data.get('products'))
+    assert validate_sum_aboveGroundCropResidue(data.get('products')) is True
 
 
 def test_validate_sum_aboveGroundCropResidue_invalid():
@@ -150,7 +150,7 @@ def test_validate_sum_aboveGroundCropResidue_invalid():
 def test_validate_crop_residue_completeness_valid():
     with open(f"{fixtures_path}/cycle/dataCompleteness-cropResidue/valid.json") as f:
         data = json.load(f)
-    assert validate_crop_residue_completeness(data, data.get('site'))
+    assert validate_crop_residue_completeness(data, data.get('site')) is True
 
 
 def test_validate_crop_residue_completeness_invalid():

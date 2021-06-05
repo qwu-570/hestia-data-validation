@@ -13,6 +13,7 @@ from .practice import validate_cropResidueManagement, validate_longFallowPeriod
 from .product import validate_economicValueShare, validate_value as validate_product_value
 from .data_completeness import validate_dataCompleteness
 from .transformation import validate_previous_transformation
+from .emission import validate_emissions_model
 
 
 SITE_TYPES_RESTRICTED = [
@@ -118,6 +119,7 @@ def validate_cycle(cycle: dict, nodes=[]):
         validate_cycleDuration(cycle) if _should_validate_cycleDuration(cycle) else True,
         validate_dataCompleteness(cycle.get('dataCompleteness', {}), site) if 'dataCompleteness' in cycle else True
     ]) + flatten([
+        validate_emissions_model(cycle),
         validate_list_dates(cycle, 'emissions'),
         validate_list_min_max(cycle, 'emissions'),
         validate_list_term_percent(cycle, 'emissions'),

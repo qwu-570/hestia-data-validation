@@ -1,3 +1,4 @@
+import importlib
 from typing import List
 from functools import reduce
 from datetime import datetime
@@ -76,3 +77,51 @@ def _find_linked_node(nodes: list, linked_node: dict):
 
 
 def _is_before_today(date: str): return safe_parse_date(date).date() < datetime.now().date()
+
+
+def _import_model(name: str):
+    return importlib.import_module(f"hestia_earth.models.{name}").run
+
+
+def run_model(model: str, term_id: str, data: dict):
+    """
+    Run a Hestia model from the engine models library.
+
+    Parameters
+    ----------
+    model : str
+        The name of the model to run.
+    term_id : str
+        The term to run the model on.
+    data : dict
+        The data used to run the model.
+
+    Returns
+    -------
+    Any
+        The result of the model, which can be a single `dict` or a list of `dict`s.
+    """
+    return _import_model(model)(term_id, data)
+
+
+def run_model_from_node(node: dict, data: dict):
+    """
+    Run a Hestia model from the engine models library.
+    To use this function, you need to use a Blank Node that contains a `methodModel` and a `term`,
+    otherwise you need to use the `run_model` method.
+
+    Parameters
+    ----------
+    node : dict
+        The Blank Node containing a `methodModel` and a `Term`.
+    data : dict
+        The data used to run the model.
+
+    Returns
+    -------
+    Any
+        The result of the model, which can be a single `dict` or a list of `dict`s.
+    """
+    methodModel = node.get('methodModel', {}).get('@id')
+    term_id = node.get('term', {}).get('@id')
+    return run_model(methodModel, term_id, data)
