@@ -15,7 +15,6 @@ def _validate_emission_model(node: dict):
         try:
             value = list_sum(emission.get('value', []))
             expected = run_model_from_node(emission, node)
-            print(expected)
             expected_value = list_sum(
                 expected[0].get('value', []) if isinstance(expected, list) else expected.get('value', [])
             )

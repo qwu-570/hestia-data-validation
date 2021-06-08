@@ -5,7 +5,8 @@
   "functionalUnitMeasure": "1 ha",
   "site": {
     "id": "1",
-    "type": "Site"
+    "type": "Site",
+    "siteType": "cropland"
   },
   "dataCompleteness": {
     "electricityFuel": true,
