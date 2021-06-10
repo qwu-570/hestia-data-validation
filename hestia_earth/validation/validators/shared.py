@@ -1,6 +1,6 @@
 from typing import List
 import re
-from hestia_earth.utils.tools import flatten, safe_parse_float
+from hestia_earth.utils.tools import flatten, safe_parse_float, list_sum
 from hestia_earth.utils.api import download_hestia
 from hestia_earth.utils.model import find_term_match
 
@@ -8,7 +8,7 @@ from hestia_earth.validation.geojson import get_geojson_area
 from hestia_earth.validation.gee import is_enabled, get_region_id
 from hestia_earth.validation.utils import (
     update_error_path, _filter_list_errors, _next_error, _same_properties, _value_average,
-    _find_linked_node, _list_has_props, _is_before_today
+    _find_linked_node, _list_has_props, _is_before_today, run_model_from_node
 )
 
 
@@ -319,3 +319,36 @@ def validate_properties_default_value(node: dict, list_key: str, properties_key:
         return [update_error_path(error, list_key, index) for error in errors]
 
     return _filter_list_errors(flatten(map(validate_nodes, enumerate(node.get(list_key, [])))))
+
+
+def _validate_list_model(node: dict, list_key: str):
+    def validate(values: tuple):
+        index, blank_node = values
+        try:
+            value = blank_node.get('value', [])
+            value = list_sum(value, value)
+
+            expected = run_model_from_node(blank_node, node)
+            expected_value = expected[0].get('value', []) if isinstance(expected, list) else expected.get('value', [])
+            expected_value = list_sum(expected_value, expected_value)
+
+            delta = value_difference(value, expected_value)
+            return delta < 0.05 or {
+                'level': 'error',
+                'dataPath': f".{list_key}[{index}].value",
+                'message': 'the value provided is not consistent with the model result',
+                'params': {
+                    'model': blank_node.get('methodModel', {}),
+                    'term': blank_node.get('term', {}),
+                    'current': value,
+                    'expected': expected_value,
+                    'delta': delta * 100
+                }
+            }
+        except ModuleNotFoundError:
+            return True
+    return validate
+
+
+def validate_list_model(node: dict, list_key: str):
+    return _filter_list_errors(map(_validate_list_model(node, list_key), enumerate(node.get(list_key, []))))

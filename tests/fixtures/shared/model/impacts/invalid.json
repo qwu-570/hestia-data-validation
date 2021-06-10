@@ -1,0 +1,71 @@
+{
+  "id": "kKPI9-H1R_0",
+  "type": "ImpactAssessment",
+  "cycle": {
+    "id": "3",
+    "type": "Cycle",
+    "site": {
+      "id": "1",
+      "type": "Site"
+    }
+  },
+  "site": {
+    "id": "1",
+    "type": "Site"
+  },
+  "country": {
+    "@id": "GADM-BRA",
+    "@type": "Term",
+    "name": "Brazil",
+    "termType": "region"
+  },
+  "product": {
+    "@id": "maizeGrain",
+    "@type": "Term",
+    "name": "Maize, grain",
+    "units": "kg",
+    "termType": "crop"
+  },
+  "source": {
+    "@id": "qbawuv9qvg",
+    "@type": "Source"
+  },
+  "functionalUnitMeasure": "kg",
+  "functionalUnitQuantity": 1,
+  "dataPrivate": false,
+  "allocationMethod": "economic",
+  "systemBoundary": true,
+  "endDate": "2008",
+  "emissionsResourceUse": [
+    {
+      "@type": "Indicator",
+      "term": {
+        "@type": "Term",
+        "@id": "co2ToAirUreaHydrolysis",
+        "name": "CO2, to air, urea hydrolysis",
+        "units": "kg CO2",
+        "termType": "emission"
+      },
+      "value": 0.06419170939
+    }
+  ],
+  "impacts": [
+    {
+      "@type": "Indicator",
+      "term": {
+        "@type": "Term",
+        "@id": "gwp100",
+        "name": "GWP100",
+        "units": "kg CO2eq",
+        "termType": "characterisedIndicator"
+      },
+      "methodModel": {
+        "@type": "Term",
+        "@id": "ipcc2013IncludingFeedbacks",
+        "name": "IPCC (2013) including feedbacks",
+        "termType": "model"
+      },
+      "value": 5
+    }
+  ]
+}

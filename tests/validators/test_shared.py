@@ -6,7 +6,7 @@ from hestia_earth.validation.validators.shared import (
     validate_list_min_max, validate_country, validate_region, validate_area, validate_coordinates,
     need_validate_coordinates, validate_list_term_percent, validate_empty_fields, validate_linked_source_privacy,
     validate_list_dates_length, validate_date_lt_today, validate_list_date_lt_today, validate_properties_default_value,
-    value_difference, is_value_different
+    value_difference, is_value_different, validate_list_model
 )
 
 
@@ -485,3 +485,71 @@ def test_is_value_different():
 
     assert is_value_different(111, 100, 0.1) is True
     assert not is_value_different(110, 100, 0.1)
+
+
+def test_validate_list_model_valid():
+    # validating Cycle.emissions
+    with open(f"{fixtures_path}/shared/model/emissions/valid.json") as f:
+        cycle = json.load(f)
+    assert validate_list_model(cycle, 'emissions') is True
+
+    # validating ImpactAssessment.impacts
+    with open(f"{fixtures_path}/shared/model/impacts/valid.json") as f:
+        impact = json.load(f)
+    assert validate_list_model(impact, 'impacts') is True
+
+
+def test_validate_list_model_invalid():
+    # validating Cycle.emissions
+    with open(f"{fixtures_path}/shared/model/emissions/invalid.json") as f:
+        cycle = json.load(f)
+    assert validate_list_model(cycle, 'emissions') == {
+        'level': 'error',
+        'dataPath': '.emissions[0].value',
+        'message': 'the value provided is not consistent with the model result',
+        'params': {
+            'model': {
+                '@type': 'Term',
+                '@id': 'ipcc2019',
+                'name': 'IPCC (2019)',
+                'termType': 'model'
+            },
+            'term': {
+                '@type': 'Term',
+                '@id': 'co2ToAirUreaHydrolysis',
+                'name': 'CO2, to air, urea hydrolysis',
+                'units': 'kg CO2',
+                'termType': 'emission'
+            },
+            'current': 200,
+            'expected': 157.100021417863,
+            'delta': 27.310000000000002
+        }
+    }
+
+    # validating ImpactAssessment.impacts
+    with open(f"{fixtures_path}/shared/model/impacts/invalid.json") as f:
+        impact = json.load(f)
+    assert validate_list_model(impact, 'impacts') == {
+        "level": "error",
+        "dataPath": ".impacts[0].value",
+        "message": "the value provided is not consistent with the model result",
+        "params": {
+            "model": {
+                "@type": "Term",
+                "@id": "ipcc2013IncludingFeedbacks",
+                "name": "IPCC (2013) including feedbacks",
+                "termType": "model"
+            },
+            "term": {
+                "@type": "Term",
+                "@id": "gwp100",
+                "name": "GWP100",
+                "units": "kg CO2eq",
+                "termType": "characterisedIndicator"
+            },
+            "current": 5,
+            "expected": 0.06419170939,
+            "delta": 7689.17
+        }
+    }
