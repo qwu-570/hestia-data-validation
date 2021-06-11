@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.3.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.3.1...v0.3.2) (2021-06-11)
+
+
+### Features
+
+* **emission:** validate method model result using engine models ([e004810](https://gitlab.com/hestia-earth/hestia-data-validation/commit/e004810e52e11195dc7c4affceca61af575ed9fa))
+* **impact assessment:** validate `impacts` method model result using engine models ([f17c8b2](https://gitlab.com/hestia-earth/hestia-data-validation/commit/f17c8b2d0e9e0c7d017f67adc432bc7b95818cb2))
+
 ### [0.3.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.3.0...v0.3.1) (2021-06-03)
 
 
