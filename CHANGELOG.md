@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.3.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.3.2...v0.3.3) (2021-06-11)
+
+
+### Features
+
+* **shared:** add env variable to disable validation of models ([67e2b64](https://gitlab.com/hestia-earth/hestia-data-validation/commit/67e2b64a7e295826123bbddfdf1f28be49e8abfa))
+
 ### [0.3.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.3.1...v0.3.2) (2021-06-11)
 
 
