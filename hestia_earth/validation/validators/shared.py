@@ -1,3 +1,4 @@
+import os
 from typing import List
 import re
 from hestia_earth.utils.tools import flatten, safe_parse_float, list_sum
@@ -351,4 +352,6 @@ def _validate_list_model(node: dict, list_key: str):
 
 
 def validate_list_model(node: dict, list_key: str):
-    return _filter_list_errors(map(_validate_list_model(node, list_key), enumerate(node.get(list_key, []))))
+    run = os.environ.get('VALIDATE_MODELS', 'true') == 'true'
+    nodes = node.get(list_key, [])
+    return _filter_list_errors(map(_validate_list_model(node, list_key), enumerate(nodes))) if run else []
