@@ -322,6 +322,22 @@ def validate_properties_default_value(node: dict, list_key: str, properties_key:
     return _filter_list_errors(flatten(map(validate_nodes, enumerate(node.get(list_key, [])))))
 
 
+def _model_value_from_list(results: list): return results[0].get('value', []) if len(results) > 0 else []
+
+
+def _model_value(result):
+    return 0 if result is None else (
+        _model_value_from_list(result) if isinstance(result, list) else (
+            result.get('value', []) if isinstance(result, dict) else 0
+        )
+    )
+
+
+def _value_from_model(result):
+    value = _model_value(result)
+    return list_sum(value, value)
+
+
 def _validate_list_model(node: dict, list_key: str):
     def validate(values: tuple):
         index, blank_node = values
@@ -329,9 +345,7 @@ def _validate_list_model(node: dict, list_key: str):
             value = blank_node.get('value', [])
             value = list_sum(value, value)
 
-            expected = run_model_from_node(blank_node, node)
-            expected_value = expected[0].get('value', []) if isinstance(expected, list) else expected.get('value', [])
-            expected_value = list_sum(expected_value, expected_value)
+            expected_value = _value_from_model(run_model_from_node(blank_node, node))
 
             delta = value_difference(value, expected_value)
             return delta < 0.05 or {
