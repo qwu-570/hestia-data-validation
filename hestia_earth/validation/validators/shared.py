@@ -136,7 +136,7 @@ def validate_list_term_percent(node: dict, list_key: str):
     return _filter_list_errors(list(map(validate, enumerate(node.get(list_key, [])))))
 
 
-def validate_region(node: dict, region_key='region'):
+def validate_region_in_country(node: dict, region_key='region'):
     country = node.get('country', {})
     region_id = node.get(region_key, {}).get('@id', '')
     return region_id[0:8] == country.get('@id') or {
@@ -153,7 +153,7 @@ def validate_country(node: dict):
     country_id = node.get('country', {}).get('@id', '')
     # handle additional regions used as country, like region-world
     is_region = country_id.startswith('region-')
-    return is_region or bool(re.search(r'GADM-[A-Z]{3}', country_id)) or {
+    return is_region or bool(re.search(r'GADM-[A-Z]{3}$', country_id)) or {
         'level': 'error',
         'dataPath': '.country',
         'message': 'must be a country'

@@ -190,8 +190,18 @@ def test_validate_country_valid():
 def test_validate_country_invalid():
     node = {
         'country': {
-            '@id': 'random-term',
-            'name': 'Random'
+            '@id': 'random-term'
+        }
+    }
+    assert validate_country(node) == {
+        'level': 'error',
+        'dataPath': '.country',
+        'message': 'must be a country'
+    }
+
+    node = {
+        'country': {
+            '@id': 'GADM-IDN.1_1'
         }
     }
     assert validate_country(node) == {
