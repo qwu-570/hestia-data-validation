@@ -6,7 +6,7 @@ from hestia_earth.utils.api import download_hestia
 from hestia_earth.utils.model import find_term_match
 
 from hestia_earth.validation.geojson import get_geojson_area
-from hestia_earth.validation.gee import is_enabled, get_region_id
+from hestia_earth.validation.gee import is_enabled, id_to_level, get_region_id
 from hestia_earth.validation.utils import (
     update_error_path, _filter_list_errors, _next_error, _same_properties, _value_average,
     _find_linked_node, _list_has_props, _is_before_today, run_model_from_node
@@ -134,6 +134,16 @@ def validate_list_term_percent(node: dict, list_key: str):
             soft_validate(index, value) or hard_validate(index, value)
 
     return _filter_list_errors(list(map(validate, enumerate(node.get(list_key, [])))))
+
+
+def validate_is_region(node: dict, region_key='region'):
+    region_id = node.get(region_key, {}).get('@id', '')
+    level = id_to_level(region_id)
+    return level > 0 or {
+        'level': 'error',
+        'dataPath': f".{region_key}",
+        'message': 'must not be a country'
+    }
 
 
 def validate_region_in_country(node: dict, region_key='region'):

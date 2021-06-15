@@ -7,7 +7,7 @@ from hestia_earth.validation.validators.organisation import validate_organisatio
 def test_validate_valid():
     with open(f"{fixtures_path}/organisation/valid.json") as f:
         node = json.load(f)
-    assert validate_organisation(node) == [True] * 7
+    assert validate_organisation(node) == [True] * 8
 
 
 def test_validate_organisation_dates_valid():

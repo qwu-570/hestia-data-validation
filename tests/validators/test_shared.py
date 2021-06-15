@@ -2,8 +2,8 @@ import json
 
 from tests.utils import fixtures_path
 from hestia_earth.validation.validators.shared import (
-    validate_dates, validate_list_dates, validate_list_duplicates,
-    validate_list_min_max, validate_country, validate_region, validate_area, validate_coordinates,
+    validate_dates, validate_list_dates, validate_list_duplicates, validate_list_min_max,
+    validate_country, validate_region_in_country, validate_is_region, validate_area, validate_coordinates,
     need_validate_coordinates, validate_list_term_percent, validate_empty_fields, validate_linked_source_privacy,
     validate_list_dates_length, validate_date_lt_today, validate_list_date_lt_today, validate_properties_default_value,
     value_difference, is_value_different, validate_list_model
@@ -211,7 +211,7 @@ def test_validate_country_invalid():
     }
 
 
-def test_validate_region_valid():
+def test_validate_region_in_country_valid():
     node = {
         'country': {
             '@id': 'GADM-AUS',
@@ -221,10 +221,10 @@ def test_validate_region_valid():
             '@id': 'GADM-AUS.1_1'
         }
     }
-    assert validate_region(node) is True
+    assert validate_region_in_country(node) is True
 
 
-def test_validate_region_invalid():
+def test_validate_region_in_country_invalid():
     node = {
         'country': {
             '@id': 'GADM-AUS',
@@ -234,13 +234,35 @@ def test_validate_region_invalid():
             '@id': 'GADM-FRA.1_1'
         }
     }
-    assert validate_region(node) == {
+    assert validate_region_in_country(node) == {
         'level': 'error',
         'dataPath': '.region',
         'message': 'must be within the country',
         'params': {
             'country': 'Australia'
         }
+    }
+
+
+def test_validate_is_region_valid():
+    node = {
+        'region': {
+            '@id': 'GADM-FRA.1_1'
+        }
+    }
+    assert validate_is_region(node) is True
+
+
+def test_validate_is_region_invalid():
+    node = {
+        'region': {
+            '@id': 'GADM-FRA'
+        }
+    }
+    assert validate_is_region(node) == {
+        'level': 'error',
+        'dataPath': '.region',
+        'message': 'must not be a country'
     }
 
 
