@@ -21,7 +21,7 @@ def validate_must_include_id(inputs: list):
         ]
 
     def validate(values: tuple):
-        [index, input] = values
+        index, input = values
         term = input.get('term', {})
         should_validate = term.get('termType') in MUST_INCLUDE_ID_TERM_TYPES
         missing_ids = missingRequiredIds(term) if should_validate else []

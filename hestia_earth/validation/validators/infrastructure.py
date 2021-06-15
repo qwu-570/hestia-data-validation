@@ -4,9 +4,8 @@ from hestia_earth.validation.utils import _filter_list_errors, _list_has_props
 
 
 def validate_lifespan(infrastructure: list):
-    def validate(values):
-        value = values[1]
-        index = values[0]
+    def validate(values: tuple):
+        index, value = values
         lifespan = diff_in_years(value.get('startDate'), value.get('endDate'))
         return lifespan == round(value.get('lifespan'), 1) or {
             'level': 'error',

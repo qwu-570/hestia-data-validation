@@ -22,9 +22,8 @@ def validate_date_lt_today(node: dict, key: str):
 
 
 def validate_list_date_lt_today(node: dict, list_key: str, node_keys: list):
-    def validate(values):
-        index = values[0]
-        value = values[1]
+    def validate(values: tuple):
+        index, value = values
         errors = list(map(lambda key: {'key': key, 'error': validate_date_lt_today(value, key)}, node_keys))
         return _filter_list_errors(
             [update_error_path(error['error'], list_key, index) for error in errors if error['error'] is not True]
@@ -40,9 +39,8 @@ def validate_dates(node: dict):
 
 
 def validate_list_dates(node: dict, list_key: str):
-    def validate(values):
-        value = values[1]
-        index = values[0]
+    def validate(values: tuple):
+        index, value = values
         return validate_dates(value) or {
             'level': 'error',
             'dataPath': f".{list_key}[{index}].endDate",
@@ -53,9 +51,8 @@ def validate_list_dates(node: dict, list_key: str):
 
 
 def validate_list_dates_length(node: dict, list_key: str):
-    def validate(values):
-        value = values[1]
-        index = values[0]
+    def validate(values: tuple):
+        index, value = values
         expected = len(value.get('value'))
         return len(value.get('dates')) == expected or {
             'level': 'error',
@@ -80,9 +77,8 @@ def _compare_list_min_max(list1: list, list2: list):
 
 
 def validate_list_min_max(node: dict, list_key: str):
-    def validate(values):
-        value = values[1]
-        index = values[0]
+    def validate(values: tuple):
+        index, value = values
         min = value.get('min', 0)
         max = value.get('max', 0)
         skip_compare = (
@@ -103,9 +99,8 @@ def validate_list_min_max(node: dict, list_key: str):
 
 
 def validate_list_duplicates(node: dict, list_key: str, props: List[str]):
-    def validate(values):
-        value = values[1]
-        index = values[0]
+    def validate(values: tuple):
+        [index, value] = values
         values = node[list_key].copy()
         values.pop(index)
         duplicates = list(filter(_same_properties(value, props), values))
@@ -131,9 +126,8 @@ def validate_list_term_percent(node: dict, list_key: str):
             'message': 'should be between 0 and 100 (percentage)'
         }
 
-    def validate(values):
-        index = values[0]
-        value = values[1]
+    def validate(values: tuple):
+        index, value = values
         units = value.get('term', {}).get('units', '')
         value = _value_average(value, None)
         return units != '%' or value is None or type(value) == str or \
@@ -310,9 +304,8 @@ def validate_properties_default_value(node: dict, list_key: str, properties_key:
             }
         }
 
-    def validate_nodes(values):
-        index = values[0]
-        value = values[1]
+    def validate_nodes(values: tuple):
+        index, value = values
         term_id = value.get('term', {}).get('@id')
         errors = _filter_list_errors(
             flatten(map(lambda v: validate_properties(term_id, v), enumerate(value.get(properties_key, [])))), False

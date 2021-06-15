@@ -83,9 +83,8 @@ def validate_soilTexture(measurements: list):
 
 
 def validate_depths(measurements: list):
-    def validate(values: list):
-        index = values[0]
-        measurement = values[1]
+    def validate(values: tuple):
+        index, measurement = values
         return measurement['depthUpper'] < measurement['depthLower'] or {
             'level': 'error',
             'dataPath': f".measurements[{index}].depthLower",
@@ -100,7 +99,7 @@ def validate_value_min_max(measurements: list):
     lookup = download_lookup('measurement.csv', True)
 
     def validate(values: tuple):
-        [index, measurement] = values
+        index, measurement = values
         term_id = measurement.get('term', {}).get('@id')
         mininum = safe_parse_float(get_table_value(lookup, 'termid', term_id, 'minimum'), None)
         maximum = safe_parse_float(get_table_value(lookup, 'termid', term_id, 'maximum'), None)
@@ -125,9 +124,8 @@ def validate_term_unique(measurements: list):
     def count_same_term(term_id: str):
         return len(list(filter(lambda x: x.get('term', {}).get('@id') == term_id, measurements)))
 
-    def validate(values: list):
-        index = values[0]
-        measurement = values[1]
+    def validate(values: tuple):
+        index, measurement = values
         term_id = measurement.get('term', {}).get('@id')
         unique = get_table_value(lookup, 'termid', term_id, 'onemeasurementpersite')
         unique = False if unique is None or unique == '-' else bool(unique)
