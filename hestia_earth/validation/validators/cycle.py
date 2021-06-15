@@ -9,6 +9,7 @@ from .shared import (
     validate_list_term_percent, validate_linked_source_privacy, validate_list_dates_length, validate_list_date_lt_today,
     validate_properties_default_value, validate_list_model
 )
+from .input import validate_must_include_id
 from .practice import validate_cropResidueManagement, validate_longFallowPeriod
 from .product import validate_economicValueShare, validate_value as validate_product_value
 from .data_completeness import validate_dataCompleteness
@@ -149,7 +150,8 @@ def validate_cycle(cycle: dict, nodes=[]):
             'endDate',
             'dates'
         ]),
-        validate_properties_default_value(cycle, 'inputs', 'properties')
+        validate_properties_default_value(cycle, 'inputs', 'properties'),
+        validate_must_include_id(cycle['inputs'])
     ] if len(cycle.get('inputs', [])) > 0 else []) + flatten([
         validate_list_dates_length(cycle, 'products'),
         validate_list_date_lt_today(cycle, 'products', ['startDate', 'endDate']),

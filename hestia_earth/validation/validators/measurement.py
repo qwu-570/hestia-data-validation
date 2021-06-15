@@ -99,9 +99,8 @@ def validate_depths(measurements: list):
 def validate_value_min_max(measurements: list):
     lookup = download_lookup('measurement.csv', True)
 
-    def validate(values: list):
-        index = values[0]
-        measurement = values[1]
+    def validate(values: tuple):
+        [index, measurement] = values
         term_id = measurement.get('term', {}).get('@id')
         mininum = safe_parse_float(get_table_value(lookup, 'termid', term_id, 'minimum'), None)
         maximum = safe_parse_float(get_table_value(lookup, 'termid', term_id, 'maximum'), None)

@@ -1,0 +1,13 @@
+{
+  "nodes": [
+    {
+      "type": "Input",
+      "term": {
+        "@id": "potassiumNitrateAsN",
+        "@type": "Term",
+        "name": "Potassium Nitrate (as N)",
+        "termType": "inorganicFertilizer"
+      }
+    }
+  ]
+}

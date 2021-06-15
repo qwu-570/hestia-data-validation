@@ -1,8 +1,9 @@
 import json
 
 from tests.utils import fixtures_path
-from hestia_earth.validation.validators.measurement import validate_soilTexture, validate_depths, \
-    validate_value_min_max, validate_term_unique
+from hestia_earth.validation.validators.measurement import (
+    validate_soilTexture, validate_depths, validate_value_min_max, validate_term_unique
+)
 
 
 def test_validate_soilTexture_invalid():

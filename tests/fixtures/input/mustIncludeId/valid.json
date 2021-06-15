@@ -1,0 +1,22 @@
+{
+  "nodes": [
+    {
+      "type": "Input",
+      "term": {
+        "@id": "potassiumNitrateAsN",
+        "@type": "Term",
+        "name": "Potassium Nitrate (as N)",
+        "termType": "inorganicFertilizer"
+      }
+    },
+    {
+      "type": "Input",
+      "term": {
+        "@id": "potassiumNitrateAsK2O",
+        "@type": "Term",
+        "name": "Potassium Nitrate (as K2O)",
+        "termType": "inorganicFertilizer"
+      }
+    }
+  ]
+}

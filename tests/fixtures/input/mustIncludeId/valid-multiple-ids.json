@@ -1,0 +1,31 @@
+{
+  "nodes": [
+    {
+      "type": "Input",
+      "term": {
+        "@id": "npkBlendAsN",
+        "@type": "Term",
+        "name": "NPK Blend (as N)",
+        "termType": "inorganicFertilizer"
+      }
+    },
+    {
+      "type": "Input",
+      "term": {
+        "@id": "npkBlendAsK2O",
+        "@type": "Term",
+        "name": "NPK Blend (as K2O)",
+        "termType": "inorganicFertilizer"
+      }
+    },
+    {
+      "type": "Input",
+      "term": {
+        "@id": "npkBlendAsP2O5",
+        "@type": "Term",
+        "name": "NPK Blend (as K2O)",
+        "termType": "inorganicFertilizer"
+      }
+    }
+  ]
+}
