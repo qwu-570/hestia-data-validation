@@ -7,7 +7,7 @@ from hestia_earth.validation.utils import _find_linked_node, _value_average, _li
 from .shared import (
     validate_dates, validate_list_dates, validate_date_lt_today, validate_list_duplicates, validate_list_min_max,
     validate_list_term_percent, validate_linked_source_privacy, validate_list_dates_length, validate_list_date_lt_today,
-    validate_properties_default_value, validate_list_model
+    validate_properties_default_value, validate_list_model, validate_list_model_config
 )
 from .input import validate_must_include_id
 from .practice import validate_cropResidueManagement, validate_longFallowPeriod
@@ -20,6 +20,14 @@ SITE_TYPES_RESTRICTED = [
     SiteSiteType.CROPLAND.value,
     SiteSiteType.PERMANENT_PASTURE.value
 ]
+PRODUCTS_MODEL_CONFIG = {
+    'aboveGroundCropResidueTotal': {
+        'level': 'warning',
+        'model': 'ipcc2006',
+        'delta': 0.5,
+        'resetDataCompleteness': True
+    }
+}
 
 
 def validate_cycle_dates(cycle: dict):
@@ -161,7 +169,8 @@ def validate_cycle(cycle: dict, nodes=[]):
         validate_sum_aboveGroundCropResidue(cycle.get('products')),
         validate_product_value(cycle.get('products')),
         validate_properties_default_value(cycle, 'products', 'properties'),
-        validate_crop_residue_completeness(cycle, site) if 'dataCompleteness' in cycle and site else True
+        validate_crop_residue_completeness(cycle, site) if 'dataCompleteness' in cycle and site else True,
+        validate_list_model_config(cycle, 'products', PRODUCTS_MODEL_CONFIG)
     ] if len(cycle.get('products', [])) > 0 else []) + flatten([
         validate_list_dates(cycle, 'practices'),
         validate_list_date_lt_today(cycle, 'practices', ['startDate', 'endDate']),

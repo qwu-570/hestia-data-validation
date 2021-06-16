@@ -1,3 +1,4 @@
+from functools import reduce
 import os
 from typing import List
 import re
@@ -9,7 +10,7 @@ from hestia_earth.validation.geojson import get_geojson_area
 from hestia_earth.validation.gee import is_enabled, id_to_level, get_region_id
 from hestia_earth.validation.utils import (
     update_error_path, _filter_list_errors, _next_error, _same_properties, _value_average,
-    _find_linked_node, _list_has_props, _is_before_today, run_model_from_node
+    _find_linked_node, _list_has_props, _is_before_today, run_model_from_node, run_model
 )
 
 
@@ -272,7 +273,9 @@ def value_difference(value: float, expected_value: float):
     bool
         The difference in percentage between the value and the expected value.
     """
-    return 0 if expected_value == 0 else round(abs(value - expected_value) / expected_value, 4)
+    return 0 if expected_value == 0 or (isinstance(expected_value, list) and len(expected_value) == 0) else (
+        round(abs(value - expected_value) / expected_value, 4)
+    )
 
 
 def is_value_different(value: float, expected_value: float, delta: float = 0.05) -> bool:
@@ -363,12 +366,93 @@ def _validate_list_model(node: dict, list_key: str):
                     'delta': delta * 100
                 }
             }
-        except ModuleNotFoundError:
+        except Exception:
             return True
     return validate
 
 
-def validate_list_model(node: dict, list_key: str):
+def validate_list_model(node: dict, list_key: str) -> list:
+    """
+    Validates a list using the engine models.
+    This method will go through every element of the list and run the model that matches the
+    `methodModel` and `term.@id` on the element.
+
+    Parameters
+    ----------
+    node : dict
+        The node containing the list to run.
+    list_key : str
+        The property of the node containing the list to run.
+
+    Returns
+    -------
+    list
+        List of errors from the models or `True` if no errors.
+    """
     run = os.environ.get('VALIDATE_MODELS', 'true') == 'true'
     nodes = node.get(list_key, [])
     return _filter_list_errors(map(_validate_list_model(node, list_key), enumerate(nodes))) if run else []
+
+
+def _reset_dataCompleteness(node: dict):
+    dataCompleteness = node.get('dataCompleteness', {})
+    dataCompleteness = reduce(lambda prev, curr: {**prev, curr: False}, dataCompleteness.keys(), dataCompleteness)
+    return {**node, 'dataCompleteness': dataCompleteness}
+
+
+def _validate_list_model_config(node: dict, list_key: str, conf: dict):
+    def validate_model(term: dict, value: float, index: int, model_conf: dict):
+        node_run = _reset_dataCompleteness(node) if model_conf.get('resetDataCompleteness', False) else node
+        expected_result = run_model(model_conf['model'], term.get('@id'), node_run)
+        expected_value = _value_from_model(expected_result)
+        delta = value_difference(value, expected_value)
+        return delta < model_conf['delta'] or {
+            'level': model_conf.get('level', 'error'),
+            'dataPath': f".{list_key}[{index}].value",
+            'message': 'the value provided is not consistent with the model result',
+            'params': {
+                'model': expected_result[0].get('methodModel', {}),
+                'term': term,
+                'current': value,
+                'expected': expected_value,
+                'delta': delta * 100
+            }
+        }
+
+    def validate(values: tuple):
+        index, blank_node = values
+        value = blank_node.get('value', [])
+        value = list_sum(value, value)
+        term = blank_node.get('term', {})
+        term_id = blank_node.get('term', {}).get('@id')
+        # get the configuration for this element
+        # if it does not exist, skip model
+        term_conf = conf.get(term_id)
+        return validate_model(term, value, index, term_conf) if term_conf else True
+
+    return validate
+
+
+def validate_list_model_config(node: dict, list_key: str, conf: dict):
+    """
+    Validates a list using the engine models.
+    This method uses a configuration to determine which `term` in the elements should run.
+    It does not use the `methodModel` that could be found on each element.
+
+    Parameters
+    ----------
+    node : dict
+        The node containing the list to run.
+    list_key : str
+        The property of the node containing the list to run.
+    conf : dict
+        The configuration to decide which models to run.
+
+    Returns
+    -------
+    list
+        List of errors from the models or `True` if no errors.
+    """
+    run = os.environ.get('VALIDATE_MODELS', 'true') == 'true'
+    nodes = node.get(list_key, [])
+    return _filter_list_errors(map(_validate_list_model_config(node, list_key, conf), enumerate(nodes))) if run else []

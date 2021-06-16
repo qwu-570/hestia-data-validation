@@ -6,8 +6,9 @@ from hestia_earth.validation.validators.shared import (
     validate_country, validate_region_in_country, validate_is_region, validate_area, validate_coordinates,
     need_validate_coordinates, validate_list_term_percent, validate_empty_fields, validate_linked_source_privacy,
     validate_list_dates_length, validate_date_lt_today, validate_list_date_lt_today, validate_properties_default_value,
-    value_difference, is_value_different, validate_list_model
+    value_difference, is_value_different, validate_list_model, validate_list_model_config
 )
+from hestia_earth.validation.validators.cycle import PRODUCTS_MODEL_CONFIG
 
 
 def test_validate_dates():
@@ -583,5 +584,34 @@ def test_validate_list_model_invalid():
             "current": 5,
             "expected": 0.06419170939,
             "delta": 7689.17
+        }
+    }
+
+
+def test_validate_list_model_config_valid():
+    # validating Cycle.products
+    with open(f"{fixtures_path}/shared/model/products/valid.json") as f:
+        data = json.load(f)
+    assert validate_list_model_config(data, 'products', PRODUCTS_MODEL_CONFIG) is True
+
+
+def test_validate_list_model_config_invalid():
+    # validating Cycle.products
+    with open(f"{fixtures_path}/shared/model/products/warning.json") as f:
+        data = json.load(f)
+    assert validate_list_model_config(data, 'products', PRODUCTS_MODEL_CONFIG) == {
+        'level': 'warning',
+        'dataPath': '.products[1].value',
+        'message': 'the value provided is not consistent with the model result',
+        'params': {
+            'model': {},
+            'term': {
+                '@type': 'Term',
+                'name': 'Above Ground Crop Residue Total',
+                '@id': 'aboveGroundCropResidueTotal'
+            },
+            'current': 150,
+            'expected': 3451.52155,
+            'delta': 95.65
         }
     }
