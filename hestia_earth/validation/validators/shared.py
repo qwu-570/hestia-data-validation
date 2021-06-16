@@ -115,7 +115,7 @@ def validate_list_duplicates(node: dict, list_key: str, props: List[str]):
 
 
 def validate_list_term_percent(node: dict, list_key: str):
-    def soft_validate(index: int, value): return 0 <= value and value <= 1 and {
+    def soft_validate(index: int, value): return 0 < value and value <= 1 and {
             'level': 'warning',
             'dataPath': f".{list_key}[{index}].value",
             'message': 'may be between 0 and 100'

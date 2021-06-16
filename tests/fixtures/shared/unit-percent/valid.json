@@ -25,6 +25,17 @@
         "termType": "measurement"
       },
       "value": [4.98]
+    },
+    {
+      "@type": "Measurement",
+      "term": {
+        "@id": "sandContent",
+        "@type": "Term",
+        "name": "Sand content",
+        "units": "%",
+        "termType": "measurement"
+      },
+      "value": [0]
     }
   ],
   "dataPrivate": false
