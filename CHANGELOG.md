@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.3.6](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.3.5...v0.3.6) (2021-06-17)
+
+
+### Bug Fixes
+
+* **input:** handle no other term ids ([53fed2c](https://gitlab.com/hestia-earth/hestia-data-validation/commit/53fed2c044855abcf60e4d812f6cace1165e7677))
+
 ### [0.3.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.3.4...v0.3.5) (2021-06-17)
 
 
