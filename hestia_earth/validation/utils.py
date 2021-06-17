@@ -39,10 +39,6 @@ def _value_range_error(value: int, minimum: int, maximum: int):
         'maximum' if maximum is not None and value > maximum else False
 
 
-def _list_has_props(values: List[dict], props: List[str]):
-    return filter(lambda x: all(prop in x for prop in props), values)
-
-
 def _list_sum(values: list, prop: str): return sum(map(lambda v: _safe_cast(v.get(prop, 0), float, 0.0), values))
 
 

@@ -10,7 +10,7 @@ from hestia_earth.validation.geojson import get_geojson_area
 from hestia_earth.validation.gee import is_enabled, id_to_level, get_region_id
 from hestia_earth.validation.utils import (
     update_error_path, _filter_list_errors, _next_error, _same_properties, _value_average,
-    _find_linked_node, _list_has_props, _is_before_today, run_model_from_node, run_model
+    _find_linked_node, _is_before_today, run_model_from_node, run_model
 )
 
 
@@ -53,16 +53,16 @@ def validate_list_dates(node: dict, list_key: str):
 
 def validate_list_dates_length(node: dict, list_key: str):
     def validate(values: tuple):
-        index, value = values
-        expected = len(value.get('value'))
-        return len(value.get('dates')) == expected or {
+        index, blank_node = values
+        value = blank_node.get('value')
+        dates = blank_node.get('dates')
+        return value is None or dates is None or len(dates) == len(value) or {
             'level': 'error',
             'dataPath': f".{list_key}[{index}].dates",
-            'message': 'must contain ' + str(expected) + (' values' if expected > 1 else ' value')
+            'message': 'must contain ' + str(len(value)) + (' values' if len(value) > 1 else ' value')
         }
 
-    results = list(map(validate, enumerate(_list_has_props(node.get(list_key), ['dates', 'value']))))
-    return next((x for x in results if x is not True), True)
+    return _filter_list_errors(list(map(validate, enumerate(node.get(list_key, [])))))
 
 
 def _compare_min_max(value1, value2): return value1 <= value2

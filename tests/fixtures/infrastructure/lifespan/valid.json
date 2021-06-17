@@ -1,11 +1,45 @@
 {
-  "term": {
-    "@id": "tractor",
-    "@type": "Term"
-  },
-  "lifespan": 10.58,
-  "startDate": "1968-05-04",
-  "endDate": "1978-12-01",
-  "mass": 2500,
-  "@type": "Infrastructure"
+  "nodes": [
+    {
+      "term": {
+        "@id": "tractor",
+        "@type": "Term"
+      },
+      "lifespan": 10.58,
+      "startDate": "1968-05-04",
+      "endDate": "1978-12-01",
+      "mass": 2500,
+      "@type": "Infrastructure"
+    },
+    {
+      "term": {
+        "@id": "tractor",
+        "@type": "Term"
+      },
+      "lifespan": 10,
+      "endDate": "1978-12-01",
+      "mass": 2500,
+      "@type": "Infrastructure"
+    },
+    {
+      "term": {
+        "@id": "tractor",
+        "@type": "Term"
+      },
+      "lifespan": 10.58,
+      "startDate": "1968-05-04",
+      "mass": 2500,
+      "@type": "Infrastructure"
+    },
+    {
+      "term": {
+        "@id": "tractor",
+        "@type": "Term"
+      },
+      "startDate": "1968-05-04",
+      "endDate": "1978-12-01",
+      "mass": 2500,
+      "@type": "Infrastructure"
+    }
+  ]
 }
