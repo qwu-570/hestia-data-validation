@@ -1,6 +1,7 @@
 from hestia_earth.schema import TermTermType
 from hestia_earth.utils.model import find_term_match
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
+from hestia_earth.utils.tools import non_empty_list
 
 from hestia_earth.validation.utils import _filter_list_errors
 
@@ -15,9 +16,9 @@ def validate_must_include_id(inputs: list):
         term_id = term.get('@id')
         lookup = download_lookup(f"{term.get('termType')}.csv", True)
         other_term_ids = (get_table_value(lookup, 'termid', term_id, MUST_INCLUDE_ID_COL) or '').split(',')
-        return [
+        return non_empty_list([
             term_id for term_id in other_term_ids if find_term_match(inputs, term_id, None) is None
-        ]
+        ])
 
     def validate(values: tuple):
         index, input = values
