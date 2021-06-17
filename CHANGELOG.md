@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.3.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.3.4...v0.3.5) (2021-06-17)
+
+
+### Features
+
+* **cycle:** validate `aboveGroundCropResidueTotal` using model ([04f729e](https://gitlab.com/hestia-earth/hestia-data-validation/commit/04f729e8112b895e60f2276f12976db6dbe1722b))
+* **input:** validate required ids using `mustIncludeId` lookup column ([fa9b1ea](https://gitlab.com/hestia-earth/hestia-data-validation/commit/fa9b1ea3e998f4b29a0e1bd55330db10735a0256))
+* **requirements:** use schema 4.2.0 ([9acc571](https://gitlab.com/hestia-earth/hestia-data-validation/commit/9acc5715c0ff00cd80f46b2df26510af59fb5f68))
+* **shared:** validate country level 0 ([99ff724](https://gitlab.com/hestia-earth/hestia-data-validation/commit/99ff724cf23ae94e3a25ac7d045326383408e159))
+* **shared:** validate region GADM level above `0` ([fcfb2eb](https://gitlab.com/hestia-earth/hestia-data-validation/commit/fcfb2eb33fb97b28d840bdd3e78c6fc814f2f540))
+
+
+### Bug Fixes
+
+* **infrastructure:** fix `lifespan` index ([1c343bb](https://gitlab.com/hestia-earth/hestia-data-validation/commit/1c343bb8d3e6748b37edfcfe94b7e01f993747ba))
+* **measurements:** fix `depthLower` validation index ([0485c46](https://gitlab.com/hestia-earth/hestia-data-validation/commit/0485c46c2608d8f08b913c783f1b094c2f21e960))
+* **shared:** skip warning percentage if value = `0` ([5fad728](https://gitlab.com/hestia-earth/hestia-data-validation/commit/5fad72883f4c2beaad3aeaaa8d78a74a24d6a091)), closes [#65](https://gitlab.com/hestia-earth/hestia-data-validation/issues/65)
+
 ### [0.3.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.3.3...v0.3.4) (2021-06-12)
 
 
