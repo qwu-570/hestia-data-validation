@@ -15,7 +15,6 @@ def validate_must_include_id(inputs: list):
         term_id = term.get('@id')
         lookup = download_lookup(f"{term.get('termType')}.csv", True)
         other_term_ids = (get_table_value(lookup, 'termid', term_id, MUST_INCLUDE_ID_COL) or '').split(',')
-        print('other_term_ids', other_term_ids)
         return [
             term_id for term_id in other_term_ids if find_term_match(inputs, term_id, None) is None
         ]
