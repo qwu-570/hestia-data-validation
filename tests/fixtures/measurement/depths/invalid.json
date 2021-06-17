@@ -3,6 +3,15 @@
     {
       "type": "Measurement",
       "term": {
+        "@id": "clayContent",
+        "@type": "Term",
+        "name": "Clay content"
+      },
+      "value": [30]
+    },
+    {
+      "type": "Measurement",
+      "term": {
         "@id": "sandContent",
         "@type": "Term",
         "name": "Sand content"

@@ -71,7 +71,7 @@ def test_validate_soilTexture_valid():
 
 def test_validate_depths_valid():
     # no measurements should be valid
-    assert validate_depths([])
+    assert validate_depths([]) is True
 
     with open(f"{fixtures_path}/measurement/depths/valid.json") as f:
         data = json.load(f)
@@ -83,14 +83,14 @@ def test_validate_depths_invalid():
         data = json.load(f)
     assert validate_depths(data.get('nodes')) == {
         'level': 'error',
-        'dataPath': '.measurements[1].depthLower',
+        'dataPath': '.measurements[2].depthLower',
         'message': 'must be greater than depthUpper'
     }
 
 
 def test_validate_measurement_value_valid():
     # no measurements should be valid
-    assert validate_value_min_max([])
+    assert validate_value_min_max([]) is True
 
     with open(f"{fixtures_path}/measurement/min-max/value-valid.json") as f:
         data = json.load(f)
@@ -117,7 +117,7 @@ def test_validate_measurement_value_invalid():
 
 def test_validate_term_unique_valid():
     # no measurements should be valid
-    assert validate_term_unique([])
+    assert validate_term_unique([]) is True
 
     with open(f"{fixtures_path}/measurement/unique/valid.json") as f:
         data = json.load(f)

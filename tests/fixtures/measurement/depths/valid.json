@@ -10,6 +10,15 @@
       "value": [30],
       "depthUpper": 0,
       "depthLower": 100
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@id": "siltContent",
+        "@type": "Term",
+        "name": "Silt content"
+      },
+      "value": [30]
     }
   ]
 }

@@ -3,7 +3,7 @@ from hestia_earth.utils.model import find_term_match
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 from hestia_earth.utils.tools import non_empty_list, safe_parse_float, flatten
 
-from hestia_earth.validation.utils import _filter_list_errors, _list_has_props, _value_range_error, _value_average
+from hestia_earth.validation.utils import _filter_list_errors, _value_range_error, _value_average
 
 
 SOIL_TEXTURE_IDS = ['sandContent', 'siltContent', 'clayContent']
@@ -85,14 +85,13 @@ def validate_soilTexture(measurements: list):
 def validate_depths(measurements: list):
     def validate(values: tuple):
         index, measurement = values
-        return measurement['depthUpper'] < measurement['depthLower'] or {
+        return measurement.get('depthUpper', 0) < measurement.get('depthLower', 1) or {
             'level': 'error',
             'dataPath': f".measurements[{index}].depthLower",
             'message': 'must be greater than depthUpper'
         }
 
-    results = list(map(validate, enumerate(_list_has_props(measurements, ['depthUpper', 'depthLower']))))
-    return _filter_list_errors(results)
+    return _filter_list_errors(map(validate, enumerate(measurements)))
 
 
 def validate_value_min_max(measurements: list):
