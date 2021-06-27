@@ -3,7 +3,7 @@ from hestia_earth.utils.tools import flatten
 
 from hestia_earth.validation.gee import fetch_data
 from .shared import (
-    validate_dates, validate_list_dates, validate_list_duplicates, validate_list_min_max,
+    validate_dates, validate_list_dates, validate_list_dates_format, validate_list_duplicates, validate_list_min_max,
     validate_region_in_country, validate_country, validate_is_region, validate_coordinates, need_validate_coordinates,
     validate_area, need_validate_area, validate_list_term_percent, validate_linked_source_privacy,
     validate_list_date_lt_today, validate_date_lt_today, validate_properties_default_value
@@ -95,6 +95,7 @@ def validate_site(site: dict, nodes=[]):
         validate_area(site) if need_validate_area(site) else True
     ] + flatten([
         validate_list_dates(site, 'measurements'),
+        validate_list_dates_format(site, 'measurements'),
         validate_list_date_lt_today(site, 'measurements', ['startDate', 'endDate']),
         validate_list_min_max(site, 'measurements'),
         validate_list_term_percent(site, 'measurements'),
@@ -114,10 +115,12 @@ def validate_site(site: dict, nodes=[]):
         validate_properties_default_value(site, 'measurements', 'properties')
     ] if 'measurements' in site else []) + flatten([
         validate_list_dates(site, 'infrastructure'),
+        validate_list_dates_format(site, 'infrastructure'),
         validate_list_date_lt_today(site, 'infrastructure', ['startDate', 'endDate']),
         validate_lifespan(site.get('infrastructure'))
     ] if 'infrastructure' in site else []) + flatten([
         validate_list_dates(site, 'practices'),
+        validate_list_dates_format(site, 'practices'),
         validate_list_date_lt_today(site, 'practices', ['startDate', 'endDate']),
         validate_list_min_max(site, 'practices'),
         validate_list_term_percent(site, 'practices'),

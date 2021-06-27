@@ -14,6 +14,21 @@ from hestia_earth.validation.utils import (
 )
 
 
+def validate_properties_same_length(node: dict, list_key: str, prop_key: str, prop_keys: list):
+    def validate(values: tuple):
+        index, blank_node = values
+        value_len = len(blank_node.get(prop_key, ''))
+        invalid_prop_key = next((
+            key for key in prop_keys if blank_node.get(key) and len(blank_node.get(key)) != value_len), None)
+        return value_len == 0 or invalid_prop_key is None or {
+            'level': 'error',
+            'dataPath': f".{list_key}[{index}].{invalid_prop_key}",
+            'message': f"must have the same length as {prop_key}"
+        }
+
+    return _filter_list_errors(flatten(map(validate, enumerate(node.get(list_key, [])))))
+
+
 def validate_date_lt_today(node: dict, key: str):
     return node.get(key) is None or _is_before_today(node.get(key)) or {
         'level': 'error',
@@ -48,7 +63,11 @@ def validate_list_dates(node: dict, list_key: str):
             'message': 'must be greater than startDate'
         }
 
-    return _filter_list_errors(list(map(validate, enumerate(node.get(list_key, [])))))
+    return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
+
+
+def validate_list_dates_format(node: dict, list_key: str):
+    return validate_properties_same_length(node, list_key, 'endDate', ['startDate'])
 
 
 def validate_list_dates_length(node: dict, list_key: str):
@@ -62,7 +81,7 @@ def validate_list_dates_length(node: dict, list_key: str):
             'message': 'must contain ' + str(len(value)) + (' values' if len(value) > 1 else ' value')
         }
 
-    return _filter_list_errors(list(map(validate, enumerate(node.get(list_key, [])))))
+    return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
 
 
 def _compare_min_max(value1, value2): return value1 <= value2
@@ -116,16 +135,16 @@ def validate_list_duplicates(node: dict, list_key: str, props: List[str]):
 
 def validate_list_term_percent(node: dict, list_key: str):
     def soft_validate(index: int, value): return 0 < value and value <= 1 and {
-            'level': 'warning',
-            'dataPath': f".{list_key}[{index}].value",
-            'message': 'may be between 0 and 100'
-        }
+        'level': 'warning',
+        'dataPath': f".{list_key}[{index}].value",
+        'message': 'may be between 0 and 100'
+    }
 
     def hard_validate(index: int, value): return (0 <= value and value <= 100) or {
-            'level': 'error',
-            'dataPath': f".{list_key}[{index}].value",
-            'message': 'should be between 0 and 100 (percentage)'
-        }
+        'level': 'error',
+        'dataPath': f".{list_key}[{index}].value",
+        'message': 'should be between 0 and 100 (percentage)'
+    }
 
     def validate(values: tuple):
         index, value = values
@@ -134,7 +153,7 @@ def validate_list_term_percent(node: dict, list_key: str):
         return units != '%' or value is None or type(value) == str or \
             soft_validate(index, value) or hard_validate(index, value)
 
-    return _filter_list_errors(list(map(validate, enumerate(node.get(list_key, [])))))
+    return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
 
 
 def validate_is_region(node: dict, region_key='region'):
@@ -229,7 +248,7 @@ def validate_empty_fields(node: dict):
             'message': 'may not be empty'
         }
 
-    return _filter_list_errors(list(map(validate, keys)), False)
+    return _filter_list_errors(map(validate, keys), False)
 
 
 def validate_linked_source_privacy(node: dict, key: str, nodes: list):

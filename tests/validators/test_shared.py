@@ -6,7 +6,8 @@ from hestia_earth.validation.validators.shared import (
     validate_country, validate_region_in_country, validate_is_region, validate_area, validate_coordinates,
     need_validate_coordinates, validate_list_term_percent, validate_empty_fields, validate_linked_source_privacy,
     validate_list_dates_length, validate_date_lt_today, validate_list_date_lt_today, validate_properties_default_value,
-    value_difference, is_value_different, validate_list_model, validate_list_model_config
+    value_difference, is_value_different, validate_list_model, validate_list_model_config,
+    validate_properties_same_length
 )
 from hestia_earth.validation.validators.cycle import PRODUCTS_MODEL_CONFIG
 
@@ -614,4 +615,26 @@ def test_validate_list_model_config_invalid():
             'expected': 3451.52155,
             'delta': 95.65
         }
+    }
+
+
+def test_validate_properties_same_length_valid():
+    with open(f"{fixtures_path}/shared/properties-same-length/valid.json") as f:
+        data = json.load(f)
+    assert validate_properties_same_length(data, 'products', 'endDate', ['startDate']) is True
+
+    cycle = {'products': [{'endDate': '2019'}]}
+    assert validate_properties_same_length(cycle, 'products', 'endDate', ['startDate']) is True
+
+    cycle = {'products': [{'startDate': '2019'}]}
+    assert validate_properties_same_length(cycle, 'products', 'endDate', ['startDate']) is True
+
+
+def test_validate_properties_same_length_invalid():
+    with open(f"{fixtures_path}/shared/properties-same-length/invalid.json") as f:
+        data = json.load(f)
+    assert validate_properties_same_length(data, 'products', 'endDate', ['startDate']) == {
+        'level': 'error',
+        'dataPath': '.products[1].startDate',
+        'message': 'must have the same length as endDate'
     }

@@ -1,0 +1,43 @@
+{
+  "name": "cycle",
+  "functionalUnitMeasure": "1 ha",
+  "defaultSource": {
+    "id": "1",
+    "type": "Source"
+  },
+  "site": {
+    "id": "1",
+    "type": "Site"
+  },
+  "dataPrivate": false,
+  "dataCompleteness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertilizer": true,
+    "other": true,
+    "pesticidesAntibiotics": true,
+    "soilAmendments": true,
+    "water": true,
+    "products": true,
+    "coProducts": true,
+    "cropResidue": true,
+    "excretaManagement": true,
+    "animalFeed": true
+  },
+  "endDate": "2008-12",
+  "products": [
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "name": "Above Ground Crop Residue Left On Field",
+        "@id": "aboveGroundCropResidueLeftOnField"
+      },
+      "startDate": "2019-01-01",
+      "endDate": "2020-01-01"
+    }
+  ],
+  "id": "3",
+  "type": "Cycle"
+}
