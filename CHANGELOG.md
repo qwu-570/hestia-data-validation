@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.3.7](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.3.6...v0.3.7) (2021-06-27)
+
+
+### Features
+
+* **shared:** handle allowed exceptions for property default values ([b4b2960](https://gitlab.com/hestia-earth/hestia-data-validation/commit/b4b2960408572076e6067d85cf895c9a6dd345d7))
+* **shared:** validate `endDate` and `startDate` same format ([41456b9](https://gitlab.com/hestia-earth/hestia-data-validation/commit/41456b9c51cd91a57b9df347cb432a5958ebd25e))
+
+
+### Bug Fixes
+
+* **shared:** handle validate model config no value ([2146ca0](https://gitlab.com/hestia-earth/hestia-data-validation/commit/2146ca0899fac3b865c3362c74e9dc50154e3483))
+
 ### [0.3.6](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.3.5...v0.3.6) (2021-06-17)
 
 
