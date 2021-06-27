@@ -2,7 +2,8 @@ from functools import reduce
 import os
 from typing import List
 import re
-from hestia_earth.utils.tools import flatten, safe_parse_float, list_sum
+from hestia_earth.utils.tools import flatten, non_empty_list, safe_parse_float, list_sum
+from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 from hestia_earth.utils.api import download_hestia
 from hestia_earth.utils.model import find_term_match
 
@@ -268,12 +269,21 @@ def validate_linked_source_privacy(node: dict, key: str, nodes: list):
     }
 
 
-def _property_default_value(term_id: str, property: dict):
+def _property_default_value(term_id: str, property_term_id: str):
     # load the term defaultProperties and find the matching property
     term = download_hestia(term_id)
-    return safe_parse_float(
-        find_term_match(term.get('defaultProperties', []), property.get('term', {}).get('@id')).get('value')
-    )
+    return safe_parse_float(find_term_match(term.get('defaultProperties', []), property_term_id).get('value'))
+
+
+def _property_default_allowed_values(term_id: str):
+    lookup = download_lookup('property.csv', True)
+    allowed = get_table_value(lookup, 'termid', term_id, column_name('validationAllowedExceptions'))
+    try:
+        allowed_values = non_empty_list(allowed.split(';')) if allowed else []
+        return [safe_parse_float(v) for v in allowed_values]
+    # failure to split by `;` as single value allowed
+    except AttributeError:
+        return [safe_parse_float(allowed)]
 
 
 def value_difference(value: float, expected_value: float):
@@ -319,13 +329,14 @@ def is_value_different(value: float, expected_value: float, delta: float = 0.05)
 
 
 def validate_properties_default_value(node: dict, list_key: str, properties_key: str):
-    def validate_properties(term_id: str, values: list):
-        index = values[0]
-        prop = values[1]
+    def validate_properties(term_id: str, values: tuple):
+        index, prop = values
         value = safe_parse_float(prop.get('value'))
-        default_value = _property_default_value(term_id, prop)
+        prop_term_id = prop.get('term', {}).get('@id')
+        default_value = _property_default_value(term_id, prop_term_id)
         delta = value_difference(value, default_value)
-        return delta < 0.25 or {
+        values_allowed = _property_default_allowed_values(prop_term_id)
+        return delta < 0.25 or value in values_allowed or {
             'level': 'warning',
             'dataPath': f".{properties_key}[{index}].value",
             'message': 'should be within percentage of default value',

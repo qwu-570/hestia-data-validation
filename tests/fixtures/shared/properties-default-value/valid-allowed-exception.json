@@ -1,0 +1,51 @@
+{
+  "name": "cycle",
+  "functionalUnitMeasure": "1 ha",
+  "defaultSource": {
+    "id": "1",
+    "type": "Source"
+  },
+  "description": "cCTSRN0",
+  "site": {
+    "id": "1",
+    "type": "Site"
+  },
+  "dataPrivate": false,
+  "dataCompleteness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertilizer": true,
+    "other": true,
+    "pesticidesAntibiotics": true,
+    "soilAmendments": true,
+    "water": true,
+    "products": true,
+    "coProducts": true,
+    "cropResidue": true,
+    "excretaManagement": true,
+    "animalFeed": true
+  },
+  "endDate": "2008-12",
+  "inputs": [
+    {
+      "type": "Input",
+      "term": {
+        "@type": "Term",
+        "@id": "cauliflower"
+      },
+      "properties": [
+        {
+          "@type": "Property",
+          "term": {
+            "@type": "Term",
+            "@id": "dryMatter"
+          },
+          "value": 100
+        }
+      ]
+    }
+  ],
+  "id": "3",
+  "type": "Cycle"
+}

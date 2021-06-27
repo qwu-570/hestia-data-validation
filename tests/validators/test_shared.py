@@ -488,6 +488,10 @@ def test_validate_properties_default_value_valid():
         node = json.load(f)
     assert validate_properties_default_value(node, 'inputs', 'properties') is True
 
+    with open(f"{fixtures_path}/shared/properties-default-value/valid-allowed-exception.json") as f:
+        node = json.load(f)
+    assert validate_properties_default_value(node, 'inputs', 'properties') is True
+
 
 def test_validate_properties_default_value_warning():
     with open(f"{fixtures_path}/shared/properties-default-value/warning.json") as f:
