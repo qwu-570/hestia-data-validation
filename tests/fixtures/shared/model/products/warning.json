@@ -32,7 +32,6 @@
   "products": [
     {
       "term": {
-        "@context": "https://www-staging.hestia.earth/Term.jsonld",
         "@id": "wheatGrain",
         "@type": "Term",
         "name": "Wheat, grain",

@@ -292,7 +292,7 @@ def value_difference(value: float, expected_value: float):
     bool
         The difference in percentage between the value and the expected value.
     """
-    return 0 if expected_value == 0 or (isinstance(expected_value, list) and len(expected_value) == 0) else (
+    return 0 if (isinstance(expected_value, list) and len(expected_value) == 0) or expected_value == 0 else (
         round(abs(value - expected_value) / expected_value, 4)
     )
 
@@ -347,13 +347,14 @@ def validate_properties_default_value(node: dict, list_key: str, properties_key:
     return _filter_list_errors(flatten(map(validate_nodes, enumerate(node.get(list_key, [])))))
 
 
-def _model_value_from_list(results: list): return results[0].get('value', []) if len(results) > 0 else []
+def _model_value_from_list(results: list, default_value: float):
+    return results[0].get('value', [default_value]) if len(results) > 0 else default_value
 
 
-def _model_value(result):
-    return 0 if result is None else (
-        _model_value_from_list(result) if isinstance(result, list) else (
-            result.get('value', []) if isinstance(result, dict) else 0
+def _model_value(result, default_value=0):
+    return default_value if result is None else (
+        _model_value_from_list(result, default_value) if isinstance(result, list) else (
+            result.get('value', [default_value]) if isinstance(result, dict) else default_value
         )
     )
 
@@ -367,11 +368,9 @@ def _validate_list_model(node: dict, list_key: str):
     def validate(values: tuple):
         index, blank_node = values
         try:
-            value = blank_node.get('value', [])
+            value = blank_node.get('value', [0])
             value = list_sum(value, value)
-
             expected_value = _value_from_model(run_model_from_node(blank_node, node))
-
             delta = value_difference(value, expected_value)
             return delta < 0.05 or {
                 'level': 'error',
@@ -440,7 +439,7 @@ def _validate_list_model_config(node: dict, list_key: str, conf: dict):
 
     def validate(values: tuple):
         index, blank_node = values
-        value = blank_node.get('value', [])
+        value = blank_node.get('value', [0])
         value = list_sum(value, value)
         term = blank_node.get('term', {})
         term_id = blank_node.get('term', {}).get('@id')
