@@ -335,7 +335,7 @@ def validate_properties_default_value(node: dict, list_key: str, properties_key:
         prop_term_id = prop.get('term', {}).get('@id')
         default_value = _property_default_value(term_id, prop_term_id)
         delta = value_difference(value, default_value)
-        values_allowed = _property_default_allowed_values(prop_term_id)
+        values_allowed = _property_default_allowed_values(prop_term_id) if prop_term_id else []
         return delta < 0.25 or value in values_allowed or {
             'level': 'warning',
             'dataPath': f".{properties_key}[{index}].value",
