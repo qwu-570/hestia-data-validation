@@ -8,14 +8,15 @@ from hestia_earth.validation.validators.cycle import (
     validate_functionalUnitMeasure,
     validate_economicValueShare,
     validate_sum_aboveGroundCropResidue,
-    validate_crop_residue_completeness
+    validate_crop_residue_completeness,
+    validate_siteDuration, validate_otherSites_length, validate_otherSites_cycleDuration
 )
 
 
 def test_validate_valid():
     with open(f"{fixtures_path}/cycle/valid.json") as f:
         node = json.load(f)
-    assert validate_cycle(node) == [True] * 37
+    assert validate_cycle(node) == [True] * 40
 
 
 def test_validate_cycle_dates_valid():
@@ -160,4 +161,60 @@ def test_validate_crop_residue_completeness_invalid():
         'level': 'error',
         'dataPath': '.products',
         'message': 'the sum of above ground crop residue and below ground crop residue must be greater than zero'
+    }
+
+
+def test_validate_siteDuration_valid():
+    with open(f"{fixtures_path}/cycle/siteDuration/valid.json") as f:
+        data = json.load(f)
+    assert validate_siteDuration(data) is True
+
+
+def test_validate_siteDuration_invalid():
+    with open(f"{fixtures_path}/cycle/siteDuration/invalid.json") as f:
+        data = json.load(f)
+    assert validate_siteDuration(data) == {
+        'level': 'error',
+        'dataPath': '.siteDuration',
+        'message': 'must be equal to cycleDuration'
+    }
+
+    with open(f"{fixtures_path}/cycle/siteDuration/invalid-otherSites.json") as f:
+        data = json.load(f)
+    assert validate_siteDuration(data) == {
+        'level': 'error',
+        'dataPath': '.siteDuration',
+        'message': 'must not be equal to cycleDuration'
+    }
+
+
+def test_validate_otherSites_length_valid():
+    with open(f"{fixtures_path}/cycle/otherSites/length/valid.json") as f:
+        data = json.load(f)
+    assert validate_otherSites_length(data) is True
+
+
+def test_validate_otherSites_length_invalid():
+    with open(f"{fixtures_path}/cycle/otherSites/length/invalid.json") as f:
+        data = json.load(f)
+    assert validate_otherSites_length(data) == {
+        'level': 'error',
+        'dataPath': '.otherSitesDuration',
+        'message': 'must have the same length as otherSites'
+    }
+
+
+def test_validate_otherSites_cycleDuration_valid():
+    with open(f"{fixtures_path}/cycle/otherSites/cycleDuration/valid.json") as f:
+        data = json.load(f)
+    assert validate_otherSites_cycleDuration(data) is True
+
+
+def test_validate_otherSites_cycleDuration_invalid():
+    with open(f"{fixtures_path}/cycle/otherSites/cycleDuration/invalid.json") as f:
+        data = json.load(f)
+    assert validate_otherSites_cycleDuration(data) == {
+        'level': 'error',
+        'dataPath': '.cycleDuration',
+        'message': 'must be equal to the sum of siteDuration and otherSitesDuration'
     }

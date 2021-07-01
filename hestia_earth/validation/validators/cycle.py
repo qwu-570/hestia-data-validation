@@ -1,5 +1,5 @@
 from hestia_earth.schema import SchemaType, CycleFunctionalUnitMeasure, SiteSiteType, TermTermType
-from hestia_earth.utils.tools import flatten
+from hestia_earth.utils.tools import flatten, list_sum
 from hestia_earth.utils.date import diff_in_days, is_in_days
 from hestia_earth.utils.api import find_node
 
@@ -102,6 +102,41 @@ def validate_crop_residue_completeness(cycle: dict, site: dict):
     return data_completeness is False or site_type not in SITE_TYPES_RESTRICTED or validate_sum()
 
 
+def validate_siteDuration(cycle: dict):
+    cycleDuration = cycle.get('cycleDuration')
+    siteDuration = cycle.get('siteDuration')
+    has_multiple_sites = len(cycle.get('otherSites', [])) > 0
+    return cycleDuration != siteDuration or {
+        'level': 'error',
+        'dataPath': '.siteDuration',
+        'message': 'must not be equal to cycleDuration'
+    } if has_multiple_sites else cycleDuration == siteDuration or {
+        'level': 'error',
+        'dataPath': '.siteDuration',
+        'message': 'must be equal to cycleDuration'
+    }
+
+
+def validate_otherSites_length(cycle: dict):
+    otherSites = cycle.get('otherSites', [])
+    otherSitesDuration = cycle.get('otherSitesDuration', [])
+    return len(otherSites) == len(otherSitesDuration) or {
+        'level': 'error',
+        'dataPath': '.otherSitesDuration',
+        'message': 'must have the same length as otherSites'
+    }
+
+
+def validate_otherSites_cycleDuration(cycle: dict):
+    cycleDuration = cycle.get('cycleDuration', 0)
+    total_duration = list_sum([cycle.get('siteDuration', 0)] + cycle.get('otherSitesDuration', [0]))
+    return cycleDuration == total_duration or {
+        'level': 'error',
+        'dataPath': '.cycleDuration',
+        'message': 'must be equal to the sum of siteDuration and otherSitesDuration'
+    }
+
+
 def validate_cycle(cycle: dict, nodes=[]):
     """
     Validates a single `Cycle`.
@@ -125,7 +160,10 @@ def validate_cycle(cycle: dict, nodes=[]):
         validate_date_lt_today(cycle, 'endDate'),
         validate_linked_source_privacy(cycle, 'defaultSource', nodes),
         validate_cycleDuration(cycle) if _should_validate_cycleDuration(cycle) else True,
-        validate_dataCompleteness(cycle.get('dataCompleteness', {}), site) if 'dataCompleteness' in cycle else True
+        validate_dataCompleteness(cycle.get('dataCompleteness', {}), site) if 'dataCompleteness' in cycle else True,
+        validate_siteDuration(cycle),
+        validate_otherSites_length(cycle),
+        validate_otherSites_cycleDuration(cycle)
     ]) + flatten([
         validate_list_model(cycle, 'emissions'),
         validate_list_dates(cycle, 'emissions'),
