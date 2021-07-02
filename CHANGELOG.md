@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.4.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.3.7...v0.4.0) (2021-07-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* **requirements:** works on schema above `4.5.0`
+
+### Features
+
+* **cycle:** validate `siteDuration` with and without `otherSites` ([0ba22af](https://gitlab.com/hestia-earth/hestia-data-validation/commit/0ba22af336001fc74d4887ebe5c88e703d5b764c))
+* **requirements:** use schema to `4.5.0` ([90a6787](https://gitlab.com/hestia-earth/hestia-data-validation/commit/90a6787d595ff048198475a993bf1a18e92949ad))
+
+
+### Bug Fixes
+
+* **shared:** handle property without a `Term` ([3cdfcda](https://gitlab.com/hestia-earth/hestia-data-validation/commit/3cdfcda7da18f11ab818fd63eb835229baf22877))
+
 ### [0.3.7](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.3.6...v0.3.7) (2021-06-27)
 
 
