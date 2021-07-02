@@ -106,7 +106,7 @@ def validate_siteDuration(cycle: dict):
     cycleDuration = cycle.get('cycleDuration')
     siteDuration = cycle.get('siteDuration')
     has_multiple_sites = len(cycle.get('otherSites', [])) > 0
-    return cycleDuration != siteDuration or {
+    return cycleDuration is None or siteDuration is None or (cycleDuration != siteDuration or {
         'level': 'error',
         'dataPath': '.siteDuration',
         'message': 'must not be equal to cycleDuration'
@@ -114,7 +114,7 @@ def validate_siteDuration(cycle: dict):
         'level': 'error',
         'dataPath': '.siteDuration',
         'message': 'must be equal to cycleDuration'
-    }
+    })
 
 
 def validate_otherSites_length(cycle: dict):
@@ -129,8 +129,9 @@ def validate_otherSites_length(cycle: dict):
 
 def validate_otherSites_cycleDuration(cycle: dict):
     cycleDuration = cycle.get('cycleDuration', 0)
-    total_duration = list_sum([cycle.get('siteDuration', 0)] + cycle.get('otherSitesDuration', [0]))
-    return cycleDuration == total_duration or {
+    siteDuration = cycle.get('siteDuration')
+    total_duration = list_sum([siteDuration or 0] + cycle.get('otherSitesDuration', [0]))
+    return siteDuration is None or cycleDuration == total_duration or {
         'level': 'error',
         'dataPath': '.cycleDuration',
         'message': 'must be equal to the sum of siteDuration and otherSitesDuration'

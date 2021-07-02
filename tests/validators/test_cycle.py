@@ -169,6 +169,10 @@ def test_validate_siteDuration_valid():
         data = json.load(f)
     assert validate_siteDuration(data) is True
 
+    with open(f"{fixtures_path}/cycle/siteDuration/valid-no-siteDuration.json") as f:
+        data = json.load(f)
+    assert validate_siteDuration(data) is True
+
 
 def test_validate_siteDuration_invalid():
     with open(f"{fixtures_path}/cycle/siteDuration/invalid.json") as f:
@@ -208,6 +212,10 @@ def test_validate_otherSites_cycleDuration_valid():
     with open(f"{fixtures_path}/cycle/otherSites/cycleDuration/valid.json") as f:
         data = json.load(f)
     assert validate_otherSites_cycleDuration(data) is True
+
+    with open(f"{fixtures_path}/cycle/otherSites/cycleDuration/valid-no-siteDuration.json") as f:
+        data = json.load(f)
+    assert validate_siteDuration(data) is True
 
 
 def test_validate_otherSites_cycleDuration_invalid():
