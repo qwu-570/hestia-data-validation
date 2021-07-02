@@ -16,7 +16,8 @@ from .practice import validate_cropResidueManagement, validate_longFallowPeriod
 INLAND_TYPES = [
     SiteSiteType.CROPLAND.value,
     SiteSiteType.PERMANENT_PASTURE.value,
-    SiteSiteType.POND.value,
+    SiteSiteType.RIVER_OR_STREAM.value,
+    SiteSiteType.LAKE.value,
     SiteSiteType.ANIMAL_HOUSING.value,
     SiteSiteType.FACTORY.value,
     SiteSiteType.FOREST.value,

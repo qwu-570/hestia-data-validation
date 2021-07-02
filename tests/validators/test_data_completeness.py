@@ -3,8 +3,9 @@ import json
 from hestia_earth.schema import SiteSiteType, TermTermType
 
 from tests.utils import fixtures_path
-from hestia_earth.validation.validators.data_completeness import validate_dataCompleteness, _validate_all_values, \
-    _validate_site_type
+from hestia_earth.validation.validators.data_completeness import (
+    validate_dataCompleteness, _validate_all_values, _validate_site_type
+)
 
 
 def test_validate_dataCompleteness_valid():
@@ -37,7 +38,7 @@ def test_validate_site_type_valid():
     assert _validate_site_type(data, site) is True
 
     # also works if siteType is not cropland
-    site['siteType'] = SiteSiteType.POND.value
+    site['siteType'] = SiteSiteType.LAKE.value
     data[TermTermType.EXCRETAMANAGEMENT.value] = False
     assert _validate_site_type(data, site) is True
 

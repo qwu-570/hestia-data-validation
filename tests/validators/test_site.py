@@ -41,7 +41,7 @@ def test_need_validate_coordinates():
     site['longitude'] = 0
     assert validate_site_coordinates(site) is True
 
-    site['siteType'] = SiteSiteType.AQUACULTURE_PENS
+    site['siteType'] = SiteSiteType.SEA_OR_OCEAN.value
     assert not validate_site_coordinates(site)
 
 
