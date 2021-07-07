@@ -1,2 +1,2 @@
-hestia_earth.validation>=0.2.1
+hestia_earth.validation>=0.4.1
 python-dotenv
