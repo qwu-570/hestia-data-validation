@@ -13,7 +13,7 @@ from .input import validate_must_include_id
 from .practice import validate_cropResidueManagement, validate_longFallowPeriod
 from .product import validate_economicValueShare, validate_value as validate_product_value
 from .data_completeness import validate_dataCompleteness
-from .transformation import validate_previous_transformation
+from .transformation import validate_previous_transformation, validate_first_transformation
 
 
 SITE_TYPES_RESTRICTED = [
@@ -231,6 +231,7 @@ def validate_cycle(cycle: dict, nodes=[]):
         validate_list_dates_format(cycle, 'transformations'),
         validate_list_date_lt_today(cycle, 'transformations', ['startDate', 'endDate']),
         validate_previous_transformation(cycle.get('transformations')),
+        validate_first_transformation(cycle.get('transformations')),
         validate_list_duplicates(cycle, 'transformations', [
             'term.@id'
         ])

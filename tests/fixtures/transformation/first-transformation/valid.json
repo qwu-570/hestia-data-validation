@@ -1,0 +1,14 @@
+{
+  "nodes": [
+    {
+      "@type": "Transformation",
+      "term": {
+        "@id": "dryLot",
+        "@type": "Term",
+        "name": "Dry lot",
+        "termType": "excretaManagement"
+      },
+      "transformationDuration": 300
+    }
+  ]
+}

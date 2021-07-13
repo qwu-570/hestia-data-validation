@@ -1,7 +1,10 @@
 import json
 
 from tests.utils import fixtures_path
-from hestia_earth.validation.validators.transformation import validate_previous_transformation
+from hestia_earth.validation.validators.transformation import (
+    validate_previous_transformation,
+    validate_first_transformation
+)
 
 fixtures_folder = f"{fixtures_path}/transformation"
 
@@ -20,7 +23,7 @@ def test_validate_previous_transformation_invalid():
         data = json.load(f)
     assert validate_previous_transformation(data.get('nodes')) == {
         'level': 'error',
-        'dataPath': '.transformations[0].previousTransformationTerm',
+        'dataPath': '.transformations[1].previousTransformationTerm',
         'message': 'must point to a previous transformation in the list'
     }
 
@@ -30,4 +33,23 @@ def test_validate_previous_transformation_invalid():
         'level': 'error',
         'dataPath': '.transformations[1].previousTransformationTerm',
         'message': 'must point to a previous transformation in the list'
+    }
+
+
+def test_validate_first_transformation_valid():
+    # no transformations should be valid
+    assert validate_first_transformation([])
+
+    with open(f"{fixtures_folder}/first-transformation/valid.json") as f:
+        data = json.load(f)
+    assert validate_first_transformation(data.get('nodes')) is True
+
+
+def test_validate_first_transformation_invalid():
+    with open(f"{fixtures_folder}/first-transformation/invalid.json") as f:
+        data = json.load(f)
+    assert validate_first_transformation(data.get('nodes')) == {
+        'level': 'error',
+        'dataPath': '.transformations[0].previousTransformationTerm',
+        'message': 'must not be set on the first transformation'
     }
