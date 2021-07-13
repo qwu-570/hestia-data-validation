@@ -8,7 +8,22 @@
         "name": "Dry lot",
         "termType": "excretaManagement"
       },
-      "transformationDuration": 300
+      "transformationDuration": 300,
+      "products": [
+        {
+          "@type": "Product",
+          "term": {
+            "@id": "beefCattleExcretaAsN",
+            "@type": "Term",
+            "name": "Beef cattle, excreta (as N)",
+            "units": "kg N",
+            "termType": "excreta"
+          },
+          "value": [
+            150
+          ]
+        }
+      ]
     },
     {
       "@type": "Transformation",

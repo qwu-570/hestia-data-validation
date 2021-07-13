@@ -35,6 +35,14 @@ def test_validate_previous_transformation_invalid():
         'message': 'must point to a previous transformation in the list'
     }
 
+    with open(f"{fixtures_folder}/previousTransformationTerm/invalid-product-input.json") as f:
+        data = json.load(f)
+    assert validate_previous_transformation(data.get('nodes')) == {
+        'level': 'error',
+        'dataPath': '.transformations[1].inputs[0].value',
+        'message': 'must be equal to previous product multiplied by the share'
+    }
+
 
 def test_validate_first_transformation_valid():
     # no transformations should be valid

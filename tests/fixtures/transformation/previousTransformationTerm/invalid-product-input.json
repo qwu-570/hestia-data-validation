@@ -1,0 +1,74 @@
+{
+  "nodes": [
+    {
+      "@type": "Transformation",
+      "term": {
+        "@id": "dryLot",
+        "@type": "Term",
+        "name": "Dry lot",
+        "termType": "excretaManagement"
+      },
+      "transformationDuration": 300,
+      "products": [
+        {
+          "@type": "Product",
+          "term": {
+            "@id": "beefCattleExcretaAsN",
+            "@type": "Term",
+            "name": "Beef cattle, excreta (as N)",
+            "units": "kg N",
+            "termType": "excreta"
+          },
+          "value": [
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "Transformation",
+      "term": {
+        "@id": "compostingInVessel",
+        "@type": "Term",
+        "name": "Composting - In Vessel",
+        "termType": "excretaManagement"
+      },
+      "transformationDuration": 300,
+      "previousTransformationShare": 90,
+      "previousTransformationTerm": {
+        "@id": "dryLot",
+        "@type": "Term",
+        "name": "Dry lot",
+        "termType": "excretaManagement"
+      },
+      "inputs": [
+        {
+          "@type": "Input",
+          "term": {
+            "@id": "beefCattleExcretaAsN",
+            "@type": "Term",
+            "name": "Beef cattle, excreta (as N)",
+            "units": "kg N",
+            "termType": "excreta"
+          },
+          "value": [
+            150
+          ]
+        },
+        {
+          "@type": "Input",
+          "term": {
+            "@id": "rapeseedStraw",
+            "@type": "Term",
+            "name": "Rapeseed, straw",
+            "units": "kg",
+            "termType": "crop"
+          },
+          "value": [
+            25
+          ]
+        }
+      ]
+    }
+  ]
+}
