@@ -7,7 +7,8 @@ from hestia_earth.validation.utils import _find_linked_node, _value_average, _li
 from .shared import (
     validate_dates, validate_list_dates, validate_date_lt_today, validate_list_duplicates, validate_list_min_max,
     validate_list_term_percent, validate_linked_source_privacy, validate_list_dates_length, validate_list_date_lt_today,
-    validate_properties_default_value, validate_list_model, validate_list_model_config, validate_list_dates_format
+    validate_properties_default_value, validate_list_model, validate_list_model_config, validate_list_dates_format,
+    validate_list_duplicate_values
 )
 from .input import validate_must_include_id
 from .practice import validate_cropResidueManagement, validate_longFallowPeriod
@@ -223,7 +224,8 @@ def validate_cycle(cycle: dict, nodes=[]):
         validate_list_term_percent(cycle, 'practices'),
         validate_cropResidueManagement(cycle.get('practices')),
         validate_longFallowPeriod(cycle.get('practices')),
-        validate_properties_default_value(cycle, 'practices', 'properties')
+        validate_properties_default_value(cycle, 'practices', 'properties'),
+        validate_list_duplicate_values(cycle, 'practices', 'term.termType', TermTermType.EXCRETAMANAGEMENT.value)
     ] if len(cycle.get('practices', [])) > 0 else []) + flatten([
         validate_functionalUnitMeasure(cycle, site)
     ] if 'functionalUnitMeasure' in cycle and site else []) + flatten([

@@ -1,0 +1,52 @@
+{
+  "name": "cycle",
+  "functionalUnitMeasure": "1 ha",
+  "defaultSource": {
+    "id": "1",
+    "type": "Source"
+  },
+  "description": "cCTSRN0",
+  "site": {
+    "id": "1",
+    "type": "Site"
+  },
+  "dataPrivate": false,
+  "dataCompleteness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertilizer": true,
+    "other": true,
+    "pesticidesAntibiotics": true,
+    "soilAmendments": true,
+    "water": true,
+    "products": true,
+    "coProducts": true,
+    "cropResidue": true,
+    "excretaManagement": true,
+    "animalFeed": true
+  },
+  "endDate": "2008-12",
+  "practices": [
+    {
+      "type": "Practice",
+      "term": {
+        "@type": "Term",
+        "@id": "poultryManureWithLitter",
+        "name": "Poultry manure with litter",
+        "termType": "excretaManagement"
+      }
+    },
+    {
+      "type": "Practice",
+      "term": {
+        "@type": "Term",
+        "@id": "dailySpread",
+        "name": "Daily spread",
+        "termType": "excretaManagement"
+      }
+    }
+  ],
+  "id": "3",
+  "type": "Cycle"
+}

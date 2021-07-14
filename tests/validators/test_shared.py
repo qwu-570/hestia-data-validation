@@ -7,7 +7,7 @@ from hestia_earth.validation.validators.shared import (
     need_validate_coordinates, validate_list_term_percent, validate_empty_fields, validate_linked_source_privacy,
     validate_list_dates_length, validate_date_lt_today, validate_list_date_lt_today, validate_properties_default_value,
     value_difference, is_value_different, validate_list_model, validate_list_model_config,
-    validate_properties_same_length
+    validate_properties_same_length, validate_list_duplicate_values
 )
 from hestia_earth.validation.validators.cycle import PRODUCTS_MODEL_CONFIG
 
@@ -661,4 +661,22 @@ def test_validate_properties_same_length_invalid():
         'level': 'error',
         'dataPath': '.products[1].startDate',
         'message': 'must have the same length as endDate'
+    }
+
+
+def test_validate_list_duplicate_values_valid():
+    with open(f"{fixtures_path}/shared/properties-duplicate-values/valid.json") as f:
+        data = json.load(f)
+    assert validate_list_duplicate_values(data, 'practices', 'term.termType', 'excretaManagement') is True
+
+
+def test_validate_list_duplicate_values_invalid():
+    with open(f"{fixtures_path}/shared/properties-duplicate-values/invalid.json") as f:
+        data = json.load(f)
+    prop = 'term.termType'
+    value = 'excretaManagement'
+    assert validate_list_duplicate_values(data, 'practices', prop, value) == {
+        'level': 'error',
+        'dataPath': f".practices[1].{prop}",
+        'message': f"must have only one entry with the same {prop} = {value}"
     }
