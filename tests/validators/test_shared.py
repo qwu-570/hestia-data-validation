@@ -7,7 +7,7 @@ from hestia_earth.validation.validators.shared import (
     need_validate_coordinates, validate_list_term_percent, validate_empty_fields, validate_linked_source_privacy,
     validate_list_dates_length, validate_date_lt_today, validate_list_date_lt_today, validate_properties_default_value,
     value_difference, is_value_different, validate_list_model, validate_list_model_config,
-    validate_properties_same_length, validate_list_duplicate_values
+    validate_properties_same_length, validate_list_duplicate_values, validate_nodes_duplicates
 )
 from hestia_earth.validation.validators.cycle import PRODUCTS_MODEL_CONFIG
 
@@ -680,3 +680,19 @@ def test_validate_list_duplicate_values_invalid():
         'dataPath': f".practices[1].{prop}",
         'message': f"must have only one entry with the same {prop} = {value}"
     }
+
+
+def test_validate_nodes_duplicates_valid():
+    with open(f"{fixtures_path}/shared/data-duplicates/valid.json") as f:
+        nodes = json.load(f)
+    assert validate_nodes_duplicates(nodes[0], nodes) == []
+
+
+def test_validate_nodes_duplicates_invalid():
+    with open(f"{fixtures_path}/shared/data-duplicates/warning.json") as f:
+        nodes = json.load(f)
+    assert validate_nodes_duplicates(nodes[0], nodes) == [{
+        'level': 'warning',
+        'dataPath': '',
+        'message': 'might be a duplicate of the Site with id 2'
+    }]

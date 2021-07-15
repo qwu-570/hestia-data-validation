@@ -1,4 +1,5 @@
 import importlib
+import json
 from typing import List
 from functools import reduce
 from datetime import datetime
@@ -13,6 +14,14 @@ def _filter_list_errors(values: list, return_single=True):
     return True if return_single and len(values) == 0 else (values[0] if return_single and len(values) == 1 else values)
 
 
+def _list_except_item(values: list, item):
+    try:
+        idx = values.index(item)
+        return values[:idx] + values[idx+1:]
+    except ValueError:
+        return values
+
+
 def update_error_path(error: dict, key: str, index=None):
     path = f".{key}[{index}]{error.get('dataPath')}" if index is not None else f".{key}{error.get('dataPath')}"
     return {**error, **{'dataPath': path}}
@@ -23,6 +32,16 @@ def _safe_cast(val, to_type, default=None):
         return to_type(val)
     except (ValueError, TypeError):
         return default
+
+
+def _is_same_dict(a: dict, b: dict): return json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True)
+
+
+def _dict_without_key(a: dict, key: str):
+    no_key = a.copy()
+    if key in no_key:
+        no_key.pop(key)
+    return no_key
 
 
 def _get_by_key(x, y):

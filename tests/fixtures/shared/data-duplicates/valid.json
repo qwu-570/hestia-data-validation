@@ -1,0 +1,109 @@
+[
+  {
+    "id": "1",
+    "type": "Site",
+    "siteType": "cropland",
+    "name": "Field 1",
+    "defaultSource": {
+      "type": "Source",
+      "id": "1"
+    },
+    "organisation": {
+      "@id": "orhaa1",
+      "@type": "Organisation",
+      "name": "La Ferme du Grand Roc"
+    },
+    "area": 4.465786,
+    "country": {
+      "@id": "GADM-FRA",
+      "@type": "Term",
+      "name": "France"
+    },
+    "region": {
+      "@id": "GADM-FRA.6_1",
+      "@type": "Term",
+      "name": "Grand Est"
+    },
+    "measurements": [
+      {
+        "type": "Measurement",
+        "term": {
+          "@id": "sandContent",
+          "@type": "Term",
+          "name": "Sand content"
+        },
+        "value": [
+          40
+        ],
+        "depthUpper": 0,
+        "depthLower": 30
+      },
+      {
+        "type": "Measurement",
+        "term": {
+          "@id": "siltContent",
+          "@type": "Term",
+          "name": "Silt content"
+        },
+        "value": [
+          30
+        ],
+        "depthUpper": 0,
+        "depthLower": 30
+      },
+      {
+        "type": "Measurement",
+        "term": {
+          "@id": "clayContent",
+          "@type": "Term",
+          "name": "Clay content"
+        },
+        "value": [
+          30
+        ],
+        "depthUpper": 0,
+        "depthLower": 30
+      },
+      {
+        "type": "Measurement",
+        "term": {
+          "@id": "clayContent",
+          "@type": "Term",
+          "name": "Clay content"
+        },
+        "value": [
+          60
+        ],
+        "depthUpper": 30,
+        "depthLower": 50
+      }
+    ],
+    "dataPrivate": false
+  },
+  {
+    "id": "2",
+    "type": "Site",
+    "siteType": "cropland",
+    "name": "Field 1",
+    "defaultSource": {
+      "type": "Source",
+      "id": "2"
+    },
+    "organisation": {
+      "@id": "orhaa1",
+      "@type": "Organisation",
+      "name": "La Ferme du Grand Roc"
+    },
+    "country": {
+      "@id": "GADM-FRA",
+      "@type": "Term",
+      "name": "France"
+    },
+    "region": {
+      "@id": "GADM-FRA.6_1",
+      "@type": "Term",
+      "name": "Grand Est"
+    },
+    "dataPrivate": false
+  }
+]

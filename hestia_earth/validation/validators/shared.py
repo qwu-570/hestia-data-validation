@@ -10,8 +10,8 @@ from hestia_earth.utils.model import find_term_match
 from hestia_earth.validation.geojson import get_geojson_area
 from hestia_earth.validation.gee import is_enabled, id_to_level, get_region_id
 from hestia_earth.validation.utils import (
-    update_error_path, _filter_list_errors, _next_error, _same_properties, _value_average,
-    _find_linked_node, _is_before_today, run_model_from_node, run_model, _get_dict_key
+    update_error_path, _filter_list_errors, _next_error, _same_properties, _value_average, _list_except_item,
+    _find_linked_node, _is_before_today, run_model_from_node, run_model, _get_dict_key, _is_same_dict, _dict_without_key
 )
 
 
@@ -117,6 +117,23 @@ def validate_list_min_max(node: dict, list_key: str):
         }
 
     return _next_error(list(map(validate, enumerate(node.get(list_key, [])))))
+
+
+def validate_nodes_duplicates(node: dict, values: List[dict]):
+    node_without_id = _dict_without_key(node, 'id')
+    other_values = _list_except_item(values, node)
+    duplicates = [
+        value for value in other_values if node.get('type') == value.get('type') and
+        _is_same_dict(node_without_id, _dict_without_key(value, 'id'))
+    ]
+    return [next(
+        ({
+            'level': 'warning',
+            'dataPath': '',
+            'message': f"might be a duplicate of the {dup.get('type')} with id {dup.get('id')}"
+        } for dup in duplicates),
+        True
+    )] if len(duplicates) > 0 else []
 
 
 def validate_list_duplicates(node: dict, list_key: str, props: List[str]):
