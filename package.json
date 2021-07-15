@@ -39,7 +39,7 @@
   },
   "standard-version": {
     "scripts": {
-      "postchangelog": "node scripts/update-package-version.js && git add hestia_earth/validation/version.py"
+      "postchangelog": "node scripts/update-package-version.js && git add hestia_earth/validation/version.py && git add requirements-ci.txt"
     }
   },
   "husky": {
