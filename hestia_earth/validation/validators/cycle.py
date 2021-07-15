@@ -5,7 +5,7 @@ from hestia_earth.utils.api import find_node
 
 from hestia_earth.validation.utils import _find_linked_node, _value_average, _list_sum_terms
 from .shared import (
-    validate_dates, validate_list_dates, validate_date_lt_today, validate_list_duplicates, validate_list_min_max,
+    validate_dates, validate_list_dates, validate_date_lt_today, validate_list_min_max,
     validate_list_term_percent, validate_linked_source_privacy, validate_list_dates_length, validate_list_date_lt_today,
     validate_properties_default_value, validate_list_model, validate_list_model_config, validate_list_dates_format,
     validate_list_duplicate_values
@@ -174,16 +174,6 @@ def validate_cycle(cycle: dict, nodes=[]):
         validate_list_term_percent(cycle, 'emissions'),
         validate_list_dates_length(cycle, 'emissions'),
         validate_list_date_lt_today(cycle, 'emissions', ['startDate', 'endDate']),
-        validate_list_duplicates(cycle, 'emissions', [
-            'term.@id',
-            'inputs.@id',
-            'source.id',
-            'methodModel.@id',
-            'methodModelDescription',
-            'startDate',
-            'endDate',
-            'dates'
-        ]),
         validate_properties_default_value(cycle, 'emissions', 'properties')
     ] if len(cycle.get('emissions', [])) > 0 else []) + flatten([
         validate_list_dates(cycle, 'inputs'),
@@ -192,15 +182,6 @@ def validate_cycle(cycle: dict, nodes=[]):
         validate_list_date_lt_today(cycle, 'inputs', ['startDate', 'endDate']),
         validate_list_min_max(cycle, 'inputs'),
         validate_list_term_percent(cycle, 'inputs'),
-        validate_list_duplicates(cycle, 'inputs', [
-            'term.@id',
-            'source.id',
-            'methodModelDescription',
-            'operation',
-            'startDate',
-            'endDate',
-            'dates'
-        ]),
         validate_properties_default_value(cycle, 'inputs', 'properties'),
         validate_must_include_id(cycle['inputs'])
     ] if len(cycle.get('inputs', [])) > 0 else []) + flatten([
@@ -233,8 +214,5 @@ def validate_cycle(cycle: dict, nodes=[]):
         validate_list_dates_format(cycle, 'transformations'),
         validate_list_date_lt_today(cycle, 'transformations', ['startDate', 'endDate']),
         validate_previous_transformation(cycle.get('transformations')),
-        validate_first_transformation(cycle.get('transformations')),
-        validate_list_duplicates(cycle, 'transformations', [
-            'term.@id'
-        ])
+        validate_first_transformation(cycle.get('transformations'))
     ] if len(cycle.get('transformations', [])) > 0 in cycle else [])

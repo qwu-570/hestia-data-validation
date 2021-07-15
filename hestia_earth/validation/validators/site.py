@@ -3,7 +3,7 @@ from hestia_earth.utils.tools import flatten
 
 from hestia_earth.validation.gee import fetch_data
 from .shared import (
-    validate_dates, validate_list_dates, validate_list_dates_format, validate_list_duplicates, validate_list_min_max,
+    validate_dates, validate_list_dates, validate_list_dates_format, validate_list_min_max,
     validate_region_in_country, validate_country, validate_is_region, validate_coordinates, need_validate_coordinates,
     validate_area, need_validate_area, validate_list_term_percent, validate_linked_source_privacy,
     validate_list_date_lt_today, validate_date_lt_today, validate_properties_default_value
@@ -103,15 +103,6 @@ def validate_site(site: dict, nodes=[]):
         validate_soilTexture(site.get('measurements')),
         validate_depths(site.get('measurements')),
         validate_value_min_max(site.get('measurements')),
-        validate_list_duplicates(site, 'measurements', [
-            'term.@id',
-            'methodModel.@id',
-            'methodModelDescription',
-            'startDate',
-            'endDate',
-            'depthUpper',
-            'depthLower'
-        ]),
         validate_term_unique(site.get('measurements')),
         validate_properties_default_value(site, 'measurements', 'properties')
     ] if 'measurements' in site else []) + flatten([
