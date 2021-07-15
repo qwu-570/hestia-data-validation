@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.5.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.4.1...v0.5.0) (2021-07-15)
+
+
+### ⚠ BREAKING CHANGES
+
+* **requirements:** schema version is `5.0.0` minimum
+
+### Features
+
+* **cycle:** validate unique `excretaManagement` as `Practice` ([6a1e02c](https://gitlab.com/hestia-earth/hestia-data-validation/commit/6a1e02c126a96ddf738daec129b3cb2aa009bf90))
+* **requirements:** use schema `5.0.0` minimum ([aef9fe1](https://gitlab.com/hestia-earth/hestia-data-validation/commit/aef9fe1811a0147b48b8098663e33bdbf639f9a7))
+* **transformation:** validate `input` value based on previous identical `product` ([5dc4c12](https://gitlab.com/hestia-earth/hestia-data-validation/commit/5dc4c12131bea668f4480b76429e9086065c8bc9))
+* **transformation:** validate keys not present in first transformation ([a1f1237](https://gitlab.com/hestia-earth/hestia-data-validation/commit/a1f1237fc175e7702ee81082a1f26a7c9e0208ea)), closes [#78](https://gitlab.com/hestia-earth/hestia-data-validation/issues/78)
+* validate duplicate nodes same `type` different `id` ([d0d3f1e](https://gitlab.com/hestia-earth/hestia-data-validation/commit/d0d3f1ebb8b5c92bf3caf479091058c5a6d9b980))
+
 ### [0.4.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.4.0...v0.4.1) (2021-07-02)
 
 
