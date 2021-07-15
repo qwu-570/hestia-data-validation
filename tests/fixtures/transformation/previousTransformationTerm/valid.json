@@ -94,9 +94,9 @@
         {
           "@type": "Product",
           "term": {
-            "@id": "excretaMixturesAsN",
+            "@id": "excretaMixturesKgN",
             "@type": "Term",
-            "name": "Excreta mixtures (as N)",
+            "name": "Excreta mixtures (kg N)",
             "units": "kg N",
             "termType": "excreta"
           },
