@@ -2,7 +2,8 @@ import os
 from hestia_earth.schema import SchemaType
 from hestia_earth.utils.tools import flatten
 
-from hestia_earth.validation.utils import update_error_path
+from ..log import logger
+from ..utils import update_error_path
 from .shared import validate_empty_fields, validate_nodes_duplicates
 from .cycle import validate_cycle
 from .impact_assessment import validate_impact_assessment
@@ -20,7 +21,10 @@ VALIDATE_TYPE = {
 
 
 def _validate_node_type(nodes: list, ntype: str, node: dict):
-    validations = VALIDATE_TYPE[ntype](node, nodes) if ntype in VALIDATE_TYPE else []
+    should_run = ntype in VALIDATE_TYPE
+    if should_run:
+        logger.debug('Run validation on: type=%s, id=%s', ntype, node.get('id', node.get('@id')))
+    validations = VALIDATE_TYPE[ntype](node, nodes) if should_run else []
     return validations + validate_empty_fields(node) + validate_nodes_duplicates(node, nodes)
 
 

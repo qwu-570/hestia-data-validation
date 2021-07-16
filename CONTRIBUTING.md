@@ -6,7 +6,8 @@
 1. Install the requirements: `pip install -r requirements.txt`
 1. Create a `.env` file and copy-paste the following content:
 ```
-WEB_URL=https://www.hestia.earth
+WEB_URL=https://hestia.earth
+API_URL=https://api.hestia.earth
 ```
 
 **Note**: the environment variables described here are to use the production version of the data.

@@ -1,7 +1,17 @@
+bin/
 coverage/
 dist/
 docs/
 node_modules/
 samples/
+scripts/
 tmp/
 envs/
+.coveragerc
+.flake8
+*.json
+*.md
+*.sh
+*.yml
+.git
+.gitlab
