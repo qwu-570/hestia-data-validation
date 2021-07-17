@@ -18,6 +18,9 @@ VALIDATE_TYPE = {
     SchemaType.ORGANISATION.value: lambda n, nodes: validate_organisation(n, nodes),
     SchemaType.SITE.value: lambda n, nodes: validate_site(n, nodes)
 }
+SKIP_VALIDATE_DUPLICATES = [
+    SchemaType.ACTOR.value
+]
 
 
 def _validate_node_type(nodes: list, ntype: str, node: dict):
@@ -25,7 +28,9 @@ def _validate_node_type(nodes: list, ntype: str, node: dict):
     if should_run:
         logger.debug('Run validation on: type=%s, id=%s', ntype, node.get('id', node.get('@id')))
     validations = VALIDATE_TYPE[ntype](node, nodes) if should_run else []
-    return validations + validate_empty_fields(node) + validate_nodes_duplicates(node, nodes)
+    return validations + validate_empty_fields(node) + (
+        [] if ntype in SKIP_VALIDATE_DUPLICATES else validate_nodes_duplicates(node, nodes)
+    )
 
 
 def _validate_node_children(nodes: list, node: dict):

@@ -52,7 +52,11 @@ def test_validate_list_dates_length_invalid():
     assert validate_list_dates_length(cycle, 'emissions') == {
         'level': 'error',
         'dataPath': '.emissions[0].dates',
-        'message': 'must contain 1 value'
+        'message': 'must contain as many items as values',
+        'params': {
+            'current': 2,
+            'expected': 1
+        }
     }
 
 

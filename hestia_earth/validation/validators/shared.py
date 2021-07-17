@@ -80,7 +80,11 @@ def validate_list_dates_length(node: dict, list_key: str):
         return value is None or dates is None or len(dates) == len(value) or {
             'level': 'error',
             'dataPath': f".{list_key}[{index}].dates",
-            'message': 'must contain ' + str(len(value)) + (' values' if len(value) > 1 else ' value')
+            'message': 'must contain as many items as values',
+            'params': {
+                'expected': len(value),
+                'current': len(dates)
+            }
         }
 
     return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
