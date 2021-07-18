@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.5.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.5.2...v0.5.3) (2021-07-18)
+
+
+### Features
+
+* add logging system ([b323b41](https://gitlab.com/hestia-earth/hestia-data-validation/commit/b323b41ab819ac139aae2b8f5fd1c3d0a965a6b1))
+* **measurement:** validate requires `startDate` and `endDate` ([55fe059](https://gitlab.com/hestia-earth/hestia-data-validation/commit/55fe059befa9736ef24f3ac1474ca7454fb27e83))
+* skip validate duplicates for `Actor` ([11e9018](https://gitlab.com/hestia-earth/hestia-data-validation/commit/11e90189a7fc93d8b598d3c29272f1f963d9ca85)), closes [#81](https://gitlab.com/hestia-earth/hestia-data-validation/issues/81)
+
 ### [0.5.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.5.1...v0.5.2) (2021-07-16)
 
 ### [0.5.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.5.0...v0.5.1) (2021-07-15)
