@@ -1,0 +1,13 @@
+{
+  "nodes": [
+    {
+      "type": "Measurement",
+      "term": {
+        "@id": "rainfallPeriod",
+        "@type": "Term",
+        "name": "Rainfall, period"
+      },
+      "value": [10]
+    }
+  ]
+}

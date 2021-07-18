@@ -9,7 +9,10 @@ from .shared import (
     validate_list_date_lt_today, validate_date_lt_today, validate_properties_default_value
 )
 from .infrastructure import validate_lifespan
-from .measurement import validate_soilTexture, validate_depths, validate_value_min_max, validate_term_unique
+from .measurement import (
+    validate_soilTexture, validate_depths, validate_value_min_max, validate_term_unique,
+    validate_require_startDate_endDate
+)
 from .practice import validate_cropResidueManagement, validate_longFallowPeriod
 
 
@@ -104,7 +107,8 @@ def validate_site(site: dict, nodes=[]):
         validate_depths(site.get('measurements')),
         validate_value_min_max(site.get('measurements')),
         validate_term_unique(site.get('measurements')),
-        validate_properties_default_value(site, 'measurements', 'properties')
+        validate_properties_default_value(site, 'measurements', 'properties'),
+        validate_require_startDate_endDate(site.get('measurements'))
     ] if 'measurements' in site else []) + flatten([
         validate_list_dates(site, 'infrastructure'),
         validate_list_dates_format(site, 'infrastructure'),

@@ -5,8 +5,10 @@ from hestia_earth.schema import NodeType
 from tests.utils import fixtures_path
 from hestia_earth.validation.validators import validate_node
 
+class_path = 'hestia_earth.validation.validators'
 
-@patch('hestia_earth.validation.validators.validate_site')
+
+@patch(f"{class_path}.validate_site")
 def test_validate_node_type_validation(mock_validate_site):
     node = {'type': NodeType.SITE.value}
     validate_node([])(node)
@@ -25,9 +27,9 @@ def test_validate_node_no_validation():
     assert validate_node([])(node) == []
 
 
-@patch('hestia_earth.validation.validators.validate_cycle')
-@patch('hestia_earth.validation.validators.validate_impact_assessment')
-@patch('hestia_earth.validation.validators.validate_site')
+@patch(f"{class_path}.validate_cycle")
+@patch(f"{class_path}.validate_impact_assessment")
+@patch(f"{class_path}.validate_site")
 def test_validate_nested(mock_validate_site, mock_validate_impact_assessment, mock_validate_cycle):
     with open(f"{fixtures_path}/impactAssessment/valid.json") as f:
         node = json.load(f)

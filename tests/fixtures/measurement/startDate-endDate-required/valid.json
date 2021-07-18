@@ -1,0 +1,24 @@
+{
+  "nodes": [
+    {
+      "type": "Measurement",
+      "term": {
+        "@id": "rainfallPeriod",
+        "@type": "Term",
+        "name": "Rainfall, period"
+      },
+      "startDate": "2008",
+      "endDate": "2009",
+      "value": [10]
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@id": "altitude",
+        "@type": "Term",
+        "name": "Altitude"
+      },
+      "value": [10]
+    }
+  ]
+}

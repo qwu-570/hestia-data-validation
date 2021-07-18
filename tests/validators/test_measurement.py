@@ -2,7 +2,8 @@ import json
 
 from tests.utils import fixtures_path
 from hestia_earth.validation.validators.measurement import (
-    validate_soilTexture, validate_depths, validate_value_min_max, validate_term_unique
+    validate_soilTexture, validate_depths, validate_value_min_max, validate_term_unique,
+    validate_require_startDate_endDate
 )
 
 
@@ -135,4 +136,30 @@ def test_validate_term_unique_invalid():
         'level': 'error',
         'dataPath': '.measurements[1].term.name',
         'message': 'must be unique'
+    }]
+
+
+def test_validate_require_startDate_endDate_valid():
+    # no measurements should be valid
+    assert validate_require_startDate_endDate([]) is True
+
+    with open(f"{fixtures_path}/measurement/startDate-endDate-required/valid.json") as f:
+        data = json.load(f)
+    assert validate_require_startDate_endDate(data.get('nodes')) is True
+
+
+def test_validate_require_startDate_endDate_invalid():
+    # no measurements should be valid
+    assert validate_require_startDate_endDate([]) is True
+
+    with open(f"{fixtures_path}/measurement/startDate-endDate-required/invalid.json") as f:
+        data = json.load(f)
+    assert validate_require_startDate_endDate(data.get('nodes')) == [{
+        'level': 'error',
+        'dataPath': '.measurements[0].startDate',
+        'message': 'is required'
+    }, {
+        'level': 'error',
+        'dataPath': '.measurements[0].endDate',
+        'message': 'is required'
     }]
