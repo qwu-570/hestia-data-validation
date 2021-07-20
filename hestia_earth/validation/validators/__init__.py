@@ -23,32 +23,34 @@ SKIP_VALIDATE_DUPLICATES = [
 ]
 
 
-def _validate_node_type(nodes: list, ntype: str, node: dict):
+def _validate_node_type(node_by_type: dict, node_by_hash: dict, ntype: str, node: dict):
     should_run = ntype in VALIDATE_TYPE
     if should_run:
         logger.debug('Run validation on: type=%s, id=%s', ntype, node.get('id', node.get('@id')))
-    validations = VALIDATE_TYPE[ntype](node, nodes) if should_run else []
+    validations = VALIDATE_TYPE[ntype](node, node_by_type) if should_run else []
     return validations + validate_empty_fields(node) + (
-        [] if ntype in SKIP_VALIDATE_DUPLICATES else validate_nodes_duplicates(node, nodes)
+        [] if ntype in SKIP_VALIDATE_DUPLICATES else validate_nodes_duplicates(node, node_by_hash)
     )
 
 
-def _validate_node_children(nodes: list, node: dict):
+def _validate_node_children(node_by_type: dict, node_by_hash: dict, node: dict):
     validations = []
     for key, value in node.items():
         if isinstance(value, list):
-            validations.extend([_validate_node_child(nodes, key, value, index) for index, value in enumerate(value)])
+            validations.extend([
+                _validate_node_child(node_by_type, node_by_hash, key, value, index) for index, value in enumerate(value)
+            ])
         if isinstance(value, dict):
-            validations.append(_validate_node_child(nodes, key, value))
+            validations.append(_validate_node_child(node_by_type, node_by_hash, key, value))
     return flatten(validations)
 
 
-def _validate_node_child(nodes: list, key: str, value: dict, index=None):
-    values = validate_node(nodes)(value)
+def _validate_node_child(node_by_type: dict, node_by_hash: dict, key: str, value: dict, index=None):
+    values = validate_node(node_by_type, node_by_hash)(value)
     return list(map(lambda error: update_error_path(error, key, index) if isinstance(error, dict) else error, values))
 
 
-def validate_node(nodes: list):
+def validate_node(node_by_type: dict = {}, node_by_hash: dict = {}):
     def validate(node: dict):
         """
         Validates a single Node.
@@ -67,6 +69,7 @@ def validate_node(nodes: list):
             'type', node.get('@type') if VALIDATE_EXISTING_NODES else None
         ) if isinstance(node, dict) else None
         return [] if ntype is None else list(filter(lambda v: v is not True, flatten(
-            _validate_node_type(nodes, ntype, node) + _validate_node_children(nodes, node)
+            _validate_node_type(node_by_type, node_by_hash, ntype, node) +
+            _validate_node_children(node_by_type, node_by_hash, node)
         )))
     return validate

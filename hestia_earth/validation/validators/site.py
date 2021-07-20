@@ -70,7 +70,7 @@ def validate_siteType(site: dict):
     }
 
 
-def validate_site(site: dict, nodes=[]):
+def validate_site(site: dict, node_map: dict = {}):
     """
     Validates a single `Site`.
 
@@ -78,8 +78,8 @@ def validate_site(site: dict, nodes=[]):
     ----------
     site : dict
         The `Site` to validate.
-    nodes : list
-        The list of all nodes to do cross-validation.
+    node_map : dict
+        The list of all nodes to do cross-validation, grouped by `type` and `id`.
 
     Returns
     -------
@@ -90,7 +90,7 @@ def validate_site(site: dict, nodes=[]):
         validate_site_dates(site),
         validate_date_lt_today(site, 'startDate'),
         validate_date_lt_today(site, 'endDate'),
-        validate_linked_source_privacy(site, 'defaultSource', nodes),
+        validate_linked_source_privacy(site, 'defaultSource', node_map),
         validate_siteType(site) if need_validate_coordinates(site) else True,
         validate_country(site) if 'country' in site else True,
         validate_is_region(site) if 'region' in site else True,

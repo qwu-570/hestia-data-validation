@@ -5,6 +5,7 @@ from hestia_earth.utils.tools import current_time_ms
 
 from .log import logger
 from .validators import validate_node
+from .utils import _group_nodes, _hash_nodes
 
 __path__ = extend_path(__path__, __name__)
 
@@ -25,6 +26,6 @@ def validate(nodes: List[dict]):
     """
     now = current_time_ms()
     with ThreadPoolExecutor() as executor:
-        results = list(executor.map(validate_node(nodes), nodes))
+        results = list(executor.map(validate_node(_group_nodes(nodes), _hash_nodes(nodes)), nodes))
     logger.info('time=%s, unit=ms', current_time_ms() - now)
     return results
