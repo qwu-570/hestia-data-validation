@@ -8,7 +8,6 @@
   "soilAmendments": false,
   "water": false,
   "products": false,
-  "coProducts": false,
   "cropResidue": false,
   "excretaManagement": true,
   "animalFeed": false

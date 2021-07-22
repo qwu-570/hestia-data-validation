@@ -2,7 +2,7 @@
   "@id": "fake-cycle",
   "@type": "Cycle",
   "dataPrivate": false,
-  "functionalUnitMeasure": "1 ha",
+  "functionalUnit": "1 ha",
   "site": {
     "id": "1",
     "type": "Site",
@@ -17,7 +17,7 @@
     "pesticidesAntibiotics": true,
     "water": true,
     "products": true,
-    "coProducts": true,
+
     "cropResidue": false,
     "excretaManagement": true,
     "animalFeed": true,

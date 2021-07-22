@@ -1,6 +1,6 @@
 {
   "name": "cycle",
-  "functionalUnitMeasure": "1 ha",
+  "functionalUnit": "1 ha",
   "defaultSource": {
     "id": "1",
     "type": "Source"
@@ -20,7 +20,7 @@
     "soilAmendments": true,
     "water": true,
     "products": true,
-    "coProducts": true,
+
     "cropResidue": true,
     "excretaManagement": true,
     "animalFeed": true
