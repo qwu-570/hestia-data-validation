@@ -50,9 +50,9 @@
     },
     {
       "term": {
-        "@id": "ureaAsN",
+        "@id": "ureaKgN",
         "@type": "Term",
-        "name": "Urea (as N)",
+        "name": "Urea (kg N)",
         "units": "kg N",
         "synonyms": [
           "CO(NH2)2",

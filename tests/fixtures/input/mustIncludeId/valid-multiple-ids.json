@@ -3,27 +3,27 @@
     {
       "type": "Input",
       "term": {
-        "@id": "npkBlendAsN",
+        "@id": "npkBlendKgN",
         "@type": "Term",
-        "name": "NPK Blend (as N)",
+        "name": "NPK Blend (kg N)",
         "termType": "inorganicFertilizer"
       }
     },
     {
       "type": "Input",
       "term": {
-        "@id": "npkBlendAsK2O",
+        "@id": "npkBlendKgK2O",
         "@type": "Term",
-        "name": "NPK Blend (as K2O)",
+        "name": "NPK Blend (kg K2O)",
         "termType": "inorganicFertilizer"
       }
     },
     {
       "type": "Input",
       "term": {
-        "@id": "npkBlendAsP2O5",
+        "@id": "npkBlendKgP2O5",
         "@type": "Term",
-        "name": "NPK Blend (as K2O)",
+        "name": "NPK Blend (kg K2O)",
         "termType": "inorganicFertilizer"
       }
     }

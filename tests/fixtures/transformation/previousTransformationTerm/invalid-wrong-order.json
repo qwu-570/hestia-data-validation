@@ -29,9 +29,9 @@
         {
           "@type": "Input",
           "term": {
-            "@id": "beefCattleExcretaAsN",
+            "@id": "excretaBeefCattleFeedlotFedKgN",
             "@type": "Term",
-            "name": "Beef cattle, excreta (as N)",
+            "name": "Excreta, beef cattle, feedlot fed (kg N)",
             "units": "kg N",
             "termType": "excreta"
           },

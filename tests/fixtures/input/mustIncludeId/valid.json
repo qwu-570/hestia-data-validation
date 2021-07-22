@@ -3,18 +3,18 @@
     {
       "type": "Input",
       "term": {
-        "@id": "potassiumNitrateAsN",
+        "@id": "potassiumNitrateKgN",
         "@type": "Term",
-        "name": "Potassium Nitrate (as N)",
+        "name": "Potassium Nitrate (kg N)",
         "termType": "inorganicFertilizer"
       }
     },
     {
       "type": "Input",
       "term": {
-        "@id": "potassiumNitrateAsK2O",
+        "@id": "potassiumNitrateKgK2O",
         "@type": "Term",
-        "name": "Potassium Nitrate (as K2O)",
+        "name": "Potassium Nitrate (kg K2O)",
         "termType": "inorganicFertilizer"
       }
     }

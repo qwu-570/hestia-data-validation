@@ -3,9 +3,9 @@
     {
       "type": "Input",
       "term": {
-        "@id": "potassiumNitrateAsN",
+        "@id": "potassiumNitrateKgN",
         "@type": "Term",
-        "name": "Potassium Nitrate (as N)",
+        "name": "Potassium Nitrate (kg N)",
         "termType": "inorganicFertilizer"
       }
     }

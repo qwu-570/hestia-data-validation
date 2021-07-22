@@ -32,7 +32,7 @@
       "type": "Input",
       "term": {
         "@type": "Term",
-        "@id": "beefCattleSolidManureDryAsN"
+        "@id": "beefCattleSolidManureDryKgN"
       },
       "properties": [
         {
