@@ -1,0 +1,56 @@
+{
+  "id": "fake-id",
+  "type": "ImpactAssessment",
+  "cycle": {
+    "id": "3",
+    "type": "Cycle",
+    "site": {
+      "id": "1",
+      "type": "Site"
+    }
+  },
+  "site": {
+    "id": "1",
+    "type": "Site"
+  },
+  "country": {
+    "@id": "GADM-BRA",
+    "@type": "Term",
+    "name": "Brazil",
+    "termType": "region"
+  },
+  "product": {
+    "@id": "maizeGrain",
+    "@type": "Term",
+    "name": "Maize, grain",
+    "units": "kg",
+    "termType": "crop"
+  },
+  "source": {
+    "@id": "qbawuv9qvg",
+    "@type": "Source"
+  },
+  "functionalUnitMeasure": "kg",
+  "functionalUnitQuantity": 1,
+  "dataPrivate": false,
+  "allocationMethod": "economic",
+  "systemBoundary": true,
+  "endDate": "2008",
+  "impacts": [
+    {
+      "term": {
+        "@id": "gwp20",
+        "@type": "Term",
+        "name": "GWP 20",
+        "units": "kg CO2eq",
+        "termType": "characterisedIndicator"
+      },
+      "value": 0.39,
+      "methodModel": {
+        "@type": "Term",
+        "@id": "ipcc2013"
+      },
+      "@type": "Indicator"
+    }
+  ]
+}

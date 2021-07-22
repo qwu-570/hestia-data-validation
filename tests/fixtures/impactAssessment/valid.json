@@ -52,76 +52,16 @@
   "impacts": [
     {
       "term": {
-        "@id": "po4-EqEutrophicationExcludingFateCml2001Baseline",
+        "@id": "gwp20",
         "@type": "Term",
-        "name": "PO4-eq (eutrophication, excluding fate, CML 2001 baseline)",
-        "units": "kg PO4-eq",
-        "termType": "characterisedIndicator"
-      },
-      "value": 0.0145,
-      "methodModel": {
-        "@type": "Term",
-        "@id": "otherModel"
-      },
-      "@type": "Indicator"
-    },
-    {
-      "term": {
-        "@id": "so2EqTerrestrialAcidificationIncludingFateAverageEuropeCml2001Baseline",
-        "@type": "Term",
-        "name": "SO2eq (terrestrial acidification, including fate, average Europe, CML 2001 baseline)",
-        "units": "kg SO2eq",
-        "termType": "characterisedIndicator"
-      },
-      "value": 0.0050999999999999995,
-      "methodModel": {
-        "@type": "Term",
-        "@id": "otherModel"
-      },
-      "@type": "Indicator"
-    },
-    {
-      "term": {
-        "@id": "co2EqGwp100Ipcc2007",
-        "@type": "Term",
-        "name": "CO2eq (GWP100, IPCC 2007)",
+        "name": "GWP 20",
         "units": "kg CO2eq",
         "termType": "characterisedIndicator"
       },
       "value": 0.39,
       "methodModel": {
         "@type": "Term",
-        "@id": "otherModel"
-      },
-      "@type": "Indicator"
-    },
-    {
-      "term": {
-        "@id": "14-DcbEqTerrestrialEcotoxicityCml2001Baseline",
-        "@type": "Term",
-        "name": "1,4-DCB eq (terrestrial ecotoxicity, CML 2001 baseline)",
-        "units": "kg 1,4-DCB eq",
-        "termType": "characterisedIndicator"
-      },
-      "value": 0.0021000000000000003,
-      "methodModel": {
-        "@type": "Term",
-        "@id": "otherModel"
-      },
-      "@type": "Indicator"
-    },
-    {
-      "term": {
-        "@id": "mjTotalCumulativeEnergyDemandCml2001Baseline",
-        "@type": "Term",
-        "name": "MJ (total cumulative energy demand, CML 2001 baseline)",
-        "units": "MJ",
-        "termType": "characterisedIndicator"
-      },
-      "value": 3.53,
-      "methodModel": {
-        "@type": "Term",
-        "@id": "otherModel"
+        "@id": "ipcc2007"
       },
       "@type": "Indicator"
     }
