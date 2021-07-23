@@ -1,3 +1,7 @@
+from hestia_earth.schema import TermTermType
+from hestia_earth.utils.model import find_primary_product
+from hestia_earth.utils.lookup import get_table_value, download_lookup
+
 from hestia_earth.validation.utils import _list_sum, _filter_list_errors
 
 
@@ -22,5 +26,34 @@ def validate_value(products: list):
             'message': 'may not be 0'
         }
 
-    results = list(map(validate, enumerate(products)))
-    return _filter_list_errors(results)
+    return _filter_list_errors(map(validate, enumerate(products)))
+
+
+def _get_excreta_term(cycle: dict):
+    product = find_primary_product(cycle) or {}
+    term_id = product.get('term', {}).get('@id')
+    term_type = product.get('term', {}).get('termType')
+    lookup = download_lookup(f"{term_type}.csv", True)
+    return product, get_table_value(lookup, 'termid', term_id, 'excreta')
+
+
+def validate_excreta(cycle: dict, list_key: str = 'products'):
+    primary_product, excreta = _get_excreta_term(cycle)
+
+    def validate(values: tuple):
+        index, product = values
+        term_id = product.get('term', {}).get('@id')
+        term_type = product.get('term', {}).get('termType')
+        return term_type != TermTermType.EXCRETA.value or term_id == excreta or {
+            'level': 'warning',
+            'dataPath': f".{list_key}[{index}].term.@id",
+            'message': 'is too generic',
+            'params': {
+                'product': primary_product.get('term'),
+                'term': product.get('term', {}),
+                'current': term_id,
+                'expected': excreta
+            }
+        }
+
+    return not excreta or _filter_list_errors(map(validate, enumerate(cycle.get(list_key, []))))
