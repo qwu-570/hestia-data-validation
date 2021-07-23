@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.6.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.6.0...v0.6.1) (2021-07-23)
+
+
+### Features
+
+* **indicator:** validate `characterisedIndicator` use with `methodModel` ([8336586](https://gitlab.com/hestia-earth/hestia-data-validation/commit/83365869faac0ffea26eee40788c5f746b6acddb))
+* **measurement:** validate `rainfallAnnual` value from GEE ([9689f7f](https://gitlab.com/hestia-earth/hestia-data-validation/commit/9689f7f27adaa5f94ea3b9c1e24de393ebb6afe3))
+* **product:** validate `excreta` is not too generic ([60208a6](https://gitlab.com/hestia-earth/hestia-data-validation/commit/60208a6f71bf2908b194180b6b79baf39e63d146))
+
 ## [0.6.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.5.4...v0.6.0) (2021-07-22)
 
 
