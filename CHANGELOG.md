@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.7.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.7.0...v0.7.1) (2021-07-25)
+
+
+### Features
+
+* skip duplicate checks for `ImpactAssessment` ([d169d34](https://gitlab.com/hestia-earth/hestia-data-validation/commit/d169d34e868439108c16ea5efef174904e290c72)), closes [#87](https://gitlab.com/hestia-earth/hestia-data-validation/issues/87)
+
+
+### Bug Fixes
+
+* **shared:** fix value average on list of string ([c060a74](https://gitlab.com/hestia-earth/hestia-data-validation/commit/c060a7484916e0f7245f7499c1dab6d7076a472a)), closes [#88](https://gitlab.com/hestia-earth/hestia-data-validation/issues/88)
+
 ## [0.7.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.6.2...v0.7.0) (2021-07-23)
 
 
