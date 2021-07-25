@@ -178,11 +178,10 @@ def validate_list_term_percent(node: dict, list_key: str):
     }
 
     def validate(values: tuple):
-        index, value = values
-        units = value.get('term', {}).get('units', '')
-        value = _value_average(value, None)
-        return units != '%' or value is None or type(value) == str or \
-            soft_validate(index, value) or hard_validate(index, value)
+        index, blank_node = values
+        units = blank_node.get('term', {}).get('units', '')
+        value = _value_average(blank_node, None) if units == '%' else None
+        return value is None or type(value) == str or soft_validate(index, value) or hard_validate(index, value)
 
     return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
 

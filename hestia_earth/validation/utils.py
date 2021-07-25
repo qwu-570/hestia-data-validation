@@ -108,9 +108,12 @@ def _same_properties(value: dict, props: List[str]):
 
 
 def _value_average(node: dict, default=0):
-    value = node.get('value')
-    is_number = value is not None and (isinstance(value, float) or isinstance(value, int))
-    return value if is_number else list_average(value, default)
+    try:
+        value = node.get('value')
+        is_number = value is not None and (isinstance(value, float) or isinstance(value, int))
+        return value if is_number else list_average(value, default)
+    except Exception:
+        return default
 
 
 def _find_linked_node(node_map: dict, node: dict):
