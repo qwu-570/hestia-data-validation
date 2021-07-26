@@ -1,6 +1,5 @@
 from functools import reduce
 from hestia_earth.validation.validators.shared import value_difference
-from hestia_earth.utils.model import find_term_match
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 from hestia_earth.utils.tools import list_sum, non_empty_list, safe_parse_float, flatten
 
@@ -42,11 +41,12 @@ def _group_measurement_key(measurement: dict):
 
 
 def _group_measurements_depth(measurements: list):
-    def group_by(group: dict, measurement: dict):
+    def group_by(group: dict, values: tuple):
+        index, measurement = values
         key = _group_measurement_key(measurement)
         if key not in group:
             group[key] = []
-        group[key].extend([measurement])
+        group[key].extend([{'index': index, 'measurement': measurement}])
         return group
 
     return reduce(group_by, measurements, {})
@@ -55,53 +55,52 @@ def _group_measurements_depth(measurements: list):
 def _validate_soilTexture_percent(lookup):
     soil_texture_ids = list(lookup.termid)
 
-    def validate_single(measurements: list, measurement: dict, texture_id: str):
-        texture = find_term_match(measurements, texture_id, {})
-        term_id = measurement['term']['@id']
-        min = safe_parse_float(get_table_value(lookup, 'termid', term_id, column_name(f"{texture_id}min")), 0)
-        max = safe_parse_float(get_table_value(lookup, 'termid', term_id, column_name(f"{texture_id}max")), 100)
+    def validate_single(measurements: list, texture: dict, measurement_id: str):
+        term_id = texture['measurement'].get('term', {}).get('@id')
+        min = safe_parse_float(get_table_value(lookup, 'termid', term_id, column_name(f"{measurement_id}min")), 0)
+        max = safe_parse_float(get_table_value(lookup, 'termid', term_id, column_name(f"{measurement_id}max")), 100)
         # set default value to min so if no value then passes validation
-        texture_value = _value_average(texture, min)
+        measurement = next(
+            (v for v in measurements if v['measurement'].get('term', {}).get('@id') == measurement_id), {})
+        texture_value = _value_average(measurement.get('measurement'), min)
         return min <= texture_value <= max or {
             'level': 'error',
-            'dataPath': '.measurements',
+            'dataPath': f".measurements[{measurement['index']}].value",
             'message': 'is outside the allowed range',
             'params': {
-                'term': texture['term'],
                 'range': {'min': min, 'max': max}
             }
         }
 
-    def validate_all(measurements: list):
-        values = list(filter(lambda v: v['term']['@id'] in soil_texture_ids, measurements))
-        return len(values) == 0 or flatten(map(
-            lambda measurement: list(map(lambda id: validate_single(measurements, measurement, id), SOIL_TEXTURE_IDS)),
-            values
+    def validate(values: list):
+        texture_ids = list(filter(lambda v: v['measurement'].get('term', {}).get('@id') in soil_texture_ids, values))
+        return len(texture_ids) == 0 or flatten(map(
+            lambda texture: list(map(lambda id: validate_single(values, texture, id), SOIL_TEXTURE_IDS)),
+            texture_ids
         ))
 
-    return validate_all
+    return validate
 
 
-def _validate_soiltTexture_sum(measurements: list):
-    measurements = list(filter(lambda v: v['term']['@id'] in SOIL_TEXTURE_IDS, measurements))
-    measurements = list(filter(lambda v: 'value' in v, measurements))
-    terms = list(map(lambda v: v['term']['@id'], measurements))
-    sum_values = sum(map(lambda v: _value_average(v), measurements))
-    return len(set(terms)) != len(SOIL_TEXTURE_IDS) or 99.5 < sum_values < 100.5 or {
+def _validate_soiltTexture_sum(values: list):
+    measurements = list(filter(lambda v: v['measurement'].get('term', {}).get('@id') in SOIL_TEXTURE_IDS, values))
+    measurements = list(filter(lambda v: 'value' in v['measurement'], measurements))
+    terms = list(map(lambda v: v['measurement'].get('term', {}).get('@id'), measurements))
+    sum_values = sum(map(lambda v: _value_average(v['measurement']), measurements))
+    return len(set(terms)) != len(SOIL_TEXTURE_IDS) or 99.5 < sum_values < 100.5 or [{
         'level': 'error',
-        'dataPath': '.measurements',
+        'dataPath': f".measurements[{m['index']}]",
         'message': f"sum not equal to 100% for {', '.join(SOIL_TEXTURE_IDS)}"
-    }
+    } for m in measurements]
 
 
 def validate_soilTexture(measurements: list):
     soilTexture = download_lookup('soilTexture.csv', True)
-    groupped_measurements = _group_measurements_depth(measurements).values()
-    results_sum = list(map(_validate_soiltTexture_sum, groupped_measurements))
-    valid_sum = next((x for x in results_sum if x is not True), True)
-    results_percent = flatten(map(_validate_soilTexture_percent(soilTexture), groupped_measurements))
-    valid_percent = next((x for x in results_percent if x is not True), True)
-    return valid_sum if valid_sum is not True else valid_percent
+    groupped_values = _group_measurements_depth(enumerate(measurements)).values()
+    return _filter_list_errors(
+        list(map(_validate_soiltTexture_sum, groupped_values)) +
+        flatten(map(_validate_soilTexture_percent(soilTexture), groupped_values))
+    )
 
 
 def validate_depths(measurements: list):

@@ -11,33 +11,80 @@ def test_validate_soilTexture_invalid():
     # 90% on same depthUpper / depthLower
     with open(f"{fixtures_path}/measurement/soilTexture/low-value.json") as f:
         data = json.load(f)
-    assert validate_soilTexture(data.get('nodes')) == {
-        'level': 'error',
-        'dataPath': '.measurements',
-        'message': 'sum not equal to 100% for sandContent, siltContent, clayContent'
-    }
+    assert validate_soilTexture(data.get('nodes')) == [
+        {
+            'level': 'error',
+            'dataPath': '.measurements[0]',
+            'message': 'sum not equal to 100% for sandContent, siltContent, clayContent'
+        },
+        {
+            'level': 'error',
+            'dataPath': '.measurements[1]',
+            'message': 'sum not equal to 100% for sandContent, siltContent, clayContent'
+        },
+        {
+            'level': 'error',
+            'dataPath': '.measurements[2]',
+            'message': 'sum not equal to 100% for sandContent, siltContent, clayContent'
+        }
+    ]
 
     # remove all depthUpper / depthLower
     with open(f"{fixtures_path}/measurement/soilTexture/no-depth-high-value.json") as f:
         data = json.load(f)
-    assert validate_soilTexture(data.get('nodes')) == {
-        'level': 'error',
-        'dataPath': '.measurements',
-        'message': 'sum not equal to 100% for sandContent, siltContent, clayContent'
-    }
+    assert validate_soilTexture(data.get('nodes')) == [
+        {
+            'level': 'error',
+            'dataPath': '.measurements[0]',
+            'message': 'sum not equal to 100% for sandContent, siltContent, clayContent'
+        },
+        {
+            'level': 'error',
+            'dataPath': '.measurements[1]',
+            'message': 'sum not equal to 100% for sandContent, siltContent, clayContent'
+        },
+        {
+            'level': 'error',
+            'dataPath': '.measurements[2]',
+            'message': 'sum not equal to 100% for sandContent, siltContent, clayContent'
+        },
+        {
+            'level': 'error',
+            'dataPath': '.measurements[3]',
+            'message': 'sum not equal to 100% for sandContent, siltContent, clayContent'
+        }
+    ]
 
-    # invalid percent
+
+def test_validate_soilTexture_invalid_percent():
     with open(f"{fixtures_path}/measurement/soilTexture/percent-invalid.json") as f:
         data = json.load(f)
-    assert validate_soilTexture(data.get('nodes')) == {
-        'level': 'error',
-        'dataPath': '.measurements',
-        'message': 'is outside the allowed range',
-        'params': {
-            'term': {'@id': 'sandContent', '@type': 'Term'},
-            'range': {'min': 86, 'max': 100}
+    assert validate_soilTexture(data.get('nodes')) == [
+        {
+            'level': 'error',
+            'dataPath': '.measurements[0].value',
+            'message': 'is outside the allowed range',
+            'params': {
+                'range': {'min': 86, 'max': 100}
+            }
+        },
+        {
+            'level': 'error',
+            'dataPath': '.measurements[4].value',
+            'message': 'is outside the allowed range',
+            'params': {
+                'range': {'min': 20, 'max': 45}
+            }
+        },
+        {
+            'level': 'error',
+            'dataPath': '.measurements[6].value',
+            'message': 'is outside the allowed range',
+            'params': {
+                'range': {'min': 27, 'max': 40}
+            }
         }
-    }
+    ]
 
 
 def test_validate_soilTexture_valid():
