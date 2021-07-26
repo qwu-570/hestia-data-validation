@@ -3,7 +3,7 @@ import json
 from tests.utils import fixtures_path
 from hestia_earth.validation.validators.measurement import (
     validate_soilTexture, validate_depths, validate_value_min_max, validate_term_unique,
-    validate_require_startDate_endDate, validate_with_models
+    validate_require_startDate_endDate, validate_with_models, validate_value_length
 )
 
 
@@ -191,4 +191,23 @@ def test_validate_with_models_invalid():
                 'name': 'Rainfall annual'
             }
         }
+    }
+
+
+def test_validate_value_length_valid():
+    # no measurements should be valid
+    assert validate_value_length({}, 'measurements') is True
+
+    with open(f"{fixtures_path}/measurement/value-length/valid.json") as f:
+        data = json.load(f)
+    assert validate_value_length(data, 'measurements') is True
+
+
+def test_validate_value_length_invalid():
+    with open(f"{fixtures_path}/measurement/value-length/invalid.json") as f:
+        data = json.load(f)
+    assert validate_value_length(data, 'measurements') == {
+        'level': 'error',
+        'dataPath': '.measurements[1].value',
+        'message': 'must not contain more than 1 value'
     }

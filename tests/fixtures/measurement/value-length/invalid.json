@@ -1,0 +1,42 @@
+{
+  "id": "bbscc9",
+  "type": "Site",
+  "siteType": "cropland",
+  "name": "Field 1",
+  "defaultSource": {
+    "type": "Source",
+    "id": "1"
+  },
+  "country": {
+    "@id": "GADM-BRA",
+    "@type": "Term",
+    "name": "Brazil"
+  },
+  "latitude": -11.77,
+  "longitude": -45.72,
+  "measurements": [
+    {
+      "type": "Measurement",
+      "term": {
+        "@id": "rainfallAnnual",
+        "@type": "Term"
+      },
+      "value": [
+        800,
+        500
+      ]
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@id": "ecoClimateZone",
+        "@type": "Term"
+      },
+      "value": [
+        11,
+        23
+      ]
+    }
+  ],
+  "dataPrivate": false
+}

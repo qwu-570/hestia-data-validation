@@ -205,3 +205,19 @@ def validate_with_models(site: dict, list_key: str):
         }
 
     return _filter_list_errors(flatten(map(validate, enumerate(site.get(list_key, [])))))
+
+
+def validate_value_length(site: dict, list_key: str):
+    def validate(values: tuple):
+        index, blank_node = values
+        term_id = blank_node.get('term', {}).get('@id')
+        lookup = download_lookup('measurement.csv', True)
+        array_type = get_table_value(lookup, 'termid', term_id, column_name('arrayTreatment'))
+        value_length = len(blank_node.get('value', []))
+        return array_type != 'arrayNotAllowed' or value_length <= 1 or {
+            'level': 'error',
+            'dataPath': f".measurements[{index}].value",
+            'message': 'must not contain more than 1 value'
+        }
+
+    return _filter_list_errors(flatten(map(validate, enumerate(site.get(list_key, [])))))
