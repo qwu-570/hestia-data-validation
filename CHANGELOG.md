@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.7.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.7.1...v0.7.2) (2021-07-26)
+
+
+### Features
+
+* **measurement:** validate value length max 1 for some measurements ([08eac30](https://gitlab.com/hestia-earth/hestia-data-validation/commit/08eac3080806fb179965859b3ab7f462e7db057c))
+
 ### [0.7.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.7.0...v0.7.1) (2021-07-25)
 
 
