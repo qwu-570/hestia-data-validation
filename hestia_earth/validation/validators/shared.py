@@ -365,7 +365,7 @@ def validate_properties_default_value(node: dict, list_key: str, properties_key:
         default_value = _property_default_value(term_id, prop_term_id)
         delta = value_difference(value, default_value)
         values_allowed = _property_default_allowed_values(prop_term_id) if prop_term_id else []
-        return delta < 0.25 or value in values_allowed or {
+        return prop.get('value') is None or delta < 0.25 or value in values_allowed or {
             'level': 'warning',
             'dataPath': f".{properties_key}[{index}].value",
             'message': 'should be within percentage of default value',
@@ -404,15 +404,26 @@ def _value_from_model(result):
     return list_sum(value, value)
 
 
-def _validate_list_model(node: dict, list_key: str):
+def _parse_node_value(node: dict):
+    def parse_list_value(value: list):
+        return list_sum(value) if len(value) > 0 else None
+
+    value = node.get('value')
+    return None if value is None else (
+        parse_list_value(value) if isinstance(value, list) else value
+    )
+
+
+def _validate_list_model(node: dict, list_key: str, max_delta: float = 0.05):
     def validate(values: tuple):
         index, blank_node = values
         try:
-            value = blank_node.get('value', [0])
-            value = list_sum(value, value)
-            expected_value = _value_from_model(run_model_from_node(blank_node, node))
+            value = _parse_node_value(blank_node)
+            # skip validation if `value` is not set
+            result = run_model_from_node(blank_node, node) if value is not None else None
+            expected_value = _value_from_model(result) if result else 0
             delta = value_difference(value, expected_value)
-            return delta < 0.05 or {
+            return delta < max_delta or {
                 'level': 'error',
                 'dataPath': f".{list_key}[{index}].value",
                 'message': 'the value provided is not consistent with the model result',
@@ -481,14 +492,13 @@ def _validate_list_model_config(node: dict, list_key: str, conf: dict):
 
     def validate(values: tuple):
         index, blank_node = values
-        value = blank_node.get('value', [0])
-        value = list_sum(value, value)
+        value = _parse_node_value(blank_node)
         term = blank_node.get('term', {})
         term_id = blank_node.get('term', {}).get('@id')
         # get the configuration for this element
-        # if it does not exist, skip model
+        # if it does not exist or no `value` is set, skip model
         term_conf = conf.get(term_id)
-        return validate_model(term, value, index, term_conf) if term_conf else True
+        return validate_model(term, value, index, term_conf) if term_conf and value is not None else True
 
     return validate
 

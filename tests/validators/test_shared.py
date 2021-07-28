@@ -604,6 +604,11 @@ def test_validate_list_model_config_valid():
         data = json.load(f)
     assert validate_list_model_config(data, 'products', PRODUCTS_MODEL_CONFIG) is True
 
+    # missing value should skip validation
+    with open(f"{fixtures_path}/shared/model/products/valid-no-value.json") as f:
+        data = json.load(f)
+    assert validate_list_model_config(data, 'products', PRODUCTS_MODEL_CONFIG) is True
+
 
 def test_validate_list_model_config_invalid():
     # validating Cycle.products
@@ -628,31 +633,6 @@ def test_validate_list_model_config_invalid():
             'current': 150,
             'expected': 3451.52155,
             'delta': 95.65
-        }
-    }
-
-    # missing value should also report warning
-    with open(f"{fixtures_path}/shared/model/products/warning-no-value.json") as f:
-        data = json.load(f)
-    assert validate_list_model_config(data, 'products', PRODUCTS_MODEL_CONFIG) == {
-        'level': 'warning',
-        'dataPath': '.products[1].value',
-        'message': 'the value provided is not consistent with the model result',
-        'params': {
-            'model': {
-                '@type': 'Term',
-                '@id': 'ipcc2006',
-                'name': 'IPCC (2006)',
-                'termType': 'model'
-            },
-            'term': {
-                '@type': 'Term',
-                'name': 'Above Ground Crop Residue Total',
-                '@id': 'aboveGroundCropResidueTotal'
-            },
-            'current': 0,
-            'expected': 3451.52155,
-            'delta': 100
         }
     }
 
