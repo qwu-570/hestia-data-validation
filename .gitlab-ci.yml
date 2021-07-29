@@ -22,7 +22,6 @@ validate-jsonld:
   image: node:13
   stage: test
   before_script:
-    - npm config set @hestia-earth:registry https://$GITLAB_NPM_URL
     - npm install
   script:
     - npm test
