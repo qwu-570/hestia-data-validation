@@ -22,7 +22,7 @@ def validate_value(products: list):
         index, product = values
         return len(product.get('value', [])) > 0 or {
             'level': 'warning',
-            'dataPath': f".products[{index}].value",
+            'dataPath': f".products[{index}]",
             'message': 'may not be 0'
         }
 
