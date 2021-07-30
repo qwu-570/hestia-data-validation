@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.7.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.7.2...v0.7.3) (2021-07-30)
+
+
+### Features
+
+* **property:** validate `type` of `value` ([92c3290](https://gitlab.com/hestia-earth/hestia-data-validation/commit/92c329011a497248c45683f300fd8458d17a6d1a))
+
+
+### Bug Fixes
+
+* **shared:** skip validate model if no `value` is set ([c3bd1a4](https://gitlab.com/hestia-earth/hestia-data-validation/commit/c3bd1a47b1dae8f45bac3dff2687e92a457fa57b))
+
 ### [0.7.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.7.1...v0.7.2) (2021-07-26)
 
 
