@@ -1,0 +1,76 @@
+{
+  "id": "3",
+  "type": "Cycle",
+  "name": "Generic Crop, grain - Australia - 1968-2008",
+  "functionalUnit": "1 ha",
+  "defaultSource": {
+    "id": "1",
+    "type": "Source"
+  },
+  "description": "cCTSRN0",
+  "site": {
+    "id": "1",
+    "type": "Site"
+  },
+  "dataPrivate": false,
+  "dataCompleteness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertilizer": true,
+    "other": true,
+    "pesticidesAntibiotics": true,
+    "soilAmendments": true,
+    "water": true,
+    "products": true,
+    "cropResidue": true,
+    "excretaManagement": true,
+    "animalFeed": true
+  },
+  "endDate": "2008-12",
+  "products": [
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "name": "Above Ground Crop Residue Total",
+        "@id": "aboveGroundCropResidueTotal"
+      },
+      "value": [
+        3451.52155
+      ]
+    },
+    {
+      "term": {
+        "@id": "wheatGrain",
+        "@type": "Term",
+        "name": "Wheat, grain",
+        "units": "kg",
+        "definition": "The grain, including outer husk.",
+        "termType": "crop"
+      },
+      "value": [
+        2231.5
+      ],
+      "properties": [
+        {
+          "term": {
+            "@type": "Term",
+            "@id": "dryMatter"
+          },
+          "value": 10,
+          "@type": "Property"
+        },
+        {
+          "term": {
+            "@type": "Term",
+            "@id": "inhibitorUsed"
+          },
+          "value": true,
+          "@type": "Property"
+        }
+      ],
+      "type": "Product"
+    }
+  ]
+}

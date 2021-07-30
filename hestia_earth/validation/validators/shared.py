@@ -3,10 +3,7 @@ from typing import List
 from concurrent.futures import ThreadPoolExecutor
 from functools import reduce
 import re
-from hestia_earth.utils.tools import flatten, non_empty_list, safe_parse_float, list_sum
-from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
-from hestia_earth.utils.api import download_hestia
-from hestia_earth.utils.model import find_term_match
+from hestia_earth.utils.tools import flatten, list_sum
 
 from hestia_earth.validation.geojson import get_geojson_area
 from hestia_earth.validation.gee import is_enabled, id_to_level, get_region_id
@@ -298,23 +295,6 @@ def validate_linked_source_privacy(node: dict, key: str, node_map: dict):
     }
 
 
-def _property_default_value(term_id: str, property_term_id: str):
-    # load the term defaultProperties and find the matching property
-    term = download_hestia(term_id)
-    return safe_parse_float(find_term_match(term.get('defaultProperties', []), property_term_id).get('value'))
-
-
-def _property_default_allowed_values(term_id: str):
-    lookup = download_lookup('property.csv', True)
-    allowed = get_table_value(lookup, 'termid', term_id, column_name('validationAllowedExceptions'))
-    try:
-        allowed_values = non_empty_list(allowed.split(';')) if allowed else []
-        return [safe_parse_float(v) for v in allowed_values]
-    # failure to split by `;` as single value allowed
-    except AttributeError:
-        return [safe_parse_float(allowed)]
-
-
 def value_difference(value: float, expected_value: float):
     """
     Get the difference in percentage between a value and the expected value.
@@ -355,36 +335,6 @@ def is_value_different(value: float, expected_value: float, delta: float = 0.05)
         `True` if the value is within the percentage of the expected value, `False` otherwise.
     """
     return value_difference(value, expected_value) > delta
-
-
-def validate_properties_default_value(node: dict, list_key: str, properties_key: str):
-    def validate_properties(term_id: str, values: tuple):
-        index, prop = values
-        value = safe_parse_float(prop.get('value'))
-        prop_term_id = prop.get('term', {}).get('@id')
-        default_value = _property_default_value(term_id, prop_term_id)
-        delta = value_difference(value, default_value)
-        values_allowed = _property_default_allowed_values(prop_term_id) if prop_term_id else []
-        return prop.get('value') is None or delta < 0.25 or value in values_allowed or {
-            'level': 'warning',
-            'dataPath': f".{properties_key}[{index}].value",
-            'message': 'should be within percentage of default value',
-            'params': {
-                'current': value,
-                'default': default_value,
-                'percentage': delta * 100
-            }
-        }
-
-    def validate_nodes(values: tuple):
-        index, value = values
-        term_id = value.get('term', {}).get('@id')
-        errors = _filter_list_errors(
-            flatten(map(lambda v: validate_properties(term_id, v), enumerate(value.get(properties_key, [])))), False
-        )
-        return [update_error_path(error, list_key, index) for error in errors]
-
-    return _filter_list_errors(flatten(map(validate_nodes, enumerate(node.get(list_key, [])))))
 
 
 def _model_value_from_list(results: list, default_value: float):
