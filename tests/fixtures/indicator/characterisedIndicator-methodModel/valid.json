@@ -40,10 +40,7 @@
     {
       "term": {
         "@id": "gwp20",
-        "@type": "Term",
-        "name": "GWP 20",
-        "units": "kg CO2eq",
-        "termType": "characterisedIndicator"
+        "@type": "Term"
       },
       "value": 0.39,
       "methodModel": {

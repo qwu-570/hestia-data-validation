@@ -28,6 +28,14 @@ def test_validate_characterisedIndicator_model_invalid(*args):
         'dataPath': '.impacts[0].methodModel.@id',
         'message': 'is not allowed for this characterisedIndicator',
         'params': {
+            'term': {
+                '@type': 'Term',
+                '@id': 'gwp20'
+            },
+            'model': {
+                '@type': 'Term',
+                '@id': 'ipcc2013'
+            },
             'allowedValues': models
         }
     }

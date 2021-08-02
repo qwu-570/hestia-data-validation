@@ -26,14 +26,18 @@ def validate_characterisedIndicator_model(node: dict, list_key: str):
 
     def validate(values: tuple):
         index, value = values
-        term_id = value.get('term', {}).get('@id')
-        model = value.get('methodModel', {}).get('@id')
-        should_validate = term_id in list(lookup.termid) and model is not None
-        return not should_validate or _is_method_allowed(lookup, term_id, model) or {
+        term = value.get('term', {})
+        term_id = term.get('@id')
+        model = value.get('methodModel', {})
+        model_id = model.get('@id')
+        should_validate = term_id in list(lookup.termid) and model_id is not None
+        return not should_validate or _is_method_allowed(lookup, term_id, model_id) or {
             'level': 'error',
             'dataPath': f".{list_key}[{index}].methodModel.@id",
             'message': 'is not allowed for this characterisedIndicator',
             'params': {
+                'term': term,
+                'model': model,
                 'allowedValues': _allowed_characterisedIndicator_model(lookup, models, term_id)
             }
         }
