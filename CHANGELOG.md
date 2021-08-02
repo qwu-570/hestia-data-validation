@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.7.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.7.3...v0.7.4) (2021-08-02)
+
+
+### Features
+
+* **indicator:** add `term` and `model` to error ([15c384b](https://gitlab.com/hestia-earth/hestia-data-validation/commit/15c384be27be010aa4f70cc8d11c54172b42e69c))
+* **measurement:** handle no `value` validate with model ([03e7869](https://gitlab.com/hestia-earth/hestia-data-validation/commit/03e78698f661d9378eab58ab5a6ac92f916f0dae))
+
+
+### Bug Fixes
+
+* **product:** fix dataPath `value` empty to show warning ([0c9523e](https://gitlab.com/hestia-earth/hestia-data-validation/commit/0c9523e6d736b4b957fac321152409a79a83e7ec))
+
 ### [0.7.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.7.2...v0.7.3) (2021-07-30)
 
 
