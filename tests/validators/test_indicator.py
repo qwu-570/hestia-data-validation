@@ -1,5 +1,4 @@
 from unittest.mock import patch
-
 import json
 
 from tests.utils import fixtures_path

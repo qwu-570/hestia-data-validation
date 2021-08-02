@@ -1,3 +1,4 @@
+from unittest.mock import patch
 import json
 
 from tests.utils import fixtures_path
@@ -5,6 +6,8 @@ from hestia_earth.validation.validators.measurement import (
     validate_soilTexture, validate_depths, validate_value_min_max, validate_term_unique,
     validate_require_startDate_endDate, validate_with_models, validate_value_length
 )
+
+class_path = 'hestia_earth.validation.validators.measurement'
 
 
 def test_validate_soilTexture_invalid():
@@ -212,7 +215,8 @@ def test_validate_require_startDate_endDate_invalid():
     }]
 
 
-def test_validate_with_models_valid():
+@patch(f"{class_path}.fetch_data", return_value={'mean': 1})
+def test_validate_with_models_valid(*args):
     # no measurements should be valid
     assert validate_with_models({}, 'measurements') is True
 
@@ -221,7 +225,8 @@ def test_validate_with_models_valid():
     assert validate_with_models(data, 'measurements') is True
 
 
-def test_validate_with_models_invalid():
+@patch(f"{class_path}.fetch_data", return_value={'mean': 1})
+def test_validate_with_models_warning(*args):
     with open(f"{fixtures_path}/measurement/models/warning.json") as f:
         data = json.load(f)
     assert validate_with_models(data, 'measurements') == {
@@ -230,8 +235,27 @@ def test_validate_with_models_invalid():
         'message': 'the measurement provided might be in error',
         'params': {
             'current': 500,
-            'expected': 846.5314116328955,
-            'delta': 40.94,
+            'expected': 1000,
+            'delta': 50,
+            'term': {
+                '@id': 'rainfallAnnual',
+                '@type': 'Term',
+                'name': 'Rainfall annual'
+            }
+        }
+    }
+
+    # with no value warning must be on blank node
+    with open(f"{fixtures_path}/measurement/models/warning-no-value.json") as f:
+        data = json.load(f)
+    assert validate_with_models(data, 'measurements') == {
+        'level': 'warning',
+        'dataPath': '.measurements[0]',
+        'message': 'the measurement provided might be in error',
+        'params': {
+            'current': 0,
+            'expected': 1000,
+            'delta': 100,
             'term': {
                 '@id': 'rainfallAnnual',
                 '@type': 'Term',

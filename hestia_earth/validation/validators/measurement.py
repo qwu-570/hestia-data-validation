@@ -123,7 +123,7 @@ def validate_value_min_max(measurements: list):
         term_id = measurement.get('term', {}).get('@id')
         mininum = safe_parse_float(get_table_value(lookup, 'termid', term_id, 'minimum'), None)
         maximum = safe_parse_float(get_table_value(lookup, 'termid', term_id, 'maximum'), None)
-        value = _value_average(measurement)
+        value = _value_average(measurement, None)
         error = _value_range_error(value, mininum, maximum) if value is not None else False
         return error is False or ({
             'level': 'error',
@@ -191,9 +191,10 @@ def validate_with_models(site: dict, list_key: str):
         value = list_sum(value, value)
         expected_value = MEASUREMENTS_MODELS[term_id](site, blank_node) if term_id in MEASUREMENTS_MODELS else value
         delta = value_difference(value, expected_value) if expected_value else 0
+        data_path = '' if blank_node.get('value') is None else '.value'
         return delta < 0.25 or {
             'level': 'warning',
-            'dataPath': f".{list_key}[{index}].value",
+            'dataPath': f".{list_key}[{index}]{data_path}",
             'message': 'the measurement provided might be in error',
             'params': {
                 'term': blank_node.get('term', {}),
