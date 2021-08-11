@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.7.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.7.4...v0.7.5) (2021-08-11)
+
+
+### Features
+
+* **cycle:** set `site` linked node to run models ([0d57bc4](https://gitlab.com/hestia-earth/hestia-data-validation/commit/0d57bc4e4de031f4ca56e0d53f2459bfe725dc89))
+* **measurement:** add soft validation should set depths ([ea940a7](https://gitlab.com/hestia-earth/hestia-data-validation/commit/ea940a76c9af6d84a811d856d271301eef9123f4))
+
+
+### Bug Fixes
+
+* **indicator:** ignore `aggregatedModels` in allowed values ([8cef5aa](https://gitlab.com/hestia-earth/hestia-data-validation/commit/8cef5aa0fa68005664e9c50a05f4e0fec7d09a20))
+
 ### [0.7.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.7.3...v0.7.4) (2021-08-02)
 
 
