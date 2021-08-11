@@ -115,6 +115,24 @@ def validate_depths(measurements: list):
     return _filter_list_errors(map(validate, enumerate(measurements)))
 
 
+def validate_required_depths(site: dict, list_key: str):
+    def validate(values: tuple):
+        index, measurement = values
+        term = measurement.get('term', {})
+        term_id = term.get('@id')
+        term_type = term.get('termType')
+        lookup = download_lookup(f"{term_type}.csv")
+        with_depth = get_table_value(lookup, 'termid', term_id, column_name('recommendAddingDepth'))
+        has_depths = measurement.get('depthUpper') is not None and measurement.get('depthLower') is not None
+        return not with_depth or with_depth == '' or has_depths or {
+            'level': 'warning',
+            'dataPath': f".{list_key}[{index}]",
+            'message': 'should set both depthUpper and depthLower'
+        }
+
+    return _filter_list_errors(map(validate, enumerate(site.get(list_key, []))))
+
+
 def validate_value_min_max(measurements: list):
     lookup = download_lookup('measurement.csv')
 
