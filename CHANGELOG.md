@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.7.6](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.7.5...v0.7.6) (2021-08-11)
+
+
+### Bug Fixes
+
+* **cycle:** avoid setting `site` on cycle ref ([ebdeb7e](https://gitlab.com/hestia-earth/hestia-data-validation/commit/ebdeb7e4666de21cddd5091330d1273da346a63f)), closes [#97](https://gitlab.com/hestia-earth/hestia-data-validation/issues/97)
+* **property:** skip check `valueType` if empty ([83adea4](https://gitlab.com/hestia-earth/hestia-data-validation/commit/83adea440bf1e2f8839f46cf7355645a17f2dd9a)), closes [#96](https://gitlab.com/hestia-earth/hestia-data-validation/issues/96)
+
 ### [0.7.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.7.4...v0.7.5) (2021-08-11)
 
 
