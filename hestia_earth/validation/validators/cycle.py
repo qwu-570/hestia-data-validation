@@ -159,7 +159,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         The list of errors for the `Cycle`, which can be empty if no errors detected.
     """
     site = _find_linked_node(node_map, cycle.get('site', {}))
-    cycle['site'] = site
+    cycle = {**cycle, 'site': site}
     return flatten([
         validate_cycle_dates(cycle),
         validate_date_lt_today(cycle, 'startDate'),
