@@ -29,7 +29,7 @@ def _is_method_allowed(lookup, term_id: str, model: str):
 
 
 def validate_characterisedIndicator_model(node: dict, list_key: str):
-    lookup = download_lookup('characterisedIndicator-model-mapping.csv')
+    lookup = download_lookup('characterisedIndicator-model-mapping.csv', keep_in_memory=False)
     models = _methodModels()
 
     def validate(values: tuple):

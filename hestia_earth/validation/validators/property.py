@@ -14,7 +14,7 @@ VALUE_TYPE_MATCH = {
 
 
 def validate_valueType(node: dict, list_key: str):
-    lookup = download_lookup('property.csv', True)
+    lookup = download_lookup('property.csv')
 
     def is_valid(values: tuple):
         index, property = values
@@ -44,7 +44,7 @@ def _property_default_value(term_id: str, property_term_id: str):
 
 
 def _property_default_allowed_values(term_id: str):
-    lookup = download_lookup('property.csv', True)
+    lookup = download_lookup('property.csv')
     allowed = get_table_value(lookup, 'termid', term_id, column_name('validationAllowedExceptions'))
     try:
         allowed_values = non_empty_list(allowed.split(';')) if allowed else []

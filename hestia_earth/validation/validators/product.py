@@ -33,7 +33,7 @@ def _get_excreta_term(cycle: dict):
     product = find_primary_product(cycle) or {}
     term_id = product.get('term', {}).get('@id')
     term_type = product.get('term', {}).get('termType')
-    lookup = download_lookup(f"{term_type}.csv", True)
+    lookup = download_lookup(f"{term_type}.csv")
     return product, get_table_value(lookup, 'termid', term_id, 'excreta')
 
 
