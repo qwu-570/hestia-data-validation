@@ -21,7 +21,7 @@ def validate_valueType(node: dict, list_key: str):
         term_id = property.get('term', {}).get('@id')
         expected_value_type = get_table_value(lookup, 'termid', term_id, 'valuetype')
         value = property.get('value')
-        return VALUE_TYPE_MATCH.get(expected_value_type, lambda v: True)(value) or {
+        return value is None or VALUE_TYPE_MATCH.get(expected_value_type, lambda v: True)(value) or {
             'level': 'error',
             'dataPath': f".{PROPERTIES_KEY}[{index}].value",
             'message': f"must be a {expected_value_type}"
