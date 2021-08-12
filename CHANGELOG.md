@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.8.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.7.6...v0.8.0) (2021-08-12)
+
+
+### ⚠ BREAKING CHANGES
+
+* use schema min `6.5.0`
+
+### Features
+
+* use schema `6.5.0` minimum ([a2f3673](https://gitlab.com/hestia-earth/hestia-data-validation/commit/a2f367387b647716c63863ca568c3926d98af9ee))
+
 ### [0.7.6](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.7.5...v0.7.6) (2021-08-11)
 
 
