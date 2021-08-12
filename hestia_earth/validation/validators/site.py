@@ -25,7 +25,8 @@ INLAND_TYPES = [
     SiteSiteType.RIVER_OR_STREAM.value,
     SiteSiteType.LAKE.value,
     SiteSiteType.ANIMAL_HOUSING.value,
-    SiteSiteType.FACTORY.value,
+    SiteSiteType.AGRI_FOOD_PROCESSOR.value,
+    SiteSiteType.FOOD_RETAILER.value,
     SiteSiteType.FOREST.value,
     SiteSiteType.OTHER_NATURAL_VEGETATION.value
 ]
