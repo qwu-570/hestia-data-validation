@@ -218,7 +218,8 @@ def validate_with_models(site: dict, list_key: str):
                 'term': blank_node.get('term', {}),
                 'current': value,
                 'expected': expected_value,
-                'delta': delta * 100
+                'delta': delta * 100,
+                'threshold': 0.25
             }
         }
 

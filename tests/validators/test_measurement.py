@@ -237,6 +237,7 @@ def test_validate_with_models_warning(*args):
             'current': 500,
             'expected': 1000,
             'delta': 50,
+            'threshold': 0.25,
             'term': {
                 '@id': 'rainfallAnnual',
                 '@type': 'Term',
@@ -256,6 +257,7 @@ def test_validate_with_models_warning(*args):
             'current': 0,
             'expected': 1000,
             'delta': 100,
+            'threshold': 0.25,
             'term': {
                 '@id': 'rainfallAnnual',
                 '@type': 'Term',

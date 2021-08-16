@@ -541,7 +541,8 @@ def test_validate_list_model_invalid():
             },
             'current': 200,
             'expected': 157.100021417863,
-            'delta': 27.310000000000002
+            'delta': 27.310000000000002,
+            'threshold': 0.05
         }
     }
 
@@ -568,7 +569,8 @@ def test_validate_list_model_invalid():
             },
             "current": 5,
             "expected": 0.06419170939,
-            "delta": 7689.17
+            "delta": 7689.17,
+            'threshold': 0.05
         }
     }
 
@@ -607,7 +609,8 @@ def test_validate_list_model_config_invalid():
             },
             'current': 150,
             'expected': 3451.52155,
-            'delta': 95.65
+            'delta': 95.65,
+            'threshold': 0.5
         }
     }
 

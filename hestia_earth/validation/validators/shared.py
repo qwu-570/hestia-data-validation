@@ -382,7 +382,8 @@ def _validate_list_model(node: dict, list_key: str, max_delta: float = 0.05):
                     'term': blank_node.get('term', {}),
                     'current': value,
                     'expected': expected_value,
-                    'delta': delta * 100
+                    'delta': delta * 100,
+                    'threshold': max_delta
                 }
             }
         except Exception:
@@ -436,7 +437,8 @@ def _validate_list_model_config(node: dict, list_key: str, conf: dict):
                 'term': term,
                 'current': value,
                 'expected': expected_value,
-                'delta': delta * 100
+                'delta': delta * 100,
+                'threshold': model_conf['delta']
             }
         }
 
