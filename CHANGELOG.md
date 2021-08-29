@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.8.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.8.0...v0.8.1) (2021-08-29)
+
+
+### Features
+
+* add `threshold` params ([6d0bcc4](https://gitlab.com/hestia-earth/hestia-data-validation/commit/6d0bcc451b09867704614820245aa1b7fe3aa5de))
+* **shared:** add validator max area size 5000km2 ([f4da36c](https://gitlab.com/hestia-earth/hestia-data-validation/commit/f4da36c355ced4e0ade0320932f7b10afd1afa44))
+
 ## [0.8.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.7.6...v0.8.0) (2021-08-12)
 
 
