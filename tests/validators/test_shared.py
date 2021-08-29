@@ -8,7 +8,7 @@ from hestia_earth.validation.validators.shared import (
     need_validate_coordinates, validate_list_term_percent, validate_empty_fields, validate_linked_source_privacy,
     validate_list_dates_length, validate_date_lt_today, validate_list_date_lt_today,
     value_difference, is_value_different, validate_list_model, validate_list_model_config,
-    validate_properties_same_length, validate_list_duplicate_values, validate_nodes_duplicates
+    validate_properties_same_length, validate_list_duplicate_values, validate_nodes_duplicates, validate_area_size
 )
 from hestia_earth.validation.validators.cycle import PRODUCTS_MODEL_CONFIG
 
@@ -669,3 +669,24 @@ def test_validate_nodes_duplicates_invalid():
         'dataPath': '',
         'message': 'might be a duplicate of the Site with id 2'
     }]
+
+
+def test_validate_area_size_valid():
+    # no area => valid
+    assert validate_area_size({}) is True
+
+    area = 5000
+    assert validate_area_size({'area': area}) is True
+
+
+def test_validate_area_size_warning():
+    area = 520000
+    assert validate_area_size({'area': area}) == {
+        'level': 'warning',
+        'dataPath': '.area',
+        'message': 'should be lower than max size',
+        'params': {
+            'current': 5200,
+            'expected': 5000
+        }
+    }

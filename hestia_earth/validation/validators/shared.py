@@ -254,6 +254,22 @@ def validate_area(node: dict):
         return True
 
 
+MAX_AREA_SIZE = 5000  # in km2
+
+
+def validate_area_size(node: dict):
+    value = node.get('area', 0) / 100
+    return value < MAX_AREA_SIZE or {
+        'level': 'warning',
+        'dataPath': '.area',
+        'message': 'should be lower than max size',
+        'params': {
+            'current': value,
+            'expected': MAX_AREA_SIZE
+        }
+    }
+
+
 N_A_VALUES = [
     '#n/a',
     '#na',
