@@ -1,0 +1,58 @@
+{
+  "name": "cycle",
+  "functionalUnit": "1 ha",
+  "defaultSource": {
+    "id": "1",
+    "type": "Source"
+  },
+  "site": {
+    "id": "1",
+    "type": "Site"
+  },
+  "dataPrivate": false,
+  "dataCompleteness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertilizer": true,
+    "other": true,
+    "pesticidesAntibiotics": true,
+    "soilAmendments": true,
+    "water": true,
+    "products": true,
+    "cropResidue": true,
+    "excretaManagement": true,
+    "animalFeed": true
+  },
+  "endDate": "2012",
+  "inputs": [
+    {
+      "type": "Input",
+      "term": {
+        "@type": "Term",
+        "name": "Diesel",
+        "@id": "diesel"
+      },
+      "value": [
+        32.96
+      ]
+    },
+    {
+      "type": "Input",
+      "term": {
+        "@type": "Term",
+        "name": "Generic Seed",
+        "@id": "genericSeed"
+      },
+      "value": [
+        40
+      ],
+      "country": {
+        "@type": "Term",
+        "@id": "GADM-GBR"
+      }
+    }
+  ],
+  "id": "3",
+  "type": "Cycle"
+}
