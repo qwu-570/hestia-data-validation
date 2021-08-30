@@ -50,6 +50,7 @@ def test_validate_default_value_warning():
         'params': {
             'current': 67.0,
             'default': 52.87673036,
-            'percentage': 26.71
+            'percentage': 26.71,
+            'threshold': 0.25
         }
     }

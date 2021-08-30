@@ -55,6 +55,8 @@ def _property_default_allowed_values(term_id: str):
 
 
 def validate_default_value(node: dict, list_key: str):
+    threshold = 0.25
+
     def is_valid(term_id: str):
         def validate(values: tuple):
             index, prop = values
@@ -63,14 +65,15 @@ def validate_default_value(node: dict, list_key: str):
             default_value = _property_default_value(term_id, prop_term_id)
             delta = value_difference(value, default_value)
             values_allowed = _property_default_allowed_values(prop_term_id) if prop_term_id else []
-            return prop.get('value') is None or delta < 0.25 or value in values_allowed or {
+            return prop.get('value') is None or delta < threshold or value in values_allowed or {
                 'level': 'warning',
                 'dataPath': f".{PROPERTIES_KEY}[{index}].value",
                 'message': 'should be within percentage of default value',
                 'params': {
                     'current': value,
                     'default': default_value,
-                    'percentage': delta * 100
+                    'percentage': delta * 100,
+                    'threshold': threshold
                 }
             }
         return validate
