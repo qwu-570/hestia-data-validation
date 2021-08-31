@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.8.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.8.1...v0.8.2) (2021-08-31)
+
+
+### Features
+
+* **input:** validate `country` property is a country ([80e1810](https://gitlab.com/hestia-earth/hestia-data-validation/commit/80e1810a638e98a5f850b9faeb0122a5c981d32d))
+* **practice:** validate `excretaManagement` requires `excreta` Input ([fc4b330](https://gitlab.com/hestia-earth/hestia-data-validation/commit/fc4b33070a75982098decf98fcf124ed74369be5))
+* **property:** add `threshold` param ([c18f1ad](https://gitlab.com/hestia-earth/hestia-data-validation/commit/c18f1ad2900e1d502302a351f8074bada99d2449))
+
 ### [0.8.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.8.0...v0.8.1) (2021-08-29)
 
 
