@@ -1,0 +1,23 @@
+{
+  "nodes": [
+    {
+      "@type": "Transformation",
+      "term": {
+        "@id": "dryLot",
+        "@type": "Term",
+        "name": "Dry lot",
+        "termType": "excretaManagement"
+      },
+      "inputs": [
+        {
+          "type": "Input",
+          "term": {
+            "@id": "excretaMixturesKgN",
+            "@type": "Term",
+            "termType": "excreta"
+          }
+        }
+      ]
+    }
+  ]
+}

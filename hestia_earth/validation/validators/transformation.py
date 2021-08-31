@@ -2,7 +2,8 @@ from hestia_earth.validation.validators.shared import is_value_different
 from hestia_earth.utils.model import find_term_match
 from hestia_earth.utils.tools import flatten, list_sum
 
-from hestia_earth.validation.utils import _filter_list_errors
+from hestia_earth.validation.utils import _filter_list_errors, update_error_path
+from .practice import validate_excretaManagement
 
 
 def _validate_previous_term(transformations: list, index: int):
@@ -60,3 +61,13 @@ def validate_first_transformation(transformations: list):
         }
 
     return not tr or _filter_list_errors(map(validate, ['previousTransformationTerm', 'previousTransformationShare']))
+
+
+def validate_transformation_excretaManagement(transformations: list):
+    def validate(values: tuple):
+        index, transformation = values
+        practices = transformation.get('practices', []) + [{'term': transformation.get('term')}]
+        error = validate_excretaManagement(transformation, practices)
+        return error is True or update_error_path(error, 'transformations', index)
+
+    return _filter_list_errors(map(validate, enumerate(transformations)))
