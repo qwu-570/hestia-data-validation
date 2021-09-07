@@ -231,8 +231,8 @@
       "type": "Emission",
       "term": {
         "@type": "Term",
-        "name": "CH4, to air, soil",
-        "@id": "ch4ToAirSoil"
+        "name": "CH4, to air, soil flux",
+        "@id": "ch4ToAirSoilFlux"
       },
       "value": [
         0.2
