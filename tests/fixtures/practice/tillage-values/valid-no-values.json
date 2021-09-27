@@ -1,0 +1,13 @@
+{
+  "nodes": [
+    {
+      "type": "Practice",
+      "value": [],
+      "term": {
+        "@id": "stripTillage",
+        "@type": "Term",
+        "termType": "tillage"
+      }
+    }
+  ]
+}

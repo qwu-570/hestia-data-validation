@@ -8,7 +8,8 @@ from hestia_earth.validation.validators.practice import (
     validate_longFallowPeriod,
     validate_excretaManagement,
     validate_no_tillage,
-    validate_tillage_site_type
+    validate_tillage_site_type,
+    validate_tillage_values
 )
 
 
@@ -119,4 +120,57 @@ def test_validate_tillage_site_type_warning():
         'level': 'warning',
         'dataPath': '.practices',
         'message': 'should contain a tillage practice'
+    }
+
+
+def test_validate_tillage_values_valid():
+    # no practices should be valid
+    assert validate_tillage_values([])
+
+    with open(f"{fixtures_path}/practice/tillage-values/valid-no-values.json") as f:
+        data = json.load(f)
+    assert validate_tillage_values(data.get('nodes')) is True
+
+    with open(f"{fixtures_path}/practice/tillage-values/valid-with-values.json") as f:
+        data = json.load(f)
+    assert validate_tillage_values(data.get('nodes')) is True
+
+
+def test_validate_tillage_values_invalid():
+    with open(f"{fixtures_path}/practice/tillage-values/invalid-all-values.json") as f:
+        data = json.load(f)
+    assert validate_tillage_values(data.get('nodes')) == {
+        'level': 'error',
+        'dataPath': '.practices',
+        'message': 'sum not equal to 100% for tillage practices'
+    }
+
+    with open(f"{fixtures_path}/practice/tillage-values/invalid-mixed-values.json") as f:
+        data = json.load(f)
+    assert validate_tillage_values(data.get('nodes')) == {
+        'level': 'error',
+        'dataPath': '.practices',
+        'message': 'must set value for every tillage practice'
+    }
+
+    with open(f"{fixtures_path}/practice/tillage-values/invalid-no-values.json") as f:
+        data = json.load(f)
+    assert validate_tillage_values(data.get('nodes')) == {
+        'level': 'error',
+        'dataPath': '.practices',
+        'message': 'can only have 1 tillage practice without a value',
+        'params': {
+            'current': [
+                {
+                    "@id": "stripTillage",
+                    "@type": "Term",
+                    "termType": "tillage"
+                },
+                {
+                    "@id": "mulchTillage",
+                    "@type": "Term",
+                    "termType": "tillage"
+                }
+            ]
+        }
     }

@@ -1,0 +1,22 @@
+{
+  "nodes": [
+    {
+      "type": "Practice",
+      "value": [40],
+      "term": {
+        "@id": "stripTillage",
+        "@type": "Term",
+        "termType": "tillage"
+      }
+    },
+    {
+      "type": "Practice",
+      "value": [50],
+      "term": {
+        "@id": "mulchTillage",
+        "@type": "Term",
+        "termType": "tillage"
+      }
+    }
+  ]
+}
