@@ -1,0 +1,22 @@
+{
+  "nodes": [
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "name": "Generic Crop, straw",
+        "@id": "genericCropStraw"
+      },
+      "primary": true
+    },
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "name": "Generic Crop, grain",
+        "@id": "genericCropGrain"
+      },
+      "primary": false
+    }
+  ]
+}

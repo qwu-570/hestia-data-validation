@@ -12,7 +12,10 @@ from .shared import (
 )
 from .input import validate_must_include_id, validate_input_country
 from .practice import validate_cropResidueManagement, validate_longFallowPeriod, validate_excretaManagement
-from .product import validate_economicValueShare, validate_value as validate_product_value, validate_excreta
+from .product import (
+    validate_economicValueShare, validate_value as validate_product_value, validate_excreta,
+    validate_primary as validate_product_primary
+)
 from .data_completeness import validate_dataCompleteness
 from .transformation import (
     validate_previous_transformation, validate_first_transformation, validate_transformation_excretaManagement
@@ -203,6 +206,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_economicValueShare(cycle.get('products')),
         validate_sum_aboveGroundCropResidue(cycle.get('products')),
         validate_product_value(cycle.get('products')),
+        validate_product_primary(cycle.get('products')),
         validate_properties_default_value(cycle, 'products'),
         validate_properties_valueType(cycle, 'products'),
         validate_crop_residue_completeness(cycle, site) if 'dataCompleteness' in cycle and site else True,
