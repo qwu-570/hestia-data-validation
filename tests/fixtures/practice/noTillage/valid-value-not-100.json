@@ -1,0 +1,21 @@
+{
+  "nodes": [
+    {
+      "type": "Practice",
+      "value": [50],
+      "term": {
+        "@id": "noTillage",
+        "@type": "Term",
+        "termType": "tillage"
+      }
+    },
+    {
+      "type": "Practice",
+      "term": {
+        "@id": "hoeingWithSpader",
+        "@type": "Term",
+        "termType": "operation"
+      }
+    }
+  ]
+}

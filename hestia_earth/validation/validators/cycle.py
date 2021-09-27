@@ -11,7 +11,9 @@ from .shared import (
     validate_list_duplicate_values
 )
 from .input import validate_must_include_id, validate_input_country
-from .practice import validate_cropResidueManagement, validate_longFallowPeriod, validate_excretaManagement
+from .practice import (
+    validate_cropResidueManagement, validate_longFallowPeriod, validate_excretaManagement, validate_no_tillage
+)
 from .product import (
     validate_economicValueShare, validate_value as validate_product_value, validate_excreta,
     validate_primary as validate_product_primary
@@ -223,7 +225,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_properties_default_value(cycle, 'practices'),
         validate_properties_valueType(cycle, 'practices'),
         validate_list_duplicate_values(cycle, 'practices', 'term.termType', TermTermType.EXCRETAMANAGEMENT.value),
-        validate_excretaManagement(cycle, cycle.get('practices'))
+        validate_excretaManagement(cycle, cycle.get('practices')),
+        validate_no_tillage(cycle.get('practices'))
     ] if len(cycle.get('practices', [])) > 0 else []) + flatten([
         validate_functionalUnit(cycle, site)
     ] if 'functionalUnit' in cycle and site else []) + flatten([

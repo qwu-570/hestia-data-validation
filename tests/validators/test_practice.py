@@ -4,7 +4,8 @@ from tests.utils import fixtures_path
 from hestia_earth.validation.validators.practice import (
     validate_cropResidueManagement,
     validate_longFallowPeriod,
-    validate_excretaManagement
+    validate_excretaManagement,
+    validate_no_tillage
 )
 
 
@@ -65,4 +66,28 @@ def test_validate_excretaManagement_invalid():
         'level': 'error',
         'dataPath': '.practices',
         'message': 'an excreta input is required when using an excretaManagement practice'
+    }
+
+
+def test_validate_no_tillage_valid():
+    # no practices should be valid
+    assert validate_no_tillage([])
+
+    with open(f"{fixtures_path}/practice/noTillage/valid.json") as f:
+        data = json.load(f)
+    assert validate_no_tillage(data.get('nodes')) is True
+
+    # value is not 100
+    with open(f"{fixtures_path}/practice/noTillage/valid-value-not-100.json") as f:
+        data = json.load(f)
+    assert validate_no_tillage(data.get('nodes')) is True
+
+
+def test_validate_no_tillage_invalid():
+    with open(f"{fixtures_path}/practice/noTillage/invalid.json") as f:
+        data = json.load(f)
+    assert validate_no_tillage(data.get('nodes')) == {
+        'level': 'error',
+        'dataPath': '.practices[1]',
+        'message': 'is not allowed in combination with noTillage'
     }

@@ -1,0 +1,21 @@
+{
+  "nodes": [
+    {
+      "type": "Practice",
+      "value": [],
+      "term": {
+        "@id": "noTillage",
+        "@type": "Term",
+        "termType": "tillage"
+      }
+    },
+    {
+      "type": "Practice",
+      "term": {
+        "@id": "harvestingWalnut",
+        "@type": "Term",
+        "termType": "operation"
+      }
+    }
+  ]
+}

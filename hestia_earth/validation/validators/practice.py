@@ -1,8 +1,9 @@
 from hestia_earth.schema import TermTermType
 from hestia_earth.utils.model import find_term_match
 from hestia_earth.utils.tools import flatten, list_sum
+from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 
-from hestia_earth.validation.utils import _filter_list
+from hestia_earth.validation.utils import _filter_list, _filter_list_errors
 
 
 def validate_longFallowPeriod(practices: list):
@@ -38,3 +39,22 @@ def validate_excretaManagement(node: dict, practices: list):
         'dataPath': '.practices',
         'message': 'an excreta input is required when using an excretaManagement practice'
     }
+
+
+NO_TILLAGE_ID = 'noTillage'
+
+
+def _practice_is_tillage(practice: dict):
+    term_id = practice.get('term', {}).get('@id')
+    term_type = practice.get('term', {}).get('termType')
+    return True if term_type == TermTermType.OPERATION.value and get_table_value(
+        download_lookup('operation.csv'), 'termid', term_id, column_name('isTillage')) else False
+
+
+def validate_no_tillage(practices: list):
+    no_value = list_sum(find_term_match(practices, NO_TILLAGE_ID).get('value', [100]), 100)
+    return _filter_list_errors([{
+        'level': 'error',
+        'dataPath': f".practices[{index}]",
+        'message': f"is not allowed in combination with {NO_TILLAGE_ID}"
+    } for index, p in enumerate(practices) if _practice_is_tillage(p)] if no_value == 100 else [])
