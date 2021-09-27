@@ -1,11 +1,14 @@
 import json
 
+from hestia_earth.schema import SiteSiteType
+
 from tests.utils import fixtures_path
 from hestia_earth.validation.validators.practice import (
     validate_cropResidueManagement,
     validate_longFallowPeriod,
     validate_excretaManagement,
-    validate_no_tillage
+    validate_no_tillage,
+    validate_tillage_site_type
 )
 
 
@@ -90,4 +93,30 @@ def test_validate_no_tillage_invalid():
         'level': 'error',
         'dataPath': '.practices[1]',
         'message': 'is not allowed in combination with noTillage'
+    }
+
+
+def test_validate_tillage_site_type_valid():
+    # no practices should be valid
+    assert validate_tillage_site_type([], {})
+
+    with open(f"{fixtures_path}/practice/tillage-siteType/valid.json") as f:
+        cycle = json.load(f)
+    assert validate_tillage_site_type(cycle.get('practices'), cycle.get('site')) is True
+
+    # no practice but skipped termType
+    with open(f"{fixtures_path}/practice/tillage-siteType/warning.json") as f:
+        cycle = json.load(f)
+    site = cycle.get('site')
+    site['siteType'] = SiteSiteType.SEA_OR_OCEAN.value
+    assert validate_tillage_site_type(cycle.get('practices'), site) is True
+
+
+def test_validate_tillage_site_type_warning():
+    with open(f"{fixtures_path}/practice/tillage-siteType/warning.json") as f:
+        cycle = json.load(f)
+    assert validate_tillage_site_type(cycle.get('practices'), cycle.get('site')) == {
+        'level': 'warning',
+        'dataPath': '.practices',
+        'message': 'should contain a tillage practice'
     }

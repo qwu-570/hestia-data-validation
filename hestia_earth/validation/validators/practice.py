@@ -1,5 +1,5 @@
-from hestia_earth.schema import TermTermType
-from hestia_earth.utils.model import find_term_match
+from hestia_earth.schema import SiteSiteType, TermTermType
+from hestia_earth.utils.model import filter_list_term_type, find_term_match
 from hestia_earth.utils.tools import flatten, list_sum
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 
@@ -58,3 +58,18 @@ def validate_no_tillage(practices: list):
         'dataPath': f".practices[{index}]",
         'message': f"is not allowed in combination with {NO_TILLAGE_ID}"
     } for index, p in enumerate(practices) if _practice_is_tillage(p)] if no_value == 100 else [])
+
+
+_TILLAGE_SITE_TYPES = [
+    SiteSiteType.CROPLAND.value
+]
+
+
+def validate_tillage_site_type(practices: list, site: dict):
+    has_tillage = len(filter_list_term_type(practices, TermTermType.TILLAGE)) > 0
+    site_type = site.get('siteType')
+    return site_type not in _TILLAGE_SITE_TYPES or has_tillage or {
+        'level': 'warning',
+        'dataPath': '.practices',
+        'message': 'should contain a tillage practice'
+    }
