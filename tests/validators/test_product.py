@@ -8,7 +8,7 @@ from hestia_earth.validation.validators.product import (
 
 def test_validate_economicValueShare_valid():
     # no products should be valid
-    assert validate_economicValueShare([])
+    assert validate_economicValueShare([]) is True
 
     with open(f"{fixtures_path}/product/economicValueShare/valid.json") as f:
         data = json.load(f)
@@ -30,7 +30,7 @@ def test_validate_economicValueShare_invalid():
 
 def test_validate_value_valid():
     # no products should be valid
-    assert validate_value([])
+    assert validate_value([]) is True
 
     with open(f"{fixtures_path}/product/value/valid.json") as f:
         data = json.load(f)
@@ -49,7 +49,7 @@ def test_validate_value_warning():
 
 def test_validate_excreta_valid():
     # no products should be valid
-    assert validate_excreta({})
+    assert validate_excreta({}) is True
 
     with open(f"{fixtures_path}/product/excreta/valid.json") as f:
         data = json.load(f)
@@ -86,7 +86,7 @@ def test_validate_excreta_warning():
 
 def test_validate_primary_valid():
     # no products should be valid
-    assert validate_primary([])
+    assert validate_primary([]) is True
 
     with open(f"{fixtures_path}/product/primary/valid.json") as f:
         data = json.load(f)
