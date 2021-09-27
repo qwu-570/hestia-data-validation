@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.8.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.8.2...v0.8.3) (2021-09-27)
+
+
+### Features
+
+* **cycle:** validate 1 `primary` product max ([94b937a](https://gitlab.com/hestia-earth/hestia-data-validation/commit/94b937a9a4b619e925d2f93f7b22b0c531205c90))
+* **practice:** validate `noTillage` used with tillage operation ([c4e81bd](https://gitlab.com/hestia-earth/hestia-data-validation/commit/c4e81bd80a8cf20d69973a43ac2864a5768ae01a))
+* **practice:** validate should set tillage for cropland ([cc7610d](https://gitlab.com/hestia-earth/hestia-data-validation/commit/cc7610d6c0ef24b5f7ac81eaa9ab2f28ba22ea08))
+* **practice:** validate tillage values ([2065a41](https://gitlab.com/hestia-earth/hestia-data-validation/commit/2065a41d9ee65f2fc069c467c524ea2802b91a1d))
+
 ### [0.8.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.8.1...v0.8.2) (2021-08-31)
 
 
