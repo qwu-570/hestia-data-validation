@@ -1,2 +1,1 @@
 include README.md
-include hestia_earth/validation/validators/data/lookups/*.csv
