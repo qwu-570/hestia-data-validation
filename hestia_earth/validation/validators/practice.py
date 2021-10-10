@@ -84,7 +84,6 @@ def validate_tillage_site_type(practices: list, site: dict):
 
 
 def _validate_tillage_with_values(practices: list):
-    practices = list(filter(_unique_practice, practices))
     sum_values = sum(map(lambda p: list_sum(p.get('value', [])), practices))
     return 99.5 < sum_values < 100.5 or {
         'level': 'error',
@@ -94,7 +93,6 @@ def _validate_tillage_with_values(practices: list):
 
 
 def _validate_tillage_no_values(practices: list):
-    practices = list(filter(_unique_practice, practices))
     return len(practices) <= 1 or {
         'level': 'error',
         'dataPath': '.practices',
@@ -106,7 +104,7 @@ def _validate_tillage_no_values(practices: list):
 
 
 def validate_tillage_values(practices: list):
-    practices = filter_list_term_type(practices, TermTermType.TILLAGE)
+    practices = list(filter(_unique_practice, practices))
     with_value = list(filter(lambda p: len(p.get('value', [])) > 0, practices))
     no_value = list(filter(lambda p: len(p.get('value', [])) == 0, practices))
     return {

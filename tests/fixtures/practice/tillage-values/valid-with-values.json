@@ -17,6 +17,15 @@
         "@type": "Term",
         "termType": "tillage"
       }
+    },
+    {
+      "type": "Practice",
+      "value": [0],
+      "term": {
+        "@id": "numberOfTillages",
+        "@type": "Term",
+        "termType": "tillage"
+      }
     }
   ]
 }
