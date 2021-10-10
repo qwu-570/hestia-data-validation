@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.8.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.8.4...v0.8.5) (2021-10-10)
+
+
+### Bug Fixes
+
+* **practice:** only account for `unique` tillage practices ([1ce138f](https://gitlab.com/hestia-earth/hestia-data-validation/commit/1ce138f38decce214ac6347a2296132c39d45dde))
+
 ### [0.8.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.8.3...v0.8.4) (2021-09-27)
 
 
