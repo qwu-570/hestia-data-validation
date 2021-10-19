@@ -1,0 +1,87 @@
+{
+  "nodes": [
+    {
+      "name": "cycle",
+      "functionalUnit": "1 ha",
+      "defaultSource": {
+        "id": "1",
+        "type": "Source"
+      },
+      "site": {
+        "id": "1",
+        "type": "Site"
+      },
+      "dataPrivate": false,
+      "dataCompleteness": {
+        "type": "Completeness",
+        "electricityFuel": true,
+        "material": true,
+        "fertilizer": true,
+        "other": true,
+        "pesticidesAntibiotics": true,
+        "soilAmendments": true,
+        "water": true,
+        "products": true,
+        "cropResidue": true,
+        "excretaManagement": true,
+        "animalFeed": true
+      },
+      "endDate": "2012",
+      "inputs": [
+        {
+          "type": "Input",
+          "term": {
+            "@id": "potassiumNitrateKgN",
+            "@type": "Term",
+            "name": "Potassium Nitrate (kg N)",
+            "termType": "inorganicFertilizer"
+          }
+        },
+        {
+          "type": "Input",
+          "term": {
+            "@id": "excretaMixturesKgN",
+            "@type": "Term",
+            "termType": "excreta"
+          },
+          "impactAssessment": {
+            "type": "ImpactAssessment",
+            "id": "1"
+          }
+        }
+      ],
+      "id": "1",
+      "type": "Cycle"
+    },
+    {
+      "id": "1",
+      "type": "ImpactAssessment",
+      "cycle": {
+        "id": "1",
+        "type": "Cycle"
+      },
+      "country": {
+        "@id": "GADM-BRA",
+        "@type": "Term",
+        "name": "Brazil",
+        "termType": "region"
+      },
+      "product": {
+        "@id": "maizeGrain",
+        "@type": "Term",
+        "name": "Maize, grain",
+        "units": "kg",
+        "termType": "crop"
+      },
+      "source": {
+        "@id": "qbawuv9qvg",
+        "@type": "Source"
+      },
+      "functionalUnitQuantity": 1,
+      "dataPrivate": false,
+      "allocationMethod": "economic",
+      "systemBoundary": true,
+      "endDate": "2008"
+    }
+  ]
+}

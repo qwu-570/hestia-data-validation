@@ -1,4 +1,4 @@
-from hestia_earth.schema import TermTermType
+from hestia_earth.schema import NodeType, TermTermType
 from hestia_earth.utils.model import find_term_match
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 from hestia_earth.utils.tools import non_empty_list
@@ -41,5 +41,22 @@ def validate_input_country(node: dict, list_key: list):
         country = input.get('country')
         error = country is None or validate_country(input)
         return error is True or update_error_path(error, list_key, index)
+
+    return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
+
+
+def validate_related_impacts(node: dict, list_key: list, node_map: dict = {}):
+    related_impacts = node_map.get(NodeType.IMPACTASSESSMENT.value)
+
+    def validate(values: tuple):
+        index, input = values
+        impact_id = input.get('impactAssessment', {}).get('id')
+        impact = related_impacts.get(impact_id) if impact_id else None
+        related_node_id = impact.get(node.get('type').lower(), {}).get('id') if impact else None
+        return related_node_id is None or related_node_id != node.get('id') or {
+            'level': 'error',
+            'dataPath': f".inputs[{index}].impactAssessment",
+            'message': f"can not be linked to the same {node.get('type')}"
+        }
 
     return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
