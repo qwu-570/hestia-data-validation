@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.8.7](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.8.6...v0.8.7) (2022-01-17)
+
+
+### Features
+
+* **property:** raise error check default value property not found ([1ce60c1](https://gitlab.com/hestia-earth/hestia-data-validation/commit/1ce60c153d95b75baa0a4c7807e9901f40b5f04b))
+
 ### [0.8.6](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.8.5...v0.8.6) (2021-10-19)
 
 
