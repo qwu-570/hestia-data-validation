@@ -120,7 +120,7 @@ def _find_linked_node(node_map: dict, node: dict):
     return node_map.get(node.get('type'), {}).get(node.get('id'), {})
 
 
-def _is_before_today(date: str): return safe_parse_date(date).date() < datetime.now().date()
+def _is_before_today(date: str): return safe_parse_date(date).date() <= datetime.now().date()
 
 
 def _node_year(node: dict):

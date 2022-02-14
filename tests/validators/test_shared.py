@@ -391,8 +391,8 @@ def test_validate_linked_source_privacy_invalid():
 
 def test_validate_date_lt_today_valid():
     key = 'date'
-    node = {key: '2000-01-01'}
-    assert validate_date_lt_today(node, key) is True
+    assert validate_date_lt_today({key: '2000-01-01'}, key) is True
+    assert validate_date_lt_today({key: '2022'}, key) is True
 
 
 def test_validate_date_lt_today_invalid():
