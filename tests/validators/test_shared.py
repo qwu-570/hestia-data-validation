@@ -1,3 +1,4 @@
+from unittest.mock import patch
 import json
 
 from tests.utils import fixtures_path
@@ -11,6 +12,8 @@ from hestia_earth.validation.validators.shared import (
     validate_properties_same_length, validate_list_duplicate_values, validate_nodes_duplicates, validate_area_size
 )
 from hestia_earth.validation.validators.cycle import PRODUCTS_MODEL_CONFIG
+
+class_path = 'hestia_earth.validation.validators.shared'
 
 
 def test_validate_dates():
@@ -244,13 +247,15 @@ def test_validate_area_invalid():
     }
 
 
-def test_validate_coordinates_valid():
+@patch(f"{class_path}.get_region_id", return_value='GADM-GBR')
+def test_validate_coordinates_valid(*args):
     with open(f"{fixtures_path}/shared/coordinates/valid.json") as f:
         node = json.load(f)
     assert validate_coordinates(node) is True
 
 
-def test_validate_coordinates_invalid():
+@patch(f"{class_path}.get_region_id", return_value='GADM-GBR')
+def test_validate_coordinates_invalid(*args):
     with open(f"{fixtures_path}/shared/coordinates/invalid.json") as f:
         node = json.load(f)
     assert validate_coordinates(node) == {

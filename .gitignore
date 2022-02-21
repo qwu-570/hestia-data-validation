@@ -24,3 +24,5 @@ data/
 *.egg-info
 .env
 *.log
+credentials.json
+ee-credentials.json

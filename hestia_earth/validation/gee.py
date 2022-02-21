@@ -1,17 +1,18 @@
 import os
-import requests
-import json
+from hestia_earth.earth_engine import init_gee
+from hestia_earth.earth_engine.coordinates import run
 
 
-API_URL_SUFFIX = 'coordinates'
 ENABLED = os.environ.get('GEE_API_ENABLED', 'true') == 'true'
-# make sure we are not using an old url
-API_URL = f"{os.environ.get('GEE_API_URL', '').replace(API_URL_SUFFIX, '')}{API_URL_SUFFIX}"
-API_KEY = os.getenv('GEE_API_KEY')
-HEADERS = {
-    'Content-Type': 'application/json',
-    'X-Api-Key': API_KEY,
-}
+gee_init = False
+
+
+def _init_gee():
+    global gee_init
+    if gee_init:
+        return
+    init_gee()
+    gee_init = True
 
 
 def is_enabled(): return ENABLED
@@ -21,15 +22,12 @@ def id_to_level(id: str): return id.count('.')
 
 
 def fetch_data(**kwargs):
-    try:
-        data = json.dumps(kwargs)
-        return requests.post(API_URL, data, headers=HEADERS).json().get('features', [])[0].get('properties')
-    except Exception:
-        return {}
+    _init_gee()
+    return run(kwargs).get('features', [])[0].get('properties')
 
 
 def get_region_id(gid: str, **kwargs):
-    # make sure we are not using an old url
+    _init_gee()
     try:
         level = id_to_level(gid)
         field = f"GID_{level}"

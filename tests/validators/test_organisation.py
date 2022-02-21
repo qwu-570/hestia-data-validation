@@ -1,10 +1,14 @@
+from unittest.mock import patch
 import json
 
 from tests.utils import fixtures_path
 from hestia_earth.validation.validators.organisation import validate_organisation, validate_organisation_dates
 
+class_path = 'hestia_earth.validation.validators.organisation'
 
-def test_validate_valid():
+
+@patch(f"{class_path}.validate_coordinates", return_value=True)
+def test_validate_valid(*args):
     with open(f"{fixtures_path}/organisation/valid.json") as f:
         node = json.load(f)
     assert validate_organisation(node) == [True] * 9
