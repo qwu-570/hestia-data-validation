@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.9.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.8.8...v0.9.0) (2022-02-24)
+
+
+### ⚠ BREAKING CHANGES
+
+* **gee:** require engine model version above `0.24.0`
+
+### Features
+
+* **measurements:** add `params.term` on invalid texture error ([c3abb45](https://gitlab.com/hestia-earth/hestia-data-validation/commit/c3abb45d5dcb2749103535d3d009f5977462bb10))
+
+
+* **gee:** use earth engine library instead of API ([0102681](https://gitlab.com/hestia-earth/hestia-data-validation/commit/0102681282cd08d1ccfa7d1fc3afbd3754d14e16))
+
 ### [0.8.8](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.8.7...v0.8.8) (2022-02-14)
 
 
