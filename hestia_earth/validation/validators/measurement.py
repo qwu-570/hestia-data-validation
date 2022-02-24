@@ -68,6 +68,7 @@ def _validate_soilTexture_percent(lookup):
             'dataPath': f".measurements[{measurement['index']}].value",
             'message': 'is outside the allowed range',
             'params': {
+                'term': measurement['measurement'].get('term', {}),
                 'range': {'min': min, 'max': max}
             }
         }
