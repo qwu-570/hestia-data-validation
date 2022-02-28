@@ -340,7 +340,7 @@ def test_validate_linked_source_privacy_valid():
         'dataPrivate': True
     }
     # valid if no connected source
-    assert validate_linked_source_privacy(node, 'source', {}) is True
+    assert validate_linked_source_privacy(node, 'source') is True
 
     source = {
         'type': 'Source',
@@ -382,6 +382,32 @@ def test_validate_linked_source_privacy_invalid():
     node['dataPrivate'] = True
     source['dataPrivate'] = False
     assert validate_linked_source_privacy(node, 'source', _group_nodes([source])) == {
+        'level': 'error',
+        'dataPath': '.dataPrivate',
+        'message': 'should have the same privacy as the related source',
+        'params': {
+            'dataPrivate': True,
+            'source': {
+                'dataPrivate': False
+            }
+        }
+    }
+
+
+@patch(f"{class_path}.download_hestia")
+def test_validate_linked_source_privacy_indexed(mock_download):
+    node = {
+        'source': {
+            '@type': 'Source',
+            '@id': '1'
+        },
+        'dataPrivate': True
+    }
+    mock_download.return_value = {'dataPrivate': True}
+    assert validate_linked_source_privacy(node, 'source') is True
+
+    mock_download.return_value = {'dataPrivate': False}
+    assert validate_linked_source_privacy(node, 'source') == {
         'level': 'error',
         'dataPath': '.dataPrivate',
         'message': 'should have the same privacy as the related source',
