@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.9.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.9.1...v0.9.2) (2022-03-17)
+
+
+### Features
+
+* **gee:** validate max size for `country`, `region` and `boundary` ([c384340](https://gitlab.com/hestia-earth/hestia-data-validation/commit/c3843408c9a2af8ff1efb9ca6adcb3b587eaa3d3))
+* **product:** validate value `0` ([68cc5f2](https://gitlab.com/hestia-earth/hestia-data-validation/commit/68cc5f2dbfd05e84e3542eaea391290d760fa6e2))
+
 ### [0.9.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.9.0...v0.9.1) (2022-02-28)
 
 
