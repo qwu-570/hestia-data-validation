@@ -713,7 +713,7 @@ def test_validate_region_size_valid(mock_download, *args):
 
 @patch(f"{class_path}.get_region_size", return_value=10000)
 def test_validate_region_size_warning(*args):
-    assert validate_region_size({}) == {
+    assert validate_region_size({'country': {'@id': True}}) == {
         'level': 'warning',
         'dataPath': '.country',
         'message': 'should be lower than max size',
