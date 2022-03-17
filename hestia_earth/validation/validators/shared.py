@@ -271,7 +271,7 @@ def validate_boundary_size(node: dict):
 def validate_region_size(node: dict):
     region_id = node.get('region', node.get('country', {})).get('@id')
     region = download_hestia(region_id) if region_id else {}
-    area = region.get('area', get_region_size(region_id)) or 0  # fallback fetch size from GEE if full term has no area
+    area = region.get('area', get_region_size(region_id) if region_id else None) or 0
     return area < MAX_AREA_SIZE or {
         'level': 'warning',
         'dataPath': f".{'region' if node.get('region') else 'country'}",
