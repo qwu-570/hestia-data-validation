@@ -1,0 +1,28 @@
+{
+  "nodes": [
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "name": "Generic Crop, straw",
+        "@id": "genericCropStraw"
+      },
+      "value": [
+        10
+      ]
+    },
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "name": "Generic Crop, grain",
+        "@id": "genericCropGrain"
+      },
+      "value": [
+        0
+      ],
+      "revenue": 100,
+      "currency": "USD"
+    }
+  ]
+}
