@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.9.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.9.2...v0.9.3) (2022-03-17)
+
+
+### Bug Fixes
+
+* **shared:** handle no region for site ([c1ba5f5](https://gitlab.com/hestia-earth/hestia-data-validation/commit/c1ba5f5a3b0a43bc3f2637e28bacb929a2665e1d))
+
 ### [0.9.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.9.1...v0.9.2) (2022-03-17)
 
 
