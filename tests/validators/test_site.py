@@ -10,11 +10,13 @@ from hestia_earth.validation.validators.site import (
 class_path = 'hestia_earth.validation.validators.site'
 
 
+@patch(f"{class_path}.validate_boundary_size", return_value=True)
+@patch(f"{class_path}.validate_region_size", return_value=True)
 @patch(f"{class_path}.validate_coordinates", return_value=True)
 def test_validate_valid(*args):
     with open(f"{fixtures_path}/site/valid.json") as f:
         node = json.load(f)
-    assert validate_site(node) == [True] * 26
+    assert validate_site(node) == [True] * 28
 
 
 def test_validate_site_dates_valid():

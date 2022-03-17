@@ -7,8 +7,8 @@
   "city": "Œting",
   "region": {
     "@type": "Term",
-    "@id": "GADM-FRA.6.9_1",
-    "name": "Moselle"
+    "@id": "GADM-FRA.6.9.7_1",
+    "name": "Sarreguemines (Arrondissement), Moselle, Grand Est, France"
   },
   "country": {
     "@id": "GADM-FRA",

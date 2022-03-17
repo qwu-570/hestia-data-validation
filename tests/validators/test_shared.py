@@ -9,7 +9,8 @@ from hestia_earth.validation.validators.shared import (
     need_validate_coordinates, validate_list_term_percent, validate_empty_fields, validate_linked_source_privacy,
     validate_list_dates_length, validate_date_lt_today, validate_list_date_lt_today,
     value_difference, is_value_different, validate_list_model, validate_list_model_config,
-    validate_properties_same_length, validate_list_duplicate_values, validate_nodes_duplicates, validate_area_size
+    validate_properties_same_length, validate_list_duplicate_values, validate_nodes_duplicates, validate_area_size,
+    validate_boundary_size, validate_region_size
 )
 from hestia_earth.validation.validators.cycle import PRODUCTS_MODEL_CONFIG
 
@@ -669,6 +670,55 @@ def test_validate_area_size_warning():
         'message': 'should be lower than max size',
         'params': {
             'current': 5200,
+            'expected': 5000
+        }
+    }
+
+
+@patch(f"{class_path}.get_boundary_size", return_value=2500)
+def test_validate_boundary_size_valid(*args):
+    # no boundary => valid
+    assert validate_boundary_size({}) is True
+    # boundary below max size => valid
+    assert validate_boundary_size({'boundary': True}) is True
+
+
+@patch(f"{class_path}.get_boundary_size", return_value=10000)
+def test_validate_boundary_size_warning(*args):
+    assert validate_boundary_size({'boundary': True}) == {
+        'level': 'warning',
+        'dataPath': '.boundary',
+        'message': 'should be lower than max size',
+        'params': {
+            'current': 10000,
+            'expected': 5000
+        }
+    }
+
+
+@patch(f"{class_path}.get_region_size", return_value=2500)
+@patch(f"{class_path}.download_hestia")
+def test_validate_region_size_valid(mock_download, *args):
+    # no region => valid
+    assert validate_region_size({}) is True
+
+    # with region without download => valid
+    assert validate_region_size({'area': 2500}) is True
+
+    # with region and download => valid
+    data = {'region': {'@id': 'GADM-FRA'}}
+    mock_download.return_value = {'area': 2500}
+    assert validate_region_size(data) is True
+
+
+@patch(f"{class_path}.get_region_size", return_value=10000)
+def test_validate_region_size_warning(*args):
+    assert validate_region_size({}) == {
+        'level': 'warning',
+        'dataPath': '.country',
+        'message': 'should be lower than max size',
+        'params': {
+            'current': 10000,
             'expected': 5000
         }
     }
