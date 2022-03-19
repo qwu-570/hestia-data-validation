@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.10.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.9.3...v0.10.0) (2022-03-19)
+
+
+### ⚠ BREAKING CHANGES
+
+* **gee:** `GEE_API_ENABLED` env renamed to `VALIDATE_SPATIAL`
+
+### Bug Fixes
+
+* **gee:** skip validate size if not enabled ([51f0375](https://gitlab.com/hestia-earth/hestia-data-validation/commit/51f0375cf54b619a163959fe4333eda073b9fb0f))
+
 ### [0.9.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.9.2...v0.9.3) (2022-03-17)
 
 
