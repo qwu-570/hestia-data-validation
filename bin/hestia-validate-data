@@ -8,7 +8,7 @@ from hestia_earth.utils.tools import flatten
 from hestia_earth.validation import validate
 
 # disable GEE_API
-os.environ['GEE_API_ENABLED'] = 'false'
+os.environ['VALIDATE_SPATIAL'] = 'false'
 # enable validation on all nodes
 os.environ['VALIDATE_EXISTING_NODES'] = 'true'
 EXTENSIONS = [

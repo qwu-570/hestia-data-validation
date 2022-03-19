@@ -1,3 +1,4 @@
+from hestia_earth.validation.gee import is_enabled
 from .shared import (
     validate_boundary_size, validate_dates, validate_region_in_country, validate_country,
     need_validate_coordinates, validate_coordinates,
@@ -40,6 +41,6 @@ def validate_organisation(organisation: dict, node_map: dict = {}):
         validate_coordinates(organisation) if need_validate_coordinates(organisation) else True,
         validate_area(organisation) if need_validate_area(organisation) else True,
         validate_area_size(organisation),
-        validate_region_size(organisation),
-        validate_boundary_size(organisation)
+        validate_region_size(organisation) if is_enabled() else True,
+        validate_boundary_size(organisation) if is_enabled() else True
     ]

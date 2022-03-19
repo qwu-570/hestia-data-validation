@@ -1,7 +1,7 @@
 from hestia_earth.schema import SiteSiteType
 from hestia_earth.utils.tools import flatten
 
-from hestia_earth.validation.gee import fetch_data
+from hestia_earth.validation.gee import is_enabled, fetch_data
 from .shared import (
     validate_boundary_size, validate_dates, validate_list_dates, validate_list_dates_format, validate_list_min_max,
     validate_region_in_country, validate_country, validate_is_region, validate_coordinates, need_validate_coordinates,
@@ -104,8 +104,8 @@ def validate_site(site: dict, node_map: dict = {}):
         validate_coordinates(site) if validate_site_coordinates(site) else True,
         validate_area(site) if need_validate_area(site) else True,
         validate_area_size(site),
-        validate_region_size(site),
-        validate_boundary_size(site)
+        validate_region_size(site) if is_enabled() else True,
+        validate_boundary_size(site) if is_enabled() else True
     ] + flatten([
         validate_list_dates(site, 'measurements'),
         validate_list_dates_format(site, 'measurements'),
