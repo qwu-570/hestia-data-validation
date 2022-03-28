@@ -1,4 +1,4 @@
-hestia_earth.validation>=0.10.0
+hestia_earth.validation>=0.10.1
 python-dotenv
 boto3
 botocore
