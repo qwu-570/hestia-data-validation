@@ -2,7 +2,6 @@ import os
 from concurrent.futures import ThreadPoolExecutor
 from functools import reduce
 import re
-from hestia_earth.schema import SchemaType
 from hestia_earth.utils.api import download_hestia
 from hestia_earth.utils.tools import flatten, list_sum
 from hestia_earth.earth_engine.gee_utils import MAX_AREA_SIZE
@@ -308,9 +307,7 @@ def validate_empty_fields(node: dict):
 
 
 def validate_linked_source_privacy(node: dict, key: str, node_map: dict = {}):
-    related_source = _find_linked_node(node_map, node.get(key, {})) or (
-        download_hestia(node.get(key, {}).get('@id'), SchemaType.SOURCE) if node.get(key, {}).get('@id') else None
-    )
+    related_source = _find_linked_node(node_map, node.get(key, {}))
     node_privacy = node.get('dataPrivate')
     related_source_privacy = related_source.get('dataPrivate') if related_source else None
     return related_source_privacy is None or node_privacy == related_source_privacy or {

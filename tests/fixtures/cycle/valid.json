@@ -179,8 +179,7 @@
     "soilAmendments": true,
     "water": true,
     "products": true,
-
-    "cropResidue": true,
+    "cropResidue": false,
     "excretaManagement": true,
     "animalFeed": true
   },

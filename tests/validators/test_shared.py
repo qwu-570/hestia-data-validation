@@ -395,8 +395,8 @@ def test_validate_linked_source_privacy_invalid():
     }
 
 
-@patch(f"{class_path}.download_hestia")
-def test_validate_linked_source_privacy_indexed(mock_download):
+@patch(f"{class_path}._find_linked_node")
+def test_validate_linked_source_privacy_indexed(mock_find_linked_node):
     node = {
         'source': {
             '@type': 'Source',
@@ -404,10 +404,10 @@ def test_validate_linked_source_privacy_indexed(mock_download):
         },
         'dataPrivate': True
     }
-    mock_download.return_value = {'dataPrivate': True}
+    mock_find_linked_node.return_value = {'dataPrivate': True}
     assert validate_linked_source_privacy(node, 'source') is True
 
-    mock_download.return_value = {'dataPrivate': False}
+    mock_find_linked_node.return_value = {'dataPrivate': False}
     assert validate_linked_source_privacy(node, 'source') == {
         'level': 'error',
         'dataPath': '.dataPrivate',
