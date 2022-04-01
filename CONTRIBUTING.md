@@ -190,7 +190,7 @@ The **header** is mandatory and the **scope** of the header is optional.
 Any line of the commit message cannot be longer than 100 characters! This allows the message to be easier
 to read on GitLab as well as in various git tools.
 
-The footer should contain a [closing reference to an issue](https://help.github.com/articles/closing-issues-via-commit-messages/) if any.
+The footer should contain a [closing reference to an issue](https://docs.gitlab.com/ee/user/project/issues/crosslinking_issues.html) if any.
 
 Samples: (even more [samples](https://gitlab.com/hestia-earth/hestia-data-validation/-/commits/develop))
 
