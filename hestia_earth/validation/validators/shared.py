@@ -253,6 +253,14 @@ def validate_area_size(node: dict):
     }
 
 
+def need_validate_boundary_size(node: dict):
+    return all([
+        is_enabled(),
+        not need_validate_coordinates(node),
+        'boundary' in node
+    ])
+
+
 def validate_boundary_size(node: dict):
     boundary = node.get('boundary')
     area = get_boundary_size(boundary) if boundary else 0
@@ -265,6 +273,15 @@ def validate_boundary_size(node: dict):
             'expected': MAX_AREA_SIZE
         }
     }
+
+
+def need_validate_region_size(node: dict):
+    return all([
+        is_enabled(),
+        not need_validate_coordinates(node),
+        not need_validate_boundary_size(node),
+        'region' in node or 'country' in node
+    ])
 
 
 def validate_region_size(node: dict):
