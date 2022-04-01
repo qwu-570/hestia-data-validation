@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.10.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.1...v0.10.2) (2022-04-01)
+
+
+### Bug Fixes
+
+* **shared:** only check `boundary`/`region` size if no `coordinates` ([7940d57](https://gitlab.com/hestia-earth/hestia-data-validation/commit/7940d575bba219e557f0e33c130f0d86d994344e))
+
 ### [0.10.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.0...v0.10.1) (2022-03-28)
 
 
