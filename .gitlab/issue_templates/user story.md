@@ -1,35 +1,33 @@
 # 📇 User story
-<!-- A user story is a short, simple, plain language description of what a user wants to do with Hestia to gain something they find valuable. ​-->
 
 ## Summary
-<!-- Put the user story in the issue title. As a ..., I want to ..., so I can ... ​-->
+- **As** <!-- the user or type of user we are building for -->
+- **I want** <!-- some goal or objective -->
+- **So that I** <!--  get some benefit or value -->
 
-**As** <!-- the user or type of user we are building for -->
-
-**I want** <!-- some goal or objective -->
-
-**So that I** <!--  get some benefit or value -->
+<!-- Put the user story in the issue title: As..., I want...-->
 
 ## Acceptance criteria
-
-<!--
 - If I do A.
 - B should happen.
 
-Also, here are a few points that need to be addressed:
-1. Constraint 1;
-1. Constraint 2;
-1. Constraint 3.
--->
+<!-- Add further criteria if necessary -->
 
-## Resources and links
+## Additional points that need addressing
 <!--
-* Mockup URL:
-* Testing URL:
-* Screenshot:
+- [ ] Point 1;
+- [ ] Point 2;
+- [ ] Point 3.
 -->
 
 ## Additional notes
-<!-- Some complementary notes if necessary: -->
+<!-- Background and other notes if necessary: -->
+
+## Resources and links
+<!--
+- Mockup URL:
+- Testing URL:
+- Screenshot(s):
+-->
 
 /label ~"user story"

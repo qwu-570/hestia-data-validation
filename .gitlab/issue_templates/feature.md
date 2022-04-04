@@ -9,4 +9,10 @@
 ## Links / references
 <!-- Add links and references. -->
 
+## Acceptance criteria
+- If I do A.
+- B should happen.
+
+<!-- Add further criteria if necessary -->
+
 /label ~feature
