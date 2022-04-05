@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.10.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.2...v0.10.3) (2022-04-05)
+
+
+### Bug Fixes
+
+* **shared:** handle `Geometry has too many edges` error on GEE ([fa41128](https://gitlab.com/hestia-earth/hestia-data-validation/commit/fa41128e73bcb5f328e35ae3b93ebdda3be7b9d1))
+
 ### [0.10.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.1...v0.10.2) (2022-04-01)
 
 
