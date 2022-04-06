@@ -21,8 +21,20 @@
       "value": [
         0
       ],
+      "economicValueShare": 100,
       "revenue": 100,
       "currency": "USD"
+    },
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "name": "Wheat, grain",
+        "@id": "wheatGrain"
+      },
+      "value": [
+        0
+      ]
     }
   ]
 }

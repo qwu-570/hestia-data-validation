@@ -65,7 +65,7 @@ def test_validate_value_0_error():
             'dataPath': '.products[1].value',
             'message': 'economicValueShare must be 0 for product value 0',
             'params': {
-                'value': None,
+                'value': 100,
                 'term': {
                     "@type": "Term",
                     "name": "Generic Crop, grain",
