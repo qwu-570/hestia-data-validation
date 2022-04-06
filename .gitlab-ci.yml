@@ -9,6 +9,19 @@ stages:
   - test
   - deploy
 
+lint-commit:
+  image: node
+  stage: test
+  before_script:
+    - npm install
+  script:
+    - git fetch origin develop
+    - npx commitlint --from=origin/develop
+  except:
+    - tags
+    - develop
+    - master
+
 lint:
   stage: test
   before_script:
