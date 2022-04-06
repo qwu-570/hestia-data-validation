@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.10.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.4...v0.10.5) (2022-04-06)
+
+
+### Bug Fixes
+
+* **product:** allow no eva or revenue when product value is `0` ([250bbfb](https://gitlab.com/hestia-earth/hestia-data-validation/commit/250bbfbf59b93bd5d69e98cb44fffa5cf0b36b06))
+
 ### [0.10.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.3...v0.10.4) (2022-04-06)
 
 
