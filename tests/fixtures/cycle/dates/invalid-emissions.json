@@ -8,7 +8,7 @@
   "description": "cCTSRN0",
   "site": {
     "name": "sN0",
-    "dataPrivate": false,
+    "dataPrivate": true,
     "country": {
       "@type": "Term",
       "name": "Australia",
@@ -18,7 +18,7 @@
     "id": "1",
     "type": "Site"
   },
-  "dataPrivate": false,
+  "dataPrivate": true,
   "dataCompleteness": {
     "type": "Completeness",
     "electricityFuel": true,
