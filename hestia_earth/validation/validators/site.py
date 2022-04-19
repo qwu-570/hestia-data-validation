@@ -122,7 +122,7 @@ def validate_site(site: dict, node_map: dict = {}):
         validate_term_unique(site.get('measurements')),
         validate_properties_default_value(site, 'measurements'),
         validate_properties_valueType(site, 'measurements'),
-        validate_require_startDate_endDate(site.get('measurements')),
+        validate_require_startDate_endDate(site, 'measurements'),
         validate_with_models(site, 'measurements'),
         validate_value_length(site, 'measurements')
     ] if 'measurements' in site else []) + flatten([
