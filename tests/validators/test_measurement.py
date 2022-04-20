@@ -215,12 +215,18 @@ def test_validate_require_startDate_endDate_invalid():
         data = json.load(f)
     assert validate_require_startDate_endDate(data, 'measurements') == [{
         'level': 'error',
-        'dataPath': '.measurements[0].startDate',
-        'message': 'is required'
+        'dataPath': '.measurements[0]',
+        'message': "should have required property 'startDate'",
+        'params': {
+            'missingProperty': 'startDate'
+        }
     }, {
         'level': 'error',
-        'dataPath': '.measurements[0].endDate',
-        'message': 'is required'
+        'dataPath': '.measurements[0]',
+        'message': "should have required property 'endDate'",
+        'params': {
+            'missingProperty': 'endDate'
+        }
     }]
 
 

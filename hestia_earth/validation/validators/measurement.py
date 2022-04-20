@@ -193,18 +193,14 @@ def validate_require_startDate_endDate(site: dict, list_key: str):
             start_date is not None and end_date is not None,
             site_start_date is not None and start_date == site_start_date,
             site_end_date is not None and end_date == site_end_date
-        ]) or [
-            {
-                'level': 'error',
-                'dataPath': f".{list_key}[{index}].startDate",
-                'message': 'is required'
-            },
-            {
-                'level': 'error',
-                'dataPath': f".{list_key}[{index}].endDate",
-                'message': 'is required'
+        ]) or list(map(lambda k: {
+            'level': 'error',
+            'dataPath': f".{list_key}[{index}]",
+            'message': f"should have required property '{k}'",
+            'params': {
+                'missingProperty': k
             }
-        ]
+        }, ['startDate', 'endDate']))
 
     return _filter_list_errors(flatten(map(validate, enumerate(site.get(list_key, [])))))
 
