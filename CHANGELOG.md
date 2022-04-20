@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.10.6](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.5...v0.10.6) (2022-04-20)
+
+
+### Features
+
+* **shared:** validate private data without a `Source` ([a52314d](https://gitlab.com/hestia-earth/hestia-data-validation/commit/a52314d1bd9bab3fe0cba7613bfbdc4a0e0b3373))
+
+
+### Bug Fixes
+
+* **measurement:** fix wrong message on missing fields ([6c7dbb4](https://gitlab.com/hestia-earth/hestia-data-validation/commit/6c7dbb4631c5ae9da513daeb9cb03bf5a3f00dc6))
+* **measurements:** allow no `startDate`/`endDate` if same as `Site` ([892ef81](https://gitlab.com/hestia-earth/hestia-data-validation/commit/892ef819a4b9de4da639841c3357c0db37a0e183))
+
 ### [0.10.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.4...v0.10.5) (2022-04-06)
 
 
