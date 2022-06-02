@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.10.7](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.6...v0.10.7) (2022-06-02)
+
+
+### Bug Fixes
+
+* **requirements:** add missing `hestia_earth.earth_engine` dependency ([059032d](https://gitlab.com/hestia-earth/hestia-data-validation/commit/059032dfeeee6683c9c92dfcb1bd1d6caf0c456b))
+
 ### [0.10.6](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.5...v0.10.6) (2022-04-20)
 
 
