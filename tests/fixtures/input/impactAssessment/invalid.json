@@ -80,7 +80,7 @@
       "functionalUnitQuantity": 1,
       "dataPrivate": false,
       "allocationMethod": "economic",
-      "systemBoundary": true,
+
       "endDate": "2008"
     }
   ]
