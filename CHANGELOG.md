@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.10.8](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.7...v0.10.8) (2022-06-28)
+
+
+### Features
+
+* **dataCompleteness:** validate `animalFeed=True` on `cropland` ([00a24ad](https://gitlab.com/hestia-earth/hestia-data-validation/commit/00a24ad5dba7a5ad7eb514b99851e0809149acb3))
+
+
+### Bug Fixes
+
+* **cycle:** allow unspecify `otherSitesDuration` ([aea8500](https://gitlab.com/hestia-earth/hestia-data-validation/commit/aea850096268d02e32af7431a3edf672b749e5dd)), closes [#140](https://gitlab.com/hestia-earth/hestia-data-validation/issues/140)
+* **organisation:** remove max-size validation ([c32742d](https://gitlab.com/hestia-earth/hestia-data-validation/commit/c32742d292b2819448a3ed60114e8b67a3b8f41b))
+
 ### [0.10.7](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.6...v0.10.7) (2022-06-02)
 
 
