@@ -132,7 +132,7 @@ def validate_siteDuration(cycle: dict):
 def validate_otherSites_length(cycle: dict):
     otherSites = cycle.get('otherSites', [])
     otherSitesDuration = cycle.get('otherSitesDuration', [])
-    return len(otherSites) == len(otherSitesDuration) or {
+    return len(otherSitesDuration) == 0 or len(otherSites) == 0 or len(otherSites) == len(otherSitesDuration) or {
         'level': 'error',
         'dataPath': '.otherSitesDuration',
         'message': 'must have the same length as otherSites'
