@@ -21,7 +21,8 @@ from .product import (
 )
 from .data_completeness import validate_dataCompleteness
 from .transformation import (
-    validate_previous_transformation, validate_first_transformation, validate_transformation_excretaManagement
+    validate_previous_transformation, validate_first_transformation_fields, validate_transformation_excretaManagement,
+    validate_first_transformation_input
 )
 from .property import (
     validate_valueType as validate_properties_valueType, validate_default_value as validate_properties_default_value
@@ -240,6 +241,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_list_dates_format(cycle, 'transformations'),
         validate_list_date_lt_today(cycle, 'transformations', ['startDate', 'endDate']),
         validate_previous_transformation(cycle.get('transformations')),
-        validate_first_transformation(cycle.get('transformations')),
+        validate_first_transformation_fields(cycle.get('transformations')),
+        validate_first_transformation_input(cycle, cycle.get('transformations')),
         validate_transformation_excretaManagement(cycle.get('transformations'))
     ] if len(cycle.get('transformations', [])) > 0 in cycle else [])
