@@ -1,0 +1,44 @@
+{
+  "id": "3",
+  "type": "Cycle",
+  "name": "Sample",
+  "functionalUnit": "1 ha",
+  "site": {
+    "id": "1",
+    "type": "Site"
+  },
+  "dataPrivate": true,
+  "dataCompleteness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertilizer": true,
+    "other": true,
+    "pesticidesAntibiotics": true,
+    "soilAmendments": true,
+    "water": true,
+    "products": true,
+    "cropResidue": true,
+    "excretaManagement": true,
+    "animalFeed": true
+  },
+  "endDate": "2008-12",
+  "products": [
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "@id": "belowGroundCropResidue",
+        "termType": "cropResidue"
+      }
+    },
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "@id": "aboveGroundCropResidueRemoved",
+        "termType": "cropResidue"
+      }
+    }
+  ]
+}

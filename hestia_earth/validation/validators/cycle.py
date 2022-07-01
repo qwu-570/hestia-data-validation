@@ -2,6 +2,8 @@ from hestia_earth.schema import SchemaType, CycleFunctionalUnit, SiteSiteType, T
 from hestia_earth.utils.tools import flatten, list_sum
 from hestia_earth.utils.date import diff_in_days, is_in_days
 from hestia_earth.utils.api import find_node
+from hestia_earth.utils.model import find_term_match
+from hestia_earth.utils.lookup import get_table_value, download_lookup, column_name
 
 from hestia_earth.validation.utils import _find_linked_node, _value_average, _list_sum_terms
 from .shared import (
@@ -151,6 +153,29 @@ def validate_otherSites_cycleDuration(cycle: dict):
     }
 
 
+def _product_cover_crop(product: dict):
+    term_id = product.get('term', {}).get('@id')
+    term_type = product.get('term', {}).get('termType')
+    lookup = download_lookup(f"{term_type}.csv")
+    is_cover_crop = get_table_value(lookup, 'termid', term_id, column_name('possibleCoverCrop'))
+    return not (not is_cover_crop)  # convert numpy boolean to boolean
+
+
+def validate_possibleCoverCrop(cycle: dict):
+    cover_crop = find_term_match(cycle.get('practices', []), 'coverCrop', None)
+    cover_crop_value = cover_crop.get('value', []) if cover_crop else None
+    has_cover_crop = cover_crop_value is not None and (
+        len(cover_crop_value) == 0 or (cover_crop_value[0] != 0 and cover_crop_value[0] != 'false')
+    )
+    invalid_product = next((p for p in cycle.get('products', []) if not _product_cover_crop(p)), None)
+
+    return not has_cover_crop or invalid_product is None or {
+        'level': 'error',
+        'dataPath': '',
+        'message': 'cover crop cycle contains non cover crop product'
+    }
+
+
 def validate_cycle(cycle: dict, node_map: dict = {}):
     """
     Validates a single `Cycle`.
@@ -179,7 +204,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_dataCompleteness(cycle.get('dataCompleteness', {}), site) if 'dataCompleteness' in cycle else True,
         validate_siteDuration(cycle),
         validate_otherSites_length(cycle),
-        validate_otherSites_cycleDuration(cycle)
+        validate_otherSites_cycleDuration(cycle),
+        validate_possibleCoverCrop(cycle)
     ]) + flatten([
         validate_list_model(cycle, 'emissions'),
         validate_list_dates(cycle, 'emissions'),
