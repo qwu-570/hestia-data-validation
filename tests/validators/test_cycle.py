@@ -10,7 +10,6 @@ from hestia_earth.validation.validators.cycle import (
     validate_sum_aboveGroundCropResidue,
     validate_crop_residue_completeness,
     validate_siteDuration,
-    validate_otherSites_length,
     validate_otherSites_cycleDuration,
     validate_possibleCoverCrop
 )
@@ -19,7 +18,7 @@ from hestia_earth.validation.validators.cycle import (
 def test_validate_valid():
     with open(f"{fixtures_path}/cycle/valid.json") as f:
         node = json.load(f)
-    assert validate_cycle(node) == [True] * 50
+    assert validate_cycle(node) == [True] * 49
 
 
 def test_validate_cycle_dates_valid():
@@ -192,22 +191,6 @@ def test_validate_siteDuration_invalid():
         'level': 'error',
         'dataPath': '.siteDuration',
         'message': 'must not be equal to cycleDuration'
-    }
-
-
-def test_validate_otherSites_length_valid():
-    with open(f"{fixtures_path}/cycle/otherSites/length/valid.json") as f:
-        data = json.load(f)
-    assert validate_otherSites_length(data) is True
-
-
-def test_validate_otherSites_length_invalid():
-    with open(f"{fixtures_path}/cycle/otherSites/length/invalid.json") as f:
-        data = json.load(f)
-    assert validate_otherSites_length(data) == {
-        'level': 'error',
-        'dataPath': '.otherSitesDuration',
-        'message': 'must have the same length as otherSites'
     }
 
 
