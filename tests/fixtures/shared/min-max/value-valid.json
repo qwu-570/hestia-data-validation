@@ -1,9 +1,23 @@
 {
-  "nodes": [
+  "id": "1",
+  "type": "Site",
+  "siteType": "cropland",
+  "defaultSource": {
+    "type": "Source",
+    "id": "1"
+  },
+  "country": {
+    "@id": "GADM-FRA",
+    "@type": "Term",
+    "name": "France"
+  },
+  "dataPrivate": true,
+  "measurements": [
     {
       "term": {
         "@id": "rainfallAnnual",
         "@type": "Term",
+        "termType": "measurement",
         "name": "Rainfall (annual)",
         "units": "mm"
       },
@@ -14,6 +28,7 @@
       "term": {
         "@id": "nitrogenInRainfall",
         "@type": "Term",
+        "termType": "measurement",
         "name": "Nitrogen in rainfall",
         "units": "kg N"
       },

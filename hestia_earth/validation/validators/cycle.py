@@ -7,10 +7,10 @@ from hestia_earth.utils.lookup import get_table_value, download_lookup, column_n
 
 from hestia_earth.validation.utils import _find_linked_node, _value_average, _list_sum_terms
 from .shared import (
-    validate_dates, validate_list_dates, validate_date_lt_today, validate_list_min_max,
+    validate_dates, validate_list_dates, validate_date_lt_today, validate_list_min_below_max,
     validate_list_term_percent, validate_linked_source_privacy, validate_list_dates_length, validate_list_date_lt_today,
     validate_list_model, validate_list_model_config, validate_list_dates_format,
-    validate_list_duplicate_values, validate_private_has_source
+    validate_list_duplicate_values, validate_private_has_source, validate_list_value_between_min_max
 )
 from .emission import validate_linked_terms
 from .input import validate_must_include_id, validate_input_country, validate_related_impacts
@@ -200,7 +200,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_list_model(cycle, 'emissions'),
         validate_list_dates(cycle, 'emissions'),
         validate_list_dates_format(cycle, 'emissions'),
-        validate_list_min_max(cycle, 'emissions'),
+        validate_list_min_below_max(cycle, 'emissions'),
+        validate_list_value_between_min_max(cycle, 'emissions'),
         validate_list_term_percent(cycle, 'emissions'),
         validate_list_dates_length(cycle, 'emissions'),
         validate_list_date_lt_today(cycle, 'emissions', ['startDate', 'endDate']),
@@ -213,7 +214,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_list_dates_format(cycle, 'inputs'),
         validate_list_dates_length(cycle, 'inputs'),
         validate_list_date_lt_today(cycle, 'inputs', ['startDate', 'endDate']),
-        validate_list_min_max(cycle, 'inputs'),
+        validate_list_min_below_max(cycle, 'inputs'),
+        validate_list_value_between_min_max(cycle, 'inputs'),
         validate_list_term_percent(cycle, 'inputs'),
         validate_properties_default_value(cycle, 'inputs'),
         validate_properties_valueType(cycle, 'inputs'),
@@ -225,7 +227,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_list_dates_format(cycle, 'products'),
         validate_list_dates_length(cycle, 'products'),
         validate_list_date_lt_today(cycle, 'products', ['startDate', 'endDate']),
-        validate_list_min_max(cycle, 'products'),
+        validate_list_min_below_max(cycle, 'products'),
+        validate_list_value_between_min_max(cycle, 'products'),
         validate_list_term_percent(cycle, 'products'),
         validate_economicValueShare(cycle.get('products')),
         validate_sum_aboveGroundCropResidue(cycle.get('products')),
@@ -241,7 +244,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_list_dates(cycle, 'practices'),
         validate_list_dates_format(cycle, 'practices'),
         validate_list_date_lt_today(cycle, 'practices', ['startDate', 'endDate']),
-        validate_list_min_max(cycle, 'practices'),
+        validate_list_min_below_max(cycle, 'practices'),
+        validate_list_value_between_min_max(cycle, 'practices'),
         validate_list_term_percent(cycle, 'practices'),
         validate_cropResidueManagement(cycle.get('practices')),
         validate_longFallowPeriod(cycle.get('practices')),

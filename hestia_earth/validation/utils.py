@@ -108,9 +108,9 @@ def _same_properties(value: dict, props: List[str]):
     return identical
 
 
-def _value_average(node: dict, default=0):
+def _value_average(node: dict, default=0, key='value'):
     try:
-        value = node.get('value')
+        value = node.get(key)
         is_number = value is not None and (isinstance(value, float) or isinstance(value, int))
         return value if is_number else list_average(value, default)
     except Exception:
