@@ -3,7 +3,8 @@ from hestia_earth.utils.tools import flatten
 
 from hestia_earth.validation.gee import fetch_data
 from .shared import (
-    validate_dates, validate_list_dates, validate_list_dates_format, validate_list_min_below_max, validate_list_min_max_lookup,
+    validate_dates, validate_list_dates, validate_list_dates_format, validate_list_min_below_max,
+    validate_list_min_max_lookup,
     validate_region_in_country, validate_country, validate_is_region, validate_coordinates, need_validate_coordinates,
     validate_area, need_validate_area, validate_list_term_percent, validate_linked_source_privacy,
     validate_list_date_lt_today, validate_date_lt_today, validate_area_size,
@@ -115,7 +116,9 @@ def validate_site(site: dict, node_map: dict = {}):
         validate_list_date_lt_today(site, 'measurements', ['startDate', 'endDate']),
         validate_list_min_below_max(site, 'measurements'),
         validate_list_value_between_min_max(site, 'measurements'),
-        validate_list_min_max_lookup(site, 'measurements'),
+        validate_list_min_max_lookup(site, 'measurements', 'value'),
+        validate_list_min_max_lookup(site, 'measurements', 'min'),
+        validate_list_min_max_lookup(site, 'measurements', 'max'),
         validate_list_term_percent(site, 'measurements'),
         validate_soilTexture(site.get('measurements')),
         validate_depths(site.get('measurements')),
