@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.10.9](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.8...v0.10.9) (2022-07-04)
+
+
+### Features
+
+* **cycle:** validate `coverCrop` practices/products ([4f35532](https://gitlab.com/hestia-earth/hestia-data-validation/commit/4f35532ccdf82e5cb4c61783f6c57ae67de7ebed))
+* **emission:** validate linked `inputs` are specified in the `Cycle` ([790281e](https://gitlab.com/hestia-earth/hestia-data-validation/commit/790281e668744537ed58407c60c8081d5c6324f3))
+* **emission:** validate linked `transformation` is specified in the `Cycle` ([5dea632](https://gitlab.com/hestia-earth/hestia-data-validation/commit/5dea6327d74652a2bf72c51e8de54ea9e9b95374))
+* **site:** validate `min`/`max` included in lookup values ([cec3516](https://gitlab.com/hestia-earth/hestia-data-validation/commit/cec35167f8bc3422dcb2be2f13ed29e414d5a140))
+* **transformation:** validate first transformation has an input as product of Cycle ([909d9b8](https://gitlab.com/hestia-earth/hestia-data-validation/commit/909d9b8278d67167639570d4ab6c46cffefd0dff))
+* validate `value` is between `min`/`max` uploaded value ([200ed7f](https://gitlab.com/hestia-earth/hestia-data-validation/commit/200ed7f1f86b8204373536022de199fc51f7e662))
+
 ### [0.10.8](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.7...v0.10.8) (2022-06-28)
 
 
