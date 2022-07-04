@@ -1,0 +1,79 @@
+{
+  "id": "3",
+  "type": "Cycle",
+  "name": "Sample",
+  "functionalUnit": "1 ha",
+  "site": {
+    "id": "1",
+    "type": "Site"
+  },
+  "dataPrivate": true,
+  "dataCompleteness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertilizer": true,
+    "other": true,
+    "pesticidesAntibiotics": true,
+    "soilAmendments": true,
+    "water": true,
+    "products": true,
+    "cropResidue": true,
+    "excretaManagement": true,
+    "animalFeed": true
+  },
+  "endDate": "2008-12",
+  "inputs": [
+    {
+      "@type": "Input",
+      "term": {
+        "@id": "seed",
+        "@type": "Term",
+        "name": "Seed",
+        "termType": "other"
+      }
+    }
+  ],
+  "emissions": [
+    {
+      "type": "Emission",
+      "term": {
+        "@type": "Term",
+        "@id": "co2ToAirFuelCombustion",
+        "termType": "emission"
+      },
+      "methodModel": {
+        "@type": "Term",
+        "@id": "model"
+      },
+      "methodTier": "tier 3",
+      "value": [
+        1
+      ]
+    },
+    {
+      "type": "Emission",
+      "term": {
+        "@type": "Term",
+        "@id": "ch4ToAirEntericFermentation",
+        "termType": "emission"
+      },
+      "methodModel": {
+        "@type": "Term",
+        "@id": "model"
+      },
+      "methodTier": "tier 3",
+      "value": [
+        1
+      ],
+      "inputs": [
+        {
+          "@id": "seed",
+          "@type": "Term",
+          "name": "Seed",
+          "termType": "other"
+        }
+      ]
+    }
+  ]
+}

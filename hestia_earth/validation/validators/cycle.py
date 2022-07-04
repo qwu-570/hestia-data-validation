@@ -12,6 +12,7 @@ from .shared import (
     validate_list_model, validate_list_model_config, validate_list_dates_format,
     validate_list_duplicate_values, validate_private_has_source
 )
+from .emission import validate_linked_terms
 from .input import validate_must_include_id, validate_input_country, validate_related_impacts
 from .practice import (
     validate_cropResidueManagement, validate_longFallowPeriod, validate_excretaManagement, validate_no_tillage,
@@ -215,7 +216,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_list_dates_length(cycle, 'emissions'),
         validate_list_date_lt_today(cycle, 'emissions', ['startDate', 'endDate']),
         validate_properties_default_value(cycle, 'emissions'),
-        validate_properties_valueType(cycle, 'emissions')
+        validate_properties_valueType(cycle, 'emissions'),
+        validate_linked_terms(cycle, 'emissions', 'inputs', 'inputs')
     ] if len(cycle.get('emissions', [])) > 0 else []) + flatten([
         validate_list_dates(cycle, 'inputs'),
         validate_list_dates_format(cycle, 'inputs'),
