@@ -1,0 +1,92 @@
+{
+  "id": "3",
+  "type": "Cycle",
+  "name": "Sample",
+  "functionalUnit": "1 ha",
+  "site": {
+    "id": "1",
+    "type": "Site"
+  },
+  "dataPrivate": true,
+  "dataCompleteness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertilizer": true,
+    "other": true,
+    "pesticidesAntibiotics": true,
+    "soilAmendments": true,
+    "water": true,
+    "products": true,
+    "cropResidue": true,
+    "excretaManagement": true,
+    "animalFeed": true
+  },
+  "endDate": "2008-12",
+  "emissions": [
+    {
+      "type": "Emission",
+      "term": {
+        "@type": "Term",
+        "@id": "co2ToAirFuelCombustion",
+        "termType": "emission"
+      },
+      "methodModel": {
+        "@type": "Term",
+        "@id": "model"
+      },
+      "methodTier": "tier 3",
+      "value": [
+        1
+      ]
+    },
+    {
+      "type": "Emission",
+      "term": {
+        "@type": "Term",
+        "@id": "ch4ToAirEntericFermentation",
+        "termType": "emission"
+      },
+      "methodModel": {
+        "@type": "Term",
+        "@id": "model"
+      },
+      "methodTier": "tier 3",
+      "value": [
+        1
+      ],
+      "transformation": {
+        "@id": "compostingInVessel",
+        "@type": "Term",
+        "name": "Composting - In Vessel",
+        "termType": "excretaManagement"
+      }
+    }
+  ],
+  "transformations": [
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Excretion into water body",
+        "termType": "excretaManagement",
+        "@id": "excretionIntoWaterBody"
+      },
+      "inputs": [
+        {
+          "term": {
+            "@type": "Term",
+            "name": "Excreta (kg N)",
+            "termType": "excreta",
+            "@id": "excretaKgN",
+            "units": "kg N"
+          },
+          "value": [
+            0.06609999999999999
+          ],
+          "@type": "Input"
+        }
+      ],
+      "@type": "Transformation"
+    }
+  ]
+}

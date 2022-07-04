@@ -18,7 +18,7 @@ def validate_linked_terms(cycle: dict, list_key: str, linked_key: str, linked_li
             {
                 'level': 'warning',
                 'dataPath': f".{list_key}[{index}]",
-                'message': f"should add the linked {linked_key} to the cycle",
+                'message': f"should add the linked {linked_list_key} to the cycle",
                 'params': {
                     'term': emission.get('term', {}),
                     'expected': linked_items
@@ -26,7 +26,7 @@ def validate_linked_terms(cycle: dict, list_key: str, linked_key: str, linked_li
             } if allow_empty and len(linked_nodes) == 0 else {
                 'level': 'error',
                 'dataPath': f".{list_key}[{index}]",
-                'message': f"must add the linked {linked_key} to the cycle",
+                'message': f"must add the linked {linked_list_key} to the cycle",
                 'params': {
                     'term': emission.get('term', {}),
                     'expected': linked_items
