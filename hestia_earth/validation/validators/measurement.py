@@ -1,11 +1,10 @@
 from functools import reduce
-from hestia_earth.validation.validators.shared import value_difference
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 from hestia_earth.utils.tools import list_sum, non_empty_list, safe_parse_float, flatten
 
 from hestia_earth.validation.utils import _filter_list_errors, _value_average, _node_year
 from hestia_earth.validation.gee import fetch_data
-from .shared import need_validate_coordinates
+from .shared import need_validate_coordinates, value_difference
 
 
 SOIL_TEXTURE_IDS = ['sandContent', 'siltContent', 'clayContent']
