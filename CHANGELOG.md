@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.10.11](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.10...v0.10.11) (2022-07-08)
+
+
+### Bug Fixes
+
+* **emission:** allow setting empty linked terms ([8ea477c](https://gitlab.com/hestia-earth/hestia-data-validation/commit/8ea477cf46cf23fbf17d351aec7044dbb6db6656))
+
 ### [0.10.10](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.9...v0.10.10) (2022-07-08)
 
 
