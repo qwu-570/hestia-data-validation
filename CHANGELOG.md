@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.10.10](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.9...v0.10.10) (2022-07-08)
+
+
+### Features
+
+* **shared:** set threshold on `boundary` / `area` to `0.05` ([f054c31](https://gitlab.com/hestia-earth/hestia-data-validation/commit/f054c31f477dd05df6643b7943c20f9da847057d))
+
+
+### Bug Fixes
+
+* **measurement:** allow `depthUpper` to equal `depthLower` ([1b5c66a](https://gitlab.com/hestia-earth/hestia-data-validation/commit/1b5c66a5f4ce0208d3de6877ef828d02a563f0c0))
+
 ### [0.10.9](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.8...v0.10.9) (2022-07-04)
 
 
