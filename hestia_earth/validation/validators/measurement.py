@@ -106,10 +106,10 @@ def validate_soilTexture(measurements: list):
 def validate_depths(measurements: list):
     def validate(values: tuple):
         index, measurement = values
-        return measurement.get('depthUpper', 0) < measurement.get('depthLower', 1) or {
+        return measurement.get('depthUpper', 0) <= measurement.get('depthLower', 1) or {
             'level': 'error',
             'dataPath': f".measurements[{index}].depthLower",
-            'message': 'must be greater than depthUpper'
+            'message': 'must be greater than or equal to depthUpper'
         }
 
     return _filter_list_errors(map(validate, enumerate(measurements)))
