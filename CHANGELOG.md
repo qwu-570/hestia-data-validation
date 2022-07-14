@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.10.12](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.11...v0.10.12) (2022-07-14)
+
+
+### Features
+
+* **impact assessment:** validate Product exist in linked Cycle ([6267069](https://gitlab.com/hestia-earth/hestia-data-validation/commit/6267069c5dca8143f1b8c4acd9cd72ae2d38ee7d))
+* **measurement:** add `model` used to calculate measurement ([e53d387](https://gitlab.com/hestia-earth/hestia-data-validation/commit/e53d3875d9565d8a69df0133dedf1ecfc248b3ef))
+
+
+### Bug Fixes
+
+* **cycle:** soft validate emissions required `inputs` ([6f380e2](https://gitlab.com/hestia-earth/hestia-data-validation/commit/6f380e27e8d85526d2aa373b7ca0c3b9491e343b))
+
 ### [0.10.11](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.10...v0.10.11) (2022-07-08)
 
 
