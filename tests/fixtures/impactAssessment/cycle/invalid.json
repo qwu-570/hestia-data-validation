@@ -1,0 +1,35 @@
+{
+  "id": "kKPI9-H1R_0",
+  "type": "ImpactAssessment",
+  "cycle": {
+    "id": "3",
+    "type": "Cycle",
+    "site": {
+      "id": "1",
+      "type": "Site"
+    },
+    "products": [
+      {
+        "@type": "Product",
+        "term": {
+          "@id": "wheatGrain",
+          "@type": "Term"
+        }
+      }
+    ]
+  },
+  "country": {
+    "@id": "GADM-BRA",
+    "@type": "Term",
+    "name": "Brazil",
+    "termType": "region"
+  },
+  "product": {
+    "@id": "maizeGrain",
+    "@type": "Term"
+  },
+  "functionalUnitQuantity": 1,
+  "dataPrivate": true,
+  "allocationMethod": "economic",
+  "endDate": "2008"
+}
