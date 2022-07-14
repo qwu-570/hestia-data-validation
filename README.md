@@ -19,3 +19,8 @@ from hestia_earth.validation import validate
 # for each node, this will return a list containing all the errors/warnings (empty list if no errors/warnings)
 errors = validate(nodes)
 ```
+
+Note: if you want to validate existing data (with `@type` and `@id` fields), please set the following environment variable:
+```
+VALIDATE_EXISTING_NODES=true
+```
