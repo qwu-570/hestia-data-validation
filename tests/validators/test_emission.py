@@ -20,10 +20,10 @@ def test_validate_linked_terms_valid():
 def test_validate_linked_terms_invalid():
     with open(f"{fixtures_path}/emission/linked-terms/inputs/invalid.json") as f:
         data = json.load(f)
-    assert validate_linked_terms(data, 'emissions', 'inputs', 'inputs') == {
-        'level': 'error',
+    assert validate_linked_terms(data, 'emissions', 'inputs', 'inputs', True) == {
+        'level': 'warning',
         'dataPath': '.emissions[1]',
-        'message': 'must add the linked inputs to the cycle',
+        'message': 'should add the linked inputs to the cycle',
         'params': {
             'term': {
                 '@type': 'Term',

@@ -207,7 +207,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_list_date_lt_today(cycle, 'emissions', ['startDate', 'endDate']),
         validate_properties_default_value(cycle, 'emissions'),
         validate_properties_valueType(cycle, 'emissions'),
-        validate_linked_terms(cycle, 'emissions', 'inputs', 'inputs'),
+        validate_linked_terms(cycle, 'emissions', 'inputs', 'inputs', True),
         validate_linked_terms(cycle, 'emissions', 'transformation', 'transformations', True),
     ] if len(cycle.get('emissions', [])) > 0 else []) + flatten([
         validate_list_dates(cycle, 'inputs'),
