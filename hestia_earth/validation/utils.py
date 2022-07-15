@@ -117,10 +117,13 @@ def _value_average(node: dict, default=0, key='value'):
         return default
 
 
+def _download_linked_node(node: dict):
+    data = download_hestia(node.get('@id'), node.get('@type')) if node.get('@id') and node.get('@type') else {}
+    return data if data.get('@id') == node.get('@id') else node
+
+
 def _find_linked_node(node_map: dict, node: dict):
-    return node_map.get(node.get('type'), {}).get(node.get('id')) or (
-        download_hestia(node.get('@id'), node.get('@type')) if node.get('@id') and node.get('@type') else node
-    )
+    return node_map.get(node.get('type'), {}).get(node.get('id')) or _download_linked_node(node)
 
 
 def _is_before_today(date: str): return safe_parse_date(date).date() <= datetime.now().date()
