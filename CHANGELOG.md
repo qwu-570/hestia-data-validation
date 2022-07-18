@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.10.14](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.13...v0.10.14) (2022-07-18)
+
+
+### Bug Fixes
+
+* **utils:** skip existing linked node if not found ([e158ba6](https://gitlab.com/hestia-earth/hestia-data-validation/commit/e158ba6c0075258eefaca1df79c23753240830fc))
+
 ### [0.10.13](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.12...v0.10.13) (2022-07-15)
 
 
