@@ -118,8 +118,8 @@ def _value_average(node: dict, default=0, key='value'):
 
 
 def _download_linked_node(node: dict):
-    data = download_hestia(node.get('@id'), node.get('@type')) if node.get('@id') and node.get('@type') else {}
-    return data if data.get('@id') == node.get('@id') else node
+    data = download_hestia(node.get('@id'), node.get('@type')) if node.get('@id') and node.get('@type') else None
+    return data if (data or {}).get('@id') == node.get('@id') else None
 
 
 def _find_linked_node(node_map: dict, node: dict):
