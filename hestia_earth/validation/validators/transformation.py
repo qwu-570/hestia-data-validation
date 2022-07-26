@@ -85,3 +85,34 @@ def validate_transformation_excretaManagement(transformations: list):
         return error is True or update_error_path(error, 'transformations', index)
 
     return _filter_list_errors(map(validate, enumerate(transformations)))
+
+
+def validate_linked_emission(cycle: dict, list_key: str):
+    emissions = cycle.get('emissions', [])
+
+    def validate_emission(transformation_index: int, transformation: dict):
+        def validate(values: tuple):
+            index, emission = values
+            term_id = emission.get('term', {}).get('@id')
+            same_emissions = list(filter(lambda e: e.get('term', {}).get('@id') == term_id, emissions))
+            linked_emission = next((e for e in same_emissions if all([
+                e.get('transformation', {}).get('@id') == transformation.get('term', {}).get('@id')
+            ])), None)
+            return len(same_emissions) == 0 or linked_emission is not None or {
+                'level': 'warning',
+                'dataPath': f".{list_key}[{transformation_index}].emissions[{index}]",
+                'message': 'should be linked to an emission in the Cycle',
+                'params': {
+                    'term': emission.get('term', {})
+                }
+            }
+
+        return validate
+
+    def validate(values: tuple):
+        index, blank_node = values
+        return _filter_list_errors(flatten(map(
+            validate_emission(index, blank_node), enumerate(blank_node.get('emissions', []))
+        )))
+
+    return len(emissions) == 0 or _filter_list_errors(flatten(map(validate, enumerate(cycle.get(list_key, [])))))

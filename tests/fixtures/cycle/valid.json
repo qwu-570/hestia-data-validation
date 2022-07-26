@@ -404,28 +404,12 @@
     {
       "@type": "Transformation",
       "term": {
-        "@id": "dryLot",
-        "@type": "Term",
-        "name": "Dry lot",
-        "termType": "excretaManagement"
-      },
-      "transformationDuration": 300
-    },
-    {
-      "@type": "Transformation",
-      "term": {
         "@id": "compostingInVessel",
         "@type": "Term",
         "name": "Composting - In Vessel",
         "termType": "excretaManagement"
       },
       "transformationDuration": 300,
-      "previousTransformationTerm": {
-        "@id": "dryLot",
-        "@type": "Term",
-        "name": "Dry lot",
-        "termType": "excretaManagement"
-      },
       "inputs": [
         {
           "@type": "Input",
@@ -443,9 +427,9 @@
         {
           "@type": "Input",
           "term": {
-            "@id": "rapeseedStraw",
             "@type": "Term",
-            "name": "Rapeseed, straw",
+            "name": "Generic Crop, straw",
+            "@id": "genericCropStraw",
             "units": "kg",
             "termType": "crop"
           },

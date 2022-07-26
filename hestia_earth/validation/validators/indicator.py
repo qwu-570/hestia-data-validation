@@ -61,7 +61,7 @@ def _below_occupation(index: int, value: float, blank_nodes: list, suffix: str):
     ]) or {
         'level': 'error',
         'dataPath': f".emissionsResourceUse[{index}].value",
-        'message': 'should be less than or equal to land occupation',
+        'message': 'must be less than or equal to land occupation',
         'params': {
             'current': value
         }

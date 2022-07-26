@@ -5,7 +5,8 @@ from hestia_earth.validation.validators.transformation import (
     validate_previous_transformation,
     validate_first_transformation_fields,
     validate_first_transformation_input,
-    validate_transformation_excretaManagement
+    validate_transformation_excretaManagement,
+    validate_linked_emission
 )
 
 fixtures_folder = f"{fixtures_path}/transformation"
@@ -100,4 +101,30 @@ def test_validate_transformation_excretaManagement_invalid():
         'level': 'error',
         'dataPath': '.transformations[0].practices',
         'message': 'an excreta input is required when using an excretaManagement practice'
+    }
+
+
+def test_validate_linked_emission_valid():
+    # no emissions should be valid
+    assert validate_linked_emission({}, 'transformations') is True
+
+    with open(f"{fixtures_folder}/linked-emission/valid.json") as f:
+        data = json.load(f)
+    assert validate_linked_emission(data, 'transformations') is True
+
+
+def test_validate_linked_emission_invalid():
+    with open(f"{fixtures_folder}/linked-emission/invalid.json") as f:
+        data = json.load(f)
+    assert validate_linked_emission(data, 'transformations') == {
+        'level': 'warning',
+        'dataPath': '.transformations[0].emissions[0]',
+        'message': 'should be linked to an emission in the Cycle',
+        'params': {
+            'term': {
+                '@type': 'Term',
+                '@id': 'ch4ToAirEntericFermentation',
+                'termType': 'emission'
+            }
+        }
     }

@@ -25,7 +25,7 @@ from .product import (
 from .data_completeness import validate_dataCompleteness
 from .transformation import (
     validate_previous_transformation, validate_first_transformation_fields, validate_transformation_excretaManagement,
-    validate_first_transformation_input
+    validate_first_transformation_input, validate_linked_emission
 )
 from .property import (
     validate_valueType as validate_properties_valueType, validate_default_value as validate_properties_default_value
@@ -208,7 +208,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_properties_default_value(cycle, 'emissions'),
         validate_properties_valueType(cycle, 'emissions'),
         validate_linked_terms(cycle, 'emissions', 'inputs', 'inputs', True),
-        validate_linked_terms(cycle, 'emissions', 'transformation', 'transformations', True),
+        validate_linked_terms(cycle, 'emissions', 'transformation', 'transformations', True)
     ] if len(cycle.get('emissions', [])) > 0 else []) + flatten([
         validate_list_dates(cycle, 'inputs'),
         validate_list_dates_format(cycle, 'inputs'),
@@ -265,5 +265,6 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_previous_transformation(cycle.get('transformations')),
         validate_first_transformation_fields(cycle.get('transformations')),
         validate_first_transformation_input(cycle, cycle.get('transformations')),
-        validate_transformation_excretaManagement(cycle.get('transformations'))
-    ] if len(cycle.get('transformations', [])) > 0 in cycle else [])
+        validate_transformation_excretaManagement(cycle.get('transformations')),
+        validate_linked_emission(cycle, 'transformations')
+    ] if len(cycle.get('transformations', [])) > 0 else [])

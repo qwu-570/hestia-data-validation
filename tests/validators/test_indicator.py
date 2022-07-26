@@ -60,7 +60,7 @@ def test_validate_landTransformation_invalid(*args):
     assert validate_landTransformation({'emissionsResourceUse': data['nodes']}, 'emissionsResourceUse') == {
         'level': 'error',
         'dataPath': '.emissionsResourceUse[1].value',
-        'message': 'should be less than or equal to land occupation',
+        'message': 'must be less than or equal to land occupation',
         'params': {
             'current': 0.2
         }
