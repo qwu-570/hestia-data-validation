@@ -102,9 +102,10 @@ def _crop_residue_terms():
 
 
 def validate_crop_residue_completeness(cycle: dict, site: dict):
+    terms = _crop_residue_terms()
+
     def validate_sum():
         products = cycle.get('products', [])
-        terms = _crop_residue_terms()
         sum_above_ground = _list_sum_terms(products, list(filter(lambda term: term.startswith('above'), terms)))
         sum_below_ground = _list_sum_terms(products, list(filter(lambda term: term.startswith('below'), terms)))
         return all([sum_above_ground > 0, sum_below_ground > 0]) or {
