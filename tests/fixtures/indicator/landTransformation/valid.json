@@ -1,0 +1,72 @@
+{
+  "nodes": [
+    {
+      "@type": "Indicator",
+      "term": {
+        "@type": "Term",
+        "@id": "landOccupationDuringCycle",
+        "name": "Land occupation, during Cycle",
+        "termType": "resourceUse",
+        "units": "m2*year"
+      },
+      "methodModel": {
+        "@type": "Term",
+        "@id": "pooreNemecek2018",
+        "name": "Poore & Nemecek (2018)",
+        "termType": "model"
+      },
+      "value": 0.2
+    },
+    {
+      "@type": "Indicator",
+      "term": {
+        "@type": "Term",
+        "@id": "landTransformationFromForest20YearAverageDuringCycle",
+        "name": "Land transformation, from forest, 20 year average, during Cycle",
+        "termType": "resourceUse",
+        "units": "m2 / year"
+      },
+      "methodModel": {
+        "@type": "Term",
+        "@id": "blonkConsultants2016",
+        "name": "Blonk Consultants (2016)",
+        "termType": "model"
+      },
+      "value": 0.1
+    },
+    {
+      "@type": "Indicator",
+      "term": {
+        "@type": "Term",
+        "@id": "landOccupationInputsProduction",
+        "name": "Land occupation, inputs production",
+        "termType": "resourceUse",
+        "units": "m2*year"
+      },
+      "methodModel": {
+        "@type": "Term",
+        "@id": "pooreNemecek2018",
+        "name": "Poore & Nemecek (2018)",
+        "termType": "model"
+      },
+      "value": 0.6
+    },
+    {
+      "@type": "Indicator",
+      "term": {
+        "@type": "Term",
+        "@id": "landTransformationFromForest20YearAverageInputsProduction",
+        "name": "Land transformation, from forest, 20 year average, inputs production",
+        "termType": "resourceUse",
+        "units": "m2 / year"
+      },
+      "methodModel": {
+        "@type": "Term",
+        "@id": "blonkConsultants2016",
+        "name": "Blonk Consultants (2016)",
+        "termType": "model"
+      },
+      "value": 0.5
+    }
+  ]
+}

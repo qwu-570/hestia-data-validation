@@ -2,7 +2,10 @@ from unittest.mock import patch
 import json
 
 from tests.utils import fixtures_path
-from hestia_earth.validation.validators.indicator import validate_characterisedIndicator_model
+from hestia_earth.validation.validators.indicator import (
+    validate_characterisedIndicator_model,
+    validate_landTransformation
+)
 
 class_path = 'hestia_earth.validation.validators.indicator'
 models = ['ipcc2007']
@@ -36,5 +39,29 @@ def test_validate_characterisedIndicator_model_invalid(*args):
                 '@id': 'ipcc2013'
             },
             'allowedValues': models
+        }
+    }
+
+
+@patch(f"{class_path}._methodModels", return_value=models)
+def test_validate_landTransformation_valid(*args):
+    # no infrastructure should be valid
+    assert validate_landTransformation({}, 'emissionsResourceUse') is True
+
+    with open(f"{fixtures_path}/indicator/landTransformation/valid.json") as f:
+        data = json.load(f)
+    assert validate_landTransformation({'emissionsResourceUse': data['nodes']}, 'emissionsResourceUse') is True
+
+
+@patch(f"{class_path}._methodModels", return_value=models)
+def test_validate_landTransformation_invalid(*args):
+    with open(f"{fixtures_path}/indicator/landTransformation/invalid.json") as f:
+        data = json.load(f)
+    assert validate_landTransformation({'emissionsResourceUse': data['nodes']}, 'emissionsResourceUse') == {
+        'level': 'error',
+        'dataPath': '.emissionsResourceUse[1].value',
+        'message': 'should be less than or equal to land occupation',
+        'params': {
+            'current': 0.2
         }
     }

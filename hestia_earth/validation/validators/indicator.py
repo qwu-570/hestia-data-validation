@@ -1,6 +1,7 @@
 from hestia_earth.schema import SchemaType, TermTermType
 from hestia_earth.utils.api import find_node
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
+from hestia_earth.utils.tools import flatten
 
 from hestia_earth.validation.utils import _filter_list_errors
 
@@ -51,3 +52,32 @@ def validate_characterisedIndicator_model(node: dict, list_key: str):
         }
 
     return _filter_list_errors(list(map(validate, enumerate(node.get(list_key, [])))))
+
+
+def _below_occupation(index: int, value: float, blank_nodes: list, suffix: str):
+    other_values = list(filter(lambda b: b.get('term', {}).get('@id').endswith(suffix), blank_nodes))
+    return len(other_values) == 0 or all([
+        value <= other_value.get('value', 0) for other_value in other_values
+    ]) or {
+        'level': 'error',
+        'dataPath': f".emissionsResourceUse[{index}].value",
+        'message': 'should be less than or equal to land occupation',
+        'params': {
+            'current': value
+        }
+    }
+
+
+def validate_landTransformation(node: dict, list_key='emissionsResourceUse'):
+    blank_nodes = node.get(list_key, [])
+
+    def validate(values: tuple):
+        index, blank_node = values
+        term_id = blank_node.get('term', {}).get('@id')
+        value = blank_node.get('value', 0)
+        return not term_id.startswith('landTransformation') or [
+            not term_id.endswith('DuringCycle') or _below_occupation(index, value, blank_nodes, 'DuringCycle'),
+            not term_id.endswith('InputsProduction') or _below_occupation(index, value, blank_nodes, 'InputsProduction')
+        ]
+
+    return _filter_list_errors(flatten(map(validate, enumerate(blank_nodes))))
