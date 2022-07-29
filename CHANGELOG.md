@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.11.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.14...v0.11.0) (2022-07-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* **product:** now requiring version `0.6.0` of the glossary lookups
+
+### Features
+
+* **indicator:** validate land transformation below land occupation ([3de5d54](https://gitlab.com/hestia-earth/hestia-data-validation/commit/3de5d54ca77eeaf5e5234d9a4570d71d2777af8d))
+* **transformation:** validate all emissions have a linked Cycle emission ([dcbe98b](https://gitlab.com/hestia-earth/hestia-data-validation/commit/dcbe98bf95d4e003822a5d14f33dbcfcd12a254b))
+
+
+### Bug Fixes
+
+* **product:** rename `excreta` lookup to `excretaKgNTermId` ([e7c1f06](https://gitlab.com/hestia-earth/hestia-data-validation/commit/e7c1f063efdd0157ebe8d7159818d4ed82dc86bc))
+
 ### [0.10.14](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.13...v0.10.14) (2022-07-18)
 
 
