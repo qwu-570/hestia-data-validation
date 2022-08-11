@@ -1,0 +1,51 @@
+{
+  "id": "3",
+  "type": "Cycle",
+  "name": "cycle",
+  "functionalUnit": "1 ha",
+  "site": {
+    "id": "1",
+    "type": "Site"
+  },
+  "dataPrivate": true,
+  "dataCompleteness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertilizer": true,
+    "other": true,
+    "pesticidesAntibiotics": true,
+    "soilAmendments": true,
+    "water": true,
+    "products": true,
+    "cropResidue": true,
+    "excretaManagement": true,
+    "animalFeed": true
+  },
+  "endDate": "2012",
+  "products": [
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "name": "Chicken",
+        "@id": "chicken",
+        "termType": "liveAnimal"
+      },
+      "value": [
+        32.96
+      ]
+    }
+  ],
+  "practices": [
+    {
+      "type": "Practice",
+      "term": {
+        "@type": "Term",
+        "name": "Free range",
+        "@id": "freeRange",
+        "termType": "system"
+      }
+    }
+  ]
+}

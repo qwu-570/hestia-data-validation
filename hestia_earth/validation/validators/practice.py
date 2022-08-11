@@ -114,3 +114,13 @@ def validate_tillage_values(practices: list):
     } if (len(no_value) > 0 and len(with_value) > 0) else (
         _validate_tillage_with_values(practices) if len(with_value) > 0 else _validate_tillage_no_values(practices)
     )
+
+
+def validate_liveAnimal_system(cycle: dict):
+    has_liveAnimal = len(filter_list_term_type(cycle.get('products', []), TermTermType.LIVEANIMAL)) > 0
+    has_system = len(filter_list_term_type(cycle.get('practices', []), TermTermType.SYSTEM)) > 0
+    return not has_liveAnimal or has_system or {
+        'level': 'warning',
+        'dataPath': '.practices',
+        'message': 'should add an animal production system'
+    }
