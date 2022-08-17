@@ -1,7 +1,11 @@
 import json
 
 from tests.utils import fixtures_path
-from hestia_earth.validation.validators.property import validate_valueType, validate_default_value
+from hestia_earth.validation.validators.property import (
+    validate_valueType,
+    validate_default_value,
+    validate_volatileSolidsContent
+)
 
 
 def test_validate_valueType_valid():
@@ -54,3 +58,31 @@ def test_validate_default_value_warning():
             'threshold': 0.25
         }
     }
+
+
+def test_validate_volatileSolidsContent_valid():
+    with open(f"{fixtures_path}/property/volatileSolidsContent/valid.json") as f:
+        node = json.load(f)
+    assert validate_volatileSolidsContent(node, 'inputs') is True
+
+
+def test_validate_volatileSolidsContent_error():
+    with open(f"{fixtures_path}/property/volatileSolidsContent/invalid.json") as f:
+        node = json.load(f)
+    assert validate_volatileSolidsContent(node, 'inputs') == [
+        {
+            'level': 'error',
+            'dataPath': '.inputs[0].properties[0].value',
+            'message': 'must be between 0 and 100'
+        },
+        {
+            'level': 'error',
+            'dataPath': '.inputs[1].properties[0].value',
+            'message': 'must be above 0'
+        },
+        {
+            'level': 'error',
+            'dataPath': '.inputs[2].properties[0].value',
+            'message': 'must be 100'
+        }
+    ]

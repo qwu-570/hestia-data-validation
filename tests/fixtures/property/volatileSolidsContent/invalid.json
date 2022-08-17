@@ -1,0 +1,90 @@
+{
+  "name": "cycle",
+  "functionalUnit": "1 ha",
+  "description": "cCTSRN0",
+  "site": {
+    "id": "1",
+    "type": "Site"
+  },
+  "dataPrivate": true,
+  "dataCompleteness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertilizer": true,
+    "other": true,
+    "pesticidesAntibiotics": true,
+    "soilAmendments": true,
+    "water": true,
+    "products": true,
+
+    "cropResidue": true,
+    "excretaManagement": true,
+    "animalFeed": true
+  },
+  "endDate": "2008-12",
+  "inputs": [
+    {
+      "type": "Input",
+      "term": {
+        "@id": "excretaMixturesKg",
+        "@type": "Term",
+        "name": "Excreta mixtures (kg mass)",
+        "units": "kg",
+        "termType": "excreta"
+      },
+      "properties": [
+        {
+          "@type": "Property",
+          "term": {
+            "@type": "Term",
+            "@id": "volatileSolidsContent"
+          },
+          "value": 120
+        }
+      ]
+    },
+    {
+      "type": "Input",
+      "term": {
+        "@id": "excretaMixturesKgN",
+        "@type": "Term",
+        "name": "Excreta mixtures (kg N)",
+        "units": "kg N",
+        "termType": "excreta"
+      },
+      "properties": [
+        {
+          "@type": "Property",
+          "term": {
+            "@type": "Term",
+            "@id": "volatileSolidsContent"
+          },
+          "value": -20
+        }
+      ]
+    },
+    {
+      "type": "Input",
+      "term": {
+        "@id": "excretaMixturesKgVs",
+        "@type": "Term",
+        "name": "Excreta mixtures (kg Vs)",
+        "units": "kg Vs",
+        "termType": "excreta"
+      },
+      "properties": [
+        {
+          "@type": "Property",
+          "term": {
+            "@type": "Term",
+            "@id": "volatileSolidsContent"
+          },
+          "value": 50
+        }
+      ]
+    }
+  ],
+  "id": "3",
+  "type": "Cycle"
+}

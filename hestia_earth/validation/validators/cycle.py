@@ -28,7 +28,8 @@ from .transformation import (
     validate_first_transformation_input, validate_linked_emission
 )
 from .property import (
-    validate_valueType as validate_properties_valueType, validate_default_value as validate_properties_default_value
+    validate_valueType as validate_properties_valueType, validate_default_value as validate_properties_default_value,
+    validate_volatileSolidsContent
 )
 
 
@@ -219,6 +220,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_list_term_percent(cycle, 'inputs'),
         validate_properties_default_value(cycle, 'inputs'),
         validate_properties_valueType(cycle, 'inputs'),
+        validate_volatileSolidsContent(cycle, 'inputs'),
         validate_must_include_id(cycle['inputs']),
         validate_input_country(cycle, 'inputs'),
         validate_related_impacts(cycle, 'inputs', node_map)
@@ -237,6 +239,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_product_primary(cycle.get('products')),
         validate_properties_default_value(cycle, 'products'),
         validate_properties_valueType(cycle, 'products'),
+        validate_volatileSolidsContent(cycle, 'products'),
         validate_crop_residue_completeness(cycle, site) if 'dataCompleteness' in cycle and site else True,
         validate_list_model_config(cycle, 'products', PRODUCTS_MODEL_CONFIG),
         validate_excreta(cycle, 'products')
