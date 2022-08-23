@@ -24,7 +24,9 @@
         "units": "%",
         "termType": "measurement"
       },
-      "value": [0.0498],
+      "value": [
+        0.0498
+      ],
       "depthUpper": 0,
       "depthLower": 10
     },
@@ -37,7 +39,9 @@
         "units": "%",
         "termType": "measurement"
       },
-      "value": [0.0522],
+      "value": [
+        0.0522
+      ],
       "depthUpper": 10,
       "depthLower": 25
     }

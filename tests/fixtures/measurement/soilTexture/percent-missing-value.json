@@ -6,7 +6,9 @@
         "@id": "sandContent",
         "@type": "Term"
       },
-      "value": [90],
+      "value": [
+        90
+      ],
       "depthUpper": 0,
       "depthLower": 30
     },
@@ -16,7 +18,9 @@
         "@id": "siltContent",
         "@type": "Term"
       },
-      "value": [5],
+      "value": [
+        5
+      ],
       "depthUpper": 0,
       "depthLower": 30
     },

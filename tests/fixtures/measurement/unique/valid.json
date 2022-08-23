@@ -7,7 +7,9 @@
         "@type": "Term",
         "name": "Altitude"
       },
-      "value": [10]
+      "value": [
+        10
+      ]
     }
   ]
 }

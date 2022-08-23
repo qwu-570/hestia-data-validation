@@ -10,5 +10,6 @@
   "products": false,
   "cropResidue": false,
   "excretaManagement": true,
-  "animalFeed": true
+  "animalFeed": true,
+  "transport": false
 }

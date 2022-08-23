@@ -21,7 +21,9 @@
         "name": "Rainfall (annual)",
         "units": "mm"
       },
-      "value": [120000],
+      "value": [
+        120000
+      ],
       "@type": "Measurement"
     }
   ]

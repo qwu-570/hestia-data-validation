@@ -2,7 +2,9 @@
   "nodes": [
     {
       "type": "Practice",
-      "value": [50],
+      "value": [
+        50
+      ],
       "term": {
         "@id": "noTillage",
         "@type": "Term",

@@ -22,7 +22,9 @@
         "@type": "Term",
         "name": "Rainfall annual"
       },
-      "value": [500],
+      "value": [
+        500
+      ],
       "endDate": "2017-12-31"
     }
   ],

@@ -25,7 +25,9 @@
       },
       "startDate": "2008",
       "endDate": "2009",
-      "value": [10]
+      "value": [
+        10
+      ]
     },
     {
       "type": "Measurement",
@@ -34,7 +36,9 @@
         "@type": "Term",
         "name": "Altitude"
       },
-      "value": [10]
+      "value": [
+        10
+      ]
     }
   ]
 }

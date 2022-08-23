@@ -21,7 +21,9 @@
         "name": "Rainfall (annual)",
         "units": "mm"
       },
-      "value": [200],
+      "value": [
+        200
+      ],
       "@type": "Measurement"
     },
     {
@@ -32,7 +34,9 @@
         "name": "Nitrogen in rainfall",
         "units": "kg N"
       },
-      "value": [200],
+      "value": [
+        200
+      ],
       "@type": "Measurement"
     }
   ]

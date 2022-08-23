@@ -7,7 +7,9 @@
         "@type": "Term",
         "name": "Clay content"
       },
-      "value": [30]
+      "value": [
+        30
+      ]
     },
     {
       "type": "Measurement",
@@ -16,7 +18,9 @@
         "@type": "Term",
         "name": "Sand content"
       },
-      "value": [30],
+      "value": [
+        30
+      ],
       "depthUpper": 0,
       "depthLower": 100
     },
@@ -27,7 +31,9 @@
         "@type": "Term",
         "name": "Silt content"
       },
-      "value": [30],
+      "value": [
+        30
+      ],
       "depthUpper": 30,
       "depthLower": 0
     }

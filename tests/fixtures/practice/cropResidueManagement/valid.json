@@ -2,7 +2,9 @@
   "nodes": [
     {
       "type": "Practice",
-      "value": [10],
+      "value": [
+        10
+      ],
       "term": {
         "@id": "residueIncorporated",
         "@type": "Term",
@@ -13,7 +15,9 @@
     },
     {
       "type": "Practice",
-      "value": [80],
+      "value": [
+        80
+      ],
       "term": {
         "@id": "residueLeftOnField",
         "@type": "Term",

@@ -23,7 +23,9 @@
         "@type": "Term",
         "name": "Rainfall, period"
       },
-      "value": [10]
+      "value": [
+        10
+      ]
     }
   ]
 }

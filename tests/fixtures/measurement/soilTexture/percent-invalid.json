@@ -6,7 +6,9 @@
         "@id": "sandContent",
         "@type": "Term"
       },
-      "value": [80],
+      "value": [
+        80
+      ],
       "depthUpper": 0,
       "depthLower": 30
     },
@@ -16,7 +18,9 @@
         "@id": "siltContent",
         "@type": "Term"
       },
-      "value": [10],
+      "value": [
+        10
+      ],
       "depthUpper": 0,
       "depthLower": 30
     },
@@ -26,7 +30,9 @@
         "@id": "clayContent",
         "@type": "Term"
       },
-      "value": [10],
+      "value": [
+        10
+      ],
       "depthUpper": 0,
       "depthLower": 30
     },
@@ -45,7 +51,9 @@
         "@id": "sandContent",
         "@type": "Term"
       },
-      "value": [60],
+      "value": [
+        60
+      ],
       "depthUpper": 30,
       "depthLower": 50
     },
@@ -55,7 +63,9 @@
         "@id": "siltContent",
         "@type": "Term"
       },
-      "value": [20],
+      "value": [
+        20
+      ],
       "depthUpper": 30,
       "depthLower": 50
     },
@@ -65,7 +75,9 @@
         "@id": "clayContent",
         "@type": "Term"
       },
-      "value": [20],
+      "value": [
+        20
+      ],
       "depthUpper": 30,
       "depthLower": 50
     },

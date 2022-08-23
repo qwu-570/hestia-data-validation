@@ -20,10 +20,10 @@
     "soilAmendments": true,
     "water": true,
     "products": true,
-
     "cropResidue": true,
     "excretaManagement": true,
-    "animalFeed": true
+    "animalFeed": true,
+    "transport": false
   },
   "endDate": "2008-12",
   "products": [

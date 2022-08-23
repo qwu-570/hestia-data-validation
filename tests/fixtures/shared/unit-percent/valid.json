@@ -24,7 +24,9 @@
         "units": "%",
         "termType": "measurement"
       },
-      "value": [4.98]
+      "value": [
+        4.98
+      ]
     },
     {
       "@type": "Measurement",
@@ -35,7 +37,9 @@
         "units": "%",
         "termType": "measurement"
       },
-      "value": [0]
+      "value": [
+        0
+      ]
     }
   ],
   "dataPrivate": false

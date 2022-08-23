@@ -20,7 +20,8 @@
     "products": true,
     "cropResidue": true,
     "excretaManagement": true,
-    "animalFeed": true
+    "animalFeed": true,
+    "transport": false
   },
   "endDate": "2012",
   "products": [

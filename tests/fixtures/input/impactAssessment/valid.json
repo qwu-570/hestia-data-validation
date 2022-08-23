@@ -24,7 +24,8 @@
         "products": true,
         "cropResidue": true,
         "excretaManagement": true,
-        "animalFeed": true
+        "animalFeed": true,
+        "transport": false
       },
       "endDate": "2012",
       "inputs": [
@@ -71,7 +72,6 @@
       "functionalUnitQuantity": 1,
       "dataPrivate": false,
       "allocationMethod": "economic",
-
       "endDate": "2008"
     }
   ]

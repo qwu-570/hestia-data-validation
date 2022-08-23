@@ -7,7 +7,9 @@
         "@type": "Term",
         "name": "Altitude"
       },
-      "value": [10]
+      "value": [
+        10
+      ]
     },
     {
       "type": "Measurement",
@@ -16,7 +18,9 @@
         "@type": "Term",
         "name": "Altitude"
       },
-      "value": [20]
+      "value": [
+        20
+      ]
     }
   ]
 }

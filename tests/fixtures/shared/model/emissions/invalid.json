@@ -17,11 +17,11 @@
     "pesticidesAntibiotics": true,
     "water": true,
     "products": true,
-
     "cropResidue": false,
     "excretaManagement": true,
     "animalFeed": true,
-    "@type": "Completeness"
+    "@type": "Completeness",
+    "transport": false
   },
   "endDate": "2012",
   "startDate": "2020-12-10",
