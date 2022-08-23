@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.11.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.11.0...v0.11.1) (2022-08-23)
+
+
+### Features
+
+* **practice:** validate `liveAnimal` should set `system` as `Practice` ([741ba83](https://gitlab.com/hestia-earth/hestia-data-validation/commit/741ba837d620d796f9835b7810891a07acf96a93))
+* **property:** validate `volatileSolidsContent` value from units ([cb0a40c](https://gitlab.com/hestia-earth/hestia-data-validation/commit/cb0a40c073bc2b8f6f3a4af1173d2c4597cc04f9))
+
 ## [0.11.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.10.14...v0.11.0) (2022-07-29)
 
 
