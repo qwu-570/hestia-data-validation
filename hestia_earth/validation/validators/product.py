@@ -72,27 +72,33 @@ def validate_primary(products: list):
     }
 
 
-def _get_excreta_term(product: dict, column: str):
-    term_id = product.get('term', {}).get('@id')
-    term_type = product.get('term', {}).get('termType')
-    lookup = download_lookup(f"{term_type}.csv")
-    value = get_table_value(lookup, 'termid', term_id, column_name(column))
+def _get_excreta_term(lookup, product_id: str, column: str):
+    value = get_table_value(lookup, 'termid', product_id, column_name(column))
     return (value or '').split(';')
+
+
+UNITS_TO_EXCRETA_LOOKUP = {
+    'kg': ['allowedExcretaKgMassTermIds', 'recommendedExcretaKgMassTermIds'],
+    'kg N': ['allowedExcretaKgNTermIds', 'recommendedExcretaKgNTermIds'],
+    'kg Vs': ['allowedExcretaKgVsTermIds', 'recommendedExcretaKgVsTermIds']
+}
 
 
 def validate_excreta(cycle: dict, list_key: str = 'products'):
     primary_product = find_primary_product(cycle) or {}
-    allowed_ids = _get_excreta_term(primary_product, 'allowedExcretaKgNTermIds')
-    recommended_ids = _get_excreta_term(primary_product, 'recommendedExcretaKgNTermIds')
-    has_ids = len(allowed_ids) != 0 or len(recommended_ids) != 0
+    product_term_id = primary_product.get('term', {}).get('@id')
+    lookup = download_lookup(f"{primary_product.get('term', {}).get('termType')}.csv")
 
     def validate(values: tuple):
         index, product = values
         term_id = product.get('term', {}).get('@id')
         term_type = product.get('term', {}).get('termType')
         term_units = product.get('term', {}).get('units')
-        return term_type != TermTermType.EXCRETA.value or term_units != 'kg N' or (
-            term_id not in allowed_ids and {
+        allowed_column, recommended_column = UNITS_TO_EXCRETA_LOOKUP.get(term_units, [None, None])
+        allowed_ids = _get_excreta_term(lookup, product_term_id, allowed_column)
+        recommended_ids = _get_excreta_term(lookup, product_term_id, recommended_column)
+        return term_type != TermTermType.EXCRETA.value or (
+            len(allowed_ids) != 0 and term_id not in allowed_ids and {
                 'level': 'error',
                 'dataPath': f".{list_key}[{index}].term.@id",
                 'message': 'is too generic',
@@ -104,7 +110,7 @@ def validate_excreta(cycle: dict, list_key: str = 'products'):
                 }
             }
         ) or (
-            term_id not in recommended_ids and {
+            len(recommended_ids) != 0 and term_id not in recommended_ids and {
                 'level': 'warning',
                 'dataPath': f".{list_key}[{index}].term.@id",
                 'message': 'is too generic',
@@ -117,4 +123,4 @@ def validate_excreta(cycle: dict, list_key: str = 'products'):
             }
         ) or True
 
-    return not has_ids or _filter_list_errors(map(validate, enumerate(cycle.get(list_key, []))))
+    return _filter_list_errors(map(validate, enumerate(cycle.get(list_key, []))))
