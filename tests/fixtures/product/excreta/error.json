@@ -1,0 +1,52 @@
+{
+  "id": "3",
+  "type": "Cycle",
+  "name": "Generic Crop, grain - Australia - 1968-2008",
+  "functionalUnit": "1 ha",
+  "defaultSource": {
+    "id": "1",
+    "type": "Source"
+  },
+  "description": "cCTSRN0",
+  "site": {
+    "id": "1",
+    "type": "Site"
+  },
+  "dataPrivate": false,
+  "dataCompleteness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertilizer": true,
+    "other": true,
+    "pesticidesAntibiotics": true,
+    "soilAmendments": true,
+    "water": true,
+    "products": true,
+    "cropResidue": true,
+    "excretaManagement": true,
+    "animalFeed": true,
+    "transport": false
+  },
+  "endDate": "2008-12",
+  "products": [
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "@id": "chicken",
+        "termType": "liveAnimal"
+      },
+      "primary": true
+    },
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "@id": "excretaCamelsKgN",
+        "termType": "excreta",
+        "units": "kg N"
+      }
+    }
+  ]
+}

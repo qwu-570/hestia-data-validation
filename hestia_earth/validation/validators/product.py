@@ -72,31 +72,49 @@ def validate_primary(products: list):
     }
 
 
-def _get_excreta_term(cycle: dict):
-    product = find_primary_product(cycle) or {}
+def _get_excreta_term(product: dict, column: str):
     term_id = product.get('term', {}).get('@id')
     term_type = product.get('term', {}).get('termType')
     lookup = download_lookup(f"{term_type}.csv")
-    return product, get_table_value(lookup, 'termid', term_id, column_name('excretaKgNTermId'))
+    value = get_table_value(lookup, 'termid', term_id, column_name(column))
+    return (value or '').split(';')
 
 
 def validate_excreta(cycle: dict, list_key: str = 'products'):
-    primary_product, excreta = _get_excreta_term(cycle)
+    primary_product = find_primary_product(cycle) or {}
+    allowed_ids = _get_excreta_term(primary_product, 'allowedExcretaKgNTermIds')
+    recommended_ids = _get_excreta_term(primary_product, 'recommendedExcretaKgNTermIds')
+    has_ids = len(allowed_ids) != 0 or len(recommended_ids) != 0
 
     def validate(values: tuple):
         index, product = values
         term_id = product.get('term', {}).get('@id')
         term_type = product.get('term', {}).get('termType')
-        return term_type != TermTermType.EXCRETA.value or term_id == excreta or {
-            'level': 'warning',
-            'dataPath': f".{list_key}[{index}].term.@id",
-            'message': 'is too generic',
-            'params': {
-                'product': primary_product.get('term'),
-                'term': product.get('term', {}),
-                'current': term_id,
-                'expected': excreta
+        term_units = product.get('term', {}).get('units')
+        return term_type != TermTermType.EXCRETA.value or term_units != 'kg N' or (
+            term_id not in allowed_ids and {
+                'level': 'error',
+                'dataPath': f".{list_key}[{index}].term.@id",
+                'message': 'is too generic',
+                'params': {
+                    'product': primary_product.get('term'),
+                    'term': product.get('term', {}),
+                    'current': term_id,
+                    'expected': allowed_ids
+                }
             }
-        }
+        ) or (
+            term_id not in recommended_ids and {
+                'level': 'warning',
+                'dataPath': f".{list_key}[{index}].term.@id",
+                'message': 'is too generic',
+                'params': {
+                    'product': primary_product.get('term'),
+                    'term': product.get('term', {}),
+                    'current': term_id,
+                    'expected': recommended_ids
+                }
+            }
+        ) or True
 
-    return not excreta or _filter_list_errors(map(validate, enumerate(cycle.get(list_key, []))))
+    return not has_ids or _filter_list_errors(map(validate, enumerate(cycle.get(list_key, []))))

@@ -112,16 +112,42 @@ def test_validate_excreta_warning():
         'params': {
             'product': {
                 '@type': 'Term',
-                '@id': 'meatChickenLiveweight',
-                'termType': 'animalProduct'
+                '@id': 'chicken',
+                'termType': 'liveAnimal'
             },
             'term': {
                 '@type': 'Term',
                 '@id': 'excretaKgN',
-                'termType': 'excreta'
+                'termType': 'excreta',
+                'units': 'kg N'
             },
             'current': 'excretaKgN',
-            'expected': 'excretaPoultryKgN'
+            'expected': ['excretaPoultryKgN']
+        }
+    }
+
+
+def test_validate_excreta_error():
+    with open(f"{fixtures_path}/product/excreta/error.json") as f:
+        data = json.load(f)
+    assert validate_excreta(data) == {
+        'level': 'error',
+        'dataPath': '.products[1].term.@id',
+        'message': 'is too generic',
+        'params': {
+            'product': {
+                '@type': 'Term',
+                '@id': 'chicken',
+                'termType': 'liveAnimal'
+            },
+            'term': {
+                '@type': 'Term',
+                '@id': 'excretaCamelsKgN',
+                'termType': 'excreta',
+                'units': 'kg N'
+            },
+            'current': 'excretaCamelsKgN',
+            'expected': ['excretaKgN', 'excretaPoultryKgN']
         }
     }
 

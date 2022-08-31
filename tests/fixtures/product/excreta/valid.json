@@ -34,8 +34,8 @@
       "type": "Product",
       "term": {
         "@type": "Term",
-        "@id": "meatChickenLiveweight",
-        "termType": "animalProduct"
+        "@id": "chicken",
+        "termType": "liveAnimal"
       },
       "primary": true
     },
@@ -44,7 +44,8 @@
       "term": {
         "@type": "Term",
         "@id": "excretaPoultryKgN",
-        "termType": "excreta"
+        "termType": "excreta",
+        "units": "kg N"
       }
     }
   ]
