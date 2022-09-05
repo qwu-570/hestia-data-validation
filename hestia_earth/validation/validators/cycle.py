@@ -193,7 +193,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_linked_source_privacy(cycle, 'defaultSource', node_map),
         validate_private_has_source(cycle, 'defaultSource'),
         validate_cycleDuration(cycle) if _should_validate_cycleDuration(cycle) else True,
-        validate_dataCompleteness(cycle.get('dataCompleteness', {}), site) if 'dataCompleteness' in cycle else True,
+        validate_dataCompleteness(cycle, site) if 'dataCompleteness' in cycle else True,
         validate_siteDuration(cycle),
         validate_otherSites_cycleDuration(cycle),
         validate_possibleCoverCrop(cycle)
