@@ -1,7 +1,7 @@
 from hestia_earth.schema import TermTermType
 from hestia_earth.utils.model import find_primary_product
 from hestia_earth.utils.lookup import get_table_value, download_lookup, column_name
-from hestia_earth.utils.tools import list_sum, flatten
+from hestia_earth.utils.tools import list_sum, flatten, non_empty_list
 
 from hestia_earth.validation.utils import _list_sum, _filter_list_errors
 
@@ -74,13 +74,13 @@ def validate_primary(products: list):
 
 def _get_excreta_term(lookup, product_id: str, column: str):
     value = get_table_value(lookup, 'termid', product_id, column_name(column))
-    return (value or '').split(';')
+    return non_empty_list((value or '').split(';'))
 
 
 UNITS_TO_EXCRETA_LOOKUP = {
     'kg': ['allowedExcretaKgMassTermIds', 'recommendedExcretaKgMassTermIds'],
     'kg N': ['allowedExcretaKgNTermIds', 'recommendedExcretaKgNTermIds'],
-    'kg Vs': ['allowedExcretaKgVsTermIds', 'recommendedExcretaKgVsTermIds']
+    'kg VS': ['allowedExcretaKgVsTermIds', 'recommendedExcretaKgVsTermIds']
 }
 
 
