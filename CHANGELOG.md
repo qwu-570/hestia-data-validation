@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.11.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.11.2...v0.11.3) (2022-09-06)
+
+
+### Bug Fixes
+
+* **product:** fix typo in `kg VS` units ([9c7e361](https://gitlab.com/hestia-earth/hestia-data-validation/commit/9c7e36164cc6aa62fa419fa130b77a53ee581349))
+
 ### [0.11.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.11.1...v0.11.2) (2022-09-06)
 
 
