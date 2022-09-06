@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.11.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.11.1...v0.11.2) (2022-09-06)
+
+
+### Features
+
+* **dataCompleteness:** validate `material` if used with `fuel` ([59e8659](https://gitlab.com/hestia-earth/hestia-data-validation/commit/59e86594fd00bd218409c3ebf88f5e241f5f44b2))
+* **product:** handle different `units` while validating `excreta` ([25621ed](https://gitlab.com/hestia-earth/hestia-data-validation/commit/25621edd944068d90637e629cb02232b86a87ac3))
+* **product:** handle error `excreta` term is not allowed ([5ca4378](https://gitlab.com/hestia-earth/hestia-data-validation/commit/5ca4378299fa7b7091a67e8dfb62ae30171dce56))
+
 ### [0.11.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.11.0...v0.11.1) (2022-08-23)
 
 
