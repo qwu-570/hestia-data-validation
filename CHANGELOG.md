@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.11.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.11.3...v0.11.4) (2022-09-20)
+
+
+### Features
+
+* **cycle:** handle glass site type ([260be73](https://gitlab.com/hestia-earth/hestia-data-validation/commit/260be7326879ddc9d466c248387748dc328b8665))
+* **measurement:** set error instead of warning on mixed depths missing ([0ca3030](https://gitlab.com/hestia-earth/hestia-data-validation/commit/0ca3030157f16a3241bbc0f6a44f81ca5a096200))
+
 ### [0.11.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.11.2...v0.11.3) (2022-09-06)
 
 
