@@ -19,7 +19,10 @@ def _validate_cropland(data_completeness: dict, site: dict):
             'message': f"should be true for site of type {site_type}"
         }
 
-    return site_type != SiteSiteType.CROPLAND.value or _filter_list_errors(map(validate_key, validate_keys))
+    return site_type not in [
+        SiteSiteType.CROPLAND.value,
+        SiteSiteType.GLASS_OR_HIGH_ACCESSIBLE_COVER.value
+    ] or _filter_list_errors(map(validate_key, validate_keys))
 
 
 def _validate_all_values(data_completeness: dict):

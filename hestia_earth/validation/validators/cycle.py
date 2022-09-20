@@ -35,6 +35,7 @@ from .property import (
 
 SITE_TYPES_RESTRICTED = [
     SiteSiteType.CROPLAND.value,
+    SiteSiteType.GLASS_OR_HIGH_ACCESSIBLE_COVER.value,
     SiteSiteType.PERMANENT_PASTURE.value
 ]
 PRODUCTS_MODEL_CONFIG = {
