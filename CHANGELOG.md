@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.11.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.11.4...v0.11.5) (2022-09-22)
+
+
+### Bug Fixes
+
+* **measurement:** require depths only for `soilTexture` ([7f3eda5](https://gitlab.com/hestia-earth/hestia-data-validation/commit/7f3eda5925c4feb9da83880d057c4c8b86a9fefc))
+
 ### [0.11.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.11.3...v0.11.4) (2022-09-20)
 
 
