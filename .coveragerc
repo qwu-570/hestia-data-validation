@@ -5,6 +5,7 @@ omit =
     run.py
     **/version.py
     tests/*
+    hestia_earth/validation/mocking/*
 
 [html]
 directory=coverage

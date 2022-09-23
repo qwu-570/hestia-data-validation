@@ -21,6 +21,9 @@ dist/
 samples/
 data/
 !hestia_earth/**/data
+hestia_earth/**/*.jsonld
+hestia_earth/**/*.json
+hestia_earth/**/*.txt
 *.egg-info
 .env
 *.log

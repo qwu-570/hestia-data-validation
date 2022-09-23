@@ -7,6 +7,7 @@ default:
 
 stages:
   - test
+  - build
   - deploy
 
 lint-commit:
@@ -61,9 +62,23 @@ test:
   except:
     - tags
 
-deploy-test:
+build-mocking:
+  stage: build
+  script:
+    - source envs/.${CI_COMMIT_REF_NAME}.env || source envs/.master.env
+    - python build_mocking.py search-results.json
+  artifacts:
+    paths:
+      - search-results.json
+  only:
+    - develop
+    - master
+    - tags
+
+deploy-dev:
   stage: deploy
   script:
+    - cp search-results.json hestia_earth/validation/mocking/.
     - twine upload -u $PYPI_USERNAME -p $PYPI_PASSWORD --repository-url https://test.pypi.org/legacy/ dist/* || true
   only:
     - develop
@@ -71,6 +86,7 @@ deploy-test:
 deploy:
   stage: deploy
   script:
+    - cp search-results.json hestia_earth/validation/mocking/.
     - twine upload -u $PYPI_USERNAME -p $PYPI_PASSWORD --skip-existing dist/*
   only:
     - tags
