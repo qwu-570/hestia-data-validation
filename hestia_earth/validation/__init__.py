@@ -7,6 +7,7 @@ from .log import logger
 from .validators import validate_node
 from .utils import _group_nodes, _hash_nodes
 from .mocking import auto_mock
+from .gee import init_gee_by_nodes
 
 __path__ = extend_path(__path__, __name__)
 
@@ -27,6 +28,7 @@ def validate(nodes: List[dict]):
     """
     now = current_time_ms()
     auto_mock()
+    init_gee_by_nodes(nodes)
     with ThreadPoolExecutor() as executor:
         results = list(executor.map(validate_node(_group_nodes(nodes), _hash_nodes(nodes)), nodes))
     logger.info('time=%s, unit=ms', current_time_ms() - now)
