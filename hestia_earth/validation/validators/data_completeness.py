@@ -2,7 +2,8 @@ from hestia_earth.schema import SiteSiteType, TermTermType
 from hestia_earth.utils.model import filter_list_term_type, find_term_match
 from hestia_earth.utils.tools import list_sum
 
-from hestia_earth.validation.utils import _filter_list_errors, get_fuel_terms
+from hestia_earth.validation.utils import _filter_list_errors
+from hestia_earth.validation.terms import get_fuel_terms
 
 
 def _validate_cropland(data_completeness: dict, site: dict):

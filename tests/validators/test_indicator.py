@@ -11,7 +11,7 @@ class_path = 'hestia_earth.validation.validators.indicator'
 models = ['ipcc2007']
 
 
-@patch(f"{class_path}._methodModels", return_value=models)
+@patch(f"{class_path}.get_methodModels", return_value=models)
 def test_validate_characterisedIndicator_model_valid(*args):
     # no infrastructure should be valid
     assert validate_characterisedIndicator_model({}, 'impacts') is True
@@ -21,7 +21,7 @@ def test_validate_characterisedIndicator_model_valid(*args):
     assert validate_characterisedIndicator_model(data, 'impacts') is True
 
 
-@patch(f"{class_path}._methodModels", return_value=models)
+@patch(f"{class_path}.get_methodModels", return_value=models)
 def test_validate_characterisedIndicator_model_invalid(*args):
     with open(f"{fixtures_path}/indicator/characterisedIndicator-methodModel/invalid.json") as f:
         data = json.load(f)
@@ -43,7 +43,7 @@ def test_validate_characterisedIndicator_model_invalid(*args):
     }
 
 
-@patch(f"{class_path}._methodModels", return_value=models)
+@patch(f"{class_path}.get_methodModels", return_value=models)
 def test_validate_landTransformation_valid(*args):
     # no infrastructure should be valid
     assert validate_landTransformation({}, 'emissionsResourceUse') is True
@@ -53,7 +53,7 @@ def test_validate_landTransformation_valid(*args):
     assert validate_landTransformation({'emissionsResourceUse': data['nodes']}, 'emissionsResourceUse') is True
 
 
-@patch(f"{class_path}._methodModels", return_value=models)
+@patch(f"{class_path}.get_methodModels", return_value=models)
 def test_validate_landTransformation_invalid(*args):
     with open(f"{fixtures_path}/indicator/landTransformation/invalid.json") as f:
         data = json.load(f)

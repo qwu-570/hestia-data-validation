@@ -1,11 +1,11 @@
-from hestia_earth.schema import SchemaType, CycleFunctionalUnit, SiteSiteType, TermTermType
+from hestia_earth.schema import CycleFunctionalUnit, SiteSiteType, TermTermType
 from hestia_earth.utils.tools import flatten, list_sum
 from hestia_earth.utils.date import diff_in_days, is_in_days
-from hestia_earth.utils.api import find_node
 from hestia_earth.utils.model import find_term_match
 from hestia_earth.utils.lookup import get_table_value, download_lookup, column_name
 
 from hestia_earth.validation.utils import _find_linked_node, _value_average, _list_sum_terms
+from hestia_earth.validation.terms import get_crop_residue_terms
 from .shared import (
     validate_dates, validate_list_dates, validate_date_lt_today, validate_list_min_below_max,
     validate_list_term_percent, validate_linked_source_privacy, validate_list_dates_length, validate_list_date_lt_today,
@@ -98,13 +98,8 @@ def validate_sum_aboveGroundCropResidue(products: list):
     }
 
 
-def _crop_residue_terms():
-    terms = find_node(SchemaType.TERM, {'termType': TermTermType.CROPRESIDUE.value})
-    return [term.get('@id') for term in terms if term.get('@id')]
-
-
 def validate_crop_residue_completeness(cycle: dict, site: dict):
-    terms = _crop_residue_terms()
+    terms = get_crop_residue_terms()
 
     def validate_sum():
         products = cycle.get('products', [])

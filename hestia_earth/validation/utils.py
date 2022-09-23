@@ -3,8 +3,7 @@ import json
 from typing import List
 from functools import reduce
 from datetime import datetime
-from hestia_earth.schema import SchemaType, TermTermType
-from hestia_earth.utils.api import download_hestia, search
+from hestia_earth.utils.api import download_hestia
 from hestia_earth.utils.tools import list_average, safe_parse_date, list_sum
 
 
@@ -204,46 +203,3 @@ def run_model_from_node(node: dict, data: dict):
     methodModel = node.get('methodModel', {}).get('@id')
     term_id = node.get('term', {}).get('@id')
     return run_model(methodModel, term_id, data)
-
-
-def get_fuel_terms():
-    """
-    Find all "liquid" `fuel` terms from the Glossary:
-    - https://hestia.earth/glossary?termType=fuel&query=gasoline
-    - https://hestia.earth/glossary?termType=fuel&query=diesel
-
-    Returns
-    -------
-    list
-        List of matching term `@id` as `str`.
-    """
-    terms = search({
-        "bool": {
-            "must": [
-                {
-                    "match": {
-                        "@type": SchemaType.TERM.value
-                    }
-                },
-                {
-                    "match": {
-                        "termType.keyword": TermTermType.FUEL.value
-                    }
-                }
-            ],
-            "should": [
-                {
-                    "regexp": {
-                        "name": "*gasoline*"
-                    }
-                },
-                {
-                    "regexp": {
-                        "name": "*diesel*"
-                    }
-                }
-            ],
-            "minimum_should_match": 1
-        }
-    }, limit=100)
-    return list(map(lambda n: n['@id'], terms))
