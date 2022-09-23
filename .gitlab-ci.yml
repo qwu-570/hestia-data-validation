@@ -2,8 +2,6 @@ default:
   image: python:3.9
   before_script:
     - pip install -r requirements.txt
-    - pip install twine
-    - python setup.py sdist bdist_wheel
 
 stages:
   - test
@@ -78,6 +76,8 @@ deploy-dev:
   stage: deploy
   script:
     - cp search-results.json hestia_earth/validation/mocking/.
+    - pip install twine
+    - python setup.py sdist bdist_wheel
     - twine upload -u $PYPI_USERNAME -p $PYPI_PASSWORD --repository-url https://test.pypi.org/legacy/ dist/* || true
   only:
     - develop
@@ -86,6 +86,8 @@ deploy:
   stage: deploy
   script:
     - cp search-results.json hestia_earth/validation/mocking/.
+    - python setup.py sdist bdist_wheel
+    - pip install twine
     - twine upload -u $PYPI_USERNAME -p $PYPI_PASSWORD --skip-existing dist/*
   only:
     - tags
