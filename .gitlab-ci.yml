@@ -72,7 +72,6 @@ build-mocking:
       - search-results.json
   only:
     - develop
-    - master
     - tags
 
 deploy-dev:
