@@ -193,78 +193,85 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_siteDuration(cycle),
         validate_otherSites_cycleDuration(cycle),
         validate_possibleCoverCrop(cycle)
-    ]) + flatten([
-        validate_list_model(cycle, 'emissions'),
-        validate_list_dates(cycle, 'emissions'),
-        validate_list_dates_format(cycle, 'emissions'),
-        validate_list_min_below_max(cycle, 'emissions'),
-        validate_list_value_between_min_max(cycle, 'emissions'),
-        validate_list_term_percent(cycle, 'emissions'),
-        validate_list_dates_length(cycle, 'emissions'),
-        validate_list_date_lt_today(cycle, 'emissions', ['startDate', 'endDate']),
-        validate_properties_default_value(cycle, 'emissions'),
-        validate_properties_valueType(cycle, 'emissions'),
-        validate_linked_terms(cycle, 'emissions', 'inputs', 'inputs', True),
-        validate_linked_terms(cycle, 'emissions', 'transformation', 'transformations', True)
-    ] if len(cycle.get('emissions', [])) > 0 else []) + flatten([
-        validate_list_dates(cycle, 'inputs'),
-        validate_list_dates_format(cycle, 'inputs'),
-        validate_list_dates_length(cycle, 'inputs'),
-        validate_list_date_lt_today(cycle, 'inputs', ['startDate', 'endDate']),
-        validate_list_min_below_max(cycle, 'inputs'),
-        validate_list_value_between_min_max(cycle, 'inputs'),
-        validate_list_term_percent(cycle, 'inputs'),
-        validate_properties_default_value(cycle, 'inputs'),
-        validate_properties_valueType(cycle, 'inputs'),
-        validate_volatileSolidsContent(cycle, 'inputs'),
-        validate_must_include_id(cycle['inputs']),
-        validate_input_country(cycle, 'inputs'),
-        validate_related_impacts(cycle, 'inputs', node_map)
-    ] if len(cycle.get('inputs', [])) > 0 else []) + flatten([
-        validate_list_dates(cycle, 'products'),
-        validate_list_dates_format(cycle, 'products'),
-        validate_list_dates_length(cycle, 'products'),
-        validate_list_date_lt_today(cycle, 'products', ['startDate', 'endDate']),
-        validate_list_min_below_max(cycle, 'products'),
-        validate_list_value_between_min_max(cycle, 'products'),
-        validate_list_term_percent(cycle, 'products'),
-        validate_economicValueShare(cycle.get('products')),
-        validate_sum_aboveGroundCropResidue(cycle.get('products')),
-        validate_value_empty(cycle.get('products')),
-        validate_value_0(cycle.get('products')),
-        validate_product_primary(cycle.get('products')),
-        validate_properties_default_value(cycle, 'products'),
-        validate_properties_valueType(cycle, 'products'),
-        validate_volatileSolidsContent(cycle, 'products'),
-        validate_crop_residue_completeness(cycle, site) if 'dataCompleteness' in cycle and site else True,
-        validate_list_model_config(cycle, 'products', PRODUCTS_MODEL_CONFIG),
-        validate_excreta(cycle, 'products')
-    ] if len(cycle.get('products', [])) > 0 else []) + flatten([
-        validate_list_dates(cycle, 'practices'),
-        validate_list_dates_format(cycle, 'practices'),
-        validate_list_date_lt_today(cycle, 'practices', ['startDate', 'endDate']),
-        validate_list_min_below_max(cycle, 'practices'),
-        validate_list_value_between_min_max(cycle, 'practices'),
-        validate_list_term_percent(cycle, 'practices'),
-        validate_cropResidueManagement(cycle.get('practices')),
-        validate_longFallowPeriod(cycle.get('practices')),
-        validate_properties_default_value(cycle, 'practices'),
-        validate_properties_valueType(cycle, 'practices'),
-        validate_list_duplicate_values(cycle, 'practices', 'term.termType', TermTermType.EXCRETAMANAGEMENT.value),
-        validate_excretaManagement(cycle, cycle.get('practices')),
-        validate_no_tillage(cycle.get('practices')),
-        validate_tillage_site_type(cycle.get('practices'), site) if site else True,
-        validate_tillage_values(cycle.get('practices')),
-        validate_liveAnimal_system(cycle)
-    ] if len(cycle.get('practices', [])) > 0 else []) + flatten([
-        validate_functionalUnit(cycle, site)
-    ] if 'functionalUnit' in cycle and site else []) + flatten([
-        validate_list_dates(cycle, 'transformations'),
-        validate_list_dates_format(cycle, 'transformations'),
-        validate_list_date_lt_today(cycle, 'transformations', ['startDate', 'endDate']),
-        validate_previous_transformation(cycle.get('transformations')),
-        validate_first_transformation_fields(cycle.get('transformations')),
-        validate_first_transformation_input(cycle, cycle.get('transformations')),
-        validate_transformation_excretaManagement(cycle.get('transformations')),
-        validate_linked_emission(cycle, 'transformations')
-    ] if len(cycle.get('transformations', [])) > 0 else [])
+    ]) + flatten(
+        ([
+            validate_functionalUnit(cycle, site)
+        ] if 'functionalUnit' in cycle and site else []) +
+        ([
+            validate_list_model(cycle, 'emissions'),
+            validate_list_dates(cycle, 'emissions'),
+            validate_list_dates_format(cycle, 'emissions'),
+            validate_list_min_below_max(cycle, 'emissions'),
+            validate_list_value_between_min_max(cycle, 'emissions'),
+            validate_list_term_percent(cycle, 'emissions'),
+            validate_list_dates_length(cycle, 'emissions'),
+            validate_list_date_lt_today(cycle, 'emissions', ['startDate', 'endDate']),
+            validate_properties_default_value(cycle, 'emissions'),
+            validate_properties_valueType(cycle, 'emissions'),
+            validate_linked_terms(cycle, 'emissions', 'inputs', 'inputs', True),
+            validate_linked_terms(cycle, 'emissions', 'transformation', 'transformations', True)
+        ] if len(cycle.get('emissions', [])) > 0 else []) +
+        ([
+            validate_list_dates(cycle, 'inputs'),
+            validate_list_dates_format(cycle, 'inputs'),
+            validate_list_dates_length(cycle, 'inputs'),
+            validate_list_date_lt_today(cycle, 'inputs', ['startDate', 'endDate']),
+            validate_list_min_below_max(cycle, 'inputs'),
+            validate_list_value_between_min_max(cycle, 'inputs'),
+            validate_list_term_percent(cycle, 'inputs'),
+            validate_properties_default_value(cycle, 'inputs'),
+            validate_properties_valueType(cycle, 'inputs'),
+            validate_volatileSolidsContent(cycle, 'inputs'),
+            validate_must_include_id(cycle['inputs']),
+            validate_input_country(cycle, 'inputs'),
+            validate_related_impacts(cycle, 'inputs', node_map)
+        ] if len(cycle.get('inputs', [])) > 0 else []) +
+        ([
+            validate_list_dates(cycle, 'products'),
+            validate_list_dates_format(cycle, 'products'),
+            validate_list_dates_length(cycle, 'products'),
+            validate_list_date_lt_today(cycle, 'products', ['startDate', 'endDate']),
+            validate_list_min_below_max(cycle, 'products'),
+            validate_list_value_between_min_max(cycle, 'products'),
+            validate_list_term_percent(cycle, 'products'),
+            validate_economicValueShare(cycle.get('products')),
+            validate_sum_aboveGroundCropResidue(cycle.get('products')),
+            validate_value_empty(cycle.get('products')),
+            validate_value_0(cycle.get('products')),
+            validate_product_primary(cycle.get('products')),
+            validate_properties_default_value(cycle, 'products'),
+            validate_properties_valueType(cycle, 'products'),
+            validate_volatileSolidsContent(cycle, 'products'),
+            validate_crop_residue_completeness(cycle, site) if 'dataCompleteness' in cycle and site else True,
+            validate_list_model_config(cycle, 'products', PRODUCTS_MODEL_CONFIG),
+            validate_excreta(cycle, 'products')
+        ] if len(cycle.get('products', [])) > 0 else []) +
+        ([
+            validate_list_dates(cycle, 'practices'),
+            validate_list_dates_format(cycle, 'practices'),
+            validate_list_date_lt_today(cycle, 'practices', ['startDate', 'endDate']),
+            validate_list_min_below_max(cycle, 'practices'),
+            validate_list_value_between_min_max(cycle, 'practices'),
+            validate_list_term_percent(cycle, 'practices'),
+            validate_cropResidueManagement(cycle.get('practices')),
+            validate_longFallowPeriod(cycle.get('practices')),
+            validate_properties_default_value(cycle, 'practices'),
+            validate_properties_valueType(cycle, 'practices'),
+            validate_list_duplicate_values(cycle, 'practices', 'term.termType', TermTermType.EXCRETAMANAGEMENT.value),
+            validate_excretaManagement(cycle, cycle.get('practices')),
+            validate_no_tillage(cycle.get('practices')),
+            validate_tillage_site_type(cycle.get('practices'), site) if site else True,
+            validate_tillage_values(cycle.get('practices')),
+            validate_liveAnimal_system(cycle)
+        ] if len(cycle.get('practices', [])) > 0 else []) +
+        ([
+            validate_list_dates(cycle, 'transformations'),
+            validate_list_dates_format(cycle, 'transformations'),
+            validate_list_date_lt_today(cycle, 'transformations', ['startDate', 'endDate']),
+            validate_previous_transformation(cycle.get('transformations')),
+            validate_first_transformation_fields(cycle.get('transformations')),
+            validate_first_transformation_input(cycle, cycle.get('transformations')),
+            validate_transformation_excretaManagement(cycle.get('transformations')),
+            validate_linked_emission(cycle, 'transformations')
+        ] if len(cycle.get('transformations', [])) > 0 else [])
+    )
