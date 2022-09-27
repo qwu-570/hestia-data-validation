@@ -40,6 +40,17 @@
       "value": [
         0
       ]
+    },
+    {
+      "@type": "Measurement",
+      "term": {
+        "@id": "clayContent",
+        "@type": "Term",
+        "name": "Clay content",
+        "units": "%",
+        "termType": "measurement"
+      },
+      "value": []
     }
   ],
   "dataPrivate": false

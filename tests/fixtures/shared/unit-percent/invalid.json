@@ -29,5 +29,19 @@
       ]
     }
   ],
+  "practices": [
+    {
+      "@type": "Practice",
+      "term": {
+        "@id": "irrigated",
+        "@type": "Term",
+        "units": "%",
+        "termType": "waterRegime"
+      },
+      "value": [
+        "This should be a number"
+      ]
+    }
+  ],
   "dataPrivate": false
 }

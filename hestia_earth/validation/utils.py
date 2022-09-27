@@ -38,6 +38,9 @@ def _safe_cast(val, to_type, default=None):
 def _hash_dict(value: dict): return json.dumps(value, sort_keys=True)
 
 
+def _is_number(value): return value is not None and (isinstance(value, float) or isinstance(value, int))
+
+
 def _is_same_dict(a: dict, b: dict): return _hash_dict(a) == _hash_dict(b)
 
 
@@ -111,8 +114,7 @@ def _same_properties(value: dict, props: List[str]):
 def _value_average(node: dict, default=0, key='value'):
     try:
         value = node.get(key)
-        is_number = value is not None and (isinstance(value, float) or isinstance(value, int))
-        return value if is_number else list_average(value, default)
+        return list_average(value, default) if isinstance(value, list) else value
     except Exception:
         return default
 
