@@ -43,8 +43,8 @@
       "type": "Practice",
       "term": {
         "@type": "Term",
-        "name": "Free range",
-        "@id": "freeRange",
+        "name": "Free range system",
+        "@id": "freeRangeSystem",
         "termType": "system"
       }
     }

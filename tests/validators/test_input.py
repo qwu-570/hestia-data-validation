@@ -26,7 +26,7 @@ def test_validate_must_include_id_invalid():
     with open(f"{fixtures_path}/input/mustIncludeId/invalid.json") as f:
         data = json.load(f)
     assert validate_must_include_id(data.get('nodes')) == {
-        'level': 'error',
+        'level': 'warning',
         'dataPath': '.inputs[0]',
         'message': 'should add missing inputs: potassiumNitrateKgK2O'
     }
