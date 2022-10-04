@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.11.9](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.11.8...v0.11.9) (2022-10-04)
+
+
+### Features
+
+* **impact assessment:** add validators for `endpoints` ([8818245](https://gitlab.com/hestia-earth/hestia-data-validation/commit/881824513d08ac6be389cd15c3d180404971bb15))
+* **input:** reduce validation level to `warning` on must include all fertilizers ([32496a6](https://gitlab.com/hestia-earth/hestia-data-validation/commit/32496a6cb3f5629fde9b1cc8a2fe936de42dbb78))
+
+
+### Bug Fixes
+
+* **shared:** validate percentage value is not a number ([1876af2](https://gitlab.com/hestia-earth/hestia-data-validation/commit/1876af2f549d7df06d09a3ca4f99d235c942c791))
+
 ### [0.11.8](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.11.7...v0.11.8) (2022-09-23)
 
 ### [0.11.7](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.11.6...v0.11.7) (2022-09-23)
