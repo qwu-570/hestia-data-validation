@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.12.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.11.9...v0.12.0) (2022-10-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* **requirements:** schema min version is `12.0.0` and models min version is `0.35.0`
+
+### Features
+
+* **requirements:** use schema `12.0.0` ([4e0c1af](https://gitlab.com/hestia-earth/hestia-data-validation/commit/4e0c1af3859ca62028eb347584c6a2e0b5b9d984))
+
 ### [0.11.9](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.11.8...v0.11.9) (2022-10-04)
 
 
