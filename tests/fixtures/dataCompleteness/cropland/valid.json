@@ -2,7 +2,7 @@
   "type": "Completeness",
   "electricityFuel": false,
   "material": false,
-  "fertilizer": false,
+  "fertiliser": false,
   "other": false,
   "pesticidesAntibiotics": false,
   "soilAmendments": false,

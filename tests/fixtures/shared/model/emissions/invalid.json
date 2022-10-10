@@ -11,7 +11,7 @@
   "dataCompleteness": {
     "electricityFuel": true,
     "material": true,
-    "fertilizer": true,
+    "fertiliser": true,
     "other": true,
     "soilAmendments": true,
     "pesticidesAntibiotics": true,
@@ -58,7 +58,7 @@
           "CO(NH2)2",
           "Carbamide"
         ],
-        "termType": "inorganicFertilizer"
+        "termType": "inorganicFertiliser"
       },
       "value": [
         50,

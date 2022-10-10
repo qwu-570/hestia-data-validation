@@ -13,7 +13,7 @@
       "authors": []
     },
     "intendedApplication": "Research",
-    "studyReasons": "(i) assess the global warming impacts of no-till (NT) vs. conventional till (CT), stubble retention (SR) vs. stubble burning (SB), and N fertilizer application (NF) vs. no N fertilization (N0); (ii) identify the major emission sources/sinks from a life cycle perspective; and (iii) revisit previous studies and suggest the most effective mitigation strategies for effectively reducing the GHG emissions from wheat production in Australia.",
+    "studyReasons": "(i) assess the global warming impacts of no-till (NT) vs. conventional till (CT), stubble retention (SR) vs. stubble burning (SB), and N fertiliser application (NF) vs. no N fertilization (N0); (ii) identify the major emission sources/sinks from a life cycle perspective; and (iii) revisit previous studies and suggest the most effective mitigation strategies for effectively reducing the GHG emissions from wheat production in Australia.",
     "comparativeAssertions": true,
     "intendedAudience": "Researchers",
     "uploadDate": "2020-08-14",
@@ -191,7 +191,7 @@
     "type": "Completeness",
     "electricityFuel": true,
     "material": true,
-    "fertilizer": true,
+    "fertiliser": true,
     "other": true,
     "pesticidesAntibiotics": true,
     "soilAmendments": true,

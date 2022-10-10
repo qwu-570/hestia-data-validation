@@ -6,7 +6,7 @@
         "@id": "potassiumNitrateKgN",
         "@type": "Term",
         "name": "Potassium Nitrate (kg N)",
-        "termType": "inorganicFertilizer"
+        "termType": "inorganicFertiliser"
       }
     }
   ]

@@ -8,7 +8,7 @@ from .shared import validate_country
 
 MUST_INCLUDE_ID_COL = column_name('mustIncludeId')
 MUST_INCLUDE_ID_TERM_TYPES = [
-    TermTermType.INORGANICFERTILIZER.value
+    TermTermType.INORGANICFERTILISER.value
 ]
 
 

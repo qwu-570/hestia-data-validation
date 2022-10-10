@@ -12,7 +12,7 @@
     "type": "Completeness",
     "electricityFuel": true,
     "material": true,
-    "fertilizer": true,
+    "fertiliser": true,
     "other": true,
     "pesticidesAntibiotics": true,
     "soilAmendments": true,

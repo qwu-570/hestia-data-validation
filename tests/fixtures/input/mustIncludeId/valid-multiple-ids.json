@@ -6,7 +6,7 @@
         "@id": "npkBlendKgN",
         "@type": "Term",
         "name": "NPK Blend (kg N)",
-        "termType": "inorganicFertilizer"
+        "termType": "inorganicFertiliser"
       }
     },
     {
@@ -15,7 +15,7 @@
         "@id": "npkBlendKgK2O",
         "@type": "Term",
         "name": "NPK Blend (kg K2O)",
-        "termType": "inorganicFertilizer"
+        "termType": "inorganicFertiliser"
       }
     },
     {
@@ -24,7 +24,7 @@
         "@id": "npkBlendKgP2O5",
         "@type": "Term",
         "name": "NPK Blend (kg K2O)",
-        "termType": "inorganicFertilizer"
+        "termType": "inorganicFertiliser"
       }
     }
   ]
