@@ -145,7 +145,7 @@ def validate_excreta_inputs_products(transformations: list):
         index, transformation = values
         excreta_inputs = filter_list_term_type(transformation.get('inputs', []), TermTermType.EXCRETA)
         input_prefix_ids = list(set([term_id_prefix(v.get('term', {}).get('@id')) for v in excreta_inputs]))
-        return _filter_list_errors(
+        return len(input_prefix_ids) == 0 or _filter_list_errors(
             map(validate_product(index, input_prefix_ids), enumerate(transformation.get('products', [])))
         )
 
