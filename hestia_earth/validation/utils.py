@@ -119,6 +119,9 @@ def _value_average(node: dict, default=0, key='value'):
         return default
 
 
+def term_id_prefix(term_id: str): return term_id.split('Kg')[0]
+
+
 def _download_linked_node(node: dict):
     data = download_hestia(node.get('@id'), node.get('@type')) if node.get('@id') and node.get('@type') else None
     return data if (data or {}).get('@id') == node.get('@id') else None

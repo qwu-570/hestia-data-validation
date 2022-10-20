@@ -1,0 +1,40 @@
+[
+  {
+    "@type": "Transformation",
+    "term": {
+      "@id": "compostingInVessel",
+      "@type": "Term",
+      "name": "Composting - In Vessel",
+      "termType": "excretaManagement"
+    },
+    "transformationDuration": 300,
+    "inputs": [
+      {
+        "@type": "Input",
+        "term": {
+          "@type": "Term",
+          "@id": "excretaDairyCattleKgN",
+          "termType": "excreta"
+        }
+      }
+    ],
+    "products": [
+      {
+        "@type": "Product",
+        "term": {
+          "@type": "Term",
+          "@id": "processedExcretaKgVs",
+          "termType": "excreta"
+        }
+      },
+      {
+        "@type": "Product",
+        "term": {
+          "@type": "Term",
+          "@id": "excretaBeefCattleExceptFeedlotFedKgMass",
+          "termType": "excreta"
+        }
+      }
+    ]
+  }
+]

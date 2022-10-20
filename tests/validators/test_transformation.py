@@ -1,4 +1,5 @@
 import json
+from unittest.mock import patch
 
 from tests.utils import fixtures_path
 from hestia_earth.validation.validators.transformation import (
@@ -6,9 +7,11 @@ from hestia_earth.validation.validators.transformation import (
     validate_first_transformation_fields,
     validate_first_transformation_input,
     validate_transformation_excretaManagement,
-    validate_linked_emission
+    validate_linked_emission,
+    validate_excreta_inputs_products
 )
 
+class_path = 'hestia_earth.validation.validators.transformation'
 fixtures_folder = f"{fixtures_path}/transformation"
 
 
@@ -126,5 +129,42 @@ def test_validate_linked_emission_invalid():
                 '@id': 'ch4ToAirEntericFermentation',
                 'termType': 'emission'
             }
+        }
+    }
+
+
+def test_validate_excreta_inputs_products_valid():
+    # no transformations should be valid
+    assert validate_excreta_inputs_products([]) is True
+
+    with open(f"{fixtures_folder}/inputs-products/valid.json") as f:
+        data = json.load(f)
+    assert validate_excreta_inputs_products(data) is True
+
+
+def fake_download_excreta(term_id: str, *args):
+    return {
+        'processedExcretaKgVs': {},
+        'excretaBeefCattleExceptFeedlotFedKgMass': {
+            'subClassOf': [{}]
+        }
+    }[term_id]
+
+
+@patch(f"{class_path}.download_hestia", side_effect=fake_download_excreta)
+def test_validate_excreta_inputs_products_invalid(*args):
+    with open(f"{fixtures_folder}/inputs-products/invalid.json") as f:
+        data = json.load(f)
+    assert validate_excreta_inputs_products(data) == {
+        'level': 'error',
+        'dataPath': '.transformations[0].products[1]',
+        'message': 'must be included as an Input',
+        'params': {
+            'term': {
+                '@type': 'Term',
+                '@id': 'excretaBeefCattleExceptFeedlotFedKgMass',
+                'termType': 'excreta'
+            },
+            'expected': ['excretaDairyCattle']
         }
     }
