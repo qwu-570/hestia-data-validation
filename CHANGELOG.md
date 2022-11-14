@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.13.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.12.0...v0.13.0) (2022-11-14)
+
+
+### ⚠ BREAKING CHANGES
+
+* **measurement:** min models version is `0.36.0`
+
+### Features
+
+* **product:** validate value below 1 for functional unit `1 ha` ([9707f60](https://gitlab.com/hestia-earth/hestia-data-validation/commit/9707f60d434a075e348cce7eca1c65e69ba5ff14))
+* **transformation:** validate Product same as Input ([89ddae2](https://gitlab.com/hestia-earth/hestia-data-validation/commit/89ddae263ca99a3043559fa1cbb92d510c4c8d3a))
+
+
+* **measurement:** validate precipitation instead of rainfall ([88bea79](https://gitlab.com/hestia-earth/hestia-data-validation/commit/88bea7936b7202ef14ceb0f450987046cc868dd5))
+
 ## [0.12.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.11.9...v0.12.0) (2022-10-10)
 
 
