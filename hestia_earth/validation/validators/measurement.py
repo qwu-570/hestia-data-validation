@@ -11,17 +11,17 @@ from .shared import need_validate_coordinates, value_difference
 SOIL_TEXTURE_IDS = ['sandContent', 'siltContent', 'clayContent']
 
 
-def _rainfallAnnual(site: dict, measurement: dict):
-    from hestia_earth.models.spatial.rainfallAnnual import _run
+def _precipitationAnnual(site: dict, measurement: dict):
+    from hestia_earth.models.spatial.precipitationAnnual import _run
     year = _node_year(measurement)
     result = _run(site, year) if year and need_validate_coordinates(site) else None
     return result
 
 
 MEASUREMENTS_MODELS = {
-    'rainfallAnnual': [
+    'precipitationAnnual': [
         'spatial',
-        _rainfallAnnual
+        _precipitationAnnual
     ]
 }
 
