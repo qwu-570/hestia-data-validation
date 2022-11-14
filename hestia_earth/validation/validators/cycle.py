@@ -20,7 +20,7 @@ from .practice import (
 )
 from .product import (
     validate_economicValueShare, validate_value_empty, validate_value_0, validate_excreta,
-    validate_primary as validate_product_primary
+    validate_primary as validate_product_primary, validate_product_ha_functional_unit_ha
 )
 from .data_completeness import validate_dataCompleteness
 from .transformation import (
@@ -244,7 +244,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_volatileSolidsContent(cycle, 'products'),
             validate_crop_residue_completeness(cycle, site) if 'dataCompleteness' in cycle and site else True,
             validate_list_model_config(cycle, 'products', PRODUCTS_MODEL_CONFIG),
-            validate_excreta(cycle, 'products')
+            validate_excreta(cycle, 'products'),
+            validate_product_ha_functional_unit_ha(cycle, 'products')
         ] if len(cycle.get('products', [])) > 0 else []) +
         ([
             validate_list_dates(cycle, 'practices'),
