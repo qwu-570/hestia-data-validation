@@ -69,8 +69,8 @@ def test_validate_value_0_error():
                 'value': 100,
                 'term': {
                     "@type": "Term",
-                    "name": "Generic Crop, grain",
-                    "@id": "genericCropGrain"
+                    "name": "Generic Crop, seed",
+                    "@id": "genericCropSeed"
                 }
             }
         },
@@ -82,8 +82,8 @@ def test_validate_value_0_error():
                 'value': 100,
                 'term': {
                     "@type": "Term",
-                    "name": "Generic Crop, grain",
-                    "@id": "genericCropGrain"
+                    "name": "Generic Crop, seed",
+                    "@id": "genericCropSeed"
                 }
             }
         }

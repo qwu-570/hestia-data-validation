@@ -23,7 +23,7 @@
         "@type": "Product",
         "term": {
           "@type": "Term",
-          "@id": "genericCropGrain",
+          "@id": "genericCropSeed",
           "termType": "crop"
         }
       },

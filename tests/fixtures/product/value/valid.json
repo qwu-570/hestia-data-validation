@@ -15,8 +15,8 @@
       "type": "Product",
       "term": {
         "@type": "Term",
-        "name": "Generic Crop, grain",
-        "@id": "genericCropGrain"
+        "name": "Generic Crop, seed",
+        "@id": "genericCropSeed"
       },
       "value": [
         80
