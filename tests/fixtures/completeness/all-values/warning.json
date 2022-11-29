@@ -9,7 +9,9 @@
   "water": false,
   "products": false,
   "cropResidue": false,
-  "excretaManagement": false,
   "animalFeed": false,
-  "transport": false
+  "transport": false,
+  "excreta": false,
+  "waste": false,
+  "liveAnimals": false
 }

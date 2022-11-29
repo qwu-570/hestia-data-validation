@@ -160,14 +160,14 @@ def test_validate_sum_aboveGroundCropResidue_invalid():
 
 @patch(f"{class_path}.get_crop_residue_terms", return_value=cropResidue)
 def test_validate_crop_residue_completeness_valid(*args):
-    with open(f"{fixtures_path}/cycle/dataCompleteness-cropResidue/valid.json") as f:
+    with open(f"{fixtures_path}/cycle/completeness-cropResidue/valid.json") as f:
         data = json.load(f)
     assert validate_crop_residue_completeness(data, data.get('site')) is True
 
 
 @patch(f"{class_path}.get_crop_residue_terms", return_value=cropResidue)
 def test_validate_crop_residue_completeness_invalid(*args):
-    with open(f"{fixtures_path}/cycle/dataCompleteness-cropResidue/invalid.json") as f:
+    with open(f"{fixtures_path}/cycle/completeness-cropResidue/invalid.json") as f:
         data = json.load(f)
     assert validate_crop_residue_completeness(data, data.get('site')) == {
         'level': 'error',

@@ -25,7 +25,7 @@ def _validate_previous_term(transformations: list, index: int):
 
 def _validate_previous_product_value(transformations: list, index: int):
     transformation = transformations[index]
-    share = transformation.get('previousTransformationShare', 100)
+    share = transformation.get('transformedShare', 100)
     inputs = transformation.get('inputs', [])
     previous_transformation = transformations[index - 1]
     products = previous_transformation.get('products', [])
@@ -62,7 +62,7 @@ def validate_first_transformation_fields(transformations: list):
             'message': 'must not be set on the first transformation'
         }
 
-    return not tr or _filter_list_errors(map(validate, ['previousTransformationTerm', 'previousTransformationShare']))
+    return not tr or _filter_list_errors(map(validate, ['previousTransformationTerm', 'transformedShare']))
 
 
 def validate_first_transformation_input(cycle: dict, transformations: list):

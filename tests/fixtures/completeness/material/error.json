@@ -8,10 +8,24 @@
     "type": "Site"
   },
   "dataPrivate": true,
-  "dataCompleteness": {
+  "endDate": "2012",
+  "inputs": [
+    {
+      "@type": "Input",
+      "term": {
+        "@type": "Term",
+        "@id": "diesel",
+        "termType": "fuel"
+      },
+      "value": [
+        10
+      ]
+    }
+  ],
+  "completeness": {
     "type": "Completeness",
     "electricityFuel": true,
-    "material": false,
+    "material": true,
     "fertiliser": true,
     "other": true,
     "pesticidesAntibiotics": true,
@@ -19,9 +33,11 @@
     "water": true,
     "products": true,
     "cropResidue": true,
-    "excretaManagement": true,
     "animalFeed": true,
-    "transport": false
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "liveAnimals": true
   },
-  "endDate": "2012"
+  "defaultMethodClassification": "modelled"
 }

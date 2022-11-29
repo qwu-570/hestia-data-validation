@@ -14,7 +14,9 @@
     "siteType": "cropland"
   },
   "dataPrivate": false,
-  "dataCompleteness": {
+  "endDate": "2008-12",
+  "cycleDuration": 100,
+  "completeness": {
     "type": "Completeness",
     "electricityFuel": true,
     "material": true,
@@ -25,10 +27,11 @@
     "water": true,
     "products": true,
     "cropResidue": true,
-    "excretaManagement": true,
     "animalFeed": true,
-    "transport": false
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "liveAnimals": true
   },
-  "endDate": "2008-12",
-  "cycleDuration": 100
+  "defaultMethodClassification": "modelled"
 }

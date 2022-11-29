@@ -8,21 +8,6 @@
     "type": "Site",
     "siteType": "cropland"
   },
-  "dataCompleteness": {
-    "electricityFuel": true,
-    "material": true,
-    "fertiliser": true,
-    "other": true,
-    "soilAmendments": true,
-    "pesticidesAntibiotics": true,
-    "water": true,
-    "products": true,
-    "cropResidue": false,
-    "excretaManagement": true,
-    "animalFeed": true,
-    "@type": "Completeness",
-    "transport": false
-  },
   "endDate": "2012",
   "startDate": "2020-12-10",
   "startDateDefinition": "sowing date",
@@ -89,5 +74,23 @@
       ],
       "methodTier": "tier 1"
     }
-  ]
+  ],
+  "completeness": {
+    "electricityFuel": true,
+    "material": true,
+    "fertiliser": true,
+    "other": true,
+    "soilAmendments": true,
+    "pesticidesAntibiotics": true,
+    "water": true,
+    "products": true,
+    "cropResidue": false,
+    "animalFeed": true,
+    "@type": "Completeness",
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "liveAnimals": true
+  },
+  "defaultMethodClassification": "modelled"
 }

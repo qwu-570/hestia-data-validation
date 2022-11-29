@@ -8,21 +8,6 @@
     "type": "Site"
   },
   "dataPrivate": true,
-  "dataCompleteness": {
-    "type": "Completeness",
-    "electricityFuel": true,
-    "material": true,
-    "fertiliser": true,
-    "other": true,
-    "pesticidesAntibiotics": true,
-    "soilAmendments": true,
-    "water": true,
-    "products": true,
-    "cropResidue": true,
-    "excretaManagement": true,
-    "animalFeed": true,
-    "transport": false
-  },
   "endDate": "2008-12",
   "products": [
     {
@@ -51,5 +36,23 @@
         "termType": "landUseManagement"
       }
     }
-  ]
+  ],
+  "completeness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertiliser": true,
+    "other": true,
+    "pesticidesAntibiotics": true,
+    "soilAmendments": true,
+    "water": true,
+    "products": true,
+    "cropResidue": true,
+    "animalFeed": true,
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "liveAnimals": true
+  },
+  "defaultMethodClassification": "modelled"
 }

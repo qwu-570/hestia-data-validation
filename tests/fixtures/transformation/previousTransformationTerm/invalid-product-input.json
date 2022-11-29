@@ -34,7 +34,6 @@
         "termType": "excretaManagement"
       },
       "transformationDuration": 300,
-      "previousTransformationShare": 90,
       "previousTransformationTerm": {
         "@id": "dryLot",
         "@type": "Term",
@@ -68,7 +67,8 @@
             25
           ]
         }
-      ]
+      ],
+      "transformedShare": 90
     }
   ]
 }

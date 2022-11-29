@@ -14,21 +14,6 @@
     "siteType": "cropland"
   },
   "dataPrivate": false,
-  "dataCompleteness": {
-    "type": "Completeness",
-    "electricityFuel": true,
-    "material": true,
-    "fertiliser": true,
-    "other": true,
-    "pesticidesAntibiotics": true,
-    "soilAmendments": true,
-    "water": true,
-    "products": true,
-    "cropResidue": true,
-    "excretaManagement": true,
-    "animalFeed": true,
-    "transport": false
-  },
   "endDate": "2008-12",
   "cycleDuration": 100,
   "siteDuration": 70,
@@ -45,5 +30,23 @@
   "otherSitesDuration": [
     10,
     20
-  ]
+  ],
+  "completeness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertiliser": true,
+    "other": true,
+    "pesticidesAntibiotics": true,
+    "soilAmendments": true,
+    "water": true,
+    "products": true,
+    "cropResidue": true,
+    "animalFeed": true,
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "liveAnimals": true
+  },
+  "defaultMethodClassification": "modelled"
 }

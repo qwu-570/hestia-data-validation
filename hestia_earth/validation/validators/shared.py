@@ -509,15 +509,15 @@ def validate_list_model(node: dict, list_key: str) -> list:
     return _filter_list_errors(errors)
 
 
-def _reset_dataCompleteness(node: dict):
-    dataCompleteness = node.get('dataCompleteness', {})
-    dataCompleteness = reduce(lambda prev, curr: {**prev, curr: False}, dataCompleteness.keys(), dataCompleteness)
-    return {**node, 'dataCompleteness': dataCompleteness}
+def _reset_completeness(node: dict):
+    completeness = node.get('completeness', {})
+    completeness = reduce(lambda prev, curr: {**prev, curr: False}, completeness.keys(), completeness)
+    return {**node, 'completeness': completeness}
 
 
 def _validate_list_model_config(node: dict, list_key: str, conf: dict):
     def validate_model(term: dict, value: float, index: int, model_conf: dict):
-        node_run = _reset_dataCompleteness(node) if model_conf.get('resetDataCompleteness', False) else node
+        node_run = _reset_completeness(node) if model_conf.get('resetDataCompleteness', False) else node
         expected_result = run_model(model_conf['model'], term.get('@id'), node_run)
         expected_value = _value_from_model(expected_result)
         delta = value_difference(value, expected_value)

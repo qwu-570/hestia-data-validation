@@ -8,10 +8,11 @@
     "type": "Site"
   },
   "dataPrivate": true,
-  "dataCompleteness": {
+  "endDate": "2012",
+  "completeness": {
     "type": "Completeness",
     "electricityFuel": true,
-    "material": true,
+    "material": false,
     "fertiliser": true,
     "other": true,
     "pesticidesAntibiotics": true,
@@ -19,9 +20,11 @@
     "water": true,
     "products": true,
     "cropResidue": true,
-    "excretaManagement": true,
     "animalFeed": true,
-    "transport": false
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "liveAnimals": true
   },
-  "endDate": "2012"
+  "defaultMethodClassification": "modelled"
 }

@@ -22,7 +22,7 @@ from .product import (
     validate_economicValueShare, validate_value_empty, validate_value_0, validate_excreta,
     validate_primary as validate_product_primary, validate_product_ha_functional_unit_ha
 )
-from .data_completeness import validate_dataCompleteness
+from .completeness import validate_completeness
 from .transformation import (
     validate_previous_transformation, validate_first_transformation_fields, validate_transformation_excretaManagement,
     validate_first_transformation_input, validate_linked_emission
@@ -111,7 +111,7 @@ def validate_crop_residue_completeness(cycle: dict, site: dict):
             'message': 'the sum of above ground crop residue and below ground crop residue must be greater than zero'
         }
 
-    data_completeness = cycle.get('dataCompleteness', {}).get(TermTermType.CROPRESIDUE.value)
+    data_completeness = cycle.get('completeness', {}).get(TermTermType.CROPRESIDUE.value)
     site_type = site.get('siteType')
     return data_completeness is False or site_type not in SITE_TYPES_RESTRICTED or validate_sum()
 
@@ -189,7 +189,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_linked_source_privacy(cycle, 'defaultSource', node_map),
         validate_private_has_source(cycle, 'defaultSource'),
         validate_cycleDuration(cycle) if _should_validate_cycleDuration(cycle) else True,
-        validate_dataCompleteness(cycle, site) if 'dataCompleteness' in cycle else True,
+        validate_completeness(cycle, site) if 'completeness' in cycle else True,
         validate_siteDuration(cycle),
         validate_otherSites_cycleDuration(cycle),
         validate_possibleCoverCrop(cycle)
@@ -242,7 +242,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_properties_default_value(cycle, 'products'),
             validate_properties_valueType(cycle, 'products'),
             validate_volatileSolidsContent(cycle, 'products'),
-            validate_crop_residue_completeness(cycle, site) if 'dataCompleteness' in cycle and site else True,
+            validate_crop_residue_completeness(cycle, site) if 'completeness' in cycle and site else True,
             validate_list_model_config(cycle, 'products', PRODUCTS_MODEL_CONFIG),
             validate_excreta(cycle, 'products'),
             validate_product_ha_functional_unit_ha(cycle, 'products')
