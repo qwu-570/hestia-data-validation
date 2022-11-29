@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.14.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.13.0...v0.14.0) (2022-11-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* schema min version is `14`
+
+* rename `dataComplentess` by `completeness` ([565baa2](https://gitlab.com/hestia-earth/hestia-data-validation/commit/565baa2cc17dbac7026f7c75d9dfcaefd8b81147))
+
 ## [0.13.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.12.0...v0.13.0) (2022-11-14)
 
 
