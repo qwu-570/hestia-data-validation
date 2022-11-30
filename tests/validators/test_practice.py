@@ -10,7 +10,8 @@ from hestia_earth.validation.validators.practice import (
     validate_no_tillage,
     validate_tillage_site_type,
     validate_tillage_values,
-    validate_liveAnimal_system
+    validate_liveAnimal_system,
+    validate_pastureGrass_key_units
 )
 
 
@@ -193,4 +194,28 @@ def test_validate_liveAnimal_system_invalid():
         'level': 'warning',
         'dataPath': '.practices',
         'message': 'should add an animal production system'
+    }
+
+
+def test_validate_pastureGrass_key_units_valid():
+    # no practices should be valid
+    assert validate_pastureGrass_key_units({}) is True
+
+    with open(f"{fixtures_path}/practice/pastureGrass/valid.json") as f:
+        practice = json.load(f)
+    assert validate_pastureGrass_key_units({'practices': [practice]}) is True
+
+
+def test_validate_pastureGrass_key_units_invalid():
+    with open(f"{fixtures_path}/practice/pastureGrass/invalid.json") as f:
+        practice = json.load(f)
+    assert validate_pastureGrass_key_units({'practices': [practice]}) == {
+        'level': 'error',
+        'dataPath': '.practices[0].key',
+        'message': "pastureGrass key units must be 'ha'",
+        'params': {
+            'expected': 'ha',
+            'term': {'@id': 'alfalfaFreshForage', '@type': 'Term', 'units': 'kg'},
+            'value': 'kg'
+        }
     }

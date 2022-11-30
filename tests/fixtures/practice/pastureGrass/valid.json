@@ -1,0 +1,16 @@
+{
+  "@type": "Practice",
+  "term": {
+    "@type": "Term",
+    "@id": "pastureGrass",
+    "units": "%"
+  },
+  "key": {
+    "@type": "Term",
+    "@id": "alfalfaPlant",
+    "units": "ha"
+  },
+  "value": [
+    30
+  ]
+}

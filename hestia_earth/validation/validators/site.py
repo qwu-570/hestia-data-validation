@@ -17,7 +17,7 @@ from .measurement import (
     validate_require_startDate_endDate, validate_with_models, validate_value_length
 )
 from .practice import (
-    validate_cropResidueManagement, validate_longFallowPeriod, validate_no_tillage
+    validate_cropResidueManagement, validate_longFallowPeriod, validate_no_tillage, validate_pastureGrass_key_units
 )
 from .property import (
     validate_valueType as validate_properties_valueType, validate_default_value as validate_properties_default_value
@@ -148,6 +148,7 @@ def validate_site(site: dict, node_map: dict = {}):
             validate_longFallowPeriod(site.get('practices')),
             validate_no_tillage(site.get('practices')),
             validate_properties_default_value(site, 'practices'),
-            validate_properties_valueType(site, 'practices')
+            validate_properties_valueType(site, 'practices'),
+            validate_pastureGrass_key_units(site)
         ] if len(site.get('practices', [])) > 0 else [])
     )
