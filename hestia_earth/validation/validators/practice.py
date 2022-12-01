@@ -134,7 +134,6 @@ def validate_pastureGrass_key_units(data: dict, list_key: str = 'practices'):
         index, practice = values
         term_id = practice.get('term', {}).get('@id')
         key_units = practice.get('key', {}).get('units')
-        print(key_units)
         return term_id != validate_term_id or not key_units or key_units == validate_key_units or {
             'level': 'error',
             'dataPath': f".{list_key}[{index}].key",

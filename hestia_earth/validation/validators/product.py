@@ -133,7 +133,6 @@ def validate_product_ha_functional_unit_ha(cycle: dict, list_key: str = 'product
         index, product = values
         term_units = product.get('term', {}).get('units')
         value = list_sum(product.get('value', [0]))
-        print(term_units, value)
         return term_units != 'ha' or value <= 1 or {
             'level': 'error',
             'dataPath': f".{list_key}[{index}].value",
