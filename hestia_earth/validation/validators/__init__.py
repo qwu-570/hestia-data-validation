@@ -11,7 +11,7 @@ from .organisation import validate_organisation
 from .site import validate_site
 
 # disable validation based on `@type`
-VALIDATE_EXISTING_NODES = os.environ.get('VALIDATE_EXISTING_NODES', 'false') == 'true'
+VALIDATE_EXISTING_NODES = os.getenv('VALIDATE_EXISTING_NODES', 'false') == 'true'
 VALIDATE_TYPE = {
     SchemaType.CYCLE.value: lambda n, nodes: validate_cycle(n, nodes),
     SchemaType.IMPACTASSESSMENT.value: lambda n, nodes: validate_impact_assessment(n, nodes),

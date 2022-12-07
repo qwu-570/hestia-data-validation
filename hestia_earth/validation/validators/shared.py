@@ -502,7 +502,7 @@ def validate_list_model(node: dict, list_key: str) -> list:
     list
         List of errors from the models or `True` if no errors.
     """
-    run = os.environ.get('VALIDATE_MODELS', 'true') == 'true'
+    run = os.getenv('VALIDATE_MODELS', 'true') == 'true'
     nodes = node.get(list_key, [])
     with ThreadPoolExecutor() as executor:
         errors = list(executor.map(_validate_list_model(node, list_key), enumerate(nodes))) if run else []
@@ -568,7 +568,7 @@ def validate_list_model_config(node: dict, list_key: str, conf: dict):
     list
         List of errors from the models or `True` if no errors.
     """
-    run = os.environ.get('VALIDATE_MODELS', 'true') == 'true'
+    run = os.getenv('VALIDATE_MODELS', 'true') == 'true'
     nodes = node.get(list_key, [])
     with ThreadPoolExecutor() as executor:
         errors = list(executor.map(_validate_list_model_config(node, list_key,  conf), enumerate(nodes))) if run else []
