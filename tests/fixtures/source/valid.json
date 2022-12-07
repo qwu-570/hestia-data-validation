@@ -1,0 +1,19 @@
+{
+  "id": "source",
+  "type": "Source",
+  "name": "Source",
+  "dataPrivate": true,
+  "bibliography": {
+    "type": "Bibliography",
+    "name": "biblio",
+    "title": "title",
+    "outlet": "outlet",
+    "year": 2022,
+    "authors": []
+  },
+  "uploadBy": {
+    "@id": "actor",
+    "@type": "Actor",
+    "name": "Actor"
+  }
+}

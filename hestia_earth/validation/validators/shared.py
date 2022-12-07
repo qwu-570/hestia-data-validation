@@ -32,10 +32,11 @@ def validate_properties_same_length(node: dict, list_key: str, prop_key: str, pr
 
 
 def validate_date_lt_today(node: dict, key: str):
-    return node.get(key) is None or _is_before_today(node.get(key)) or {
+    date = _get_dict_key(node, key)
+    return date is None or _is_before_today(date) or {
         'level': 'error',
         'dataPath': f".{key}",
-        'message': "must be lower than today's date"
+        'message': 'must be before today'
     }
 
 

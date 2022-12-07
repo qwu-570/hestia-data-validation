@@ -9,6 +9,7 @@ from .cycle import validate_cycle
 from .impact_assessment import validate_impact_assessment
 from .organisation import validate_organisation
 from .site import validate_site
+from .source import validate_source
 
 # disable validation based on `@type`
 VALIDATE_EXISTING_NODES = os.getenv('VALIDATE_EXISTING_NODES', 'false') == 'true'
@@ -16,7 +17,8 @@ VALIDATE_TYPE = {
     SchemaType.CYCLE.value: lambda n, nodes: validate_cycle(n, nodes),
     SchemaType.IMPACTASSESSMENT.value: lambda n, nodes: validate_impact_assessment(n, nodes),
     SchemaType.ORGANISATION.value: lambda n, nodes: validate_organisation(n, nodes),
-    SchemaType.SITE.value: lambda n, nodes: validate_site(n, nodes)
+    SchemaType.SITE.value: lambda n, nodes: validate_site(n, nodes),
+    SchemaType.SOURCE.value: lambda n, nodes: validate_source(n, nodes)
 }
 SKIP_VALIDATE_DUPLICATES = [
     SchemaType.ACTOR.value,
