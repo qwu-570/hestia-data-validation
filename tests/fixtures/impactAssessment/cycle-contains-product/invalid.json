@@ -1,11 +1,11 @@
 {
-  "id": "kKPI9-H1R_0",
+  "id": "fake-ia",
   "type": "ImpactAssessment",
   "cycle": {
-    "id": "3",
+    "id": "fake-cycle",
     "type": "Cycle",
     "site": {
-      "id": "1",
+      "id": "fake-site",
       "type": "Site"
     },
     "products": [

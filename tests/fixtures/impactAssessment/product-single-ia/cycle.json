@@ -1,0 +1,39 @@
+{
+  "id": "fake-cycle",
+  "type": "Cycle",
+  "name": "Sample",
+  "functionalUnit": "1 ha",
+  "site": {
+    "id": "1",
+    "type": "Site"
+  },
+  "dataPrivate": true,
+  "endDate": "2008-12",
+  "completeness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertiliser": true,
+    "other": true,
+    "pesticidesAntibiotics": true,
+    "soilAmendments": true,
+    "water": true,
+    "products": true,
+    "cropResidue": true,
+    "animalFeed": true,
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "liveAnimals": true
+  },
+  "defaultMethodClassification": "modelled",
+  "products": [
+    {
+      "@type": "Product",
+      "term": {
+        "@id": "maizeGrain",
+        "@type": "Term"
+      }
+    }
+  ]
+}

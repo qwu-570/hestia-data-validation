@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "id": "fake-ia-1",
+      "type": "ImpactAssessment",
+      "cycle": {
+        "id": "fake-cycle",
+        "type": "Cycle"
+      },
+      "country": {
+        "@id": "GADM-BRA",
+        "@type": "Term",
+        "name": "Brazil",
+        "termType": "region"
+      },
+      "product": {
+        "@id": "maizeGrain",
+        "@type": "Term"
+      },
+      "functionalUnitQuantity": 1,
+      "dataPrivate": true,
+      "allocationMethod": "economic",
+      "endDate": "2008"
+    },
+    {
+      "id": "fake-ia-2",
+      "type": "ImpactAssessment",
+      "cycle": {
+        "id": "fake-cycle",
+        "type": "Cycle"
+      },
+      "country": {
+        "@id": "GADM-BRA",
+        "@type": "Term",
+        "name": "Brazil",
+        "termType": "region"
+      },
+      "product": {
+        "@id": "maizeGrain",
+        "@type": "Term"
+      },
+      "functionalUnitQuantity": 1,
+      "dataPrivate": true,
+      "allocationMethod": "economic",
+      "endDate": "2008"
+    }
+  ]
+}
