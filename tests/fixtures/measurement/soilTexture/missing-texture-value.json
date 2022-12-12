@@ -1,0 +1,214 @@
+{
+  "nodes": [
+    {
+      "type": "Measurement",
+      "term": {
+        "@type": "Term",
+        "name": "Clay loam (soil texture)",
+        "termType": "soilTexture",
+        "@id": "clayLoamSoilTexture"
+      }
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@type": "Term",
+        "name": "Soil pH",
+        "termType": "measurement",
+        "@id": "soilPh",
+        "units": "unitless"
+      },
+      "value": [
+        7.7
+      ]
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@type": "Term",
+        "name": "Organic matter (per kg soil)",
+        "termType": "measurement",
+        "@id": "organicMatterPerKgSoil",
+        "units": "g OM / kg soil"
+      },
+      "value": [
+        34.5
+      ]
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@type": "Term",
+        "name": "Organic phosphorus (per kg soil)",
+        "termType": "measurement",
+        "@id": "organicPhosphorusPerKgSoil",
+        "units": "g P / kg soil"
+      },
+      "value": [
+        0.02
+      ],
+      "methodModel": {
+        "@type": "Term",
+        "name": "Olsen method",
+        "termType": "methodMeasurement",
+        "@id": "olsenMethod"
+      }
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@type": "Term",
+        "name": "Potassium (per kg soil)",
+        "termType": "measurement",
+        "@id": "potassiumPerKgSoil",
+        "units": "g K / kg soil"
+      },
+      "value": [
+        0.32842572
+      ]
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@type": "Term",
+        "name": "Soil electrical conductivity",
+        "termType": "measurement",
+        "@id": "soilElectricalConductivity",
+        "units": "dS / m"
+      },
+      "value": [
+        0.19
+      ]
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@type": "Term",
+        "name": "Sand content",
+        "termType": "measurement",
+        "@id": "sandContent",
+        "units": "%"
+      }
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@type": "Term",
+        "name": "Silt content",
+        "termType": "measurement",
+        "@id": "siltContent",
+        "units": "%"
+      }
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@type": "Term",
+        "name": "Clay content",
+        "termType": "measurement",
+        "@id": "clayContent",
+        "units": "%"
+      }
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@type": "Term",
+        "name": "Total nitrogen (per kg soil)",
+        "termType": "measurement",
+        "@id": "totalNitrogenPerKgSoil",
+        "units": "g N / kg soil"
+      }
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@type": "Term",
+        "name": "Calcium (per kg soil)",
+        "termType": "measurement",
+        "@id": "calciumPerKgSoil",
+        "units": "g Ca / kg soil"
+      }
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@type": "Term",
+        "name": "Zinc (per kg soil)",
+        "termType": "measurement",
+        "@id": "zincPerKgSoil",
+        "units": "g Zn / kg soil"
+      }
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@type": "Term",
+        "name": "Iron (per kg soil)",
+        "termType": "measurement",
+        "@id": "ironPerKgSoil",
+        "units": "g Fe / kg soil"
+      }
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@type": "Term",
+        "name": "Cation exchange capacity (per kg soil)",
+        "termType": "measurement",
+        "@id": "cationExchangeCapacityPerKgSoil",
+        "units": "cmolc / kg"
+      }
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@type": "Term",
+        "name": "Sodium (per kg soil)",
+        "termType": "measurement",
+        "@id": "sodiumPerKgSoil",
+        "units": "g Na / kg soil"
+      }
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@type": "Term",
+        "name": "Copper (per kg soil)",
+        "termType": "measurement",
+        "@id": "copperPerKgSoil",
+        "units": "g Cu / kg soil"
+      }
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@type": "Term",
+        "name": "Magnesium (per kg soil)",
+        "termType": "measurement",
+        "@id": "magnesiumPerKgSoil",
+        "units": "g Mg / kg soil"
+      }
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@type": "Term",
+        "name": "Boron (per kg soil)",
+        "termType": "measurement",
+        "@id": "boronPerKgSoil",
+        "units": "g B / kg soil"
+      }
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@type": "Term",
+        "name": "Calcium carbonate (per kg soil)",
+        "termType": "measurement",
+        "@id": "calciumCarbonatePerKgSoil",
+        "units": "g CaCO3 / kg soil"
+      }
+    }
+  ]
+}

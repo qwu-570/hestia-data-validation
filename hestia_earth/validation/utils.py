@@ -114,7 +114,7 @@ def _same_properties(value: dict, props: List[str]):
 def _value_average(node: dict, default=0, key='value'):
     try:
         value = node.get(key)
-        return list_average(value, default) if isinstance(value, list) else value
+        return list_average(value, default) if isinstance(value, list) else (value or default)
     except Exception:
         return default
 
