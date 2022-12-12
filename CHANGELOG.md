@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.14.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.14.0...v0.14.1) (2022-12-12)
+
+
+### Features
+
+* **impact assessment:** validate multiple IA linked to the same Cycle Product ([858e5b1](https://gitlab.com/hestia-earth/hestia-data-validation/commit/858e5b15a08995fb6fdc8051c30ecd41ff096e09))
+* **practice:** add validator for `key.units` for `pastureGrass` ([6e7b60a](https://gitlab.com/hestia-earth/hestia-data-validation/commit/6e7b60a04b15088b0ee31daf65efe435aefa7083))
+* **product:** validate yield using posterior or prior data ([0016223](https://gitlab.com/hestia-earth/hestia-data-validation/commit/0016223fa1ffbe4c318b4c7850fb4e953ceec4bf))
+* **source:** validate `bibliography.year` is before current year ([35da9ff](https://gitlab.com/hestia-earth/hestia-data-validation/commit/35da9ff10a8b22f48cc367bb23bc366d65ada47d))
+* **validators:** log node in error ([9976700](https://gitlab.com/hestia-earth/hestia-data-validation/commit/997670093c2f3fe8a303bba743a0ca15c2d46464))
+
+
+### Bug Fixes
+
+* **impact assessment:** add missing parameter ([afc8486](https://gitlab.com/hestia-earth/hestia-data-validation/commit/afc84860732adf7d3a8853cda591c7b905d051c8))
+* **measurement:** handle no value on soil texture ([28a01dd](https://gitlab.com/hestia-earth/hestia-data-validation/commit/28a01dd35d46fd9650583ecdb8f7ae5232726a30))
+
 ## [0.14.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.13.0...v0.14.0) (2022-11-29)
 
 
