@@ -69,11 +69,15 @@ def validate_node(node_by_type: dict = {}, node_by_hash: dict = {}):
         List
             The list of errors/warnings for the node, which can be empty if no errors/warnings detected.
         """
-        ntype = node.get(
-            'type', node.get('@type') if VALIDATE_EXISTING_NODES else None
-        ) if isinstance(node, dict) else None
-        return [] if ntype is None else list(filter(lambda v: v is not True, flatten(
-            _validate_node_type(node_by_type, node_by_hash, ntype, node) +
-            _validate_node_children(node_by_type, node_by_hash, node)
-        )))
+        try:
+            ntype = node.get(
+                'type', node.get('@type') if VALIDATE_EXISTING_NODES else None
+            ) if isinstance(node, dict) else None
+            return [] if ntype is None else list(filter(lambda v: v is not True, flatten(
+                _validate_node_type(node_by_type, node_by_hash, ntype, node) +
+                _validate_node_children(node_by_type, node_by_hash, node)
+            )))
+        except Exception as e:
+            logger.error(f"Error validating {ntype} with id '{node.get('id', node.get('@id'))}': {str(e)}")
+            raise e
     return validate
