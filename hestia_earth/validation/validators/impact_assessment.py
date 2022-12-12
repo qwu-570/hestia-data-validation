@@ -85,7 +85,7 @@ def validate_impact_assessment(impact_assessment: dict, node_map: dict = {}):
         validate_is_region(impact_assessment) if 'region' in impact_assessment else True,
         validate_region_in_country(impact_assessment) if 'region' in impact_assessment else True,
         validate_linked_cycle_product(impact_assessment, cycle) if cycle else True,
-        validate_single_linked_impact_assessment(impact_assessment, cycle) if cycle else True
+        validate_single_linked_impact_assessment(impact_assessment, node_map, cycle) if cycle else True
     ] + flatten(
         ([
             validate_list_min_below_max(impact_assessment, 'emissionsResourceUse'),
