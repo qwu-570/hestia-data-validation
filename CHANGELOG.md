@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.14.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.14.1...v0.14.2) (2022-12-13)
+
+
+### Features
+
+* **product:** handle error running distribution library ([333a7b9](https://gitlab.com/hestia-earth/hestia-data-validation/commit/333a7b99006eb4e5f99ba0f939a07968c329c8cb))
+
+
+### Bug Fixes
+
+* **impact assessment:** fix single linked IA per product ([ca80b63](https://gitlab.com/hestia-earth/hestia-data-validation/commit/ca80b639638a2682c60d45a8f1b5bebec93cd0f1))
+
 ### [0.14.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.14.0...v0.14.1) (2022-12-12)
 
 
