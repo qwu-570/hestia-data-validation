@@ -6,6 +6,7 @@ from hestia_earth.utils.tools import list_sum, flatten, non_empty_list
 from hestia_earth.distribution.posterior_yield import get_post
 from hestia_earth.distribution.prior_yield import get_prior
 
+from hestia_earth.validation.log import logger
 from hestia_earth.validation.utils import _list_sum, _filter_list_errors
 
 
@@ -197,4 +198,8 @@ def validate_product_yield(cycle: dict, site: dict, list_key: str = 'products', 
             }
         }
 
-    return _filter_list_errors(map(validate, enumerate(cycle.get(list_key, []))))
+    try:
+        return _filter_list_errors(map(validate, enumerate(cycle.get(list_key, []))))
+    except Exception as e:
+        logger.error(f"Error validating using distribution: '{str(e)}'")
+        return True
