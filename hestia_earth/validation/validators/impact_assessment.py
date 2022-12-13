@@ -43,7 +43,7 @@ def validate_single_linked_impact_assessment(impact_assessment: dict, node_map: 
     product = impact_assessment.get('product', {})
     product_id = product.get('@id')
     uploaded_impact_assessments = node_map.get(NodeType.IMPACTASSESSMENT.value).values()
-    related_impact_assessments = list(filter(_filter_same_cycle, uploaded_impact_assessments))
+    related_impact_assessments = list(filter(_filter_same_cycle(cycle), uploaded_impact_assessments))
     same_product_id = list(filter(lambda v: v.get('product', {}).get('@id') == product_id, related_impact_assessments))
     return len(same_product_id) == 1 or {
         'level': 'error',
