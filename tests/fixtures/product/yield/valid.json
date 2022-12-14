@@ -3,7 +3,7 @@
   "type": "Cycle",
   "functionalUnit": "1 ha",
   "site": {
-    "id": "zkrdjnvf9qzf",
+    "id": "fake-site",
     "type": "Site",
     "country": {
       "@type": "Term",

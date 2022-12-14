@@ -1,0 +1,67 @@
+{
+  "id": "cycle",
+  "type": "Cycle",
+  "functionalUnit": "relative",
+  "cycleDuration": 330,
+  "site": {
+    "id": "site",
+    "type": "Site",
+    "country": {
+      "@type": "Term",
+      "@id": "GADM-GBR"
+    }
+  },
+  "endDate": "2019",
+  "defaultMethodClassification": "non-verified survey data",
+  "products": [
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "termType": "liveAquaticSpecies",
+        "name": "Roho labeo",
+        "units": "kg liveweight",
+        "@id": "rohoLabeo"
+      },
+      "primary": true
+    },
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "termType": "liveAquaticSpecies",
+        "name": "Catla",
+        "units": "kg liveweight",
+        "@id": "catla"
+      }
+    },
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "termType": "liveAquaticSpecies",
+        "name": "Striped catfish",
+        "units": "kg liveweight",
+        "@id": "stripedCatfish"
+      }
+    }
+  ],
+  "completeness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": false,
+    "fertiliser": true,
+    "other": true,
+    "pesticidesAntibiotics": true,
+    "soilAmendments": true,
+    "water": false,
+    "products": false,
+    "cropResidue": true,
+    "excreta": false,
+    "animalFeed": false,
+    "transport": false,
+    "waste": false,
+    "liveAnimals": true
+  },
+  "dataPrivate": true
+}

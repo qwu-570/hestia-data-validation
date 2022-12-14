@@ -170,7 +170,7 @@ def _validate_yield(country_id: str, product_id: str, yields: list[float], thres
     min = mu-(z*sd) if mu is not None else None
     max = mu+(z*sd) if mu is not None else None
     passes = [min <= y <= max if mu is not None else True for y in yields]
-    outliers = np.array(yields)[~np.array(passes)]
+    outliers = np.array(yields)[~np.array(passes)] if len(passes) > 0 else []
     return all(passes), outliers, min, max
 
 
