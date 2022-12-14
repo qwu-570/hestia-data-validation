@@ -1,4 +1,3 @@
-import numpy as np
 from hestia_earth.schema import TermTermType, CycleFunctionalUnit
 from hestia_earth.utils.model import find_primary_product
 from hestia_earth.utils.lookup import get_table_value, download_lookup, column_name
@@ -170,7 +169,7 @@ def _validate_yield(country_id: str, product_id: str, yields: list[float], thres
     min = mu-(z*sd) if mu is not None else None
     max = mu+(z*sd) if mu is not None else None
     passes = [min <= y <= max if mu is not None else True for y in yields]
-    outliers = np.array(yields)[~np.array(passes)] if len(passes) > 0 else []
+    outliers = [y for y in yields if not min <= y <= max] if mu is not None else []
     return all(passes), outliers, min, max
 
 
