@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.14.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.14.2...v0.14.3) (2022-12-14)
+
+
+### Bug Fixes
+
+* **product:** handle no `value` validating yield ([971dd47](https://gitlab.com/hestia-earth/hestia-data-validation/commit/971dd4799169b81a1b8e2b4acfefaca894bccbbd))
+
 ### [0.14.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.14.1...v0.14.2) (2022-12-13)
 
 
