@@ -270,9 +270,9 @@ def validate_area(node: dict):
         expected_value = get_geojson_area(node.get('boundary'))
         delta = value_difference(value, expected_value) if expected_value else 0
         return delta < threshold or {
-            'level': 'error',
+            'level': 'warning',
             'dataPath': '.area',
-            'message': f"must be equal to boundary (~{expected_value})",
+            'message': 'should be equal to boundary',
             'params': {
                 'current': value,
                 'expected': expected_value,

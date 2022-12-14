@@ -325,9 +325,9 @@ def test_validate_area_invalid():
     with open(f"{fixtures_path}/shared/area/invalid.json") as f:
         node = json.load(f)
     assert validate_area(node) == {
-        'level': 'error',
+        'level': 'warning',
         'dataPath': '.area',
-        'message': 'must be equal to boundary (~13.8)',
+        'message': 'should be equal to boundary',
         'params': {
             'current': 4.5,
             'expected': 13.8,
