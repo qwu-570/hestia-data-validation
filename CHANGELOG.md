@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.14.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.14.3...v0.14.4) (2022-12-16)
+
+
+### Features
+
+* **cycle:** validate list dates are later than `startDate` ([93f6906](https://gitlab.com/hestia-earth/hestia-data-validation/commit/93f69066fd09756016b0ee1653bcaf30c6c5625f))
+* **site:** validate list dates are later than `startDate` ([994063b](https://gitlab.com/hestia-earth/hestia-data-validation/commit/994063b83090f097cfca8d54b28446941edfdacc))
+
+
+### Bug Fixes
+
+* **shared:** change validation level of `area` from `boundary` to `warning` ([1f014fc](https://gitlab.com/hestia-earth/hestia-data-validation/commit/1f014fcb6636dbdbd05c11830661deb1fd408f6b))
+
 ### [0.14.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.14.2...v0.14.3) (2022-12-14)
 
 
