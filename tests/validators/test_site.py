@@ -16,7 +16,7 @@ class_path = 'hestia_earth.validation.validators.site'
 def test_validate_valid(*args):
     with open(f"{fixtures_path}/site/valid.json") as f:
         node = json.load(f)
-    assert validate_site(node) == [True] * 32
+    assert validate_site(node) == [True] * 33
 
 
 def test_validate_site_dates_valid():
