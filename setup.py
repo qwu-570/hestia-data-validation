@@ -26,5 +26,8 @@ setup(
     python_requires='>=3',
     classifiers=[],
     install_requires=REQUIRES,
-    scripts=['bin/hestia-validate-data']
+    scripts=['bin/hestia-validate-data'],
+    extras_require={
+        "spatial": ["hestia_earth.earth_engine>=0.2.0"]
+    }
 )

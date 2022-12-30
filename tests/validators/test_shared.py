@@ -855,7 +855,7 @@ def test_need_validate_boundary_size(*args):
     assert not need_validate_boundary_size(node)
 
 
-@patch(f"{class_path}.get_boundary_size", return_value=2500)
+@patch('hestia_earth.earth_engine.boundary.get_size_km2', return_value=2500)
 def test_validate_boundary_size_valid(*args):
     # no boundary => valid
     assert validate_boundary_size({}) is True
@@ -863,7 +863,7 @@ def test_validate_boundary_size_valid(*args):
     assert validate_boundary_size({'boundary': True}) is True
 
 
-@patch(f"{class_path}.get_boundary_size", return_value=10000)
+@patch('hestia_earth.earth_engine.boundary.get_size_km2', return_value=10000)
 def test_validate_boundary_size_warning(*args):
     assert validate_boundary_size({'boundary': True}) == {
         'level': 'warning',
@@ -889,7 +889,7 @@ def test_need_validate_region_size(*args):
     assert not need_validate_region_size(node)
 
 
-@patch(f"{class_path}.get_region_size", return_value=2500)
+@patch('hestia_earth.earth_engine.gadm.get_size_km2', return_value=2500)
 @patch(f"{class_path}.download_hestia")
 def test_validate_region_size_valid(mock_download, *args):
     # no region => valid
@@ -904,7 +904,7 @@ def test_validate_region_size_valid(mock_download, *args):
     assert validate_region_size(data) is True
 
 
-@patch(f"{class_path}.get_region_size", return_value=10000)
+@patch('hestia_earth.earth_engine.gadm.get_size_km2', return_value=10000)
 def test_validate_region_size_warning(*args):
     assert validate_region_size({'country': {'@id': True}}) == {
         'level': 'warning',

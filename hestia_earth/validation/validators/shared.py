@@ -5,10 +5,9 @@ import re
 from hestia_earth.utils.api import download_hestia
 from hestia_earth.utils.tools import flatten, list_sum, safe_parse_float
 from hestia_earth.utils.lookup import download_lookup, get_table_value
-from hestia_earth.earth_engine.gee_utils import MAX_AREA_SIZE
 
 from hestia_earth.validation.geojson import get_geojson_area
-from hestia_earth.validation.gee import is_enabled, id_to_level, get_region_id, get_region_size, get_boundary_size
+from hestia_earth.validation.gee import MAX_AREA_SIZE, is_enabled, id_to_level, get_region_id
 from hestia_earth.validation.utils import (
     update_error_path, _filter_list_errors, _next_error, _value_average, _is_number,
     _find_linked_node, _is_before_today, run_model_from_node, run_model, _value_from_model, _get_dict_key,
@@ -343,8 +342,9 @@ def need_validate_boundary_size(node: dict):
 def validate_boundary_size(node: dict):
     boundary = node.get('boundary')
     try:
+        from hestia_earth.earth_engine.boundary import get_size_km2
         # get_boundary_size might throw error is geometry has too many edges
-        area = get_boundary_size(boundary) if boundary else 0
+        area = get_size_km2(boundary) if boundary else 0
     except Exception:
         area = 0
     return area < MAX_AREA_SIZE or {
@@ -371,8 +371,9 @@ def validate_region_size(node: dict):
     region_id = node.get('region', node.get('country', {})).get('@id')
     region = download_hestia(region_id) if region_id else {}
     try:
+        from hestia_earth.earth_engine.gadm import get_size_km2
         # get_region_size might throw error is geometry has too many edges
-        area = region.get('area', get_region_size(region_id) if region_id else None) or 0
+        area = region.get('area', get_size_km2(region_id) if region_id else None) or 0
     except Exception:
         area = 0
     return area < MAX_AREA_SIZE or {
