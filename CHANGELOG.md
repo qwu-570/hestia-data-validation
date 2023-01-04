@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.15.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.14.5...v0.15.0) (2023-01-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* **spatial:** min version of `hestia_earth.earth_engine` is `0.2.0` (optional)
+
+* **spatial:** migrate to `hestia_earth.earth_engine` version `0.2.0` ([f6a9cd9](https://gitlab.com/hestia-earth/hestia-data-validation/commit/f6a9cd99eea63cbb0642e5e989baa2ea8e46ca59))
+
 ### [0.14.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.14.4...v0.14.5) (2022-12-27)
 
 
