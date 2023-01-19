@@ -41,6 +41,20 @@
       ]
     }
   ],
+  "practices": [
+    {
+      "@type": "Practice",
+      "term": {
+        "@type": "Term",
+        "@id": "residueRemoved",
+        "name": "Residue removed",
+        "termType": "cropResidueManagement"
+      },
+      "value": [
+        73
+      ]
+    }
+  ],
   "completeness": {
     "type": "Completeness",
     "electricityFuel": true,

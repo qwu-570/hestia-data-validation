@@ -98,18 +98,25 @@ def validate_sum_aboveGroundCropResidue(products: list):
     }
 
 
+def _crop_residue_fate(cycle: dict):
+    practices = filter_list_term_type(cycle.get('practices', []), TermTermType.CROPRESIDUEMANAGEMENT)
+
+    products = filter_list_term_type(cycle.get('products', []), TermTermType.CROPRESIDUE)
+    terms = get_crop_residue_terms()
+    above_terms = list(filter(lambda term: term.startswith('above'), terms))
+    sum_above_ground = _list_sum_terms(products, above_terms)
+    below_terms = list(filter(lambda term: term.startswith('below'), terms))
+    sum_below_ground = _list_sum_terms(products, below_terms)
+    return (practices, sum_above_ground, sum_below_ground)
+
+
 def validate_crop_residue_complete(cycle: dict, site: dict):
     def validate():
-        products = filter_list_term_type(cycle.get('products', []), TermTermType.CROPRESIDUE)
-        terms = get_crop_residue_terms()
-        above_terms = list(filter(lambda term: term.startswith('above'), terms))
-        sum_above_ground = _list_sum_terms(products, above_terms)
-        below_terms = list(filter(lambda term: term.startswith('below'), terms))
-        sum_below_ground = _list_sum_terms(products, below_terms)
-        return all([sum_above_ground > 0, sum_below_ground > 0]) or {
+        practices, sum_above_ground, sum_below_ground = _crop_residue_fate(cycle)
+        return all([len(practices) > 0, sum_above_ground > 0, sum_below_ground > 0]) or {
             'level': 'error',
-            'dataPath': '.products',
-            'message': 'the sum of above ground crop residue and below ground crop residue must be greater than zero'
+            'dataPath': '',
+            'message': 'must specify the fate of cropResidue'
         }
 
     data_complete = cycle.get('completeness', {}).get(TermTermType.CROPRESIDUE.value, False)
@@ -119,12 +126,11 @@ def validate_crop_residue_complete(cycle: dict, site: dict):
 
 def validate_crop_residue_incomplete(cycle: dict, site: dict):
     def validate():
-        practices = filter_list_term_type(cycle.get('practices', []), TermTermType.CROPRESIDUEMANAGEMENT)
-        products = filter_list_term_type(cycle.get('products', []), TermTermType.CROPRESIDUE)
-        return any([len(practices) > 0, len(products) > 0]) or {
+        practices, sum_above_ground, sum_below_ground = _crop_residue_fate(cycle)
+        return any([len(practices) > 0, sum_above_ground > 0, sum_below_ground > 0]) or {
             'level': 'warning',
             'dataPath': '',
-            'message': 'missing fate of cropResidue'
+            'message': 'should specify the fate of cropResidue'
         }
 
     data_complete = cycle.get('completeness', {}).get(TermTermType.CROPRESIDUE.value, False)

@@ -172,8 +172,8 @@ def test_validate_crop_residue_complete_invalid(*args):
         data = json.load(f)
     assert validate_crop_residue_complete(data, data.get('site')) == {
         'level': 'error',
-        'dataPath': '.products',
-        'message': 'the sum of above ground crop residue and below ground crop residue must be greater than zero'
+        'dataPath': '',
+        'message': 'must specify the fate of cropResidue'
     }
 
 
@@ -189,7 +189,7 @@ def test_validate_crop_residue_incomplete_invalid():
     assert validate_crop_residue_incomplete(data, data.get('site')) == {
         'level': 'warning',
         'dataPath': '',
-        'message': 'missing fate of cropResidue'
+        'message': 'should specify the fate of cropResidue'
     }
 
 
