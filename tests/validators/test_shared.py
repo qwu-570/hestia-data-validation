@@ -401,7 +401,7 @@ def test_validate_coordinates_invalid(*args):
     }
 
 
-@patch(f"{class_path}.is_enabled", return_value=True)
+@patch(f"{class_path}.gee_is_enabled", return_value=True)
 def test_need_validate_coordinates(*args):
     node = {}
     assert not need_validate_coordinates(node)
@@ -842,7 +842,7 @@ def test_validate_area_size_warning():
     }
 
 
-@patch(f"{class_path}.is_enabled", return_value=True)
+@patch(f"{class_path}.gee_is_enabled", return_value=True)
 def test_need_validate_boundary_size(*args):
     node = {}
     assert not need_validate_boundary_size(node)
@@ -876,7 +876,7 @@ def test_validate_boundary_size_warning(*args):
     }
 
 
-@patch(f"{class_path}.is_enabled", return_value=True)
+@patch(f"{class_path}.gee_is_enabled", return_value=True)
 def test_need_validate_region_size(*args):
     node = {}
     assert not need_validate_region_size(node)

@@ -1,4 +1,3 @@
-import os
 from concurrent.futures import ThreadPoolExecutor
 from functools import reduce
 import re
@@ -7,10 +6,13 @@ from hestia_earth.utils.tools import flatten, list_sum, safe_parse_float
 from hestia_earth.utils.lookup import download_lookup, get_table_value
 
 from hestia_earth.validation.geojson import get_geojson_area
-from hestia_earth.validation.gee import MAX_AREA_SIZE, is_enabled, id_to_level, get_region_id
+from hestia_earth.validation.gee import MAX_AREA_SIZE, is_enabled as gee_is_enabled, id_to_level, get_region_id
+from hestia_earth.validation.models import (
+    is_enabled as models_is_enabled, value_from_model, run_model, run_model_from_node
+)
 from hestia_earth.validation.utils import (
     update_error_path, _filter_list_errors, _next_error, _value_average, _is_number,
-    _find_linked_node, _is_before_today, run_model_from_node, run_model, _value_from_model, _get_dict_key,
+    _find_linked_node, _is_before_today, _get_dict_key,
     _list_except_item, _dict_without_key, _hash_dict, _value_range_error
 )
 
@@ -271,7 +273,7 @@ def validate_country(node: dict):
     }
 
 
-def need_validate_coordinates(node: dict): return is_enabled() and 'latitude' in node and 'longitude' in node
+def need_validate_coordinates(node: dict): return gee_is_enabled() and 'latitude' in node and 'longitude' in node
 
 
 def validate_coordinates(node: dict, region_key='region'):
@@ -333,7 +335,7 @@ def validate_area_size(node: dict):
 
 def need_validate_boundary_size(node: dict):
     return all([
-        is_enabled(),
+        gee_is_enabled(),
         not need_validate_coordinates(node),
         'boundary' in node
     ])
@@ -360,7 +362,7 @@ def validate_boundary_size(node: dict):
 
 def need_validate_region_size(node: dict):
     return all([
-        is_enabled(),
+        gee_is_enabled(),
         not need_validate_coordinates(node),
         not need_validate_boundary_size(node),
         'region' in node or 'country' in node
@@ -499,7 +501,7 @@ def _validate_list_model(node: dict, list_key: str, max_delta: float = 0.05):
             value = _parse_node_value(blank_node)
             # skip validation if `value` is not set
             result = run_model_from_node(blank_node, node) if value is not None else None
-            expected_value = _value_from_model(result) if result else 0
+            expected_value = value_from_model(result) if result else 0
             delta = value_difference(value, expected_value)
             return delta < max_delta or {
                 'level': 'error',
@@ -537,10 +539,9 @@ def validate_list_model(node: dict, list_key: str) -> list:
     list
         List of errors from the models or `True` if no errors.
     """
-    run = os.getenv('VALIDATE_MODELS', 'true') == 'true'
-    nodes = node.get(list_key, [])
+    nodes = node.get(list_key, []) if models_is_enabled() else []
     with ThreadPoolExecutor() as executor:
-        errors = list(executor.map(_validate_list_model(node, list_key), enumerate(nodes))) if run else []
+        errors = list(executor.map(_validate_list_model(node, list_key), enumerate(nodes)))
     return _filter_list_errors(errors)
 
 
@@ -554,7 +555,7 @@ def _validate_list_model_config(node: dict, list_key: str, conf: dict):
     def validate_model(term: dict, value: float, index: int, model_conf: dict):
         node_run = _reset_completeness(node) if model_conf.get('resetDataCompleteness', False) else node
         expected_result = run_model(model_conf['model'], term.get('@id'), node_run)
-        expected_value = _value_from_model(expected_result)
+        expected_value = value_from_model(expected_result)
         delta = value_difference(value, expected_value)
         return delta < model_conf['delta'] or {
             'level': model_conf.get('level', 'error'),
@@ -603,8 +604,7 @@ def validate_list_model_config(node: dict, list_key: str, conf: dict):
     list
         List of errors from the models or `True` if no errors.
     """
-    run = os.getenv('VALIDATE_MODELS', 'true') == 'true'
-    nodes = node.get(list_key, [])
+    nodes = node.get(list_key, []) if models_is_enabled() else []
     with ThreadPoolExecutor() as executor:
-        errors = list(executor.map(_validate_list_model_config(node, list_key,  conf), enumerate(nodes))) if run else []
+        errors = list(executor.map(_validate_list_model_config(node, list_key,  conf), enumerate(nodes)))
     return _filter_list_errors(errors)

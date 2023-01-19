@@ -4,7 +4,7 @@ from hestia_earth.utils.lookup import download_lookup, get_table_value, column_n
 from hestia_earth.utils.tools import list_sum, non_empty_list, safe_parse_float, flatten
 
 from hestia_earth.validation.utils import _filter_list_errors, _value_average, _node_year
-from hestia_earth.validation.utils import _value_from_model
+from hestia_earth.validation.models import is_enabled as models_is_enabled, value_from_model
 from .shared import need_validate_coordinates, value_difference
 
 
@@ -197,7 +197,7 @@ def validate_with_models(site: dict, list_key: str):
         value = list_sum(value, value)
         model, model_run = MEASUREMENTS_MODELS.get(term_id, [None, None])
         expected_node = model_run(site, blank_node) if model else {}
-        expected_value = _value_from_model(expected_node) if expected_node else value
+        expected_value = value_from_model(expected_node) if expected_node else value
         delta = value_difference(value, expected_value) if expected_value else 0
         data_path = '' if blank_node.get('value') is None else '.value'
         return delta < threshold or {
@@ -214,7 +214,8 @@ def validate_with_models(site: dict, list_key: str):
             }
         }
 
-    return _filter_list_errors(flatten(map(validate, enumerate(site.get(list_key, [])))))
+    nodes = site.get(list_key, []) if models_is_enabled() else []
+    return _filter_list_errors(flatten(map(validate, enumerate(nodes))))
 
 
 def validate_value_length(site: dict, list_key: str):
