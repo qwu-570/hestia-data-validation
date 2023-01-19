@@ -46,7 +46,7 @@ def get_fuel_terms():
 
 
 def get_crop_residue_terms():
-    terms = find_node(SchemaType.TERM, {'termType': TermTermType.CROPRESIDUE.value})
+    terms = find_node(SchemaType.TERM, {'termType': TermTermType.CROPRESIDUE.value}, limit=1000)
     return [term.get('@id') for term in terms if term.get('@id')]
 
 

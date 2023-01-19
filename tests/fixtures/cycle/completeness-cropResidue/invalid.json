@@ -21,7 +21,8 @@
       "term": {
         "@type": "Term",
         "name": "Above Ground Crop Residue Total",
-        "@id": "aboveGroundCropResidueTotal"
+        "@id": "aboveGroundCropResidueTotal",
+        "termType": "cropResidue"
       },
       "value": [
         90

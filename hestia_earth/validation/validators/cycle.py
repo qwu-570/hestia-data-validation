@@ -1,7 +1,7 @@
 from hestia_earth.schema import CycleFunctionalUnit, SiteSiteType, TermTermType
 from hestia_earth.utils.tools import flatten, list_sum
 from hestia_earth.utils.date import diff_in_days, is_in_days
-from hestia_earth.utils.model import find_term_match
+from hestia_earth.utils.model import find_term_match, filter_list_term_type
 from hestia_earth.utils.lookup import get_table_value, download_lookup, column_name
 
 from hestia_earth.validation.utils import _find_linked_node, _value_average, _list_sum_terms
@@ -99,12 +99,13 @@ def validate_sum_aboveGroundCropResidue(products: list):
 
 
 def validate_crop_residue_completeness(cycle: dict, site: dict):
-    terms = get_crop_residue_terms()
-
     def validate_sum():
-        products = cycle.get('products', [])
-        sum_above_ground = _list_sum_terms(products, list(filter(lambda term: term.startswith('above'), terms)))
-        sum_below_ground = _list_sum_terms(products, list(filter(lambda term: term.startswith('below'), terms)))
+        products = filter_list_term_type(cycle.get('products', []), TermTermType.CROPRESIDUE)
+        terms = get_crop_residue_terms()
+        above_terms = list(filter(lambda term: term.startswith('above'), terms))
+        sum_above_ground = _list_sum_terms(products, above_terms)
+        below_terms = list(filter(lambda term: term.startswith('below'), terms))
+        sum_below_ground = _list_sum_terms(products, below_terms)
         return all([sum_above_ground > 0, sum_below_ground > 0]) or {
             'level': 'error',
             'dataPath': '.products',
