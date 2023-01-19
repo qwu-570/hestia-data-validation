@@ -9,7 +9,8 @@ from hestia_earth.validation.validators.cycle import (
     validate_functionalUnit,
     validate_economicValueShare,
     validate_sum_aboveGroundCropResidue,
-    validate_crop_residue_completeness,
+    validate_crop_residue_complete,
+    validate_crop_residue_incomplete,
     validate_siteDuration,
     validate_otherSites_cycleDuration,
     validate_possibleCoverCrop
@@ -26,7 +27,7 @@ cropResidue = [
 def test_validate_valid():
     with open(f"{fixtures_path}/cycle/valid.json") as f:
         node = json.load(f)
-    assert validate_cycle(node) == [True] * 67
+    assert validate_cycle(node) == [True] * 68
 
 
 def test_validate_cycle_dates_valid():
@@ -159,20 +160,36 @@ def test_validate_sum_aboveGroundCropResidue_invalid():
 
 
 @patch(f"{class_path}.get_crop_residue_terms", return_value=cropResidue)
-def test_validate_crop_residue_completeness_valid(*args):
-    with open(f"{fixtures_path}/cycle/completeness-cropResidue/valid.json") as f:
+def test_validate_crop_residue_complete_valid(*args):
+    with open(f"{fixtures_path}/cycle/cropResidue/complete/valid.json") as f:
         data = json.load(f)
-    assert validate_crop_residue_completeness(data, data.get('site')) is True
+    assert validate_crop_residue_complete(data, data.get('site')) is True
 
 
 @patch(f"{class_path}.get_crop_residue_terms", return_value=cropResidue)
-def test_validate_crop_residue_completeness_invalid(*args):
-    with open(f"{fixtures_path}/cycle/completeness-cropResidue/invalid.json") as f:
+def test_validate_crop_residue_complete_invalid(*args):
+    with open(f"{fixtures_path}/cycle/cropResidue/complete/invalid.json") as f:
         data = json.load(f)
-    assert validate_crop_residue_completeness(data, data.get('site')) == {
+    assert validate_crop_residue_complete(data, data.get('site')) == {
         'level': 'error',
         'dataPath': '.products',
         'message': 'the sum of above ground crop residue and below ground crop residue must be greater than zero'
+    }
+
+
+def test_validate_crop_residue_incomplete_valid():
+    with open(f"{fixtures_path}/cycle/cropResidue/incomplete/valid.json") as f:
+        data = json.load(f)
+    assert validate_crop_residue_incomplete(data, data.get('site')) is True
+
+
+def test_validate_crop_residue_incomplete_invalid():
+    with open(f"{fixtures_path}/cycle/cropResidue/incomplete/invalid.json") as f:
+        data = json.load(f)
+    assert validate_crop_residue_incomplete(data, data.get('site')) == {
+        'level': 'warning',
+        'dataPath': '',
+        'message': 'missing fate of cropResidue'
     }
 
 
