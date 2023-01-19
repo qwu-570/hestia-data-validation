@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.15.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.15.0...v0.15.1) (2023-01-19)
+
+
+### Features
+
+* **cycle:** add validator add fate of crop residue ([4105cd9](https://gitlab.com/hestia-earth/hestia-data-validation/commit/4105cd9dfc19c026634084393fa4f4c60d3ef233))
+
+
+### Bug Fixes
+
+* **cycle:** require cropResidue practices when complete ([2106fb6](https://gitlab.com/hestia-earth/hestia-data-validation/commit/2106fb63e852d61f403ef0a49e8fca8314d4ff7b))
+* **terms:** increase search limit on find `cropResidue` terms ([27eac91](https://gitlab.com/hestia-earth/hestia-data-validation/commit/27eac91822b4d49f49d01fc576b06725c3304ac2))
+
 ## [0.15.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.14.5...v0.15.0) (2023-01-04)
 
 
