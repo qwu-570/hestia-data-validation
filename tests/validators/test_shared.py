@@ -905,6 +905,7 @@ def test_validate_region_size_valid(mock_download, *args):
 
 
 @patch('hestia_earth.earth_engine.gadm.get_size_km2', return_value=10000)
+@patch(f"{class_path}.download_hestia", return_value={})
 def test_validate_region_size_warning(*args):
     assert validate_region_size({'country': {'@id': True}}) == {
         'level': 'warning',
