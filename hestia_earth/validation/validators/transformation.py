@@ -124,7 +124,7 @@ def _is_generic_excreta(term_id: str): return len((download_hestia(term_id) or {
 
 
 def validate_excreta_inputs_products(transformations: list):
-    def validate_product(transformation_index: int, input_prefix_ids: list[str]):
+    def validate_product(transformation_index: int, input_prefix_ids: list):
         def validate(values: tuple):
             index, product = values
             term = product.get('term', {})

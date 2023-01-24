@@ -58,7 +58,7 @@ def is_date_after(min_date: str, date: str):
     ) or date > min_date
 
 
-def validate_list_dates_after(node: dict, node_key: str, list_key: str, list_key_fields: list[str]):
+def validate_list_dates_after(node: dict, node_key: str, list_key: str, list_key_fields: list):
     min_date = node.get(node_key)
 
     def validate_field_list(blank_node: dict, index: int, field: str, field_index: int):

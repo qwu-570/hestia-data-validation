@@ -163,7 +163,7 @@ def _get_mu_sd(country_id: str, product_id: str):
     return (mu, sd) if mu is not None else get_prior(country_id, product_id)
 
 
-def _validate_yield(country_id: str, product_id: str, yields: list[float], threshold: float = DEFAULT_THRESHOLD):
+def _validate_yield(country_id: str, product_id: str, yields: list, threshold: float = DEFAULT_THRESHOLD):
     z = CI_TO_ZSCORE[threshold]
     mu, sd = _get_mu_sd(country_id, product_id)
     min = mu-(z*sd) if mu is not None else None
