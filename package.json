@@ -32,9 +32,9 @@
   "devDependencies": {
     "@commitlint/cli": "^17.0.3",
     "@commitlint/config-conventional": "^17.0.3",
-    "@hestia-earth/json-schema": "^14.2.0",
-    "@hestia-earth/schema": "^14.2.0",
-    "@hestia-earth/schema-validation": "^14.2.0",
+    "@hestia-earth/json-schema": "^15.0.0",
+    "@hestia-earth/schema": "^14.0.0",
+    "@hestia-earth/schema-validation": "^14.0.0",
     "husky": "^4.3.8",
     "standard-version": "^9.5.0"
   },
