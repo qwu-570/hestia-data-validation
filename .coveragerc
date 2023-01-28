@@ -1,10 +1,12 @@
 [run]
 omit =
     setup.py
+    build_mocking.py
     validateData.py
     run.py
     **/version.py
     tests/*
+    hestia_earth/validation/log.py
     hestia_earth/validation/mocking/*
 
 [html]

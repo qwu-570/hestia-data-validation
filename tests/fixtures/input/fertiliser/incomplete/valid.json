@@ -1,0 +1,72 @@
+{
+  "id": "fake-cycle",
+  "type": "Cycle",
+  "completeness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertiliser": false,
+    "other": true,
+    "pesticidesAntibiotics": true,
+    "soilAmendments": true,
+    "water": true,
+    "products": true,
+    "cropResidue": true,
+    "animalFeed": true,
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "liveAnimals": true
+  },
+  "defaultMethodClassification": "modelled",
+  "name": "cycle",
+  "functionalUnit": "1 ha",
+  "site": {
+    "id": "fake-site",
+    "type": "Site",
+    "country": {
+      "@type": "Term",
+      "@id": "GADM-GBR"
+    }
+  },
+  "dataPrivate": true,
+  "endDate": "2012",
+  "inputs": [
+    {
+      "term": {
+        "@type": "Term",
+        "@id": "ureaKgN",
+        "termType": "inorganicFertiliser",
+        "units": "kg N"
+      },
+      "value": [
+        24.7
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "@id": "ammoniumSulphateKgN",
+        "termType": "inorganicFertiliser",
+        "units": "kg N"
+      },
+      "value": [
+        3.9
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "@id": "inorganicNitrogenFertiliserUnspecifiedKgN",
+        "termType": "inorganicFertiliser",
+        "units": "kg N"
+      },
+      "value": [
+        83.9
+      ],
+      "@type": "Input"
+    }
+  ]
+}

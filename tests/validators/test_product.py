@@ -291,3 +291,10 @@ def test_validate_product_yield_valid_no_prior_no_posterior(*args):
     with open(f"{fixtures_path}/product/yield/valid.json") as f:
         cycle = json.load(f)
     assert validate_product_yield(cycle, cycle.get('site')) is True
+
+
+@patch(f"{class_path}.get_post", return_value=Exception)
+def test_validate_product_yield_handle_exception(*args):
+    with open(f"{fixtures_path}/product/yield/invalid.json") as f:
+        cycle = json.load(f)
+    assert validate_product_yield(cycle, cycle.get('site')) is True

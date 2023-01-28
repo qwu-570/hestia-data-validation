@@ -2,9 +2,14 @@ from hestia_earth.schema import NodeType, TermTermType
 from hestia_earth.utils.model import find_term_match
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 from hestia_earth.utils.tools import non_empty_list
+from hestia_earth.distribution.posterior_fert import get_post
+from hestia_earth.distribution.prior_fert import get_prior
+from hestia_earth.distribution.cycle import group_cycle_inputs, get_input_group
 
+from hestia_earth.validation.log import logger
 from hestia_earth.validation.utils import _filter_list_errors, update_error_path
 from .shared import validate_country
+from .distribution import UNIVARIATE_DEFAULT_THRESHOLD, validate as validate_distribution
 
 MUST_INCLUDE_ID_COL = column_name('mustIncludeId')
 MUST_INCLUDE_ID_TERM_TYPES = [
@@ -60,3 +65,47 @@ def validate_related_impacts(node: dict, list_key: list, node_map: dict = {}):
         }
 
     return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
+
+
+def _validate_fertiliser_value(country: dict, list_key: str, threshold: float, groups: dict):
+    def exec(values: tuple):
+        index, input = values
+
+        input_id = input.get('term', {}).get('@id')
+        group_key = get_input_group(input)
+        input_value = groups.get(group_key)
+
+        valid, outliers, min, max = validate_distribution(
+            country.get('@id'), input_id, [input_value], threshold, get_post_func=get_post, get_prior_func=get_prior
+        )
+        return valid or {
+            'level': 'warning',
+            'dataPath': f".{list_key}[{index}].value",
+            'message': 'is outside confidence interval',
+            'params': {
+                'term': input.get('term', {}),
+                'group': group_key,
+                'country': country,
+                'outliers': outliers,
+                'threshold': threshold,
+                'min': min,
+                'max': max
+            }
+        }
+    return exec
+
+
+def validate_fertiliser_value(
+    cycle: dict, site: dict, list_key: str = 'inputs', threshold: float = UNIVARIATE_DEFAULT_THRESHOLD
+):
+    complete = cycle.get('completeness', {}).get('fertiliser', False)
+    country = site.get('country', {})
+
+    try:
+        groups = group_cycle_inputs(cycle)
+        return _filter_list_errors(map(
+            _validate_fertiliser_value(country, list_key, threshold, groups), enumerate(cycle.get(list_key, []))
+        )) if complete else True
+    except Exception as e:
+        logger.error(f"Error validating using distribution: '{str(e)}'")
+        return True

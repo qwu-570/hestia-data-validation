@@ -13,7 +13,9 @@ from .shared import (
     validate_list_duplicate_values, validate_private_has_source, validate_list_value_between_min_max
 )
 from .emission import validate_linked_terms
-from .input import validate_must_include_id, validate_input_country, validate_related_impacts
+from .input import (
+    validate_must_include_id, validate_input_country, validate_related_impacts, validate_fertiliser_value
+)
 from .practice import (
     validate_cropResidueManagement, validate_longFallowPeriod, validate_excretaManagement, validate_no_tillage,
     validate_tillage_site_type, validate_tillage_values, validate_liveAnimal_system, validate_pastureGrass_key_units
@@ -248,7 +250,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_volatileSolidsContent(cycle, 'inputs'),
             validate_must_include_id(cycle['inputs']),
             validate_input_country(cycle, 'inputs'),
-            validate_related_impacts(cycle, 'inputs', node_map)
+            validate_related_impacts(cycle, 'inputs', node_map),
+            validate_fertiliser_value(cycle, site, 'inputs') if site else True
         ] if len(cycle.get('inputs', [])) > 0 else []) +
         ([
             validate_list_dates(cycle, 'products'),

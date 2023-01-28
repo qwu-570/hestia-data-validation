@@ -7,6 +7,7 @@ from hestia_earth.distribution.prior_yield import get_prior
 
 from hestia_earth.validation.log import logger
 from hestia_earth.validation.utils import _list_sum, _filter_list_errors
+from .distribution import UNIVARIATE_DEFAULT_THRESHOLD, validate as validate_distribution
 
 
 def validate_economicValueShare(products: list):
@@ -149,31 +150,9 @@ def validate_product_ha_functional_unit_ha(cycle: dict, list_key: str = 'product
         _filter_list_errors(map(validate, enumerate(cycle.get(list_key, []))))
 
 
-DEFAULT_THRESHOLD = 0.95
-DEFAULT_ZSCORE = 1.96
-CI_TO_ZSCORE = {
-    0.9: 1.65,
-    DEFAULT_THRESHOLD: DEFAULT_ZSCORE,
-    0.99: 2.58
-}
-
-
-def _get_mu_sd(country_id: str, product_id: str):
-    mu, sd = get_post(country_id, product_id)
-    return (mu, sd) if mu is not None else get_prior(country_id, product_id)
-
-
-def _validate_yield(country_id: str, product_id: str, yields: list, threshold: float = DEFAULT_THRESHOLD):
-    z = CI_TO_ZSCORE[threshold]
-    mu, sd = _get_mu_sd(country_id, product_id)
-    min = mu-(z*sd) if mu is not None else None
-    max = mu+(z*sd) if mu is not None else None
-    passes = [min <= y <= max if mu is not None else True for y in yields]
-    outliers = [y for y in yields if not min <= y <= max] if mu is not None else []
-    return all(passes), outliers, min, max
-
-
-def validate_product_yield(cycle: dict, site: dict, list_key: str = 'products', threshold: float = DEFAULT_THRESHOLD):
+def validate_product_yield(
+    cycle: dict, site: dict, list_key: str = 'products', threshold: float = UNIVARIATE_DEFAULT_THRESHOLD
+):
     country_id = site.get('country', {}).get('@id')
 
     def validate(values: tuple):
@@ -182,7 +161,9 @@ def validate_product_yield(cycle: dict, site: dict, list_key: str = 'products', 
         product_id = product.get('term', {}).get('@id')
         product_value = product.get('value', [])
 
-        valid, outliers, min, max = _validate_yield(country_id, product_id, product_value, threshold)
+        valid, outliers, min, max = validate_distribution(
+            country_id, product_id, product_value, threshold, get_post_func=get_post, get_prior_func=get_prior
+        )
         return valid or {
             'level': 'warning',
             'dataPath': f".{list_key}[{index}].value",
