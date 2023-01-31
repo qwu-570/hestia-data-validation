@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.16.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.15.1...v0.16.0) (2023-01-31)
+
+
+### ⚠ BREAKING CHANGES
+
+* `hestia_earth.models` needs to be installed separately if used.
+Use `VALIDATE_MODELS=false` env variable to disable it.
+
+### Features
+
+* **cycle:** validate fertiliser values ([3257e1f](https://gitlab.com/hestia-earth/hestia-data-validation/commit/3257e1f63fbd030c1e7aa06053bb019f15aa3696))
+
+
+### Bug Fixes
+
+* **measurement:** fix error message when depthUpper/depthLower are required ([621ec24](https://gitlab.com/hestia-earth/hestia-data-validation/commit/621ec24c65b6c08ffaaa32af2063b368fb820bb2))
+
+
+* make `models` library optional ([55e0351](https://gitlab.com/hestia-earth/hestia-data-validation/commit/55e035166b09e194e4c82073072cd67c7fb24e1a))
+
 ### [0.15.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.15.0...v0.15.1) (2023-01-19)
 
 
