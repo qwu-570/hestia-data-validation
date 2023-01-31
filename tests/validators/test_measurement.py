@@ -306,5 +306,5 @@ def test_validate_required_depths_error():
     assert validate_required_depths(data, 'measurements') == {
         'level': 'error',
         'dataPath': '.measurements[3]',
-        'message': 'should set both depthUpper and depthLower'
+        'message': 'must set both depthUpper and depthLower'
     }

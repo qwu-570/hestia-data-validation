@@ -133,7 +133,7 @@ def validate_required_depths(site: dict, list_key: str):
         return not with_depth or with_depth == '' or has_depths or {
             'level': level,
             'dataPath': f".{list_key}[{index}]",
-            'message': 'should set both depthUpper and depthLower'
+            'message': f"{'must' if level == 'error' else 'should'} set both depthUpper and depthLower"
         }
 
     return _filter_list_errors(map(validate, enumerate(values)))
