@@ -23,8 +23,8 @@
     "error",
     "warning"
   ],
-  "author": "Guillaume Royer <guillaumeroyer@gmail.com>",
-  "license": "GPL-3.0-or-later",
+  "author": "Guillaume Royer <guillaume@hestia.earth>",
+  "license": "MIT",
   "bugs": {
     "url": "https://gitlab.com/hestia-earth/hestia-data-validation/issues"
   },

@@ -18,7 +18,7 @@ setup(
     long_description_content_type="text/markdown",
     author='Guillaume Royer',
     author_email='guillaumeroyer.mail@gmail.com',
-    license='GPL-3.0-or-later',
+    license='MIT',
     url='https://gitlab.com/hestia-earth/hestia-data-validation',
     keywords=['hestia', 'data', 'validation'],
     packages=find_packages(exclude=("tests", "scripts")),
