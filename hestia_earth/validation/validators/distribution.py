@@ -7,14 +7,9 @@ UNIVARIATE_CI_TO_ZSCORE = {
 }
 
 
-def _get_mu_sd(country_id: str, term_id: str, get_post_func, get_prior_func):
-    mu, sd = get_post_func(country_id, term_id)
-    return (mu, sd) if mu is not None else get_prior_func(country_id, term_id)
-
-
-def validate(country_id: str, term_id: str, values: list, threshold: float, get_post_func, get_prior_func):
+def validate(values: list, threshold: float, get_mu_sd):
     z = UNIVARIATE_CI_TO_ZSCORE[threshold]
-    mu, sd = _get_mu_sd(country_id, term_id, get_post_func, get_prior_func)
+    mu, sd = get_mu_sd()
     min = mu-(z*sd) if mu is not None else None
     max = mu+(z*sd) if mu is not None else None
     passes = [min <= y <= max if mu is not None else True for y in values]

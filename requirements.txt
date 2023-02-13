@@ -1,6 +1,6 @@
 hestia_earth.schema>=14.0.0
-hestia_earth.utils>=0.10.29
-hestia_earth.distribution>=0.0.8
+hestia_earth.utils>=0.10.30
+hestia_earth.distribution>=0.0.10
 requests
 python-dateutil
 area

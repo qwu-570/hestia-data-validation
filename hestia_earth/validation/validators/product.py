@@ -150,10 +150,8 @@ def validate_product_ha_functional_unit_ha(cycle: dict, list_key: str = 'product
         _filter_list_errors(map(validate, enumerate(cycle.get(list_key, []))))
 
 
-def validate_product_yield(
-    cycle: dict, site: dict, list_key: str = 'products', threshold: float = UNIVARIATE_DEFAULT_THRESHOLD
-):
-    country_id = site.get('country', {}).get('@id')
+def _validate_product_yield(country: dict, list_key: str, threshold: float):
+    country_id = country.get('@id')
 
     def validate(values: tuple):
         index, product = values
@@ -161,25 +159,35 @@ def validate_product_yield(
         product_id = product.get('term', {}).get('@id')
         product_value = product.get('value', [])
 
-        valid, outliers, min, max = validate_distribution(
-            country_id, product_id, product_value, threshold, get_post_func=get_post, get_prior_func=get_prior
-        )
+        def _get_mu_sd():
+            mu, sd = get_post(country_id, product_id)
+            return (mu, sd) if mu is not None else get_prior(country_id, product_id)
+
+        valid, outliers, min, max = validate_distribution(product_value, threshold, get_mu_sd=_get_mu_sd)
         return valid or {
             'level': 'warning',
             'dataPath': f".{list_key}[{index}].value",
             'message': 'is outside confidence interval',
             'params': {
                 'term': product.get('term', {}),
-                'country': site.get('country', {}),
+                'country': country,
                 'outliers': outliers,
                 'threshold': threshold,
                 'min': min,
                 'max': max
             }
         }
+    return validate
+
+
+def validate_product_yield(
+    cycle: dict, site: dict, list_key: str = 'products', threshold: float = UNIVARIATE_DEFAULT_THRESHOLD
+):
+    country = site.get('country', {})
+    products = cycle.get(list_key, [])
 
     try:
-        return _filter_list_errors(map(validate, enumerate(cycle.get(list_key, []))))
+        return _filter_list_errors(map(_validate_product_yield(country, list_key, threshold), enumerate(products)))
     except Exception as e:
         logger.error(f"Error validating using distribution: '{str(e)}'")
         return True

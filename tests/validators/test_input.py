@@ -75,7 +75,7 @@ def test_validate_related_impacts_invalid():
     }
 
 
-def fake_get_post(_country_id, fert_id):
+def fake_get_post(_country_id, product_id, fert_id):
     return {
         'inorganicPhosphorusFertiliserUnspecifiedKgP2O5': (44, 4),
         'inorganicPotassiumFertiliserUnspecifiedKgK2O': (84, 8),
@@ -173,7 +173,7 @@ def test_validate_fertiliser_value_complete_invalid(*args):
                     'termType': 'inorganicFertiliser',
                     'units': 'kg K2O'
                 },
-                'group': 'Potash (kg K2O)',
+                'group': 'Potassium (kg K2O)',
                 'country': {
                     '@type': 'Term',
                     '@id': 'GADM-GBR'

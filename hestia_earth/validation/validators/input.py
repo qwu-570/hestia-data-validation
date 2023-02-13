@@ -1,5 +1,5 @@
 from hestia_earth.schema import NodeType, TermTermType
-from hestia_earth.utils.model import find_term_match
+from hestia_earth.utils.model import find_term_match, find_primary_product
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 from hestia_earth.utils.tools import non_empty_list
 from hestia_earth.distribution.posterior_fert import get_post
@@ -67,17 +67,22 @@ def validate_related_impacts(node: dict, list_key: list, node_map: dict = {}):
     return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
 
 
-def _validate_fertiliser_value(country: dict, list_key: str, threshold: float, groups: dict):
-    def exec(values: tuple):
+def _validate_fertiliser_value(country: dict, product: dict, list_key: str, threshold: float, groups: dict):
+    country_id = country.get('@id')
+    product_id = product.get('term', {}).get('@id')
+
+    def validate(values: tuple):
         index, input = values
 
         input_id = input.get('term', {}).get('@id')
         group_key = get_input_group(input)
         input_value = groups.get(group_key)
 
-        valid, outliers, min, max = validate_distribution(
-            country.get('@id'), input_id, [input_value], threshold, get_post_func=get_post, get_prior_func=get_prior
-        )
+        def _get_mu_sd():
+            mu, sd = get_post(country_id, product_id, input_id)
+            return (mu, sd) if mu is not None else get_prior(country_id, input_id)
+
+        valid, outliers, min, max = validate_distribution([input_value], threshold, get_mu_sd=_get_mu_sd)
         return valid or {
             'level': 'warning',
             'dataPath': f".{list_key}[{index}].value",
@@ -92,19 +97,21 @@ def _validate_fertiliser_value(country: dict, list_key: str, threshold: float, g
                 'max': max
             }
         }
-    return exec
+    return validate
 
 
 def validate_fertiliser_value(
     cycle: dict, site: dict, list_key: str = 'inputs', threshold: float = UNIVARIATE_DEFAULT_THRESHOLD
 ):
+    product = find_primary_product(cycle) or {}
     complete = cycle.get('completeness', {}).get('fertiliser', False)
     country = site.get('country', {})
+    inputs = cycle.get(list_key, [])
 
     try:
         groups = group_cycle_inputs(cycle)
         return _filter_list_errors(map(
-            _validate_fertiliser_value(country, list_key, threshold, groups), enumerate(cycle.get(list_key, []))
+            _validate_fertiliser_value(country, product, list_key, threshold, groups), enumerate(inputs)
         )) if complete else True
     except Exception as e:
         logger.error(f"Error validating using distribution: '{str(e)}'")
