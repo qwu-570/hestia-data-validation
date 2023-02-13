@@ -25,3 +25,23 @@ def validate_linked_terms(cycle: dict, list_key: str, linked_key: str, linked_li
         }
 
     return _filter_list_errors(flatten(map(validate, enumerate(cycle.get(list_key, [])))))
+
+
+_NOT_RELEVANT_ID = 'emissionNotRelevant'
+
+
+def validate_method_not_relevant(cycle: dict, list_key: str):
+    def validate(values: tuple):
+        index, emission = values
+        term_id = emission.get('methodModel', {}).get('@id')
+        return term_id != _NOT_RELEVANT_ID or {
+            'level': 'warning',
+            'dataPath': f".{list_key}[{index}].methodModel.@id",
+            'message': 'should not use not relevant model',
+            'params': {
+                'term': emission.get('term', {}),
+                'model': emission.get('methodModel', {})
+            }
+        }
+
+    return _filter_list_errors(flatten(map(validate, enumerate(cycle.get(list_key, [])))))
