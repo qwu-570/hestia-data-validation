@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.16.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.16.0...v0.16.1) (2023-02-14)
+
+
+### Features
+
+* **emission:** add validator model should not be "not relevant" ([4cc1f45](https://gitlab.com/hestia-earth/hestia-data-validation/commit/4cc1f4508b7d4418fe2ad41a8cf0240b0c541ea0))
+
+
+### Bug Fixes
+
+* **input:** use `product_id` when validating distribution using posterior data ([f0ab798](https://gitlab.com/hestia-earth/hestia-data-validation/commit/f0ab798c9646b8433df22c5ed2c9ab681a18c734)), closes [#207](https://gitlab.com/hestia-earth/hestia-data-validation/issues/207)
+* **shared:** handle check dates allow equal dates ([e81bfd8](https://gitlab.com/hestia-earth/hestia-data-validation/commit/e81bfd82730906cdb286f45258c19da2017fbaa3))
+
 ## [0.16.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.15.1...v0.16.0) (2023-01-31)
 
 
