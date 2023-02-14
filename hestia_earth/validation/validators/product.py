@@ -7,7 +7,7 @@ from hestia_earth.distribution.prior_yield import get_prior
 
 from hestia_earth.validation.log import logger
 from hestia_earth.validation.utils import _list_sum, _filter_list_errors
-from .distribution import UNIVARIATE_DEFAULT_THRESHOLD, validate as validate_distribution
+from hestia_earth.validation.distribution import UNIVARIATE_DEFAULT_THRESHOLD, validate as validate_distribution
 
 
 def validate_economicValueShare(products: list):

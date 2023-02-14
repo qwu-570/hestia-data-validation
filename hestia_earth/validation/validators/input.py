@@ -8,8 +8,8 @@ from hestia_earth.distribution.cycle import group_cycle_inputs, get_input_group
 
 from hestia_earth.validation.log import logger
 from hestia_earth.validation.utils import _filter_list_errors, update_error_path
+from hestia_earth.validation.distribution import UNIVARIATE_DEFAULT_THRESHOLD, validate as validate_distribution
 from .shared import validate_country
-from .distribution import UNIVARIATE_DEFAULT_THRESHOLD, validate as validate_distribution
 
 MUST_INCLUDE_ID_COL = column_name('mustIncludeId')
 MUST_INCLUDE_ID_TERM_TYPES = [
