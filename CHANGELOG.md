@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.16.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.16.1...v0.16.2) (2023-02-14)
+
+
+### Features
+
+* **distribution:** add `VALIDATE_DISTRIBUTION` to toggle feature ([a54c614](https://gitlab.com/hestia-earth/hestia-data-validation/commit/a54c614c62c69a05728ae56e51e75e614c4d97ab))
+
 ### [0.16.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.16.0...v0.16.1) (2023-02-14)
 
 
