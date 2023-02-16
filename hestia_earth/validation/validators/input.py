@@ -64,7 +64,7 @@ def validate_related_impacts(node: dict, list_key: list, node_map: dict = {}):
             'message': f"can not be linked to the same {node.get('type')}"
         }
 
-    return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
+    return _filter_list_errors(map(validate, enumerate(node.get(list_key, [])))) if related_impacts else True
 
 
 def _validate_fertiliser_value(country: dict, product: dict, list_key: str, threshold: float, groups: dict):
