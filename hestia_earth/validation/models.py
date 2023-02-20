@@ -8,13 +8,15 @@ ENABLED = os.getenv('VALIDATE_MODELS', 'true') == 'true'
 
 
 def is_enabled():
-    try:
-        from hestia_earth.models.version import VERSION
-        logger.debug("Using models version %s", VERSION)
-        return ENABLED
-    except ImportError:
-        logger.error("Run `pip install hestia_earth.models` to use models validation")
-        return False
+    if ENABLED:
+        try:
+            from hestia_earth.models.version import VERSION
+            logger.debug("Using models version %s", VERSION)
+            return True
+        except ImportError:
+            logger.error("Run `pip install hestia_earth.models` to use models validation")
+
+    return False
 
 
 def _model_value_from_list(results: list, default_value: float):

@@ -18,13 +18,15 @@ def init_gee_by_nodes(nodes: list):
 
 
 def is_enabled():
-    try:
-        from hestia_earth.earth_engine.version import VERSION
-        logger.debug("Using earth_engine version %s", VERSION)
-        return ENABLED
-    except ImportError:
-        logger.error("Run `pip install hestia_earth.earth_engine` to use geospatial validation")
-        return False
+    if ENABLED:
+        try:
+            from hestia_earth.earth_engine.version import VERSION
+            logger.debug("Using earth_engine version %s", VERSION)
+            return True
+        except ImportError:
+            logger.error("Run `pip install hestia_earth.earth_engine` to use geospatial validation")
+
+    return False
 
 
 def id_to_level(id: str): return id.count('.')
