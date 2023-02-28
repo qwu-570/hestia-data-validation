@@ -12,7 +12,7 @@ SOIL_TEXTURE_IDS = ['sandContent', 'siltContent', 'clayContent']
 
 
 def _precipitationAnnual(site: dict, measurement: dict):
-    from hestia_earth.models.spatial.precipitationAnnual import _run
+    from hestia_earth.models.geospatialDatabase.precipitationAnnual import _run
     year = _node_year(measurement)
     result = _run(site, year) if year and need_validate_coordinates(site) else None
     return result
@@ -20,7 +20,7 @@ def _precipitationAnnual(site: dict, measurement: dict):
 
 MEASUREMENTS_MODELS = {
     'precipitationAnnual': [
-        'spatial',
+        'geospatialDatabase',
         _precipitationAnnual
     ]
 }
