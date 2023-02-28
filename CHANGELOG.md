@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.17.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.16.2...v0.17.0) (2023-02-28)
+
+
+### ⚠ BREAKING CHANGES
+
+* **measurement:** min `hestia_earth.models` version is now `0.42.0`
+
+### Bug Fixes
+
+* **input:** handle no related impacts ([9de03b4](https://gitlab.com/hestia-earth/hestia-data-validation/commit/9de03b402660abe138fa7d07bef9d25046ca381b))
+* **measurement:** fix `spatial` model now under `geospatialDatabase` ([eeda2f9](https://gitlab.com/hestia-earth/hestia-data-validation/commit/eeda2f97bb32ffcb4c9fc337477c375dc3613092))
+
 ### [0.16.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.16.1...v0.16.2) (2023-02-14)
 
 
