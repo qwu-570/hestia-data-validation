@@ -1,4 +1,4 @@
-from hestia_earth.schema import CycleFunctionalUnit, SiteSiteType, TermTermType
+from hestia_earth.schema import SiteSiteType, TermTermType
 from hestia_earth.utils.tools import flatten, list_sum
 from hestia_earth.utils.date import diff_in_days, is_in_days
 from hestia_earth.utils.model import find_term_match, filter_list_term_type
@@ -68,17 +68,6 @@ def validate_cycleDuration(cycle: dict):
         'level': 'error',
         'dataPath': '.cycleDuration',
         'message': f"must equal to endDate - startDate in days (~{duration})"
-    }
-
-
-def validate_functionalUnit(cycle: dict, site: dict):
-    site_type = site.get('siteType')
-    value = cycle.get('functionalUnit')
-    expected = CycleFunctionalUnit._1_HA.value
-    return site_type not in SITE_TYPES_RESTRICTED or value == expected or {
-        'level': 'error',
-        'dataPath': '.functionalUnit',
-        'message': f"must equal to {expected}"
     }
 
 
@@ -218,9 +207,6 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_otherSites_cycleDuration(cycle),
         validate_possibleCoverCrop(cycle)
     ]) + flatten(
-        ([
-            validate_functionalUnit(cycle, site)
-        ] if 'functionalUnit' in cycle and site else []) +
         ([
             validate_list_model(cycle, 'emissions'),
             validate_list_dates(cycle, 'emissions'),

@@ -6,7 +6,6 @@ from hestia_earth.validation.validators.cycle import (
     validate_cycle,
     validate_cycle_dates,
     validate_cycleDuration,
-    validate_functionalUnit,
     validate_economicValueShare,
     validate_sum_aboveGroundCropResidue,
     validate_crop_residue_complete,
@@ -88,30 +87,6 @@ def test_validate_cycleDuration_invalid():
         'level': 'error',
         'dataPath': '.cycleDuration',
         'message': 'must equal to endDate - startDate in days (~365.0)'
-    }
-
-
-def test_validate_functionalUnit_valid():
-    cycle = {
-        'functionalUnit': '1 ha'
-    }
-    site = {
-        'siteType': 'cropland'
-    }
-    assert validate_functionalUnit(cycle, site) is True
-
-
-def test_validate_functionalUnit_invalid():
-    cycle = {
-        'functionalUnit': 'relative'
-    }
-    site = {
-        'siteType': 'cropland'
-    }
-    assert validate_functionalUnit(cycle, site) == {
-        'level': 'error',
-        'dataPath': '.functionalUnit',
-        'message': 'must equal to 1 ha'
     }
 
 
