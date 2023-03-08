@@ -26,7 +26,8 @@
         90
       ],
       "depthUpper": 0,
-      "depthLower": 30
+      "depthLower": 30,
+      "methodClassification": "unsourced assumption"
     },
     {
       "@type": "Measurement",
@@ -39,7 +40,8 @@
         5
       ],
       "depthUpper": 0,
-      "depthLower": 30
+      "depthLower": 30,
+      "methodClassification": "unsourced assumption"
     },
     {
       "@type": "Measurement",
@@ -52,7 +54,8 @@
         5
       ],
       "depthUpper": 0,
-      "depthLower": 30
+      "depthLower": 30,
+      "methodClassification": "unsourced assumption"
     },
     {
       "@type": "Measurement",
@@ -62,7 +65,8 @@
         "termType": "soilTexture"
       },
       "depthUpper": 0,
-      "depthLower": 30
+      "depthLower": 30,
+      "methodClassification": "unsourced assumption"
     },
     {
       "@type": "Measurement",
@@ -75,7 +79,8 @@
         40
       ],
       "depthUpper": 30,
-      "depthLower": 50
+      "depthLower": 50,
+      "methodClassification": "unsourced assumption"
     },
     {
       "@type": "Measurement",
@@ -88,7 +93,8 @@
         25
       ],
       "depthUpper": 30,
-      "depthLower": 50
+      "depthLower": 50,
+      "methodClassification": "unsourced assumption"
     },
     {
       "@type": "Measurement",
@@ -101,7 +107,8 @@
         35
       ],
       "depthUpper": 30,
-      "depthLower": 50
+      "depthLower": 50,
+      "methodClassification": "unsourced assumption"
     },
     {
       "@type": "Measurement",
@@ -111,7 +118,8 @@
         "termType": "soilTexture"
       },
       "depthUpper": 30,
-      "depthLower": 50
+      "depthLower": 50,
+      "methodClassification": "unsourced assumption"
     }
   ],
   "dataPrivate": false

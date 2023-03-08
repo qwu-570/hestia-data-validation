@@ -9,7 +9,8 @@
       },
       "value": [
         10
-      ]
+      ],
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -20,7 +21,8 @@
       },
       "value": [
         20
-      ]
+      ],
+      "methodClassification": "unsourced assumption"
     }
   ]
 }

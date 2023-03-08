@@ -40,7 +40,8 @@
     "transport": false,
     "excreta": true,
     "waste": true,
-    "liveAnimals": true
+    "liveAnimals": true,
+    "operations": true
   },
   "defaultMethodClassification": "modelled"
 }

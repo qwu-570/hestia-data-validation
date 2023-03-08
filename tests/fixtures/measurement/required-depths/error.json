@@ -26,7 +26,8 @@
         40
       ],
       "depthUpper": 30,
-      "depthLower": 50
+      "depthLower": 50,
+      "methodClassification": "unsourced assumption"
     },
     {
       "@type": "Measurement",
@@ -39,7 +40,8 @@
         25
       ],
       "depthUpper": 30,
-      "depthLower": 50
+      "depthLower": 50,
+      "methodClassification": "unsourced assumption"
     },
     {
       "@type": "Measurement",
@@ -52,7 +54,8 @@
         35
       ],
       "depthUpper": 30,
-      "depthLower": 50
+      "depthLower": 50,
+      "methodClassification": "unsourced assumption"
     },
     {
       "@type": "Measurement",
@@ -60,7 +63,8 @@
         "@id": "clayLoamSoilTexture",
         "@type": "Term",
         "termType": "soilTexture"
-      }
+      },
+      "methodClassification": "unsourced assumption"
     }
   ],
   "dataPrivate": false

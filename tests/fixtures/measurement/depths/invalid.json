@@ -9,7 +9,8 @@
       },
       "value": [
         30
-      ]
+      ],
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -22,7 +23,8 @@
         30
       ],
       "depthUpper": 0,
-      "depthLower": 100
+      "depthLower": 100,
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -35,7 +37,8 @@
         30
       ],
       "depthUpper": 30,
-      "depthLower": 0
+      "depthLower": 0,
+      "methodClassification": "unsourced assumption"
     }
   ]
 }

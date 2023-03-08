@@ -24,7 +24,8 @@
       "value": [
         200
       ],
-      "@type": "Measurement"
+      "@type": "Measurement",
+      "methodClassification": "unsourced assumption"
     },
     {
       "term": {
@@ -37,7 +38,8 @@
       "value": [
         200
       ],
-      "@type": "Measurement"
+      "@type": "Measurement",
+      "methodClassification": "unsourced assumption"
     }
   ]
 }

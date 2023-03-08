@@ -27,7 +27,8 @@
       "endDate": "2009",
       "value": [
         10
-      ]
+      ],
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -38,7 +39,8 @@
       },
       "value": [
         10
-      ]
+      ],
+      "methodClassification": "unsourced assumption"
     }
   ]
 }

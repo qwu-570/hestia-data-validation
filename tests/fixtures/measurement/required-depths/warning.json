@@ -21,7 +21,8 @@
         "@id": "clayLoamSoilTexture",
         "@type": "Term",
         "termType": "soilTexture"
-      }
+      },
+      "methodClassification": "unsourced assumption"
     }
   ],
   "dataPrivate": false

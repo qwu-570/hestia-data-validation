@@ -13,5 +13,6 @@
   "transport": false,
   "excreta": false,
   "waste": false,
-  "liveAnimals": false
+  "liveAnimals": false,
+  "operations": false
 }

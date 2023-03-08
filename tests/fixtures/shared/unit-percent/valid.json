@@ -26,7 +26,8 @@
       },
       "value": [
         4.98
-      ]
+      ],
+      "methodClassification": "unsourced assumption"
     },
     {
       "@type": "Measurement",
@@ -39,7 +40,8 @@
       },
       "value": [
         0
-      ]
+      ],
+      "methodClassification": "unsourced assumption"
     },
     {
       "@type": "Measurement",
@@ -50,7 +52,8 @@
         "units": "%",
         "termType": "measurement"
       },
-      "value": []
+      "value": [],
+      "methodClassification": "unsourced assumption"
     }
   ],
   "dataPrivate": false

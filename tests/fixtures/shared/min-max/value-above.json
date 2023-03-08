@@ -24,7 +24,8 @@
       "value": [
         120000
       ],
-      "@type": "Measurement"
+      "@type": "Measurement",
+      "methodClassification": "unsourced assumption"
     }
   ]
 }

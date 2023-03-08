@@ -7,7 +7,8 @@
         "name": "Clay loam (soil texture)",
         "termType": "soilTexture",
         "@id": "clayLoamSoilTexture"
-      }
+      },
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -20,7 +21,8 @@
       },
       "value": [
         7.7
-      ]
+      ],
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -33,7 +35,8 @@
       },
       "value": [
         34.5
-      ]
+      ],
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -47,12 +50,7 @@
       "value": [
         0.02
       ],
-      "methodModel": {
-        "@type": "Term",
-        "name": "Olsen method",
-        "termType": "methodMeasurement",
-        "@id": "olsenMethod"
-      }
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -65,7 +63,8 @@
       },
       "value": [
         0.32842572
-      ]
+      ],
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -78,7 +77,8 @@
       },
       "value": [
         0.19
-      ]
+      ],
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -88,7 +88,8 @@
         "termType": "measurement",
         "@id": "sandContent",
         "units": "%"
-      }
+      },
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -98,7 +99,8 @@
         "termType": "measurement",
         "@id": "siltContent",
         "units": "%"
-      }
+      },
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -108,7 +110,8 @@
         "termType": "measurement",
         "@id": "clayContent",
         "units": "%"
-      }
+      },
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -118,7 +121,8 @@
         "termType": "measurement",
         "@id": "totalNitrogenPerKgSoil",
         "units": "g N / kg soil"
-      }
+      },
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -128,7 +132,8 @@
         "termType": "measurement",
         "@id": "calciumPerKgSoil",
         "units": "g Ca / kg soil"
-      }
+      },
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -138,7 +143,8 @@
         "termType": "measurement",
         "@id": "zincPerKgSoil",
         "units": "g Zn / kg soil"
-      }
+      },
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -148,7 +154,8 @@
         "termType": "measurement",
         "@id": "ironPerKgSoil",
         "units": "g Fe / kg soil"
-      }
+      },
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -158,7 +165,8 @@
         "termType": "measurement",
         "@id": "cationExchangeCapacityPerKgSoil",
         "units": "cmolc / kg"
-      }
+      },
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -168,7 +176,8 @@
         "termType": "measurement",
         "@id": "sodiumPerKgSoil",
         "units": "g Na / kg soil"
-      }
+      },
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -178,7 +187,8 @@
         "termType": "measurement",
         "@id": "copperPerKgSoil",
         "units": "g Cu / kg soil"
-      }
+      },
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -188,7 +198,8 @@
         "termType": "measurement",
         "@id": "magnesiumPerKgSoil",
         "units": "g Mg / kg soil"
-      }
+      },
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -198,7 +209,8 @@
         "termType": "measurement",
         "@id": "boronPerKgSoil",
         "units": "g B / kg soil"
-      }
+      },
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -208,7 +220,8 @@
         "termType": "measurement",
         "@id": "calciumCarbonatePerKgSoil",
         "units": "g CaCO3 / kg soil"
-      }
+      },
+      "methodClassification": "unsourced assumption"
     }
   ]
 }

@@ -28,7 +28,8 @@
     "transport": true,
     "liveAnimals": true,
     "waste": true,
-    "type": "Completeness"
+    "type": "Completeness",
+    "operations": true
   },
   "cycleDuration": 365,
   "products": [

@@ -6,7 +6,8 @@
         "@id": "sandContent",
         "@type": "Term",
         "name": "Sand content"
-      }
+      },
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -17,7 +18,8 @@
       },
       "value": [
         100
-      ]
+      ],
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -28,7 +30,8 @@
       },
       "value": [
         100
-      ]
+      ],
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -39,7 +42,8 @@
       },
       "value": [
         100
-      ]
+      ],
+      "methodClassification": "unsourced assumption"
     }
   ]
 }

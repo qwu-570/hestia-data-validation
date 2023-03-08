@@ -21,6 +21,14 @@
       "value": [
         32.96
       ]
+    },
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "@id": "excretaKgN",
+        "termType": "excreta"
+      }
     }
   ],
   "practices": [
@@ -49,7 +57,8 @@
     "transport": false,
     "excreta": true,
     "waste": true,
-    "liveAnimals": true
+    "liveAnimals": true,
+    "operations": true
   },
   "defaultMethodClassification": "modelled"
 }

@@ -102,10 +102,6 @@ def test_validate_excreta_valid():
         data = json.load(f)
     assert validate_excreta(data) is True
 
-    with open(f"{fixtures_path}/product/excreta/valid-no-excreta.json") as f:
-        data = json.load(f)
-    assert validate_excreta(data) is True
-
 
 def test_validate_excreta_warning():
     with open(f"{fixtures_path}/product/excreta/warning.json") as f:

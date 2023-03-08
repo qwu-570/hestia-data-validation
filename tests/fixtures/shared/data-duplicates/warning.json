@@ -36,7 +36,8 @@
           40
         ],
         "depthUpper": 0,
-        "depthLower": 30
+        "depthLower": 30,
+        "methodClassification": "unsourced assumption"
       },
       {
         "type": "Measurement",
@@ -49,7 +50,8 @@
           30
         ],
         "depthUpper": 0,
-        "depthLower": 30
+        "depthLower": 30,
+        "methodClassification": "unsourced assumption"
       },
       {
         "type": "Measurement",
@@ -62,7 +64,8 @@
           30
         ],
         "depthUpper": 0,
-        "depthLower": 30
+        "depthLower": 30,
+        "methodClassification": "unsourced assumption"
       },
       {
         "type": "Measurement",
@@ -75,7 +78,8 @@
           60
         ],
         "depthUpper": 30,
-        "depthLower": 50
+        "depthLower": 50,
+        "methodClassification": "unsourced assumption"
       }
     ],
     "dataPrivate": false
@@ -117,7 +121,8 @@
           40
         ],
         "depthUpper": 0,
-        "depthLower": 30
+        "depthLower": 30,
+        "methodClassification": "unsourced assumption"
       },
       {
         "type": "Measurement",
@@ -130,7 +135,8 @@
           30
         ],
         "depthUpper": 0,
-        "depthLower": 30
+        "depthLower": 30,
+        "methodClassification": "unsourced assumption"
       },
       {
         "type": "Measurement",
@@ -143,7 +149,8 @@
           30
         ],
         "depthUpper": 0,
-        "depthLower": 30
+        "depthLower": 30,
+        "methodClassification": "unsourced assumption"
       },
       {
         "type": "Measurement",
@@ -156,7 +163,8 @@
           60
         ],
         "depthUpper": 30,
-        "depthLower": 50
+        "depthLower": 50,
+        "methodClassification": "unsourced assumption"
       }
     ],
     "dataPrivate": false

@@ -61,7 +61,8 @@
     "animalFeed": false,
     "transport": false,
     "waste": false,
-    "liveAnimals": true
+    "liveAnimals": true,
+    "operations": true
   },
   "dataPrivate": true
 }

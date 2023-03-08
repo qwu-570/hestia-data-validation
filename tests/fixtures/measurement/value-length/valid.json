@@ -23,7 +23,8 @@
       },
       "value": [
         800
-      ]
+      ],
+      "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
@@ -33,7 +34,8 @@
       },
       "value": [
         11
-      ]
+      ],
+      "methodClassification": "unsourced assumption"
     }
   ],
   "dataPrivate": false

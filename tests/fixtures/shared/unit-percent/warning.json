@@ -28,7 +28,8 @@
         0.0498
       ],
       "depthUpper": 0,
-      "depthLower": 10
+      "depthLower": 10,
+      "methodClassification": "unsourced assumption"
     },
     {
       "@type": "Measurement",
@@ -43,7 +44,8 @@
         0.0522
       ],
       "depthUpper": 10,
-      "depthLower": 25
+      "depthLower": 25,
+      "methodClassification": "unsourced assumption"
     }
   ],
   "dataPrivate": false

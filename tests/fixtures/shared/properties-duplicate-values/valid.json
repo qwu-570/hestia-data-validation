@@ -1,16 +1,12 @@
 {
   "name": "cycle",
   "functionalUnit": "1 ha",
-  "defaultSource": {
-    "id": "1",
-    "type": "Source"
-  },
   "description": "cCTSRN0",
   "site": {
     "id": "1",
     "type": "Site"
   },
-  "dataPrivate": false,
+  "dataPrivate": true,
   "endDate": "2008-12",
   "practices": [
     {
@@ -49,7 +45,8 @@
     "transport": false,
     "excreta": true,
     "waste": true,
-    "liveAnimals": true
+    "liveAnimals": true,
+    "operations": true
   },
   "defaultMethodClassification": "modelled"
 }
