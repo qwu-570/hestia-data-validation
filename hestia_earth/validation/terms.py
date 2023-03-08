@@ -53,3 +53,46 @@ def get_crop_residue_terms():
 def get_methodModels():
     terms = find_node(SchemaType.TERM, {'termType': TermTermType.MODEL.value}, limit=1000)
     return [term.get('@id') for term in terms if term.get('@id')]
+
+
+def get_forage_terms():
+    """
+    Find all "forage" `crop` or `forage` terms from the Glossary:
+    - https://hestia.earth/glossary?termType=crop&query=forage
+    - https://hestia.earth/glossary?termType=forage&query=forage
+
+    Returns
+    -------
+    list
+        List of matching term `@id` as `str`.
+    """
+    terms = search({
+        "bool": {
+            "must": [
+                {
+                    "match": {
+                        "@type": SchemaType.TERM.value
+                    }
+                }
+            ],
+            "should": [
+                {
+                    "match": {
+                        "termType.keyword": TermTermType.CROP.value
+                    }
+                },
+                {
+                    "match": {
+                        "termType.keyword": TermTermType.FORAGE.value
+                    }
+                },
+                {
+                    "match": {
+                        "name": "forage"
+                    }
+                }
+            ],
+            "minimum_should_match": 2
+        }
+    }, limit=100)
+    return list(map(lambda n: n['@id'], terms))

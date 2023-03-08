@@ -1,9 +1,9 @@
 from hestia_earth.schema import SiteSiteType, TermTermType
-from hestia_earth.utils.model import filter_list_term_type, find_term_match
+from hestia_earth.utils.model import filter_list_term_type
 from hestia_earth.utils.tools import list_sum
 
 from hestia_earth.validation.utils import _filter_list_errors
-from hestia_earth.validation.terms import get_fuel_terms
+from hestia_earth.validation.terms import get_fuel_terms, get_forage_terms
 
 
 def _validate_cropland(data_completeness: dict, site: dict):
@@ -40,14 +40,15 @@ def _has_material_terms(cycle: dict):
     return len(materials) > 0 and list_sum(materials[0].get('value', [0])) > 0
 
 
-def _has_fuel_terms(cycle: dict, fuel_ids: list):
-    return any([find_term_match(cycle.get('inputs', []), id, None) is not None for id in fuel_ids])
+def _has_terms(cycle: dict, term_ids: list, allow_no_value: bool = True):
+    inputs = [input for input in cycle.get('inputs', []) if input.get('term', {}).get('@id') in term_ids]
+    return len(inputs) > 0 if allow_no_value else any([len(input.get('value', [])) > 0 for input in inputs])
 
 
 def _validate_material(cycle: dict):
     is_complete = cycle.get('completeness', {}).get(TermTermType.MATERIAL.value, False)
     fuel_ids = get_fuel_terms()
-    return not is_complete or not _has_fuel_terms(cycle, fuel_ids) or _has_material_terms(cycle) or {
+    return not is_complete or not _has_terms(cycle, fuel_ids, allow_no_value=True) or _has_material_terms(cycle) or {
         'level': 'error',
         'dataPath': f".completeness.{TermTermType.MATERIAL.value}",
         'message': 'must be set to false when specifying fuel use',
@@ -57,10 +58,28 @@ def _validate_material(cycle: dict):
     }
 
 
+def _validate_animalFeed(cycle: dict, site: dict):
+    is_complete = cycle.get('completeness', {}).get('animalFeed', False)
+    site_type = site.get('siteType')
+    is_liveAnimal = any([
+        len(filter_list_term_type(cycle.get('animals', []), TermTermType.LIVEANIMAL)) > 0,
+        len(filter_list_term_type(cycle.get('products', []), TermTermType.LIVEANIMAL)) > 0
+    ])
+    return not is_complete or site_type not in [
+        SiteSiteType.CROPLAND.value,
+        SiteSiteType.PERMANENT_PASTURE.value
+    ] or not is_liveAnimal or _has_terms(cycle, get_forage_terms(), allow_no_value=False) or {
+        'level': 'error',
+        'dataPath': '.completeness.animalFeed',
+        'message': 'must have inputs representing the forage when set to true'
+    }
+
+
 def validate_completeness(cycle: dict, site=None):
     data_completeness = cycle.get('completeness', {})
     return _filter_list_errors([
         _validate_all_values(data_completeness),
         _validate_material(cycle),
-        _validate_cropland(data_completeness, site) if site else True
+        _validate_cropland(data_completeness, site) if site else True,
+        _validate_animalFeed(cycle, site) if site else True
     ])

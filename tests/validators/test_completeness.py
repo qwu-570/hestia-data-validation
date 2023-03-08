@@ -4,7 +4,7 @@ from hestia_earth.schema import SiteSiteType, TermTermType
 
 from tests.utils import fixtures_path
 from hestia_earth.validation.validators.completeness import (
-    validate_completeness, _validate_all_values, _validate_cropland, _validate_material
+    validate_completeness, _validate_all_values, _validate_cropland, _validate_material, _validate_animalFeed
 )
 
 class_path = 'hestia_earth.validation.validators.completeness'
@@ -96,4 +96,43 @@ def test_validate_material_error(*args):
         'params': {
             'allowedValues': FUEL_IDS
         }
+    }
+
+
+FORAGE_IDS = [
+    'wheatFreshForage'
+]
+
+
+@patch(f"{class_path}.get_forage_terms", return_value=FORAGE_IDS)
+def test_validate_animalFeed_valid(*args):
+    with open(f"{fixtures_path}/completeness/animalFeed/valid-animals.json") as f:
+        data = json.load(f)
+    assert _validate_animalFeed(data, data.get('site')) is True
+
+    with open(f"{fixtures_path}/completeness/animalFeed/valid-products.json") as f:
+        data = json.load(f)
+    assert _validate_animalFeed(data, data.get('site')) is True
+
+    with open(f"{fixtures_path}/completeness/animalFeed/valid-not-liveAnimal.json") as f:
+        data = json.load(f)
+    assert _validate_animalFeed(data, data.get('site')) is True
+
+
+@patch(f"{class_path}.get_forage_terms", return_value=FORAGE_IDS)
+def test_validate_animalFeed_error(*args):
+    with open(f"{fixtures_path}/completeness/animalFeed/error-animals.json") as f:
+        data = json.load(f)
+    assert _validate_animalFeed(data, data.get('site')) == {
+        'level': 'error',
+        'dataPath': '.completeness.animalFeed',
+        'message': 'must have inputs representing the forage when set to true'
+    }
+
+    with open(f"{fixtures_path}/completeness/animalFeed/error-products.json") as f:
+        data = json.load(f)
+    assert _validate_animalFeed(data, data.get('site')) == {
+        'level': 'error',
+        'dataPath': '.completeness.animalFeed',
+        'message': 'must have inputs representing the forage when set to true'
     }
