@@ -16,9 +16,6 @@ from .measurement import (
     validate_soilTexture, validate_depths, validate_required_depths, validate_term_unique,
     validate_require_startDate_endDate, validate_with_models, validate_value_length
 )
-from .practice import (
-    validate_cropResidueManagement, validate_longFallowPeriod, validate_no_tillage, validate_pastureGrass_key_units
-)
 from .property import (
     validate_valueType as validate_properties_valueType, validate_default_value as validate_properties_default_value
 )
@@ -139,20 +136,5 @@ def validate_site(site: dict, node_map: dict = {}):
             validate_require_startDate_endDate(site, 'measurements'),
             validate_with_models(site, 'measurements'),
             validate_value_length(site, 'measurements')
-        ] if len(site.get('measurements', [])) > 0 else []) +
-        ([
-            validate_list_dates(site, 'practices'),
-            validate_list_dates_after(site, 'startDate', 'practices', ['startDate', 'endDate', 'dates']),
-            validate_list_dates_format(site, 'practices'),
-            validate_list_date_lt_today(site, 'practices', ['startDate', 'endDate']),
-            validate_list_min_below_max(site, 'practices'),
-            validate_list_value_between_min_max(site, 'practices'),
-            validate_list_term_percent(site, 'practices'),
-            validate_cropResidueManagement(site.get('practices')),
-            validate_longFallowPeriod(site.get('practices')),
-            validate_no_tillage(site.get('practices')),
-            validate_properties_default_value(site, 'practices'),
-            validate_properties_valueType(site, 'practices'),
-            validate_pastureGrass_key_units(site)
-        ] if len(site.get('practices', [])) > 0 else [])
+        ] if len(site.get('measurements', [])) > 0 else [])
     )
