@@ -126,18 +126,20 @@ def validate_liveAnimal_system(data: dict):
     }
 
 
+PASTURE_GRASS_TERM_ID = 'pastureGrass'
+
+
 def validate_pastureGrass_key_units(data: dict, list_key: str = 'practices'):
-    validate_term_id = 'pastureGrass'
     validate_key_units = 'ha'
 
     def validate(values: tuple):
         index, practice = values
         term_id = practice.get('term', {}).get('@id')
         key_units = practice.get('key', {}).get('units')
-        return term_id != validate_term_id or not key_units or key_units == validate_key_units or {
+        return term_id != PASTURE_GRASS_TERM_ID or not key_units or key_units == validate_key_units or {
             'level': 'error',
             'dataPath': f".{list_key}[{index}].key",
-            'message': f"{validate_term_id} key units must be 'ha'",
+            'message': f"{PASTURE_GRASS_TERM_ID} key units must be '{validate_key_units}'",
             'params': {
                 'value': key_units,
                 'expected': validate_key_units,
@@ -146,3 +148,15 @@ def validate_pastureGrass_key_units(data: dict, list_key: str = 'practices'):
         }
 
     return _filter_list_errors(flatten(map(validate, enumerate(data.get(list_key, [])))))
+
+
+def validate_has_pastureGrass(data: dict, site: dict, list_key: str = 'practices'):
+    site_type = site.get('siteType')
+    has_practice = find_term_match(data.get(list_key, []), PASTURE_GRASS_TERM_ID, None) is not None
+    return site_type not in [
+        SiteSiteType.PERMANENT_PASTURE.value
+    ] or has_practice or {
+        'level': 'warning',
+        'dataPath': f".{list_key}",
+        'message': f"should add the term {PASTURE_GRASS_TERM_ID}"
+    }

@@ -11,7 +11,8 @@ from hestia_earth.validation.validators.practice import (
     validate_tillage_site_type,
     validate_tillage_values,
     validate_liveAnimal_system,
-    validate_pastureGrass_key_units
+    validate_pastureGrass_key_units,
+    validate_has_pastureGrass
 )
 
 
@@ -201,13 +202,13 @@ def test_validate_pastureGrass_key_units_valid():
     # no practices should be valid
     assert validate_pastureGrass_key_units({}) is True
 
-    with open(f"{fixtures_path}/practice/pastureGrass/valid.json") as f:
+    with open(f"{fixtures_path}/practice/pastureGrass/key-units/valid.json") as f:
         practice = json.load(f)
     assert validate_pastureGrass_key_units({'practices': [practice]}) is True
 
 
 def test_validate_pastureGrass_key_units_invalid():
-    with open(f"{fixtures_path}/practice/pastureGrass/invalid.json") as f:
+    with open(f"{fixtures_path}/practice/pastureGrass/key-units/invalid.json") as f:
         practice = json.load(f)
     assert validate_pastureGrass_key_units({'practices': [practice]}) == {
         'level': 'error',
@@ -218,4 +219,20 @@ def test_validate_pastureGrass_key_units_invalid():
             'term': {'@id': 'alfalfaFreshForage', '@type': 'Term', 'units': 'kg'},
             'value': 'kg'
         }
+    }
+
+
+def test_validate_has_pastureGrass_valid():
+    with open(f"{fixtures_path}/practice/pastureGrass/permanent-pasture/valid.json") as f:
+        data = json.load(f)
+    assert validate_has_pastureGrass(data, data.get('site'), 'practices') is True
+
+
+def test_validate_has_pastureGrass_invalid():
+    with open(f"{fixtures_path}/practice/pastureGrass/permanent-pasture/invalid.json") as f:
+        data = json.load(f)
+    assert validate_has_pastureGrass(data, data.get('site')) == {
+        'level': 'warning',
+        'dataPath': '.practices',
+        'message': 'should add the term pastureGrass'
     }
