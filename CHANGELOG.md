@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.18.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.17.0...v0.18.0) (2023-03-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **requirements:** schema min version `17.1.0` required
+
+### Features
+
+* **completeness:** validate `animalFeed` ([ce5ce37](https://gitlab.com/hestia-earth/hestia-data-validation/commit/ce5ce373d04711cc22b56028c72aa396c58883f8))
+* **cycle:** remove `functionalUnit` restriction based on `siteType` ([cbe0abf](https://gitlab.com/hestia-earth/hestia-data-validation/commit/cbe0abfa1d937394148705a37fd007d57af640da))
+* **practice:** validate `permanent pasture` should have `pastureGrass` ([396afd5](https://gitlab.com/hestia-earth/hestia-data-validation/commit/396afd5a571c6cbbd147100d09c30e02e6f695b7))
+* **requirements:** use schema `17.1.0` ([62b2720](https://gitlab.com/hestia-earth/hestia-data-validation/commit/62b2720b5244e1b40da29bbbf1f5d48295346f60))
+
+
+### Bug Fixes
+
+* **site:** remove validators on `practices` ([433c25e](https://gitlab.com/hestia-earth/hestia-data-validation/commit/433c25e732ab0f65d6bf264d3ad836fe4a1aa321))
+
 ## [0.17.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.16.2...v0.17.0) (2023-02-28)
 
 
