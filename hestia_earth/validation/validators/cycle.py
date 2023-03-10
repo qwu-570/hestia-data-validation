@@ -14,7 +14,8 @@ from .shared import (
 )
 from .emission import validate_linked_terms, validate_method_not_relevant
 from .input import (
-    validate_must_include_id, validate_input_country, validate_related_impacts, validate_fertiliser_value
+    validate_must_include_id, validate_input_country, validate_related_impacts, validate_fertiliser_value,
+    validate_animalFeed_requires_fate
 )
 from .practice import (
     validate_cropResidueManagement, validate_longFallowPeriod, validate_excretaManagement, validate_no_tillage,
@@ -239,7 +240,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_must_include_id(cycle['inputs']),
             validate_input_country(cycle, 'inputs'),
             validate_related_impacts(cycle, 'inputs', node_map),
-            validate_fertiliser_value(cycle, site, 'inputs') if site else True
+            validate_fertiliser_value(cycle, site, 'inputs') if site else True,
+            validate_animalFeed_requires_fate(cycle, site, 'inputs') if site else True
         ] if len(cycle.get('inputs', [])) > 0 else []) +
         ([
             validate_list_dates(cycle, 'products'),

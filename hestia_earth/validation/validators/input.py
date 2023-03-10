@@ -1,5 +1,5 @@
-from hestia_earth.schema import NodeType, TermTermType
-from hestia_earth.utils.model import find_term_match, find_primary_product
+from hestia_earth.schema import NodeType, TermTermType, SiteSiteType
+from hestia_earth.utils.model import find_term_match, find_primary_product, filter_list_term_type
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 from hestia_earth.utils.tools import non_empty_list
 from hestia_earth.distribution.posterior_fert import get_post
@@ -14,6 +14,18 @@ from .shared import validate_country
 MUST_INCLUDE_ID_COL = column_name('mustIncludeId')
 MUST_INCLUDE_ID_TERM_TYPES = [
     TermTermType.INORGANICFERTILISER.value
+]
+FEED_TERM_TYPES = [
+    TermTermType.CROP.value,
+    TermTermType.ANIMALPRODUCT.value,
+    TermTermType.FEEDFOODADDITIVE.value,
+    TermTermType.FORAGE.value,
+    TermTermType.LIVEAQUATICSPECIES.value
+]
+FEED_SITE_TYPE = [
+    SiteSiteType.CROPLAND.value,
+    SiteSiteType.PERMANENT_PASTURE.value,
+    SiteSiteType.ANIMAL_HOUSING.value
 ]
 
 
@@ -40,7 +52,7 @@ def validate_must_include_id(inputs: list):
     return _filter_list_errors(map(validate, enumerate(inputs)))
 
 
-def validate_input_country(node: dict, list_key: list):
+def validate_input_country(node: dict, list_key: list = 'inputs'):
     def validate(values: tuple):
         index, input = values
         country = input.get('country')
@@ -116,3 +128,29 @@ def validate_fertiliser_value(
     except Exception as e:
         logger.error(f"Error validating using distribution: '{str(e)}'")
         return True
+
+
+def validate_animalFeed_requires_fate(cycle: dict, site: dict, list_key: str = 'inputs'):
+    site_type = site.get('siteType')
+    is_liveAnimal = any([
+        len(filter_list_term_type(cycle.get('animals', []), [
+            TermTermType.LIVEANIMAL,
+            TermTermType.LIVEAQUATICSPECIES
+        ])) > 0,
+        len(filter_list_term_type(cycle.get('products', []), [
+            TermTermType.LIVEANIMAL,
+            TermTermType.LIVEAQUATICSPECIES
+        ])) > 0
+    ])
+
+    def validate(values: tuple):
+        index, input = values
+        term_type = input.get('term', {}).get('termType')
+        return term_type not in FEED_TERM_TYPES or input.get('fate') is not None or {
+            'level': 'error',
+            'dataPath': f".{list_key}[{index}].fate",
+            'message': 'must specify the fate of the feed'
+        }
+
+    return site_type not in FEED_SITE_TYPE or not is_liveAnimal or \
+        _filter_list_errors(map(validate, enumerate(cycle.get(list_key, []))))

@@ -1,0 +1,84 @@
+{
+  "id": "3",
+  "type": "Cycle",
+  "completeness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertiliser": true,
+    "other": true,
+    "pesticidesAntibiotics": true,
+    "soilAmendments": true,
+    "water": true,
+    "products": true,
+    "cropResidue": true,
+    "animalFeed": true,
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "liveAnimals": true,
+    "operations": true
+  },
+  "name": "cycle",
+  "functionalUnit": "1 ha",
+  "site": {
+    "id": "1",
+    "type": "Site",
+    "siteType": "cropland"
+  },
+  "dataPrivate": true,
+  "endDate": "2012",
+  "defaultMethodClassification": "modelled",
+  "inputs": [
+    {
+      "@type": "Input",
+      "term": {
+        "@id": "maizeGrain",
+        "@type": "Term",
+        "name": "Maize, grain",
+        "termType": "crop"
+      },
+      "value": [
+        250
+      ],
+      "fate": "fed to animals"
+    }
+  ],
+  "animals": [
+    {
+      "@type": "Animal",
+      "term": {
+        "@id": "cattleBeefHeifers",
+        "@type": "Term",
+        "name": "Cattle (beef heifers)",
+        "units": "number",
+        "termType": "liveAnimal"
+      },
+      "value": 15,
+      "referencePeriod": "average"
+    }
+  ],
+  "products": [
+    {
+      "@type": "Product",
+      "term": {
+        "@id": "cattleBeef",
+        "@type": "Term",
+        "name": "Cattle (beef)",
+        "units": "number",
+        "termType": "liveAnimal"
+      },
+      "value": [
+        10
+      ]
+    },
+    {
+      "@type": "Product",
+      "term": {
+        "@type": "Term",
+        "@id": "excretaKgN",
+        "termType": "excreta"
+      }
+    }
+  ]
+}
