@@ -150,6 +150,20 @@ def validate_pastureGrass_key_units(data: dict, list_key: str = 'practices'):
     return _filter_list_errors(flatten(map(validate, enumerate(data.get(list_key, [])))))
 
 
+def validate_pastureGrass_key_value(data: dict, list_key: str = 'practices'):
+    practices = [p for p in data.get(list_key, []) if p.get('term', {}).get('@id') == PASTURE_GRASS_TERM_ID]
+    total_value = list_sum(flatten([p.get('value', []) for p in practices]))
+    return len(practices) == 0 or total_value == 100 or {
+        'level': 'error',
+        'dataPath': f".{list_key}",
+        'message': f"the sum of all {PASTURE_GRASS_TERM_ID} values must be 100",
+        'params': {
+            'expected': 100,
+            'current': total_value
+        }
+    }
+
+
 def validate_has_pastureGrass(data: dict, site: dict, list_key: str = 'practices'):
     site_type = site.get('siteType')
     has_practice = find_term_match(data.get(list_key, []), PASTURE_GRASS_TERM_ID, None) is not None

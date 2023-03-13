@@ -1,25 +1,15 @@
 {
+  "id": "cycle",
+  "type": "Cycle",
   "name": "cycle",
   "functionalUnit": "1 ha",
   "site": {
-    "id": "1",
+    "id": "site",
     "type": "Site",
     "siteType": "permanent pasture"
   },
   "dataPrivate": true,
   "endDate": "2012",
-  "practices": [
-    {
-      "type": "Practice",
-      "term": {
-        "@id": "pastureGrass",
-        "@type": "Term",
-        "termType": "landUseManagement"
-      }
-    }
-  ],
-  "id": "3",
-  "type": "Cycle",
   "completeness": {
     "type": "Completeness",
     "electricityFuel": true,
@@ -38,5 +28,15 @@
     "liveAnimals": true,
     "operations": true
   },
-  "defaultMethodClassification": "modelled"
+  "defaultMethodClassification": "modelled",
+  "practices": [
+    {
+      "type": "Practice",
+      "term": {
+        "@id": "pastureGrass",
+        "@type": "Term",
+        "termType": "landUseManagement"
+      }
+    }
+  ]
 }
