@@ -12,6 +12,7 @@ from .shared import (
     validate_list_model, validate_list_model_config, validate_list_dates_format,
     validate_list_duplicate_values, validate_private_has_source, validate_list_value_between_min_max
 )
+from .animal import validate_has_animals
 from .emission import validate_linked_terms, validate_method_not_relevant, validate_methodTier_not_relevant
 from .input import (
     validate_must_include_id, validate_input_country, validate_related_impacts, validate_input_distribution_value,
@@ -292,7 +293,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_liveAnimal_requires_excreta(cycle, 'products'),
             validate_excreta(cycle, 'products'),
             validate_product_ha_functional_unit_ha(cycle, 'products'),
-            validate_product_yield(cycle, site, 'products') if site else True
+            validate_product_yield(cycle, site, 'products') if site else True,
+            validate_has_animals(cycle)
         ] if len(cycle.get('products', [])) > 0 else []) +
         ([
             validate_list_dates(cycle, 'practices'),

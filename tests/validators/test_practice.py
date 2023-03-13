@@ -264,7 +264,7 @@ def test_validate_pastureGrass_key_value_invalid():
     assert validate_pastureGrass_key_value(cycle, 'practices') == {
         'level': 'error',
         'dataPath': '.practices',
-        'message': "the sum of all pastureGrass values must be 100",
+        'message': 'the sum of all pastureGrass values must be 100',
         'params': {
             'expected': 100,
             'current': 80
