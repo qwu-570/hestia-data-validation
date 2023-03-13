@@ -1,3 +1,4 @@
+from hestia_earth.schema import EmissionMethodTier
 from hestia_earth.utils.tools import flatten
 from hestia_earth.utils.model import find_term_match
 
@@ -41,6 +42,22 @@ def validate_method_not_relevant(cycle: dict, list_key: str):
             'params': {
                 'term': emission.get('term', {}),
                 'model': emission.get('methodModel', {})
+            }
+        }
+
+    return _filter_list_errors(flatten(map(validate, enumerate(cycle.get(list_key, [])))))
+
+
+def validate_methodTier_not_relevant(cycle: dict, list_key: str):
+    def validate(values: tuple):
+        index, emission = values
+        methodTier = emission.get('methodTier')
+        return methodTier != EmissionMethodTier.NOT_RELEVANT.value or {
+            'level': 'warning',
+            'dataPath': f".{list_key}[{index}].methodTier",
+            'message': 'should not use not relevant methodTier',
+            'params': {
+                'term': emission.get('term', {})
             }
         }
 

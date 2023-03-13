@@ -26,7 +26,7 @@ cropResidue = [
 def test_validate_valid():
     with open(f"{fixtures_path}/cycle/valid.json") as f:
         node = json.load(f)
-    assert validate_cycle(node) == [True] * 71
+    assert validate_cycle(node) == [True] * 72
 
 
 def test_validate_cycle_dates_valid():

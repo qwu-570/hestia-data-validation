@@ -1,7 +1,11 @@
 import json
 
 from tests.utils import fixtures_path
-from hestia_earth.validation.validators.emission import validate_linked_terms, validate_method_not_relevant
+from hestia_earth.validation.validators.emission import (
+    validate_linked_terms,
+    validate_method_not_relevant,
+    validate_methodTier_not_relevant
+)
 
 
 def test_validate_linked_terms_valid():
@@ -110,6 +114,32 @@ def test_validate_method_not_relevant_invalid():
                 '@type': 'Term',
                 '@id': 'emissionNotRelevant',
                 'termType': 'model'
+            }
+        }
+    }
+
+
+def test_validate_methodTier_not_relevant_valid():
+    # no emissions should be valid
+    assert validate_methodTier_not_relevant({}, 'emissions') is True
+
+    with open(f"{fixtures_path}/emission/not-relevant-methodTier/valid.json") as f:
+        data = json.load(f)
+    assert validate_methodTier_not_relevant(data, 'emissions') is True
+
+
+def test_validate_methodTier_not_relevant_invalid():
+    with open(f"{fixtures_path}/emission/not-relevant-methodTier/invalid.json") as f:
+        data = json.load(f)
+    assert validate_methodTier_not_relevant(data, 'emissions') == {
+        'level': 'warning',
+        'dataPath': '.emissions[1].methodTier',
+        'message': 'should not use not relevant methodTier',
+        'params': {
+            'term': {
+                '@type': 'Term',
+                '@id': 'ch4ToAirEntericFermentation',
+                'termType': 'emission'
             }
         }
     }
