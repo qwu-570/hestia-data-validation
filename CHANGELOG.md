@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.19.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.18.0...v0.19.0) (2023-03-15)
+
+
+### ⚠ BREAKING CHANGES
+
+* **input:** schema min version `17.2.0` required
+
+### Features
+
+* **emission:** add validator `methodTier` should not be "not relevant" ([408354c](https://gitlab.com/hestia-earth/hestia-data-validation/commit/408354c72e7b6da3ee0d0520c47b460888256214))
+* **input:** validate feed must specify `fate` field ([25b39a9](https://gitlab.com/hestia-earth/hestia-data-validation/commit/25b39a98f3ef50d004443c81617001d7350610a0))
+* **practice:** validate sum of pastureGrass values must be `100` ([606ea37](https://gitlab.com/hestia-earth/hestia-data-validation/commit/606ea378f0f7a3ac3d23067ecdb02bf80dc3b796))
+
 ## [0.18.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.17.0...v0.18.0) (2023-03-09)
 
 
