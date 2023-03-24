@@ -130,7 +130,7 @@ def validate_fertiliser_value(
         return True
 
 
-def validate_animalFeed_requires_fate(cycle: dict, site: dict, list_key: str = 'inputs'):
+def validate_animalFeed_requires_isAnimalFeed(cycle: dict, site: dict, list_key: str = 'inputs'):
     site_type = site.get('siteType')
     is_liveAnimal = any([
         len(filter_list_term_type(cycle.get('animals', []), [
@@ -146,10 +146,10 @@ def validate_animalFeed_requires_fate(cycle: dict, site: dict, list_key: str = '
     def validate(values: tuple):
         index, input = values
         term_type = input.get('term', {}).get('termType')
-        return term_type not in FEED_TERM_TYPES or input.get('fate') is not None or {
+        return term_type not in FEED_TERM_TYPES or input.get('isAnimalFeed') is not None or {
             'level': 'error',
-            'dataPath': f".{list_key}[{index}].fate",
-            'message': 'must specify the fate of the feed'
+            'dataPath': f".{list_key}[{index}].isAnimalFeed",
+            'message': 'must specify is it an animal feed'
         }
 
     return site_type not in FEED_SITE_TYPE or not is_liveAnimal or \

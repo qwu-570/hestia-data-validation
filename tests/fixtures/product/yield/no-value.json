@@ -64,5 +64,6 @@
     "liveAnimals": true,
     "operations": true
   },
-  "dataPrivate": true
+  "dataPrivate": true,
+  "defaultMethodClassificationDescription": "description"
 }

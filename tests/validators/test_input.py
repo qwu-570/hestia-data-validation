@@ -8,7 +8,7 @@ from hestia_earth.validation.validators.input import (
     validate_input_country,
     validate_related_impacts,
     validate_fertiliser_value,
-    validate_animalFeed_requires_fate
+    validate_animalFeed_requires_isAnimalFeed
 )
 
 
@@ -240,20 +240,20 @@ def test_validate_fertiliser_value_handle_exception(*args):
     assert validate_fertiliser_value(cycle, cycle.get('site')) is True
 
 
-def test_validate_animalFeed_requires_fate_valid():
+def test_validate_animalFeed_requires_isAnimalFeed_valid():
     # no inputs should be valid
-    assert validate_animalFeed_requires_fate({}, {}) is True
+    assert validate_animalFeed_requires_isAnimalFeed({}, {}) is True
 
     with open(f"{fixtures_path}/input/animalFeed-fate/valid.json") as f:
         cycle = json.load(f)
-    assert validate_animalFeed_requires_fate(cycle, cycle.get('site'), 'inputs') is True
+    assert validate_animalFeed_requires_isAnimalFeed(cycle, cycle.get('site'), 'inputs') is True
 
 
-def test_validate_animalFeed_requires_fate_invalid():
+def test_validate_animalFeed_requires_isAnimalFeed_invalid():
     with open(f"{fixtures_path}/input/animalFeed-fate/invalid.json") as f:
         cycle = json.load(f)
-    assert validate_animalFeed_requires_fate(cycle, cycle.get('site'), 'inputs') == {
+    assert validate_animalFeed_requires_isAnimalFeed(cycle, cycle.get('site'), 'inputs') == {
         'level': 'error',
-        'dataPath': '.inputs[0].fate',
-        'message': 'must specify the fate of the feed'
+        'dataPath': '.inputs[0].isAnimalFeed',
+        'message': 'must specify is it an animal feed'
     }

@@ -45,5 +45,6 @@
       "primary": true,
       "@type": "Product"
     }
-  ]
+  ],
+  "defaultMethodClassificationDescription": "description"
 }

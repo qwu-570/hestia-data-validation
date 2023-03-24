@@ -24,7 +24,8 @@
           "impactAssessment": {
             "type": "ImpactAssessment",
             "id": "1"
-          }
+          },
+          "impactAssessmentIsProxy": false
         }
       ],
       "id": "1",
@@ -47,14 +48,16 @@
         "liveAnimals": true,
         "operations": true
       },
-      "defaultMethodClassification": "modelled"
+      "defaultMethodClassification": "modelled",
+      "defaultMethodClassificationDescription": "description"
     },
     {
       "id": "1",
       "type": "ImpactAssessment",
       "cycle": {
         "id": "2",
-        "type": "Cycle"
+        "type": "Cycle",
+        "defaultMethodClassificationDescription": "description"
       },
       "country": {
         "@id": "GADM-BRA",

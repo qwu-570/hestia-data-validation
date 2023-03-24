@@ -41,14 +41,14 @@
       "value": [
         250
       ],
-      "fate": "fed to animals"
+      "isAnimalFeed": true
     }
   ],
   "animals": [
     {
       "@type": "Animal",
       "term": {
-        "@id": "cattleBeefHeifers",
+        "@id": "beefCattleHeifer",
         "@type": "Term",
         "name": "Cattle (beef heifers)",
         "units": "number",
@@ -62,9 +62,9 @@
     {
       "@type": "Product",
       "term": {
-        "@id": "cattleBeef",
+        "@id": "beefCattle",
         "@type": "Term",
-        "name": "Cattle (beef)",
+        "name": "Beef cattle",
         "units": "number",
         "termType": "liveAnimal"
       },
@@ -80,5 +80,6 @@
         "termType": "excreta"
       }
     }
-  ]
+  ],
+  "defaultMethodClassificationDescription": "description"
 }

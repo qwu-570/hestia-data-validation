@@ -25,7 +25,7 @@
       "@type": "Product",
       "term": {
         "@type": "Term",
-        "@id": "chicken",
+        "@id": "broilerChicken",
         "termType": "liveAnimal"
       }
     },
@@ -56,5 +56,6 @@
     "liveAnimals": true,
     "operations": true
   },
-  "defaultMethodClassification": "modelled"
+  "defaultMethodClassification": "modelled",
+  "defaultMethodClassificationDescription": "description"
 }

@@ -113,7 +113,7 @@ def test_validate_excreta_warning():
         'params': {
             'product': {
                 '@type': 'Term',
-                '@id': 'chicken',
+                '@id': 'broilerChicken',
                 'termType': 'liveAnimal'
             },
             'term': {
@@ -138,7 +138,7 @@ def test_validate_excreta_error():
         'params': {
             'product': {
                 '@type': 'Term',
-                '@id': 'chicken',
+                '@id': 'broilerChicken',
                 'termType': 'liveAnimal'
             },
             'term': {

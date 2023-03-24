@@ -553,6 +553,10 @@ def _reset_completeness(node: dict):
     return {**node, 'completeness': completeness}
 
 
+def _get_model_from_result(result: dict):
+    return result.get('methodModel', result.get('model')) if result else None
+
+
 def _validate_list_model_config(node: dict, list_key: str, conf: dict):
     def validate_model(term: dict, value: float, index: int, model_conf: dict):
         node_run = _reset_completeness(node) if model_conf.get('resetDataCompleteness', False) else node
@@ -564,7 +568,7 @@ def _validate_list_model_config(node: dict, list_key: str, conf: dict):
             'dataPath': f".{list_key}[{index}].value",
             'message': 'the value provided is not consistent with the model result',
             'params': {
-                'model': expected_result[0].get('methodModel', {}),
+                'model': _get_model_from_result(expected_result[0]),
                 'term': term,
                 'current': value,
                 'expected': expected_value,

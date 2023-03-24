@@ -38,5 +38,6 @@
         "termType": "landUseManagement"
       }
     }
-  ]
+  ],
+  "defaultMethodClassificationDescription": "description"
 }

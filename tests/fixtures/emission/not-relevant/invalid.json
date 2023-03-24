@@ -62,5 +62,6 @@
     "liveAnimals": true,
     "operations": true
   },
-  "defaultMethodClassification": "modelled"
+  "defaultMethodClassification": "modelled",
+  "defaultMethodClassificationDescription": "description"
 }

@@ -16,7 +16,8 @@
           "@type": "Term"
         }
       }
-    ]
+    ],
+    "defaultMethodClassificationDescription": "description"
   },
   "site": {
     "id": "1",
