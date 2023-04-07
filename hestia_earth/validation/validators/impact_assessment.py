@@ -6,7 +6,7 @@ from hestia_earth.validation.utils import _find_linked_node
 from .shared import (
     validate_list_min_below_max, validate_region_in_country, validate_country, validate_is_region,
     validate_list_term_percent, validate_linked_source_privacy, validate_date_lt_today,
-    validate_list_model, validate_private_has_source, validate_list_value_between_min_max
+    validate_list_model, validate_private_has_source, validate_list_value_between_min_max, is_date_equal
 )
 from .indicator import validate_characterisedIndicator_model, validate_landTransformation
 
@@ -26,6 +26,15 @@ def validate_linked_cycle_product(impact_assessment: dict, cycle: dict):
                 'id': cycle.get('id', cycle.get('@id'))
             }
         }
+    }
+
+
+def validate_linked_cycle_endDate(impact_assessment: dict, cycle: dict):
+    key = 'endDate'
+    return is_date_equal(impact_assessment.get(key), cycle.get(key), True) or {
+        'level': 'error',
+        'dataPath': f".{key}",
+        'message': f"must be equal to the Cycle {key}"
     }
 
 
@@ -85,6 +94,7 @@ def validate_impact_assessment(impact_assessment: dict, node_map: dict = {}):
         validate_is_region(impact_assessment) if 'region' in impact_assessment else True,
         validate_region_in_country(impact_assessment) if 'region' in impact_assessment else True,
         validate_linked_cycle_product(impact_assessment, cycle) if cycle else True,
+        validate_linked_cycle_endDate(impact_assessment, cycle) if cycle else True,
         validate_single_linked_impact_assessment(impact_assessment, node_map, cycle) if cycle else True
     ] + flatten(
         ([

@@ -2,7 +2,7 @@ from concurrent.futures import ThreadPoolExecutor
 from functools import reduce
 import re
 from hestia_earth.utils.api import download_hestia
-from hestia_earth.utils.tools import flatten, list_sum, safe_parse_float
+from hestia_earth.utils.tools import flatten, list_sum, safe_parse_float, safe_parse_date
 from hestia_earth.utils.lookup import download_lookup, get_table_value
 
 from hestia_earth.validation.geojson import get_geojson_area
@@ -58,6 +58,14 @@ def is_date_after(min_date: str, date: str, strict: bool = True):
     ) or (
         date > min_date if strict else date >= min_date
     )
+
+
+def is_date_equal(date1: str, date2: str, validate_year_only: bool = False):
+    date1 = safe_parse_date(date1)
+    date2 = safe_parse_date(date2)
+    return (
+        date1.year == date2.year if validate_year_only else date1 == date2
+    ) if all([date1, date2]) else False
 
 
 def validate_list_dates_after(node: dict, node_key: str, list_key: str, list_key_fields: list):

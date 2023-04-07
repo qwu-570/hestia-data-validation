@@ -4,10 +4,6 @@
   "cycle": {
     "id": "fake-cycle",
     "type": "Cycle",
-    "site": {
-      "id": "fake-site",
-      "type": "Site"
-    },
     "products": [
       {
         "@type": "Product",
@@ -16,8 +12,7 @@
           "@type": "Term"
         }
       }
-    ],
-    "defaultMethodClassificationDescription": "description"
+    ]
   },
   "country": {
     "@id": "GADM-BRA",
