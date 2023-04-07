@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.20.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.20.0...v0.20.1) (2023-04-07)
+
+
+### Features
+
+* **cycle:** validate `treatment` is set when `experimentDesign` is set ([5140e9c](https://gitlab.com/hestia-earth/hestia-data-validation/commit/5140e9ca5c46bb67170d9ae4331a9e630860e92e))
+* **cycle:** validate products do not contain both `liveAnimal` and `animalProduct` ([c326891](https://gitlab.com/hestia-earth/hestia-data-validation/commit/c326891b0cae208b186f85fcc0b6d12979bc439d))
+* **impactAssessment:** validate `endDate` equals to cycle `endDate` ([69a1e07](https://gitlab.com/hestia-earth/hestia-data-validation/commit/69a1e07f534e7ef173d953ebd8250c76acb4a210))
+
 ## [0.20.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.19.0...v0.20.0) (2023-03-24)
 
 
