@@ -1,0 +1,55 @@
+{
+  "id": "3",
+  "type": "Cycle",
+  "functionalUnit": "1 ha",
+  "site": {
+    "id": "1",
+    "type": "Site"
+  },
+  "dataPrivate": true,
+  "endDate": "2008-12",
+  "cycleDuration": 100,
+  "completeness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertiliser": true,
+    "other": true,
+    "pesticidesAntibiotics": true,
+    "soilAmendments": true,
+    "water": true,
+    "products": true,
+    "cropResidue": true,
+    "animalFeed": true,
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "liveAnimals": true,
+    "operations": true
+  },
+  "defaultMethodClassification": "modelled",
+  "defaultMethodClassificationDescription": "description",
+  "products": [
+    {
+      "@type": "Product",
+      "term": {
+        "@id": "cattleBeefCows",
+        "@type": "Term",
+        "name": "Cattle (beef cows)",
+        "units": "head",
+        "termType": "liveAnimal"
+      },
+      "value": [
+        100
+      ]
+    },
+    {
+      "@type": "Product",
+      "term": {
+        "@type": "Term",
+        "@id": "excretaKgN",
+        "termType": "excreta"
+      }
+    }
+  ]
+}

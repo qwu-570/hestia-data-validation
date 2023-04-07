@@ -191,6 +191,17 @@ def validate_set_treatment(cycle: dict, source: dict):
     }
 
 
+def validate_products_animals(cycle: dict):
+    products = cycle.get('products', [])
+    has_liveAnimal = len(filter_list_term_type(products, TermTermType.LIVEANIMAL)) > 0
+    has_animalProduct = len(filter_list_term_type(products, TermTermType.ANIMALPRODUCT)) > 0
+    return not all([has_liveAnimal, has_animalProduct]) or {
+        'level': 'warning',
+        'dataPath': '.products',
+        'message': 'should not specify both liveAnimal and animalProduct'
+    }
+
+
 def validate_cycle(cycle: dict, node_map: dict = {}):
     """
     Validates a single `Cycle`.
@@ -220,6 +231,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_siteDuration(cycle),
         validate_otherSites_cycleDuration(cycle),
         validate_possibleCoverCrop(cycle),
+        validate_products_animals(cycle),
         validate_set_treatment(cycle, source) if source else True
     ]) + flatten(
         ([

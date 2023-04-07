@@ -13,7 +13,8 @@ from hestia_earth.validation.validators.cycle import (
     validate_siteDuration,
     validate_otherSites_cycleDuration,
     validate_possibleCoverCrop,
-    validate_set_treatment
+    validate_set_treatment,
+    validate_products_animals
 )
 
 class_path = 'hestia_earth.validation.validators.cycle'
@@ -27,7 +28,7 @@ cropResidue = [
 def test_validate_valid():
     with open(f"{fixtures_path}/cycle/valid.json") as f:
         node = json.load(f)
-    assert validate_cycle(node) == [True] * 73
+    assert validate_cycle(node) == [True] * 74
 
 
 def test_validate_cycle_dates_valid():
@@ -259,4 +260,23 @@ def test_validate_set_treatment_warning():
         'level': 'warning',
         'dataPath': '.treatment',
         'message': 'should specify a treatment when experimentDesign is specified'
+    }
+
+
+def test_validate_products_animals_valid():
+    # no products should be valid
+    assert validate_products_animals({}) is True
+
+    with open(f"{fixtures_path}/cycle/products/animals/valid.json") as f:
+        data = json.load(f)
+    assert validate_products_animals(data) is True
+
+
+def test_validate_products_animals_error():
+    with open(f"{fixtures_path}/cycle/products/animals/invalid.json") as f:
+        data = json.load(f)
+    assert validate_products_animals(data) == {
+        'level': 'warning',
+        'dataPath': '.products',
+        'message': 'should not specify both liveAnimal and animalProduct'
     }
