@@ -180,6 +180,17 @@ def validate_possibleCoverCrop(cycle: dict):
     }
 
 
+def validate_set_treatment(cycle: dict, source: dict):
+    key = 'treatment'
+    has_experimentDesign = 'experimentDesign' in source
+    has_treatment = key in cycle
+    return not has_experimentDesign or has_treatment or {
+        'level': 'warning',
+        'dataPath': f".{key}",
+        'message': f"should specify a {key} when experimentDesign is specified"
+    }
+
+
 def validate_cycle(cycle: dict, node_map: dict = {}):
     """
     Validates a single `Cycle`.
@@ -197,6 +208,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         The list of errors for the `Cycle`, which can be empty if no errors detected.
     """
     site = _find_linked_node(node_map, cycle.get('site', {}))
+    source = _find_linked_node(node_map, cycle.get('defaultSource', {}))
     return flatten([
         validate_cycle_dates(cycle),
         validate_date_lt_today(cycle, 'startDate'),
@@ -207,7 +219,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_completeness(cycle, site) if 'completeness' in cycle else True,
         validate_siteDuration(cycle),
         validate_otherSites_cycleDuration(cycle),
-        validate_possibleCoverCrop(cycle)
+        validate_possibleCoverCrop(cycle),
+        validate_set_treatment(cycle, source) if source else True
     ]) + flatten(
         ([
             validate_list_model(cycle, 'emissions'),

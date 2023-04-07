@@ -12,7 +12,8 @@ from hestia_earth.validation.validators.cycle import (
     validate_crop_residue_incomplete,
     validate_siteDuration,
     validate_otherSites_cycleDuration,
-    validate_possibleCoverCrop
+    validate_possibleCoverCrop,
+    validate_set_treatment
 )
 
 class_path = 'hestia_earth.validation.validators.cycle'
@@ -26,7 +27,7 @@ cropResidue = [
 def test_validate_valid():
     with open(f"{fixtures_path}/cycle/valid.json") as f:
         node = json.load(f)
-    assert validate_cycle(node) == [True] * 72
+    assert validate_cycle(node) == [True] * 73
 
 
 def test_validate_cycle_dates_valid():
@@ -236,4 +237,26 @@ def test_validate_possibleCoverCrop_error():
         'level': 'error',
         'dataPath': '',
         'message': 'cover crop cycle contains non cover crop product'
+    }
+
+
+def test_validate_set_treatment_valid():
+    cycle = {'treatment': 'treatment'}
+
+    # no experimentDesign in Source
+    source = {}
+    validate_set_treatment(cycle, source) is True
+
+    # with experimentDesign and treatment
+    source = {'experimentDesign': 'design'}
+    validate_set_treatment(cycle, source) is True
+
+
+def test_validate_set_treatment_warning():
+    source = {'experimentDesign': 'design'}
+    cycle = {}
+    assert validate_set_treatment(cycle, source) == {
+        'level': 'warning',
+        'dataPath': '.treatment',
+        'message': 'should specify a treatment when experimentDesign is specified'
     }
