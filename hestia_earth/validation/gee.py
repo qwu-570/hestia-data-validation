@@ -50,3 +50,11 @@ def get_region_id(gid: str, **kwargs):
         return None if id is None else f"GADM-{id}"
     except Exception:
         return None
+
+
+def get_region_distance(gid: str, latitude: float, longitude: float):
+    try:
+        from hestia_earth.earth_engine.gadm import get_distance_to_coordinates
+        return round(get_distance_to_coordinates(gid, latitude=latitude, longitude=longitude) / 1000)  # in kms
+    except Exception:
+        return None

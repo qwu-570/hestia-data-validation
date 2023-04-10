@@ -387,6 +387,7 @@ def test_validate_coordinates_valid(*args):
     assert validate_coordinates(node) is True
 
 
+@patch(f"{class_path}.get_region_distance", return_value=5)
 @patch(f"{class_path}.get_region_id", return_value='GADM-GBR')
 def test_validate_coordinates_invalid(*args):
     with open(f"{fixtures_path}/shared/coordinates/invalid.json") as f:
@@ -396,7 +397,9 @@ def test_validate_coordinates_invalid(*args):
         'dataPath': '.country',
         'message': 'does not contain latitude and longitude',
         'params': {
-            'gadmId': 'GADM-GBR'
+            'current': 'GADM-FRA',
+            'expected': 'GADM-GBR',
+            'distance': 5
         }
     }
 

@@ -6,7 +6,9 @@ from hestia_earth.utils.tools import flatten, list_sum, safe_parse_float, safe_p
 from hestia_earth.utils.lookup import download_lookup, get_table_value
 
 from hestia_earth.validation.geojson import get_geojson_area
-from hestia_earth.validation.gee import MAX_AREA_SIZE, is_enabled as gee_is_enabled, id_to_level, get_region_id
+from hestia_earth.validation.gee import (
+    MAX_AREA_SIZE, is_enabled as gee_is_enabled, id_to_level, get_region_id, get_region_distance
+)
 from hestia_earth.validation.models import (
     is_enabled as models_is_enabled, value_from_model, run_model, run_model_from_node
 )
@@ -298,7 +300,9 @@ def validate_coordinates(node: dict, region_key='region'):
         'dataPath': f".{region_key}" if region else '.country',
         'message': 'does not contain latitude and longitude',
         'params': {
-            'gadmId': id
+            'current': gadm_id,
+            'expected': id,
+            'distance': get_region_distance(gadm_id, latitude=latitude, longitude=longitude)
         }
     }
 
