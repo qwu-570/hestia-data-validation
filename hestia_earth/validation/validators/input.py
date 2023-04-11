@@ -148,7 +148,7 @@ def validate_animalFeed_requires_isAnimalFeed(cycle: dict, site: dict, list_key:
         term_type = input.get('term', {}).get('termType')
         return term_type not in FEED_TERM_TYPES or input.get('isAnimalFeed') is not None or {
             'level': 'error',
-            'dataPath': f".{list_key}[{index}].isAnimalFeed",
+            'dataPath': f".{list_key}[{index}]",
             'message': 'must specify is it an animal feed'
         }
 

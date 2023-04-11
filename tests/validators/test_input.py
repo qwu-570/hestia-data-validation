@@ -254,6 +254,6 @@ def test_validate_animalFeed_requires_isAnimalFeed_invalid():
         cycle = json.load(f)
     assert validate_animalFeed_requires_isAnimalFeed(cycle, cycle.get('site'), 'inputs') == {
         'level': 'error',
-        'dataPath': '.inputs[0].isAnimalFeed',
+        'dataPath': '.inputs[0]',
         'message': 'must specify is it an animal feed'
     }
