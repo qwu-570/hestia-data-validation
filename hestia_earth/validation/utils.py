@@ -2,8 +2,10 @@ import json
 from typing import List
 from functools import reduce
 from datetime import datetime
+from hestia_earth.schema import TermTermType
 from hestia_earth.utils.api import download_hestia
 from hestia_earth.utils.tools import list_average, safe_parse_date
+from hestia_earth.utils.model import filter_list_term_type
 
 
 def _next_error(values: list): return next((x for x in values if x is not True), True)
@@ -137,3 +139,16 @@ def _node_year(node: dict):
     date = node.get('endDate', node.get('startDate'))
     date = safe_parse_date(date) if date else None
     return date.year if date else None
+
+
+def is_live_animal_cycle(cycle: dict):
+    return any([
+        len(filter_list_term_type(cycle.get('animals', []), [
+            TermTermType.LIVEANIMAL,
+            TermTermType.LIVEAQUATICSPECIES
+        ])) > 0,
+        len(filter_list_term_type(cycle.get('products', []), [
+            TermTermType.LIVEANIMAL,
+            TermTermType.LIVEAQUATICSPECIES
+        ])) > 0
+    ])

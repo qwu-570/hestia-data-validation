@@ -1,5 +1,5 @@
 from hestia_earth.schema import NodeType, TermTermType, SiteSiteType
-from hestia_earth.utils.model import find_term_match, find_primary_product, filter_list_term_type
+from hestia_earth.utils.model import find_term_match, find_primary_product
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 from hestia_earth.utils.tools import non_empty_list
 from hestia_earth.distribution.posterior_fert import get_post
@@ -7,7 +7,7 @@ from hestia_earth.distribution.prior_fert import get_prior
 from hestia_earth.distribution.cycle import group_cycle_inputs, get_input_group
 
 from hestia_earth.validation.log import logger
-from hestia_earth.validation.utils import _filter_list_errors, update_error_path
+from hestia_earth.validation.utils import _filter_list_errors, update_error_path, is_live_animal_cycle
 from hestia_earth.validation.distribution import UNIVARIATE_DEFAULT_THRESHOLD, validate as validate_distribution
 from .shared import validate_country
 
@@ -132,16 +132,7 @@ def validate_fertiliser_value(
 
 def validate_animalFeed_requires_isAnimalFeed(cycle: dict, site: dict, list_key: str = 'inputs'):
     site_type = site.get('siteType')
-    is_liveAnimal = any([
-        len(filter_list_term_type(cycle.get('animals', []), [
-            TermTermType.LIVEANIMAL,
-            TermTermType.LIVEAQUATICSPECIES
-        ])) > 0,
-        len(filter_list_term_type(cycle.get('products', []), [
-            TermTermType.LIVEANIMAL,
-            TermTermType.LIVEAQUATICSPECIES
-        ])) > 0
-    ])
+    is_liveAnimal = is_live_animal_cycle(cycle)
 
     def validate(values: tuple):
         index, input = values
