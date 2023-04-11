@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.20.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.20.1...v0.20.2) (2023-04-11)
+
+
+### Features
+
+* **gee:** return distance when checking coordinates in error ([384f2b4](https://gitlab.com/hestia-earth/hestia-data-validation/commit/384f2b4ef31aa0ecc3eb96ed1f13e1c7169197a0))
+
+
+### Bug Fixes
+
+* **completeness:** update siteType restriction on `animalFeed` ([5f8e81c](https://gitlab.com/hestia-earth/hestia-data-validation/commit/5f8e81c56c522e459ee8a2d3700d8c61ef69ba97))
+* **input:** fix incorrect path on `isAnimalFeed` ([258d4dc](https://gitlab.com/hestia-earth/hestia-data-validation/commit/258d4dc4a7538a078909e1d0fd160017b3bef264))
+
 ### [0.20.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.20.0...v0.20.1) (2023-04-07)
 
 
