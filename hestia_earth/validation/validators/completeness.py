@@ -4,7 +4,6 @@ from hestia_earth.utils.tools import list_sum
 
 from hestia_earth.validation.utils import _filter_list_errors, is_live_animal_cycle
 from hestia_earth.validation.terms import get_fuel_terms, get_forage_terms
-from .input import FEED_SITE_TYPE
 
 
 def _validate_cropland(data_completeness: dict, site: dict):
@@ -64,7 +63,10 @@ def _validate_animalFeed(cycle: dict, site: dict):
     site_type = site.get('siteType')
     is_liveAnimal = is_live_animal_cycle(cycle)
     has_forage = _has_terms(cycle, get_forage_terms(), allow_no_value=False) if is_liveAnimal else False
-    return not is_complete or site_type not in FEED_SITE_TYPE or not is_liveAnimal or has_forage or {
+    return not is_complete or site_type not in [
+        SiteSiteType.CROPLAND.value,
+        SiteSiteType.PERMANENT_PASTURE.value,
+    ] or not is_liveAnimal or has_forage or {
         'level': 'error',
         'dataPath': '.completeness.animalFeed',
         'message': 'must have inputs representing the forage when set to true'
