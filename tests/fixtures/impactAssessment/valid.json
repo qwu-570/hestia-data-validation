@@ -6,7 +6,8 @@
     "type": "Cycle",
     "site": {
       "id": "1",
-      "type": "Site"
+      "type": "Site",
+      "siteType": "cropland"
     },
     "products": [
       {
@@ -21,7 +22,8 @@
   },
   "site": {
     "id": "1",
-    "type": "Site"
+    "type": "Site",
+    "siteType": "cropland"
   },
   "country": {
     "@id": "GADM-BRA",

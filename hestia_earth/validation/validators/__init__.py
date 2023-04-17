@@ -28,7 +28,10 @@ SKIP_VALIDATE_DUPLICATES = [
 
 
 def _validate_node_type(node_by_type: dict, node_by_hash: dict, ntype: str, node: dict):
-    should_run = ntype in VALIDATE_TYPE
+    should_run = all([
+        ntype in VALIDATE_TYPE,
+        len(node.keys()) > 2
+    ])
     if should_run:
         logger.debug('Run validation on: type=%s, id=%s', ntype, node.get('id', node.get('@id')))
     validations = VALIDATE_TYPE[ntype](node, node_by_type) if should_run else []
