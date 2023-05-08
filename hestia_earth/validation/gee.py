@@ -4,6 +4,9 @@ from .log import logger
 
 ENABLED = os.getenv('VALIDATE_SPATIAL', 'true') == 'true'
 MAX_AREA_SIZE = int(os.getenv('MAX_AREA_SIZE', '5000'))
+CACHING_ENABLED = os.getenv('SPATIAL_CACHING_ENABLED', 'true') == 'true'
+
+_caching = {}
 
 
 def init_gee_by_nodes(nodes: list):
@@ -32,9 +35,25 @@ def is_enabled():
 def id_to_level(id: str): return id.count('.')
 
 
+def _caching_key(func_name: str, args: dict):
+    return '-'.join([func_name, str(args)])
+
+
+def _run_with_cache(func_name: str, args: dict, func):
+    global _caching
+    key = _caching_key(func_name, args)
+    if CACHING_ENABLED:
+        _caching[key] = _caching.get(key) if key in _caching else func()
+        return _caching[key]
+    else:
+        return func()
+
+
 def fetch_data_by_coordinates(**kwargs):
     from hestia_earth.earth_engine.coordinates import run
-    return run(kwargs).get('features', [])[0].get('properties')
+    return _run_with_cache('fetch_data_by_coordinates',
+                           kwargs,
+                           lambda *args: run(kwargs).get('features', [])[0].get('properties'))
 
 
 def get_region_id(gid: str, **kwargs):
@@ -53,8 +72,11 @@ def get_region_id(gid: str, **kwargs):
 
 
 def get_region_distance(gid: str, latitude: float, longitude: float):
+    global _caching
     try:
         from hestia_earth.earth_engine.gadm import get_distance_to_coordinates
-        return round(get_distance_to_coordinates(gid, latitude=latitude, longitude=longitude) / 1000)  # in kms
+        return _run_with_cache('get_region_distance',
+                               {'gid': gid, 'latitude': latitude, 'longitude': longitude},
+                               round(get_distance_to_coordinates(gid, latitude=latitude, longitude=longitude) / 1000))
     except Exception:
         return None
