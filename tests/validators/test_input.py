@@ -7,7 +7,7 @@ from hestia_earth.validation.validators.input import (
     validate_must_include_id,
     validate_input_country,
     validate_related_impacts,
-    validate_fertiliser_value,
+    validate_input_distribution_value,
     validate_animalFeed_requires_isAnimalFeed
 )
 
@@ -76,7 +76,13 @@ def test_validate_related_impacts_invalid():
     }
 
 
-def fake_get_post(_country_id, product_id, fert_id):
+def test_validate_input_distribution_value_incomplete_valid():
+    with open(f"{fixtures_path}/input/distribution/incomplete/valid.json") as f:
+        cycle = json.load(f)
+    assert validate_input_distribution_value(cycle, cycle.get('site')) is True
+
+
+def fake_get_post_fert(_country_id, product_id, fert_id):
     return {
         'inorganicPhosphorusFertiliserUnspecifiedKgP2O5': (44, 4),
         'inorganicPotassiumFertiliserUnspecifiedKgK2O': (84, 8),
@@ -86,17 +92,15 @@ def fake_get_post(_country_id, product_id, fert_id):
     }[fert_id]
 
 
-def test_validate_fertiliser_value_incomplete_valid(*args):
-    with open(f"{fixtures_path}/input/fertiliser/incomplete/valid.json") as f:
-        cycle = json.load(f)
-    assert validate_fertiliser_value(cycle, cycle.get('site')) is True
+fake_post_pest_value = (4, 12)
 
 
-@patch(f"{class_path}.get_post", side_effect=fake_get_post)
-def test_validate_fertiliser_value_complete_invalid(*args):
-    with open(f"{fixtures_path}/input/fertiliser/complete/invalid.json") as f:
+@patch(f"{class_path}.get_post_fert", side_effect=fake_get_post_fert)
+@patch(f"{class_path}.get_post_pest", return_value=fake_post_pest_value)
+def test_validate_input_distribution_value_complete_invalid(*args):
+    with open(f"{fixtures_path}/input/distribution/complete/invalid.json") as f:
         cycle = json.load(f)
-    assert validate_fertiliser_value(cycle, cycle.get('site'), 'inputs') == [
+    assert validate_input_distribution_value(cycle, cycle.get('site'), 'inputs') == [
         {
             'level': 'warning',
             'dataPath': '.inputs[0].value',
@@ -206,38 +210,99 @@ def test_validate_fertiliser_value_complete_invalid(*args):
                 'min': 36.16,
                 'max': 51.84
             }
+        },
+        {
+            'level': 'warning',
+            'dataPath': '.inputs[5].value',
+            'message': 'is outside confidence interval',
+            'params': {
+                'term': {
+                    '@type': 'Term',
+                    '@id': 'CAS-110-17-8',
+                    'termType': 'pesticideAI',
+                    'units': 'kg active ingredient'
+                },
+                'group': 'pesticideUnspecifiedAi',
+                'country': {
+                    '@type': 'Term',
+                    '@id': 'GADM-GBR'
+                },
+                'outliers': [439.64],
+                'threshold': 0.95,
+                'min': 0,
+                'max': 27.52
+            }
+        },
+        {
+            'level': 'warning',
+            'dataPath': '.inputs[6].value',
+            'message': 'is outside confidence interval',
+            'params': {
+                'term': {
+                    '@type': 'Term',
+                    '@id': 'CAS-498-15-7',
+                    'termType': 'pesticideAI',
+                    'units': 'kg active ingredient'
+                },
+                'group': 'pesticideUnspecifiedAi',
+                'country': {
+                    '@type': 'Term',
+                    '@id': 'GADM-GBR'
+                },
+                'outliers': [439.64],
+                'threshold': 0.95,
+                'min': 0,
+                'max': 27.52
+            }
+        },
+        {
+            'level': 'warning',
+            'dataPath': '.inputs[7].value',
+            'message': 'is outside confidence interval',
+            'params': {
+                'term': {
+                    '@type': 'Term',
+                    '@id': '008MesoFertiliser',
+                    'termType': 'pesticideBrandName',
+                    'units': 'kg'
+                },
+                'group': 'pesticideUnspecifiedAi',
+                'country': {'@type': 'Term', '@id': 'GADM-GBR'},
+                'outliers': [439.64],
+                'threshold': 0.95,
+                'min': 0,
+                'max': 27.52
+            }
         }
     ]
 
 
-@patch(f"{class_path}.get_post", side_effect=fake_get_post)
-def test_validate_fertiliser_value_complete_valid(*args):
-    with open(f"{fixtures_path}/input/fertiliser/complete/valid.json") as f:
+@patch(f"{class_path}.get_prior_fert", side_effect=fake_get_post_fert)
+@patch(f"{class_path}.get_post_fert", return_value=(None, None))
+@patch(f"{class_path}.get_prior_pest", return_value=fake_post_pest_value)
+@patch(f"{class_path}.get_post_pest", return_value=(None, None))
+def test_validate_input_distribution_value_complete_valid_with_prior_no_posterior(*args):
+    with open(f"{fixtures_path}/input/distribution/complete/valid.json") as f:
         cycle = json.load(f)
-    assert validate_fertiliser_value(cycle, cycle.get('site')) is True
+    assert validate_input_distribution_value(cycle, cycle.get('site')) is True
 
 
-@patch(f"{class_path}.get_prior", side_effect=fake_get_post)
-@patch(f"{class_path}.get_post", return_value=(None, None))
-def test_validate_fertiliser_value_complete_valid_with_prior_no_posterior(*args):
-    with open(f"{fixtures_path}/input/fertiliser/complete/valid.json") as f:
+@patch(f"{class_path}.get_prior_fert", return_value=(None, None))
+@patch(f"{class_path}.get_post_fert", return_value=(None, None))
+@patch(f"{class_path}.get_prior_pest", return_value=(None, None))
+@patch(f"{class_path}.get_post_pest", return_value=(None, None))
+def test_validate_input_distribution_value_complete_valid_no_prior_no_posterior(*args):
+    with open(f"{fixtures_path}/input/distribution/complete/valid.json") as f:
         cycle = json.load(f)
-    assert validate_fertiliser_value(cycle, cycle.get('site')) is True
+    assert validate_input_distribution_value(cycle, cycle.get('site')) is True
 
 
-@patch(f"{class_path}.get_prior", return_value=(None, None))
-@patch(f"{class_path}.get_post", return_value=(None, None))
-def test_validate_fertiliser_value_complete_valid_no_prior_no_posterior(*args):
-    with open(f"{fixtures_path}/input/fertiliser/complete/valid.json") as f:
+@patch(f"{class_path}.get_post_fert", return_value=Exception)
+@patch(f"{class_path}.get_post_pest", return_value=Exception)
+def test_validate_input_distribution_value_handle_exception(*args):
+    with open(f"{fixtures_path}/input/distribution/complete/valid.json") as f:
         cycle = json.load(f)
-    assert validate_fertiliser_value(cycle, cycle.get('site')) is True
-
-
-@patch(f"{class_path}.get_post", return_value=Exception)
-def test_validate_fertiliser_value_handle_exception(*args):
-    with open(f"{fixtures_path}/input/fertiliser/complete/valid.json") as f:
-        cycle = json.load(f)
-    assert validate_fertiliser_value(cycle, cycle.get('site')) is True
+    assert validate_input_distribution_value(cycle, cycle.get('site')) is True
 
 
 def test_validate_animalFeed_requires_isAnimalFeed_valid():

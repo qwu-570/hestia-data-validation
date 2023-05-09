@@ -32,6 +32,20 @@
   },
   "dataPrivate": true,
   "endDate": "2012",
+  "products": [
+    {
+      "term": {
+        "@type": "Term",
+        "termType": "crop",
+        "@id": "wheatGrain"
+      },
+      "value": [
+        7700
+      ],
+      "primary": true,
+      "@type": "Product"
+    }
+  ],
   "inputs": [
     {
       "term": {
@@ -53,7 +67,7 @@
         "units": "kg N"
       },
       "value": [
-        25
+        4
       ],
       "@type": "Input"
     },
@@ -65,7 +79,7 @@
         "units": "kg N"
       },
       "value": [
-        100
+        84
       ],
       "@type": "Input"
     },
@@ -77,7 +91,7 @@
         "units": "kg K2O"
       },
       "value": [
-        80
+        217
       ],
       "@type": "Input"
     },
@@ -89,7 +103,43 @@
         "units": "kg P2O5"
       },
       "value": [
-        40
+        183
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "@id": "CAS-110-17-8",
+        "termType": "pesticideAI",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        25
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "@id": "CAS-498-15-7",
+        "termType": "pesticideAI",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        400
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "@id": "008MesoFertiliser",
+        "termType": "pesticideBrandName",
+        "units": "kg"
+      },
+      "value": [
+        183
       ],
       "@type": "Input"
     }
