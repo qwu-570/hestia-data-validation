@@ -15,9 +15,9 @@ def validate(values: list, threshold: float, get_mu_sd):
     def exec():
         z = UNIVARIATE_CI_TO_ZSCORE[threshold]
         mu, sd = get_mu_sd()
-        min = mu-(z*sd) if mu is not None else None
-        max = mu+(z*sd) if mu is not None else None
-        passes = [min <= y <= max if mu is not None else True for y in values]
-        outliers = [y for y in values if not min <= y <= max] if mu is not None else []
-        return all(passes), outliers, min, max
+        _min = mu-(z*sd) if mu is not None else None
+        _max = mu+(z*sd) if mu is not None else None
+        passes = [_min <= y <= _max if mu is not None else True for y in values]
+        outliers = [y for y in values if not _min <= y <= _max] if mu is not None else []
+        return all(passes), outliers, max(_min, 0), _max
     return exec() if ENABLED else (True, [], None, None)
