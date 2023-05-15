@@ -3,12 +3,14 @@ from hestia_earth.utils.model import find_term_match, find_primary_product
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 from hestia_earth.utils.tools import non_empty_list
 from hestia_earth.distribution.cycle import (
-    group_cycle_inputs, get_input_group, FERTILISER_COLUMNS, PESTICIDE_COLUMN
+    group_cycle_inputs, get_input_group, FERTILISER_COLUMNS, PESTICIDE_COLUMN, IRRIGATION_COLUMN
 )
 from hestia_earth.distribution.posterior_fert import get_post as get_post_fert
 from hestia_earth.distribution.prior_fert import get_prior as get_prior_fert
 from hestia_earth.distribution.posterior_pest import get_post as get_post_pest
 from hestia_earth.distribution.prior_pest import get_prior as get_prior_pest
+from hestia_earth.distribution.posterior_irrigation import get_post as get_post_irri
+from hestia_earth.distribution.prior_irrigation import get_prior as get_prior_irri
 from hestia_earth.validation.log import logger
 from hestia_earth.validation.utils import _filter_list_errors, update_error_path, is_live_animal_cycle
 from hestia_earth.validation.distribution import UNIVARIATE_DEFAULT_THRESHOLD, validate as validate_distribution
@@ -89,11 +91,15 @@ def _get_stats_by_group_key(key: str, country_id: str, product_id: str, input_id
     elif key == PESTICIDE_COLUMN:
         mu, sd = get_post_pest(country_id, product_id)
         return (mu, sd) if mu is not None else get_prior_pest(country_id)
+    elif key == IRRIGATION_COLUMN:
+        mu, sd = get_post_irri(country_id, product_id)
+        return (mu, sd) if mu is not None else get_prior_irri(country_id)
 
 
 def _completeness_key(key: str):
     return 'fertiliser' if key in FERTILISER_COLUMNS else (
         'pesticidesAntibiotics' if key == PESTICIDE_COLUMN
+        else 'water' if key == IRRIGATION_COLUMN
         else ''
     )
 

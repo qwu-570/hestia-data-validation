@@ -93,10 +93,12 @@ def fake_get_post_fert(_country_id, product_id, fert_id):
 
 
 fake_post_pest_value = (4, 12)
+fake_post_irri_value = (400, 120)
 
 
 @patch(f"{class_path}.get_post_fert", side_effect=fake_get_post_fert)
 @patch(f"{class_path}.get_post_pest", return_value=fake_post_pest_value)
+@patch(f"{class_path}.get_post_irri", return_value=fake_post_irri_value)
 def test_validate_input_distribution_value_complete_invalid(*args):
     with open(f"{fixtures_path}/input/distribution/complete/invalid.json") as f:
         cycle = json.load(f)
@@ -273,6 +275,44 @@ def test_validate_input_distribution_value_complete_invalid(*args):
                 'min': 0,
                 'max': 27.52
             }
+        },
+        {
+            'level': 'warning',
+            'dataPath': '.inputs[8].value',
+            'message': 'is outside confidence interval',
+            'params': {
+                'term': {
+                    '@type': 'Term',
+                    '@id': 'waterMarine',
+                    'termType': 'water',
+                    'units': 'm3'
+                },
+                'group': 'waterSourceUnspecified',
+                'country': {'@type': 'Term', '@id': 'GADM-GBR'},
+                'outliers': [2800],
+                'threshold': 0.95,
+                'min': 164.8,
+                'max': 635.2
+            }
+        },
+        {
+            'level': 'warning',
+            'dataPath': '.inputs[9].value',
+            'message': 'is outside confidence interval',
+            'params': {
+                'term': {
+                    '@type': 'Term',
+                    '@id': 'waterRiverStream',
+                    'termType': 'water',
+                    'units': 'm3'
+                },
+                'group': 'waterSourceUnspecified',
+                'country': {'@type': 'Term', '@id': 'GADM-GBR'},
+                'outliers': [2800],
+                'threshold': 0.95,
+                'min': 164.8,
+                'max': 635.2
+            }
         }
     ]
 
@@ -281,6 +321,8 @@ def test_validate_input_distribution_value_complete_invalid(*args):
 @patch(f"{class_path}.get_post_fert", return_value=(None, None))
 @patch(f"{class_path}.get_prior_pest", return_value=fake_post_pest_value)
 @patch(f"{class_path}.get_post_pest", return_value=(None, None))
+@patch(f"{class_path}.get_prior_irri", return_value=fake_post_irri_value)
+@patch(f"{class_path}.get_post_irri", return_value=(None, None))
 def test_validate_input_distribution_value_complete_valid_with_prior_no_posterior(*args):
     with open(f"{fixtures_path}/input/distribution/complete/valid.json") as f:
         cycle = json.load(f)
@@ -291,6 +333,8 @@ def test_validate_input_distribution_value_complete_valid_with_prior_no_posterio
 @patch(f"{class_path}.get_post_fert", return_value=(None, None))
 @patch(f"{class_path}.get_prior_pest", return_value=(None, None))
 @patch(f"{class_path}.get_post_pest", return_value=(None, None))
+@patch(f"{class_path}.get_prior_irri", return_value=(None, None))
+@patch(f"{class_path}.get_post_irri", return_value=(None, None))
 def test_validate_input_distribution_value_complete_valid_no_prior_no_posterior(*args):
     with open(f"{fixtures_path}/input/distribution/complete/valid.json") as f:
         cycle = json.load(f)
@@ -299,6 +343,7 @@ def test_validate_input_distribution_value_complete_valid_no_prior_no_posterior(
 
 @patch(f"{class_path}.get_post_fert", return_value=Exception)
 @patch(f"{class_path}.get_post_pest", return_value=Exception)
+@patch(f"{class_path}.get_post_irri", return_value=Exception)
 def test_validate_input_distribution_value_handle_exception(*args):
     with open(f"{fixtures_path}/input/distribution/complete/valid.json") as f:
         cycle = json.load(f)

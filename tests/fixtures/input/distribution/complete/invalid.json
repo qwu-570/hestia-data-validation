@@ -142,6 +142,30 @@
         183
       ],
       "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "@id": "waterMarine",
+        "termType": "water",
+        "units": "m3"
+      },
+      "value": [
+        2500
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "@id": "waterRiverStream",
+        "termType": "water",
+        "units": "m3"
+      },
+      "value": [
+        300
+      ],
+      "@type": "Input"
     }
   ],
   "defaultMethodClassificationDescription": "description"
