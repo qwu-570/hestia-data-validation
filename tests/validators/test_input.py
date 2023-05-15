@@ -350,6 +350,12 @@ def test_validate_input_distribution_value_handle_exception(*args):
     assert validate_input_distribution_value(cycle, cycle.get('site')) is True
 
 
+def test_validate_input_distribution_value_non_cropland(*args):
+    with open(f"{fixtures_path}/input/distribution/animalHousing.json") as f:
+        cycle = json.load(f)
+    assert validate_input_distribution_value(cycle, cycle.get('site')) is True
+
+
 def test_validate_animalFeed_requires_isAnimalFeed_valid():
     # no inputs should be valid
     assert validate_animalFeed_requires_isAnimalFeed({}, {}) is True

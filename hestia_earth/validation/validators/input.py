@@ -32,6 +32,10 @@ FEED_SITE_TYPE = [
     SiteSiteType.PERMANENT_PASTURE.value,
     SiteSiteType.ANIMAL_HOUSING.value
 ]
+CROP_SITE_TYPE = [
+    SiteSiteType.CROPLAND.value,
+    SiteSiteType.GLASS_OR_HIGH_ACCESSIBLE_COVER.value
+]
 
 
 def validate_must_include_id(inputs: list):
@@ -149,7 +153,7 @@ def validate_input_distribution_value(
         country = site.get('country', {})
         inputs = cycle.get(list_key, [])
         validate_input = _validate_input_value(cycle, country, list_key, threshold)
-        return _filter_list_errors(map(validate_input, enumerate(inputs)))
+        return site.get('siteType') not in CROP_SITE_TYPE or _filter_list_errors(map(validate_input, enumerate(inputs)))
     except Exception as e:
         logger.error(f"Error validating using distribution: '{str(e)}'")
         return True
