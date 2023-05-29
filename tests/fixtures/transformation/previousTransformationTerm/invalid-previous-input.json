@@ -8,38 +8,6 @@
   },
   "dataPrivate": true,
   "endDate": "2008-12",
-  "products": [
-    {
-      "type": "Product",
-      "term": {
-        "@type": "Term",
-        "name": "Generic Crop, seed",
-        "@id": "genericCropSeed"
-      }
-    }
-  ],
-  "transformations": [
-    {
-      "@type": "Transformation",
-      "term": {
-        "@id": "compostingInVessel",
-        "@type": "Term",
-        "name": "Composting - In Vessel",
-        "termType": "excretaManagement"
-      },
-      "transformationDuration": 300,
-      "inputs": [
-        {
-          "@type": "Input",
-          "term": {
-            "@type": "Term",
-            "name": "Generic Crop, seed",
-            "@id": "genericCropSeed"
-          }
-        }
-      ]
-    }
-  ],
   "completeness": {
     "type": "Completeness",
     "electricityFuel": true,
@@ -59,5 +27,35 @@
     "operations": true
   },
   "defaultMethodClassification": "modelled",
-  "defaultMethodClassificationDescription": "description"
+  "defaultMethodClassificationDescription": "description",
+  "products": [
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "@id": "genericCropSeed"
+      }
+    }
+  ],
+  "transformations": [
+    {
+      "@type": "Transformation",
+      "term": {
+        "@id": "compostingInVessel",
+        "@type": "Term",
+        "name": "Composting - In Vessel",
+        "termType": "excretaManagement"
+      },
+      "transformationDuration": 300,
+      "inputs": [
+        {
+          "@type": "Input",
+          "term": {
+            "@type": "Term",
+            "@id": "wheatGrain"
+          }
+        }
+      ]
+    }
+  ]
 }
