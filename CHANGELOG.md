@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.21.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.20.3...v0.21.0) (2023-05-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* **requirements:** min schema version required is `2.2.0`
+
+### Features
+
+* **fee:** handle caching of requests ([d0ce452](https://gitlab.com/hestia-earth/hestia-data-validation/commit/d0ce45249ba7b48200fcffdf07b40215de05dc83))
+* **input:** only validate inputs using distribution on cropland ([1754534](https://gitlab.com/hestia-earth/hestia-data-validation/commit/1754534c13872dc53540a8bf2f9363436b819cc7))
+* **input:** validate irrigation water use using distribution ([3957c43](https://gitlab.com/hestia-earth/hestia-data-validation/commit/3957c43bcbea2a522c819125f4be3884a9ac6340))
+* **input:** validate pesticides value using distribution ([de2009e](https://gitlab.com/hestia-earth/hestia-data-validation/commit/de2009e0be9b1f7b524261676d137caeb6c5adca))
+* **requirements:** require distribution version above `0.0.11` ([fcb1578](https://gitlab.com/hestia-earth/hestia-data-validation/commit/fcb15783dce3bacb3097742c09cd6f862e3f31d5))
+* **requirements:** require schema version `2.2.0` ([ecade76](https://gitlab.com/hestia-earth/hestia-data-validation/commit/ecade76e321db855eb8d53c6e63a7a2601ef279a))
+
+
+### Bug Fixes
+
+* **distribution:** return positive min values only ([b9a5a09](https://gitlab.com/hestia-earth/hestia-data-validation/commit/b9a5a0914f00f227b7fb7bb164475fffe04b2f31))
+* **geojson:** catch error get geometry error ([7332f7b](https://gitlab.com/hestia-earth/hestia-data-validation/commit/7332f7b30abac747cc122c6019e95fab8de3abcd))
+* **transformation:** simplify rules about previous inputs and products ([3c09644](https://gitlab.com/hestia-earth/hestia-data-validation/commit/3c096440928ecb918fe7d5781b0d4dba1da38818))
+
 ### [0.20.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.20.2...v0.20.3) (2023-04-17)
 
 
