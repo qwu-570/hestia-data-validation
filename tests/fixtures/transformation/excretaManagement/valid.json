@@ -31,12 +31,14 @@
   "transformations": [
     {
       "@type": "Transformation",
+      "transformationId": "tr-1",
       "term": {
         "@id": "dryLot",
         "@type": "Term",
         "name": "Dry lot",
         "termType": "excretaManagement"
       },
+      "transformedShare": 100,
       "inputs": [
         {
           "type": "Input",

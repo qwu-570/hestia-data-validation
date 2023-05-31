@@ -31,6 +31,7 @@
   "transformations": [
     {
       "@type": "Transformation",
+      "transformationId": "tr-1",
       "term": {
         "@id": "dryLot",
         "@type": "Term",

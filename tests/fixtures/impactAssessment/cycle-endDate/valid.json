@@ -13,8 +13,11 @@
     "termType": "region"
   },
   "product": {
-    "@id": "maizeGrain",
-    "@type": "Term"
+    "@type": "Product",
+    "term": {
+      "@id": "maizeGrain",
+      "@type": "Term"
+    }
   },
   "functionalUnitQuantity": 1,
   "dataPrivate": true,

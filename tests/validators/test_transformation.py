@@ -17,29 +17,29 @@ def test_validate_previous_transformation_valid():
     # no transformations should be valid
     assert validate_previous_transformation({}, 'transformations') is True
 
-    with open(f"{fixtures_folder}/previousTransformationTerm/valid.json") as f:
+    with open(f"{fixtures_folder}/previousTransformationId/valid.json") as f:
         cycle = json.load(f)
     assert validate_previous_transformation(cycle) is True
 
 
 def test_validate_previous_transformation_invalid():
-    with open(f"{fixtures_folder}/previousTransformationTerm/invalid-wrong-order.json") as f:
+    with open(f"{fixtures_folder}/previousTransformationId/invalid-wrong-order.json") as f:
         cycle = json.load(f)
     assert validate_previous_transformation(cycle) == {
         'level': 'error',
-        'dataPath': '.transformations[1].previousTransformationTerm',
+        'dataPath': '.transformations[1].previousTransformationId',
         'message': 'must point to a previous transformation in the list'
     }
 
-    with open(f"{fixtures_folder}/previousTransformationTerm/invalid-no-previous.json") as f:
+    with open(f"{fixtures_folder}/previousTransformationId/invalid-no-previous.json") as f:
         cycle = json.load(f)
     assert validate_previous_transformation(cycle) == {
         'level': 'error',
-        'dataPath': '.transformations[1].previousTransformationTerm',
+        'dataPath': '.transformations[1].previousTransformationId',
         'message': 'must point to a previous transformation in the list'
     }
 
-    with open(f"{fixtures_folder}/previousTransformationTerm/invalid-product-input.json") as f:
+    with open(f"{fixtures_folder}/previousTransformationId/invalid-product-input.json") as f:
         cycle = json.load(f)
     assert validate_previous_transformation(cycle) == {
         'level': 'error',
@@ -47,13 +47,20 @@ def test_validate_previous_transformation_invalid():
         'message': 'must be equal to previous product multiplied by the share'
     }
 
-    with open(f"{fixtures_folder}/previousTransformationTerm/invalid-previous-input.json") as f:
+    with open(f"{fixtures_folder}/previousTransformationId/invalid-previous-input.json") as f:
         cycle = json.load(f)
-    assert validate_previous_transformation(cycle) == {
-        'level': 'error',
-        'dataPath': '.transformations[0]',
-        'message': 'at least one Input must be a Product of the Cycle'
-    }
+    assert validate_previous_transformation(cycle) == [
+        {
+            'level': 'error',
+            'dataPath': '.transformations[0]',
+            'message': 'at least one Input must be a Product of the Cycle'
+        },
+        {
+            'level': 'error',
+            'dataPath': '.transformations[1]',
+            'message': 'at least one Input must be a Product of the previous Transformation'
+        }
+    ]
 
 
 def test_validate_transformation_excretaManagement_valid():

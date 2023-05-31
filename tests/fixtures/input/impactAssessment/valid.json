@@ -66,11 +66,11 @@
         "termType": "region"
       },
       "product": {
-        "@id": "maizeGrain",
-        "@type": "Term",
-        "name": "Maize, grain",
-        "units": "kg",
-        "termType": "crop"
+        "@type": "Product",
+        "term": {
+          "@id": "maizeGrain",
+          "@type": "Term"
+        }
       },
       "source": {
         "@id": "qbawuv9qvg",

@@ -12,7 +12,7 @@ from .indicator import validate_characterisedIndicator_model, validate_landTrans
 
 
 def validate_linked_cycle_product(impact_assessment: dict, cycle: dict):
-    product = impact_assessment.get('product', {})
+    product = impact_assessment.get('product', {}).get('term', {})
     product_id = product.get('@id')
     has_product = find_term_match(cycle.get('products', []), product_id, None) is not None
     return has_product or {
@@ -49,11 +49,13 @@ def _filter_same_cycle(cycle: dict):
 
 
 def validate_single_linked_impact_assessment(impact_assessment: dict, node_map: dict, cycle: dict):
-    product = impact_assessment.get('product', {})
+    product = impact_assessment.get('product', {}).get('term', {})
     product_id = product.get('@id')
     uploaded_impact_assessments = node_map.get(NodeType.IMPACTASSESSMENT.value).values()
     related_impact_assessments = list(filter(_filter_same_cycle(cycle), uploaded_impact_assessments))
-    same_product_id = list(filter(lambda v: v.get('product', {}).get('@id') == product_id, related_impact_assessments))
+    same_product_id = list(filter(
+        lambda v: v.get('product', {}).get('term', {}).get('@id') == product_id, related_impact_assessments
+    ))
     return len(same_product_id) == 1 or {
         'level': 'error',
         'dataPath': '.product',

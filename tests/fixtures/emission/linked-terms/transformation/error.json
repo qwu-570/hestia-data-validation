@@ -51,6 +51,7 @@
   ],
   "transformations": [
     {
+      "transformationId": "tr-1",
       "term": {
         "@type": "Term",
         "name": "Excretion into water body",

@@ -9,22 +9,22 @@ from .practice import validate_excretaManagement
 
 
 def _previous_transformation(cycle: dict, list_key: str, transformation: dict, index: int):
-    term_id = transformation.get('previousTransformationTerm', {}).get('@id')
+    tr_id = transformation.get('previousTransformationId')
     transformations = cycle.get(list_key, [])
     # previous transformation must be before the current transformation index
     return next(
         (transformations[i] for i in reversed(range(0, min(index, len(transformations))))
-         if transformations[i].get('term', {}).get('@id') == term_id and i < index),
+         if transformations[i].get('transformationId') == tr_id and i < index),
         None
     )
 
 
 def _validate_previous_term(cycle: dict, list_key: str, transformation: dict, index: int):
     previous_transformation = _previous_transformation(cycle, list_key, transformation, index)
-    term_id = transformation.get('previousTransformationTerm', {}).get('@id')
-    return not term_id or previous_transformation is not None or {
+    tr_id = transformation.get('previousTransformationId')
+    return not tr_id or previous_transformation is not None or {
         'level': 'error',
-        'dataPath': f".{list_key}[{index}].previousTransformationTerm",
+        'dataPath': f".{list_key}[{index}].previousTransformationId",
         'message': 'must point to a previous transformation in the list'
     }
 
@@ -35,18 +35,31 @@ def _cycle_has_product(cycle: dict, input: dict):
 
 
 def _validate_previous_input(cycle: dict, list_key: str, transformation: dict, index: int):
-    has_previous_transformation = transformation.get('previousTransformationTerm') is not None
+    has_previous_transformation = transformation.get('previousTransformationId') is not None
     inputs = transformation.get('inputs', [])
 
-    return any([
-        has_previous_transformation,
-        len(cycle.get('products', [])) == 0,
-        len(inputs) == 0
-    ]) or any([_cycle_has_product(cycle, i) for i in inputs]) or {
-        'level': 'error',
-        'dataPath': f".{list_key}[{index}]",
-        'message': 'at least one Input must be a Product of the Cycle'
-    }
+    def validate_in_cycle():
+        return any([
+            len(cycle.get('products', [])) == 0,
+            len(inputs) == 0
+        ]) or any([_cycle_has_product(cycle, i) for i in inputs]) or {
+            'level': 'error',
+            'dataPath': f".{list_key}[{index}]",
+            'message': 'at least one Input must be a Product of the Cycle'
+        }
+
+    def validate_in_previous_transformation():
+        previous_transformation = _previous_transformation(cycle, list_key, transformation, index)
+        return not previous_transformation or any([
+            len(previous_transformation.get('products', [])) == 0,
+            len(inputs) == 0
+        ]) or any([_cycle_has_product(previous_transformation, i) for i in inputs]) or {
+            'level': 'error',
+            'dataPath': f".{list_key}[{index}]",
+            'message': 'at least one Input must be a Product of the previous Transformation'
+        }
+
+    return validate_in_previous_transformation() if has_previous_transformation else validate_in_cycle()
 
 
 def _validate_previous_product_value(cycle: dict, list_key: str, transformation: dict, index: int):

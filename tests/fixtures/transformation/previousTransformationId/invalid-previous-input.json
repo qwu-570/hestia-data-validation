@@ -40,6 +40,7 @@
   "transformations": [
     {
       "@type": "Transformation",
+      "transformationId": "tr-1",
       "term": {
         "@id": "compostingInVessel",
         "@type": "Term",
@@ -47,6 +48,38 @@
         "termType": "excretaManagement"
       },
       "transformationDuration": 300,
+      "transformedShare": 100,
+      "inputs": [
+        {
+          "@type": "Input",
+          "term": {
+            "@type": "Term",
+            "@id": "wheatGrain"
+          }
+        }
+      ],
+      "products": [
+        {
+          "type": "Product",
+          "term": {
+            "@type": "Term",
+            "@id": "genericCropSeed"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Transformation",
+      "transformationId": "tr-2",
+      "previousTransformationId": "tr-1",
+      "term": {
+        "@id": "dryLot",
+        "@type": "Term",
+        "name": "Dry lot",
+        "termType": "excretaManagement"
+      },
+      "transformationDuration": 300,
+      "transformedShare": 90,
       "inputs": [
         {
           "@type": "Input",

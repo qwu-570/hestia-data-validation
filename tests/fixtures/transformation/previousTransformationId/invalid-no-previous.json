@@ -31,31 +31,18 @@
   "transformations": [
     {
       "@type": "Transformation",
+      "transformationId": "tr-1",
       "term": {
         "@id": "dryLot",
         "@type": "Term",
         "name": "Dry lot",
         "termType": "excretaManagement"
       },
-      "transformationDuration": 300,
-      "products": [
-        {
-          "@type": "Product",
-          "term": {
-            "@id": "excretaBeefCattleFeedlotFedKgN",
-            "@type": "Term",
-            "name": "Excreta, beef cattle, feedlot fed (kg N)",
-            "units": "kg N",
-            "termType": "excreta"
-          },
-          "value": [
-            100
-          ]
-        }
-      ]
+      "transformationDuration": 300
     },
     {
       "@type": "Transformation",
+      "transformationId": "tr-2",
       "term": {
         "@id": "compostingInVessel",
         "@type": "Term",
@@ -63,12 +50,7 @@
         "termType": "excretaManagement"
       },
       "transformationDuration": 300,
-      "previousTransformationTerm": {
-        "@id": "dryLot",
-        "@type": "Term",
-        "name": "Dry lot",
-        "termType": "excretaManagement"
-      },
+      "previousTransformationId": "tr-3",
       "inputs": [
         {
           "@type": "Input",
@@ -97,7 +79,43 @@
           ]
         }
       ],
-      "transformedShare": 90
+      "emissions": [
+        {
+          "@type": "Emission",
+          "term": {
+            "@id": "ch4ToAirExcretaManagement",
+            "@type": "Term",
+            "name": "CH4, to air, manure management",
+            "units": "kg CH4",
+            "termType": "emission"
+          },
+          "value": [
+            8.7
+          ],
+          "methodModel": {
+            "@id": "emeaEea2019",
+            "@type": "Term",
+            "name": "EMEA-EEA (2019)",
+            "termType": "model"
+          },
+          "methodTier": "tier 2"
+        }
+      ],
+      "products": [
+        {
+          "@type": "Product",
+          "term": {
+            "@id": "excretaMixturesKgN",
+            "@type": "Term",
+            "name": "Excreta mixtures (kg N)",
+            "units": "kg N",
+            "termType": "excreta"
+          },
+          "value": [
+            160
+          ]
+        }
+      ]
     }
   ]
 }

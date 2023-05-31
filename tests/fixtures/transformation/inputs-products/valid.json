@@ -1,6 +1,7 @@
 [
   {
     "@type": "Transformation",
+    "transformationId": "tr-1",
     "term": {
       "@id": "compostingInVessel",
       "@type": "Term",
@@ -8,6 +9,7 @@
       "termType": "excretaManagement"
     },
     "transformationDuration": 300,
+    "transformedShare": 100,
     "inputs": [
       {
         "@type": "Input",

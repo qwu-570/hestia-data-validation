@@ -46,6 +46,7 @@
   "transformations": [
     {
       "@type": "Transformation",
+      "transformationId": "tr-1",
       "term": {
         "@id": "compostingInVessel",
         "@type": "Term",

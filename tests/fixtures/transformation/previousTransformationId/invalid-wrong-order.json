@@ -28,67 +28,27 @@
   },
   "defaultMethodClassification": "modelled",
   "defaultMethodClassificationDescription": "description",
-  "products": [
-    {
-      "type": "Product",
-      "term": {
-        "@type": "Term",
-        "name": "Generic Crop, seed",
-        "@id": "genericCropSeed"
-      }
-    }
-  ],
   "transformations": [
     {
       "@type": "Transformation",
+      "transformationId": "tr-1",
       "term": {
-        "@id": "dryLot",
+        "@id": "dailySpread",
         "@type": "Term",
-        "name": "Dry lot",
+        "name": "Daily spread",
         "termType": "excretaManagement"
       },
-      "transformationDuration": 300,
-      "inputs": [
-        {
-          "type": "Input",
-          "term": {
-            "@type": "Term",
-            "name": "Generic Crop, seed",
-            "@id": "genericCropSeed"
-          }
-        }
-      ],
-      "products": [
-        {
-          "@type": "Product",
-          "term": {
-            "@id": "excretaBeefCattleFeedlotFedKgN",
-            "@type": "Term",
-            "name": "Excreta, beef cattle, feedlot fed (kg N)",
-            "units": "kg N",
-            "termType": "excreta"
-          },
-          "value": [
-            150
-          ]
-        }
-      ]
+      "transformationDuration": 300
     },
     {
       "@type": "Transformation",
+      "transformationId": "tr-2",
       "term": {
         "@id": "compostingInVessel",
-        "@type": "Term",
-        "name": "Composting - In Vessel",
-        "termType": "excretaManagement"
+        "@type": "Term"
       },
       "transformationDuration": 300,
-      "previousTransformationTerm": {
-        "@id": "dryLot",
-        "@type": "Term",
-        "name": "Dry lot",
-        "termType": "excretaManagement"
-      },
+      "previousTransformationId": "tr-3",
       "inputs": [
         {
           "@type": "Input",
@@ -154,6 +114,17 @@
           ]
         }
       ]
+    },
+    {
+      "@type": "Transformation",
+      "transformationId": "tr-3",
+      "term": {
+        "@id": "dryLot",
+        "@type": "Term",
+        "name": "Dry lot",
+        "termType": "excretaManagement"
+      },
+      "transformationDuration": 300
     }
   ]
 }
