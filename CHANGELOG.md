@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.22.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.22.0...v0.22.1) (2023-06-02)
+
+
+### Bug Fixes
+
+* **terms:** set search limit to 10000 ([0fc0d43](https://gitlab.com/hestia-earth/hestia-data-validation/commit/0fc0d43f10e8c5bbf768b41cfa26e5bbb32f12e5))
+
 ## [0.22.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.21.0...v0.22.0) (2023-05-31)
 
 
