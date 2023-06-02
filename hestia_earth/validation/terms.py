@@ -1,6 +1,8 @@
 from hestia_earth.schema import SchemaType, TermTermType
 from hestia_earth.utils.api import find_node, search
 
+LIMIT = 10000
+
 
 def get_fuel_terms():
     """
@@ -41,17 +43,17 @@ def get_fuel_terms():
             ],
             "minimum_should_match": 1
         }
-    }, limit=100)
+    }, limit=LIMIT)
     return list(map(lambda n: n['@id'], terms))
 
 
 def get_crop_residue_terms():
-    terms = find_node(SchemaType.TERM, {'termType': TermTermType.CROPRESIDUE.value}, limit=1000)
+    terms = find_node(SchemaType.TERM, {'termType': TermTermType.CROPRESIDUE.value}, limit=LIMIT)
     return [term.get('@id') for term in terms if term.get('@id')]
 
 
 def get_methodModels():
-    terms = find_node(SchemaType.TERM, {'termType': TermTermType.MODEL.value}, limit=1000)
+    terms = find_node(SchemaType.TERM, {'termType': TermTermType.MODEL.value}, limit=LIMIT)
     return [term.get('@id') for term in terms if term.get('@id')]
 
 
@@ -94,5 +96,5 @@ def get_forage_terms():
             ],
             "minimum_should_match": 2
         }
-    }, limit=100)
+    }, limit=LIMIT)
     return list(map(lambda n: n['@id'], terms))
