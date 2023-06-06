@@ -35,7 +35,10 @@
         "@type": "Term",
         "name": "Generic Crop, seed",
         "@id": "genericCropSeed"
-      }
+      },
+      "value": [
+        1000
+      ]
     }
   ],
   "transformations": [
@@ -49,7 +52,7 @@
         "termType": "excretaManagement"
       },
       "transformationDuration": 300,
-      "transformedShare": 100,
+      "transformedShare": 80,
       "inputs": [
         {
           "type": "Input",
@@ -57,7 +60,10 @@
             "@type": "Term",
             "name": "Generic Crop, seed",
             "@id": "genericCropSeed"
-          }
+          },
+          "value": [
+            800
+          ]
         }
       ],
       "products": [
