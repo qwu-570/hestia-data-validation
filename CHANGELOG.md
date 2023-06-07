@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.22.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.22.1...v0.22.2) (2023-06-07)
+
+
+### Bug Fixes
+
+* **requirements:** require schema version `21` ([f62a9b9](https://gitlab.com/hestia-earth/hestia-data-validation/commit/f62a9b9323b33334123a989d69e0f720e0223cd1))
+* **transformation:** fix validate previous value from Product ([85654c7](https://gitlab.com/hestia-earth/hestia-data-validation/commit/85654c7d01e3a748de614406405d6a57e6f50337))
+
 ### [0.22.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.22.0...v0.22.1) (2023-06-02)
 
 
