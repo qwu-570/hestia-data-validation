@@ -69,7 +69,10 @@ def _validate_animalFeed(cycle: dict, site: dict):
     ] or not is_liveAnimal or has_forage or {
         'level': 'error',
         'dataPath': '.completeness.animalFeed',
-        'message': 'must have inputs representing the forage when set to true'
+        'message': 'must have inputs representing the forage when set to true',
+        'params': {
+            'siteType': site_type
+        }
     }
 
 

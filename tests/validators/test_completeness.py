@@ -126,7 +126,10 @@ def test_validate_animalFeed_error(*args):
     assert _validate_animalFeed(data, data.get('site')) == {
         'level': 'error',
         'dataPath': '.completeness.animalFeed',
-        'message': 'must have inputs representing the forage when set to true'
+        'message': 'must have inputs representing the forage when set to true',
+        'params': {
+            'siteType': 'permanent pasture'
+        }
     }
 
     with open(f"{fixtures_path}/completeness/animalFeed/error-products.json") as f:
@@ -134,5 +137,8 @@ def test_validate_animalFeed_error(*args):
     assert _validate_animalFeed(data, data.get('site')) == {
         'level': 'error',
         'dataPath': '.completeness.animalFeed',
-        'message': 'must have inputs representing the forage when set to true'
+        'message': 'must have inputs representing the forage when set to true',
+        'params': {
+            'siteType': 'permanent pasture'
+        }
     }
