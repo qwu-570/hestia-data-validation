@@ -6,6 +6,12 @@ from hestia_earth.utils.lookup import download_lookup, get_table_value, column_n
 from hestia_earth.validation.utils import _filter_list, _filter_list_errors
 
 
+def _valid_list_sum(practices: list):
+    values = flatten([p.get('value', []) for p in practices])
+    values_number = [v for v in values if isinstance(v, int) or isinstance(v, float)]
+    return list_sum(values_number), len(values) == len(values_number)
+
+
 def validate_longFallowPeriod(practices: list):
     longFallowPeriod = find_term_match(practices, 'longFallowPeriod', None)
     longFallowPeriod_index = practices.index(longFallowPeriod) if longFallowPeriod else 0
@@ -20,13 +26,13 @@ def validate_longFallowPeriod(practices: list):
 
 def validate_cropResidueManagement(practices: list):
     practices = _filter_list(practices, 'term.termType', TermTermType.CROPRESIDUEMANAGEMENT.value)
-    sum = list_sum(flatten([p.get('value', []) for p in practices]))
-    return sum <= 100.5 or {
+    total_value, valid_sum = _valid_list_sum(practices)
+    return total_value <= 100.5 or {
         'level': 'error',
         'dataPath': '.practices',
         'message': 'value should sum to 100 or less across crop residue management practices',
         'params': {
-            'sum': sum
+            'sum': total_value
         }
     }
 
@@ -84,11 +90,14 @@ def validate_tillage_site_type(practices: list, site: dict):
 
 
 def _validate_tillage_with_values(practices: list):
-    sum_values = sum(map(lambda p: list_sum(p.get('value', [])), practices))
-    return 99.5 < sum_values < 100.5 or {
+    total_value, valid_sum = _valid_list_sum(practices)
+    return 99.5 <= total_value <= 100.5 or {
         'level': 'error',
         'dataPath': '.practices',
-        'message': 'sum not equal to 100% for tillage practices'
+        'message': 'sum not equal to 100% for tillage practices',
+        'params': {
+            'sum': total_value
+        }
     }
 
 
@@ -152,8 +161,12 @@ def validate_pastureGrass_key_units(data: dict, list_key: str = 'practices'):
 
 def validate_pastureGrass_key_value(data: dict, list_key: str = 'practices'):
     practices = [p for p in data.get(list_key, []) if p.get('term', {}).get('@id') == PASTURE_GRASS_TERM_ID]
-    total_value = list_sum(flatten([p.get('value', []) for p in practices]))
-    return len(practices) == 0 or total_value == 100 or {
+    total_value, valid_sum = _valid_list_sum(practices)
+    return {
+        'level': 'error',
+        'dataPath': f".{list_key}",
+        'message': 'all values must be numbers'
+    } if not valid_sum else len(practices) == 0 or total_value == 100 or {
         'level': 'error',
         'dataPath': f".{list_key}",
         'message': f"the sum of all {PASTURE_GRASS_TERM_ID} values must be 100",

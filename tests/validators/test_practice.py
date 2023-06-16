@@ -146,7 +146,10 @@ def test_validate_tillage_values_invalid():
     assert validate_tillage_values(data.get('nodes')) == {
         'level': 'error',
         'dataPath': '.practices',
-        'message': 'sum not equal to 100% for tillage practices'
+        'message': 'sum not equal to 100% for tillage practices',
+        'params': {
+            'sum': 90
+        }
     }
 
     with open(f"{fixtures_path}/practice/tillage-values/invalid-mixed-values.json") as f:
@@ -243,6 +246,14 @@ def test_validate_pastureGrass_key_value_invalid():
             'expected': 100,
             'current': 80
         }
+    }
+
+    with open(f"{fixtures_path}/practice/pastureGrass/key-value/invalid-numbers.json") as f:
+        cycle = json.load(f)
+    assert validate_pastureGrass_key_value(cycle, 'practices') == {
+        'level': 'error',
+        'dataPath': '.practices',
+        'message': 'all values must be numbers'
     }
 
 
