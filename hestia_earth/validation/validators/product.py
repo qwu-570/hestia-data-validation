@@ -1,5 +1,5 @@
 from hestia_earth.schema import TermTermType, CycleFunctionalUnit
-from hestia_earth.utils.model import find_primary_product
+from hestia_earth.utils.model import find_primary_product, filter_list_term_type
 from hestia_earth.utils.lookup import get_table_value, download_lookup, column_name
 from hestia_earth.utils.tools import list_sum, flatten, non_empty_list
 from hestia_earth.distribution.posterior_yield import get_post
@@ -191,3 +191,14 @@ def validate_product_yield(
     except Exception as e:
         logger.error(f"Error validating using distribution: '{str(e)}'")
         return True
+
+
+def validate_liveAnimal_requires_excreta(cycle: dict, list_key: str = 'products'):
+    products = cycle.get(list_key, [])
+    has_liveAnimal = len(filter_list_term_type(products, TermTermType.LIVEANIMAL)) > 0
+    has_excreta = len(filter_list_term_type(products, TermTermType.EXCRETA)) > 0
+    return not has_liveAnimal or has_excreta or {
+        'level': 'error',
+        'dataPath': f".{list_key}",
+        'message': 'must add an excreta product with a liveAnimal product'
+    }

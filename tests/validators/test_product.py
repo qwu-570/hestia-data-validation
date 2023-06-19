@@ -4,7 +4,7 @@ import json
 from tests.utils import fixtures_path
 from hestia_earth.validation.validators.product import (
     validate_economicValueShare, validate_value_empty, validate_value_0, validate_excreta, validate_primary,
-    validate_product_ha_functional_unit_ha, validate_product_yield
+    validate_product_ha_functional_unit_ha, validate_product_yield, validate_liveAnimal_requires_excreta
 )
 
 
@@ -294,3 +294,22 @@ def test_validate_product_yield_handle_exception(*args):
     with open(f"{fixtures_path}/product/yield/invalid.json") as f:
         cycle = json.load(f)
     assert validate_product_yield(cycle, cycle.get('site')) is True
+
+
+def test_validate_liveAnimal_requires_excreta_valid():
+    # no products should be valid
+    assert validate_liveAnimal_requires_excreta({}, 'products') is True
+
+    with open(f"{fixtures_path}/product/liveAnimal/excreta/valid.json") as f:
+        data = json.load(f)
+    assert validate_liveAnimal_requires_excreta(data) is True
+
+
+def test_validate_liveAnimal_requires_excreta_invalid():
+    with open(f"{fixtures_path}/product/liveAnimal/excreta/invalid.json") as f:
+        data = json.load(f)
+    assert validate_liveAnimal_requires_excreta(data) == {
+        'level': 'error',
+        'dataPath': '.products',
+        'message': 'must add an excreta product with a liveAnimal product'
+    }
