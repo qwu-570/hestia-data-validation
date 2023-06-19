@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.22.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.22.2...v0.22.3) (2023-06-19)
+
+
+### Features
+
+* **completeness:** add `siteType` params in error ([0cdef55](https://gitlab.com/hestia-earth/hestia-data-validation/commit/0cdef55611519982855e374410b06b980b0b311f))
+* **practice:** validate sum `waterRegime` is `100%` ([c757efa](https://gitlab.com/hestia-earth/hestia-data-validation/commit/c757efa75aa169a883a55061f9cd1587325e8829))
+* **product:** add validate on `liveAnimal` requires `excreta` product ([dd9202d](https://gitlab.com/hestia-earth/hestia-data-validation/commit/dd9202de283183d2848bdc2bd51ea6e71fc40680))
+
+
+### Bug Fixes
+
+* **input:** use `;` to split values in `mustIncludeId` lookup ([8e69dda](https://gitlab.com/hestia-earth/hestia-data-validation/commit/8e69dda4c21a2e234883a9d1cd2bb009c1ba16d1))
+* **practice:** handle practices with values not as numbers ([6dfcf90](https://gitlab.com/hestia-earth/hestia-data-validation/commit/6dfcf902bc321c461e9e7c56631575c6359b4610))
+
 ### [0.22.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.22.1...v0.22.2) (2023-06-07)
 
 
