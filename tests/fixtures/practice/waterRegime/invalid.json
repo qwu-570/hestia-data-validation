@@ -1,0 +1,28 @@
+{
+  "nodes": [
+    {
+      "@type": "Practice",
+      "term": {
+        "@type": "Term",
+        "@id": "irrigatedDripIrrigation",
+        "termType": "waterRegime",
+        "units": "% area"
+      },
+      "value": [
+        60
+      ]
+    },
+    {
+      "@type": "Practice",
+      "term": {
+        "@type": "Term",
+        "@id": "irrigatedManualIrrigation",
+        "termType": "waterRegime",
+        "units": "% area"
+      },
+      "value": [
+        50
+      ]
+    }
+  ]
+}

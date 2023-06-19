@@ -5,6 +5,7 @@ from hestia_earth.schema import SiteSiteType
 from tests.utils import fixtures_path
 from hestia_earth.validation.validators.practice import (
     validate_cropResidueManagement,
+    validate_waterRegime,
     validate_longFallowPeriod,
     validate_excretaManagement,
     validate_no_tillage,
@@ -33,6 +34,28 @@ def test_validate_cropResidueManagement_invalid():
         'level': 'error',
         'dataPath': '.practices',
         'message': 'value should sum to 100 or less across crop residue management practices',
+        'params': {
+            'sum': 110
+        }
+    }
+
+
+def test_validate_waterRegime_valid():
+    # no practices should be valid
+    assert validate_waterRegime([]) is True
+
+    with open(f"{fixtures_path}/practice/waterRegime/valid.json") as f:
+        data = json.load(f)
+    assert validate_waterRegime(data.get('nodes')) is True
+
+
+def test_validate_waterRegime_invalid():
+    with open(f"{fixtures_path}/practice/waterRegime/invalid.json") as f:
+        data = json.load(f)
+    assert validate_waterRegime(data.get('nodes')) == {
+        'level': 'error',
+        'dataPath': '.practices',
+        'message': 'value should sum to 100 or less across water regime practices',
         'params': {
             'sum': 110
         }

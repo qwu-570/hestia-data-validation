@@ -3,7 +3,7 @@ from hestia_earth.utils.model import filter_list_term_type, find_term_match
 from hestia_earth.utils.tools import flatten, list_sum, non_empty_list
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 
-from hestia_earth.validation.utils import _filter_list, _filter_list_errors
+from hestia_earth.validation.utils import _filter_list_errors
 
 
 def _valid_list_sum(practices: list):
@@ -25,7 +25,7 @@ def validate_longFallowPeriod(practices: list):
 
 
 def validate_cropResidueManagement(practices: list):
-    practices = _filter_list(practices, 'term.termType', TermTermType.CROPRESIDUEMANAGEMENT.value)
+    practices = filter_list_term_type(practices, TermTermType.CROPRESIDUEMANAGEMENT)
     total_value, valid_sum = _valid_list_sum(practices)
     return total_value <= 100.5 or {
         'level': 'error',
@@ -37,9 +37,31 @@ def validate_cropResidueManagement(practices: list):
     }
 
 
+def _is_waterRegime_sum(practice: dict):
+    term = practice.get('term')
+    lookup = download_lookup(f"{term.get('termType')}.csv")
+    value = get_table_value(lookup, 'termid', term.get('@id'), column_name('percentAreaSumIs100'))
+    return not (not value)
+
+
+def validate_waterRegime(practices: list):
+    practices = [
+        p for p in filter_list_term_type(practices, TermTermType.WATERREGIME) if _is_waterRegime_sum(p)
+    ]
+    total_value, valid_sum = _valid_list_sum(practices)
+    return total_value <= 100.5 or {
+        'level': 'error',
+        'dataPath': '.practices',
+        'message': 'value should sum to 100 or less across water regime practices',
+        'params': {
+            'sum': total_value
+        }
+    }
+
+
 def validate_excretaManagement(node: dict, practices: list):
-    has_input = len(_filter_list(node.get('inputs', []), 'term.termType', TermTermType.EXCRETA.value)) > 0
-    has_practice = len(_filter_list(practices, 'term.termType', TermTermType.EXCRETAMANAGEMENT.value)) > 0
+    has_input = len(filter_list_term_type(node.get('inputs', []), TermTermType.EXCRETA)) > 0
+    has_practice = len(filter_list_term_type(practices, TermTermType.EXCRETAMANAGEMENT)) > 0
     return not has_practice or has_input or {
         'level': 'error',
         'dataPath': '.practices',
