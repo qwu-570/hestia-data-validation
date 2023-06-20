@@ -17,6 +17,26 @@
     {
       "type": "Measurement",
       "term": {
+        "@type": "Term",
+        "@id": "soilDepth",
+        "name": "Soil depth"
+      },
+      "depthLower": 0.4,
+      "methodClassification": "geospatial dataset"
+    },
+    {
+      "type": "Measurement",
+      "term": {
+        "@type": "Term",
+        "@id": "soilDepth",
+        "name": "Soil depth"
+      },
+      "depthUpper": 0.4,
+      "methodClassification": "geospatial dataset"
+    },
+    {
+      "type": "Measurement",
+      "term": {
         "@id": "siltContent",
         "@type": "Term",
         "name": "Silt content"
