@@ -37,7 +37,7 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### ⚠ BREAKING CHANGES
 
-* min schema version is `21.0.0`
+* Min schema version is `21.0.0`
 
 ### Bug Fixes
 
@@ -48,11 +48,11 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### ⚠ BREAKING CHANGES
 
-* **requirements:** min schema version required is `2.2.0`
+* Min schema version required is `20.2.0`
 
 ### Features
 
-* **fee:** handle caching of requests ([d0ce452](https://gitlab.com/hestia-earth/hestia-data-validation/commit/d0ce45249ba7b48200fcffdf07b40215de05dc83))
+* **gee:** handle caching of requests ([d0ce452](https://gitlab.com/hestia-earth/hestia-data-validation/commit/d0ce45249ba7b48200fcffdf07b40215de05dc83))
 * **input:** only validate inputs using distribution on cropland ([1754534](https://gitlab.com/hestia-earth/hestia-data-validation/commit/1754534c13872dc53540a8bf2f9363436b819cc7))
 * **input:** validate irrigation water use using distribution ([3957c43](https://gitlab.com/hestia-earth/hestia-data-validation/commit/3957c43bcbea2a522c819125f4be3884a9ac6340))
 * **input:** validate pesticides value using distribution ([de2009e](https://gitlab.com/hestia-earth/hestia-data-validation/commit/de2009e0be9b1f7b524261676d137caeb6c5adca))
