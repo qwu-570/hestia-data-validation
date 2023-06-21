@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.22.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.22.3...v0.22.4) (2023-06-21)
+
+
+### Features
+
+* **animal:** validate must specify for animal production cycle ([1356cfb](https://gitlab.com/hestia-earth/hestia-data-validation/commit/1356cfbe3c84330433b736715b0a66e090c10f38))
+* **practice:** validate `waterRegime` combination with `rice` products ([089f48d](https://gitlab.com/hestia-earth/hestia-data-validation/commit/089f48d6caee4b0aeb71bbb3ad6ad232b114919f))
+
+
+### Bug Fixes
+
+* **measurement:** handle no `depthUpper` or `depthLower` ([ebad47e](https://gitlab.com/hestia-earth/hestia-data-validation/commit/ebad47e06d414aa4d24670c17b6edb7ec19ef8a3))
+
 ### [0.22.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.22.2...v0.22.3) (2023-06-19)
 
 
