@@ -1,3 +1,4 @@
+from unittest.mock import patch
 import json
 
 from hestia_earth.schema import SiteSiteType
@@ -6,6 +7,7 @@ from tests.utils import fixtures_path
 from hestia_earth.validation.validators.practice import (
     validate_cropResidueManagement,
     validate_waterRegime,
+    validate_waterRegime_rice_products,
     validate_longFallowPeriod,
     validate_excretaManagement,
     validate_no_tillage,
@@ -16,6 +18,9 @@ from hestia_earth.validation.validators.practice import (
     validate_pastureGrass_key_value,
     validate_has_pastureGrass
 )
+
+class_path = 'hestia_earth.validation.validators.practice'
+RICE_TERM_IDS = ['riceMeal', 'riceGrainInHuskUpland']
 
 
 def test_validate_cropResidueManagement_valid():
@@ -58,6 +63,39 @@ def test_validate_waterRegime_invalid():
         'message': 'value should sum to 100 or less across water regime practices',
         'params': {
             'sum': 110
+        }
+    }
+
+
+@patch(f"{class_path}.get_rice_terms", return_value=RICE_TERM_IDS)
+def test_validate_waterRegime_rice_products_valid(*args):
+    # no practices should be valid
+    assert validate_waterRegime_rice_products({}, 'practices') is True
+
+    with open(f"{fixtures_path}/practice/waterRegime/rice/valid.json") as f:
+        cycle = json.load(f)
+    assert validate_waterRegime_rice_products(cycle) is True
+
+
+@patch(f"{class_path}.get_rice_terms", return_value=RICE_TERM_IDS)
+def test_validate_waterRegime_rice_products_invalid(*args):
+    with open(f"{fixtures_path}/practice/waterRegime/rice/invalid.json") as f:
+        cycle = json.load(f)
+    assert validate_waterRegime_rice_products(cycle) == {
+        'level': 'error',
+        'dataPath': '.practices[0].term',
+        'message': 'rice products not allowed for this water regime practice',
+        'params': {
+            'term': {
+                '@type': 'Term',
+                '@id': 'numberOfIrrigations',
+                'termType': 'waterRegime'
+            },
+            'products': [{
+                '@type': 'Term',
+                '@id': 'riceMeal',
+                'termType': 'crop'
+            }]
         }
     }
 

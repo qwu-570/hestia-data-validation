@@ -98,3 +98,37 @@ def get_forage_terms():
         }
     }, limit=LIMIT)
     return list(map(lambda n: n['@id'], terms))
+
+
+def get_rice_terms():
+    """
+    Find all "rice" `crop` terms from the Glossary:
+    - https://hestia.earth/glossary?termType=crop&query=rice
+
+    Returns
+    -------
+    list
+        List of matching term `@id` as `str`.
+    """
+    terms = search({
+        "bool": {
+            "must": [
+                {
+                    "match": {
+                        "@type": SchemaType.TERM.value
+                    }
+                },
+                {
+                    "match": {
+                        "termType.keyword": TermTermType.CROP.value
+                    }
+                },
+                {
+                    "match": {
+                        "name": "rice"
+                    }
+                }
+            ]
+        }
+    }, limit=LIMIT)
+    return list(map(lambda n: n['@id'], terms))

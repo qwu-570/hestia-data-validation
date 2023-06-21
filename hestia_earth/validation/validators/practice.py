@@ -4,6 +4,7 @@ from hestia_earth.utils.tools import flatten, list_sum, non_empty_list
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 
 from hestia_earth.validation.utils import _filter_list_errors
+from hestia_earth.validation.terms import get_rice_terms
 
 
 def _valid_list_sum(practices: list):
@@ -57,6 +58,33 @@ def validate_waterRegime(practices: list):
             'sum': total_value
         }
     }
+
+
+def validate_waterRegime_rice_products(cycle: dict, list_key: str = 'practices'):
+    all_rice_product_ids = get_rice_terms()
+    products = cycle.get('products', [])
+    rice_products = non_empty_list([
+        find_term_match(products, term_id, None) for term_id in all_rice_product_ids
+    ])
+    lookup = download_lookup('waterRegime.csv')
+
+    def validate(values: tuple):
+        index, practice = values
+        term = practice.get('term', {})
+        term_id = term.get('@id')
+        allowed_product_ids = get_table_value(lookup, 'termid', term_id, column_name('allowedRiceTermId')).split(';')
+        not_allowed = list(filter(lambda p: p.get('term').get('@id') not in allowed_product_ids, rice_products))
+        return len(not_allowed) == 0 or {
+            'level': 'error',
+            'dataPath': f".{list_key}[{index}].term",
+            'message': 'rice products not allowed for this water regime practice',
+            'params': {
+                'term': term,
+                'products': non_empty_list(map(lambda p: p.get('term'), not_allowed))
+            }
+        }
+
+    return _filter_list_errors(flatten(map(validate, enumerate(cycle.get(list_key, [])))))
 
 
 def validate_excretaManagement(node: dict, practices: list):
