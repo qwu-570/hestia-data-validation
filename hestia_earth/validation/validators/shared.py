@@ -1,7 +1,10 @@
 from concurrent.futures import ThreadPoolExecutor
 from functools import reduce
+from typing import List
 import re
+from hestia_earth.schema import TermTermType
 from hestia_earth.utils.api import download_hestia
+from hestia_earth.utils.model import filter_list_term_type
 from hestia_earth.utils.tools import flatten, list_sum, safe_parse_float, safe_parse_date
 from hestia_earth.utils.lookup import download_lookup, get_table_value
 
@@ -629,3 +632,33 @@ def validate_list_model_config(node: dict, list_key: str, conf: dict):
     with ThreadPoolExecutor() as executor:
         errors = list(executor.map(_validate_list_model_config(node, list_key,  conf), enumerate(nodes)))
     return _filter_list_errors(errors)
+
+
+def validate_duplicated_term_units(node: dict, list_key: str, term_types: List[TermTermType]):
+    def term_ids_mapper(prev: dict, curr: dict):
+        term = curr.get('term', {})
+        term_id = term.get('@id')
+        term_id_suffix = term_id.split('Kg')[0]
+        prev[term_id_suffix] = prev.get(term_id_suffix, []) + [term.get('units')]
+        return prev
+
+    blank_nodes = node.get(list_key, [])
+    term_ids_to_units = reduce(term_ids_mapper, filter_list_term_type(blank_nodes, term_types), {})
+
+    def validate(values: tuple):
+        index, blank_node = values
+        term = blank_node.get('term', {})
+        term_id = term.get('@id')
+        term_id_suffix = term_id.split('Kg')[0]
+        units = term_ids_to_units.get(term_id_suffix, [])
+        return len(units) <= 1 or {
+            'level': 'warning',
+            'dataPath': f".{list_key}[{index}].term",
+            'message': 'should not use identical terms with different units',
+            'params': {
+                'term': term,
+                'units': units
+            }
+        }
+
+    return _filter_list_errors(map(validate, enumerate(blank_nodes)))

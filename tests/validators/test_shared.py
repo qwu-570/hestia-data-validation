@@ -1,5 +1,6 @@
 from unittest.mock import patch
 import json
+from hestia_earth.schema import TermTermType
 
 from tests.utils import fixtures_path
 from hestia_earth.validation.utils import _group_nodes, _hash_nodes
@@ -11,7 +12,8 @@ from hestia_earth.validation.validators.shared import (
     value_difference, is_value_different, validate_list_model, validate_list_model_config,
     validate_properties_same_length, validate_list_duplicate_values, validate_nodes_duplicates, validate_area_size,
     validate_boundary_size, need_validate_boundary_size, validate_region_size, need_validate_region_size,
-    validate_private_has_source, validate_list_value_between_min_max, validate_list_dates_after
+    validate_private_has_source, validate_list_value_between_min_max, validate_list_dates_after,
+    validate_duplicated_term_units
 )
 from hestia_earth.validation.validators.cycle import PRODUCTS_MODEL_CONFIG
 
@@ -914,3 +916,47 @@ def test_validate_region_size_warning(*args):
             'expected': 5000
         }
     }
+
+
+def test_validate_duplicated_term_units_valid():
+    # no blank nodes should be valid
+    assert validate_duplicated_term_units({}, 'inputs', [TermTermType.ORGANICFERTILISER]) is True
+
+    with open(f"{fixtures_path}/shared/duplicated-term-units/valid.json") as f:
+        data = json.load(f)
+    assert validate_duplicated_term_units(data, 'inputs', [TermTermType.ORGANICFERTILISER]) is True
+
+
+def test_validate_duplicated_term_units_invalid():
+    with open(f"{fixtures_path}/shared/duplicated-term-units/invalid.json") as f:
+        data = json.load(f)
+    assert validate_duplicated_term_units(data, 'inputs', [TermTermType.ORGANICFERTILISER]) == [
+        {
+            'level': 'warning',
+            'dataPath': '.inputs[0].term',
+            'message': 'should not use identical terms with different units',
+            'params': {
+                'term': {
+                    '@type': 'Term',
+                    '@id': 'bloodMealKgMass',
+                    'termType': TermTermType.ORGANICFERTILISER.value,
+                    'units': 'kg'
+                },
+                'units': ['kg', 'kg N']
+            }
+        },
+        {
+            'level': 'warning',
+            'dataPath': '.inputs[1].term',
+            'message': 'should not use identical terms with different units',
+            'params': {
+                'term': {
+                    '@type': 'Term',
+                    '@id': 'bloodMealKgN',
+                    'termType': TermTermType.ORGANICFERTILISER.value,
+                    'units': 'kg N'
+                },
+                'units': ['kg', 'kg N']
+            }
+        }
+    ]
