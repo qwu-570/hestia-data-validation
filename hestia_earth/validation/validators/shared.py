@@ -10,7 +10,7 @@ from hestia_earth.validation.gee import (
     MAX_AREA_SIZE, is_enabled as gee_is_enabled, id_to_level, get_region_id, get_region_distance
 )
 from hestia_earth.validation.models import (
-    is_enabled as models_is_enabled, value_from_model, run_model, run_model_from_node
+    is_enabled as models_is_enabled, value_from_model, method_tier_from_model, run_model, run_model_from_node
 )
 from hestia_earth.validation.utils import (
     update_error_path, _filter_list_errors, _next_error, _value_average, _is_number,
@@ -512,12 +512,14 @@ def _validate_list_model(node: dict, list_key: str, max_delta: float = 0.05):
     def validate(values: tuple):
         index, blank_node = values
         try:
+            method_tier = blank_node.get('methodTier')
             value = _parse_node_value(blank_node)
             # skip validation if `value` is not set
             result = run_model_from_node(blank_node, node) if value is not None else None
             expected_value = value_from_model(result) if result else 0
+            expected_method_tier = method_tier_from_model(result)
             delta = value_difference(value, expected_value)
-            return delta < max_delta or {
+            return method_tier != expected_method_tier or delta < max_delta or {
                 'level': 'error',
                 'dataPath': f".{list_key}[{index}].value",
                 'message': 'the value provided is not consistent with the model result',
@@ -540,6 +542,7 @@ def validate_list_model(node: dict, list_key: str) -> list:
     Validates a list using the engine models.
     This method will go through every element of the list and run the model that matches the
     `methodModel` and `term.@id` on the element.
+    Note: if the `methodTier` returned is different than the reported one, the result will be ignored.
 
     Parameters
     ----------

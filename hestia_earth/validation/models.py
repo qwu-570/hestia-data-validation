@@ -41,6 +41,14 @@ def value_from_model(result):
         return list_sum(value, value)
 
 
+def method_tier_from_model(result):
+    return None if result is None else (
+        method_tier_from_model(result[0]) if isinstance(result, list) and len(result) > 0 else (
+            result.get('methodTier') if isinstance(result, dict) else None
+        )
+    )
+
+
 def _import_model(name: str):
     return importlib.import_module(f"hestia_earth.models.{name}").run
 
