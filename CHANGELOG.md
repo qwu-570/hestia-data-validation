@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.22.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.22.4...v0.22.5) (2023-06-29)
+
+
+### Features
+
+* **cycle:** validate `organicFertiliser` with duplicated `units` ([01fee24](https://gitlab.com/hestia-earth/hestia-data-validation/commit/01fee2416de4af98ab98cd6822a94c7cfb5b6282))
+* **shared:** validate model results with same `methodTier` ([bfefeee](https://gitlab.com/hestia-earth/hestia-data-validation/commit/bfefeee23ea6b43b0be187f05720ac7a56d5e7c8))
+
 ### [0.22.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.22.3...v0.22.4) (2023-06-21)
 
 
