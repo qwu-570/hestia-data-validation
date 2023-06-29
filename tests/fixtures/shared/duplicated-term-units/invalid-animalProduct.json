@@ -1,0 +1,57 @@
+{
+  "type": "Cycle",
+  "id": "1",
+  "dataPrivate": true,
+  "functionalUnit": "1 ha",
+  "endDate": "2008-12",
+  "completeness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertiliser": true,
+    "other": true,
+    "pesticidesAntibiotics": true,
+    "soilAmendments": true,
+    "water": true,
+    "products": true,
+    "cropResidue": true,
+    "animalFeed": true,
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "liveAnimals": true,
+    "operations": true
+  },
+  "defaultMethodClassification": "modelled",
+  "defaultMethodClassificationDescription": "description",
+  "site": {
+    "id": "1",
+    "type": "Site"
+  },
+  "products": [
+    {
+      "@type": "Product",
+      "term": {
+        "@id": "meatChickenLiveweight",
+        "@type": "Term",
+        "units": "kg liveweight",
+        "termType": "animalProduct"
+      },
+      "value": [
+        385
+      ]
+    },
+    {
+      "@type": "Product",
+      "term": {
+        "@id": "meatChickenColdCarcassWeight",
+        "@type": "Term",
+        "units": "kg cold carcass weight",
+        "termType": "animalProduct"
+      },
+      "value": [
+        50
+      ]
+    }
+  ]
+}

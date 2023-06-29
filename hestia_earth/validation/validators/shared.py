@@ -634,11 +634,16 @@ def validate_list_model_config(node: dict, list_key: str, conf: dict):
     return _filter_list_errors(errors)
 
 
+def _unique_term_grouping(term_id: str):
+    # TODO: use a lookup instead
+    return re.split(r'(Kg|Liveweight|ColdCarcassWeight|ColdDressedCarcassWeight|ReadyToCookWeight)', term_id)[0]
+
+
 def validate_duplicated_term_units(node: dict, list_key: str, term_types: List[TermTermType]):
     def term_ids_mapper(prev: dict, curr: dict):
         term = curr.get('term', {})
         term_id = term.get('@id')
-        term_id_suffix = term_id.split('Kg')[0]
+        term_id_suffix = _unique_term_grouping(term_id)
         prev[term_id_suffix] = prev.get(term_id_suffix, []) + [term.get('units')]
         return prev
 
@@ -649,7 +654,7 @@ def validate_duplicated_term_units(node: dict, list_key: str, term_types: List[T
         index, blank_node = values
         term = blank_node.get('term', {})
         term_id = term.get('@id')
-        term_id_suffix = term_id.split('Kg')[0]
+        term_id_suffix = _unique_term_grouping(term_id)
         units = term_ids_to_units.get(term_id_suffix, [])
         return len(units) <= 1 or {
             'level': 'warning',

@@ -52,6 +52,10 @@ PRODUCTS_MODEL_CONFIG = {
         'resetDataCompleteness': True
     }
 }
+DUPLICATED_TERM_UNITS_TERM_TYPES = [
+    TermTermType.ANIMALPRODUCT,
+    TermTermType.ORGANICFERTILISER
+]
 
 
 def validate_cycle_dates(cycle: dict):
@@ -270,7 +274,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_related_impacts(cycle, 'inputs', node_map),
             validate_input_distribution_value(cycle, site, 'inputs') if site else True,
             validate_animalFeed_requires_isAnimalFeed(cycle, site, 'inputs') if site else True,
-            validate_duplicated_term_units(cycle, 'inputs', [TermTermType.ORGANICFERTILISER])
+            validate_duplicated_term_units(cycle, 'inputs', DUPLICATED_TERM_UNITS_TERM_TYPES)
         ] if len(cycle.get('inputs', [])) > 0 else []) +
         ([
             validate_list_dates(cycle, 'products'),
@@ -297,7 +301,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_product_ha_functional_unit_ha(cycle, 'products'),
             validate_product_yield(cycle, site, 'products') if site else True,
             validate_has_animals(cycle),
-            validate_duplicated_term_units(cycle, 'products', [TermTermType.ORGANICFERTILISER])
+            validate_duplicated_term_units(cycle, 'products', DUPLICATED_TERM_UNITS_TERM_TYPES)
         ] if len(cycle.get('products', [])) > 0 else []) +
         ([
             validate_list_dates(cycle, 'practices'),

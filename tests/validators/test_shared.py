@@ -928,7 +928,7 @@ def test_validate_duplicated_term_units_valid():
 
 
 def test_validate_duplicated_term_units_invalid():
-    with open(f"{fixtures_path}/shared/duplicated-term-units/invalid.json") as f:
+    with open(f"{fixtures_path}/shared/duplicated-term-units/invalid-organicFertiliser.json") as f:
         data = json.load(f)
     assert validate_duplicated_term_units(data, 'inputs', [TermTermType.ORGANICFERTILISER]) == [
         {
@@ -957,6 +957,39 @@ def test_validate_duplicated_term_units_invalid():
                     'units': 'kg N'
                 },
                 'units': ['kg', 'kg N']
+            }
+        }
+    ]
+
+    with open(f"{fixtures_path}/shared/duplicated-term-units/invalid-animalProduct.json") as f:
+        data = json.load(f)
+    assert validate_duplicated_term_units(data, 'products', [TermTermType.ANIMALPRODUCT]) == [
+        {
+            'level': 'warning',
+            'dataPath': '.products[0].term',
+            'message': 'should not use identical terms with different units',
+            'params': {
+                'term': {
+                    '@type': 'Term',
+                    '@id': 'meatChickenLiveweight',
+                    'termType': TermTermType.ANIMALPRODUCT.value,
+                    'units': 'kg liveweight'
+                },
+                'units': ['kg liveweight', 'kg cold carcass weight']
+            }
+        },
+        {
+            'level': 'warning',
+            'dataPath': '.products[1].term',
+            'message': 'should not use identical terms with different units',
+            'params': {
+                'term': {
+                    '@type': 'Term',
+                    '@id': 'meatChickenColdCarcassWeight',
+                    'termType': TermTermType.ANIMALPRODUCT.value,
+                    'units': 'kg cold carcass weight'
+                },
+                'units': ['kg liveweight', 'kg cold carcass weight']
             }
         }
     ]
