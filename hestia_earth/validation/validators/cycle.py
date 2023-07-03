@@ -1,10 +1,12 @@
-from hestia_earth.schema import SiteSiteType, TermTermType
+from hestia_earth.schema import NodeType, SiteSiteType, TermTermType
 from hestia_earth.utils.tools import flatten, list_sum
 from hestia_earth.utils.date import diff_in_days, is_in_days
 from hestia_earth.utils.model import find_term_match, filter_list_term_type
 from hestia_earth.utils.lookup import get_table_value, download_lookup, column_name
 
-from hestia_earth.validation.utils import _find_linked_node, _value_average, _list_sum_terms
+from hestia_earth.validation.utils import (
+    _filter_list_errors, _find_linked_node, _value_average, _list_sum_terms, is_same_product
+)
 from hestia_earth.validation.terms import get_crop_residue_terms
 from .shared import (
     validate_dates, validate_list_dates, validate_list_dates_after, validate_date_lt_today, validate_list_min_below_max,
@@ -208,6 +210,39 @@ def validate_products_animals(cycle: dict):
     }
 
 
+def _filter_same_cycle(cycle: dict):
+    def filter(impact_assessment: dict):
+        ia_cycle = impact_assessment.get('cycle', {})
+        return any([
+            ia_cycle.get('id') and ia_cycle.get('id') == cycle.get('id'),
+            ia_cycle.get('@id') and ia_cycle.get('@id') == cycle.get('@id')
+        ])
+    return filter
+
+
+def validate_single_linked_impact_assessment(cycle: dict, node_map: dict = {}):
+    uploaded_impact_assessments = node_map.get(NodeType.IMPACTASSESSMENT.value, {}).values()
+    related_impact_assessments = list(filter(_filter_same_cycle(cycle), uploaded_impact_assessments))
+
+    def validate(values: tuple):
+        index, product = values
+        same_products = [v for v in related_impact_assessments if is_same_product(product, v.get('product', {}))]
+        return len(same_products) <= 1 or {
+            'level': 'error',
+            'dataPath': f".products[{index}].term",
+            'message': 'multiple ImpactAssessment are associated with this Product',
+            'params': {
+                'product': product,
+                'node': {
+                    'type': 'Cycle',
+                    'id': cycle.get('id', cycle.get('@id'))
+                }
+            }
+        }
+
+    return _filter_list_errors(flatten(map(validate, enumerate(cycle.get('products', [])))))
+
+
 def validate_cycle(cycle: dict, node_map: dict = {}):
     """
     Validates a single `Cycle`.
@@ -277,6 +312,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_duplicated_term_units(cycle, 'inputs', DUPLICATED_TERM_UNITS_TERM_TYPES)
         ] if len(cycle.get('inputs', [])) > 0 else []) +
         ([
+            validate_single_linked_impact_assessment(cycle, node_map),
             validate_list_dates(cycle, 'products'),
             validate_list_dates_after(cycle, 'startDate', 'products', ['startDate', 'endDate', 'dates']),
             validate_list_dates_format(cycle, 'products'),

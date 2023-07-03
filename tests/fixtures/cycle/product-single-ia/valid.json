@@ -1,7 +1,7 @@
 {
   "nodes": [
     {
-      "id": "fake-ia-1",
+      "id": "1",
       "type": "ImpactAssessment",
       "cycle": {
         "id": "fake-cycle",
@@ -19,7 +19,8 @@
         "term": {
           "@id": "maizeGrain",
           "@type": "Term"
-        }
+        },
+        "fate": "sold"
       },
       "functionalUnitQuantity": 1,
       "dataPrivate": true,
@@ -27,7 +28,7 @@
       "endDate": "2008"
     },
     {
-      "id": "fake-ia-2",
+      "id": "2",
       "type": "ImpactAssessment",
       "cycle": {
         "id": "fake-cycle",
@@ -45,7 +46,8 @@
         "term": {
           "@id": "maizeGrain",
           "@type": "Term"
-        }
+        },
+        "fate": "saved for seeds"
       },
       "functionalUnitQuantity": 1,
       "dataPrivate": true,

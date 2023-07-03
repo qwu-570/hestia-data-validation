@@ -34,7 +34,16 @@
       "term": {
         "@id": "maizeGrain",
         "@type": "Term"
-      }
+      },
+      "fate": "sold"
+    },
+    {
+      "@type": "Product",
+      "term": {
+        "@id": "maizeGrain",
+        "@type": "Term"
+      },
+      "fate": "saved for seeds"
     }
   ],
   "defaultMethodClassificationDescription": "description"

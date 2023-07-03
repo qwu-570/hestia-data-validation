@@ -18,7 +18,7 @@ from hestia_earth.validation.models import (
 from hestia_earth.validation.utils import (
     update_error_path, _filter_list_errors, _next_error, _value_average, _is_number,
     _find_linked_node, _is_before_today, _get_dict_key,
-    _list_except_item, _dict_without_key, _hash_dict, _value_range_error
+    _list_except_item, _dict_without_key, hash_dict, _value_range_error
 )
 
 
@@ -209,7 +209,7 @@ def validate_list_min_max_lookup(node: dict, list_key: list, list_key_field='val
 
 def validate_nodes_duplicates(node: dict, node_by_hash: dict):
     node_without_id = _dict_without_key(node, 'id')
-    key = _hash_dict(node_without_id)
+    key = hash_dict(node_without_id)
     duplicates = _list_except_item(node_by_hash.get(key, []), node)
     return [next(
         ({

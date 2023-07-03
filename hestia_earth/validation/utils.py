@@ -2,9 +2,9 @@ import json
 from typing import List
 from functools import reduce
 from datetime import datetime
-from hestia_earth.schema import TermTermType
+from hestia_earth.schema import NodeType, TermTermType, UNIQUENESS_FIELDS
 from hestia_earth.utils.api import download_hestia
-from hestia_earth.utils.tools import list_average, safe_parse_date
+from hestia_earth.utils.tools import list_average, safe_parse_date, non_empty_list
 from hestia_earth.utils.model import filter_list_term_type
 
 
@@ -36,13 +36,13 @@ def _safe_cast(val, to_type, default=None):
         return default
 
 
-def _hash_dict(value: dict): return json.dumps(value, sort_keys=True)
+def hash_dict(value: dict): return json.dumps(value, sort_keys=True)
 
 
 def _is_number(value): return value is not None and (isinstance(value, float) or isinstance(value, int))
 
 
-def _is_same_dict(a: dict, b: dict): return _hash_dict(a) == _hash_dict(b)
+def is_same_dict(a: dict, b: dict): return hash_dict(a) == hash_dict(b)
 
 
 def _dict_without_key(a: dict, key: str):
@@ -70,7 +70,7 @@ def _hash_nodes(nodes: List[dict]):
         id = node.get('id')
         if type and id:
             # store the hash of the node without the `id` for uniqueness check
-            key = _hash_dict(_dict_without_key(node, 'id'))
+            key = hash_dict(_dict_without_key(node, 'id'))
             groups[key] = groups.get(key, []) + [node]
         return groups
 
@@ -149,3 +149,36 @@ def is_live_animal_cycle(cycle: dict):
             TermTermType.LIVEAQUATICSPECIES
         ])) > 0
     ])
+
+
+def _match_list_el(source: list, dest: list, key: str):
+    src_values = non_empty_list([x.get(key) for x in source])
+    dest_values = non_empty_list([x.get(key) for x in dest])
+    return sorted(src_values) == sorted(dest_values)
+
+
+def _match_el(source: dict, dest: dict, fields: list):
+    def match(key: str):
+        keys = key.split('.')
+        is_list = len(keys) == 2 and (
+            isinstance(source.get(keys[0]), list) or
+            isinstance(dest.get(keys[0]), list)
+        )
+        return _match_list_el(
+            _get_dict_key(source, keys[0]) or [],
+            _get_dict_key(dest, keys[0]) or [],
+            keys[1]
+        ) if is_list else (_get_dict_key(dest, key) is None or _get_dict_key(source, key) == _get_dict_key(dest, key))
+
+    return all(map(match, fields))
+
+
+def is_same_product(p1: dict, p2: dict):
+    keys = UNIQUENESS_FIELDS.get(NodeType.CYCLE.value).get('products', ['term.@id'])
+    return _match_el(p1, p2, keys)
+
+
+def find_by_product(node: dict, product: dict, list_key: str = 'products'):
+    keys = UNIQUENESS_FIELDS.get(node.get('type', node.get('@type')), {}).get(list_key, ['term.@id'])
+    products = node.get(list_key, [])
+    return next((p for p in products if _match_el(p, product, keys)), None)
