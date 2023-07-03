@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.22.6](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.22.5...v0.22.6) (2023-07-03)
+
+
+### Features
+
+* **cycle:** validate `animalProduct` with duplicated `units` ([d8d18f1](https://gitlab.com/hestia-earth/hestia-data-validation/commit/d8d18f1b39c74ba243664e650ca0f139ecbfd6ff))
+
+
+### Bug Fixes
+
+* **cycle:** validate unique products ([3d6fd93](https://gitlab.com/hestia-earth/hestia-data-validation/commit/3d6fd93db6fba859650350e9530399a28f426372))
+
 ### [0.22.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.22.4...v0.22.5) (2023-06-29)
 
 
