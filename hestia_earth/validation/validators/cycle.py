@@ -1,4 +1,4 @@
-from hestia_earth.schema import NodeType, SiteSiteType, TermTermType
+from hestia_earth.schema import NodeType, SiteSiteType, TermTermType, CycleFunctionalUnit
 from hestia_earth.utils.tools import flatten, list_sum
 from hestia_earth.utils.date import diff_in_days, is_in_days
 from hestia_earth.utils.model import find_term_match, filter_list_term_type
@@ -41,10 +41,13 @@ from .property import (
 )
 
 
-SITE_TYPES_RESTRICTED = [
+SITE_TYPES_CROP = [
     SiteSiteType.CROPLAND.value,
     SiteSiteType.GLASS_OR_HIGH_ACCESSIBLE_COVER.value,
     SiteSiteType.PERMANENT_PASTURE.value
+]
+SITE_TYPES_NOT_1_HA = [
+    SiteSiteType.AGRI_FOOD_PROCESSOR.value
 ]
 PRODUCTS_MODEL_CONFIG = {
     'aboveGroundCropResidueTotal': {
@@ -58,6 +61,20 @@ DUPLICATED_TERM_UNITS_TERM_TYPES = [
     TermTermType.ANIMALPRODUCT,
     TermTermType.ORGANICFERTILISER
 ]
+
+
+def validate_functionalUnit_not_1_ha(cycle: dict, site: dict):
+    site_type = site.get('siteType')
+    value = cycle.get('functionalUnit')
+    forbidden = CycleFunctionalUnit._1_HA.value
+    return site_type not in SITE_TYPES_NOT_1_HA or value != forbidden or {
+        'level': 'error',
+        'dataPath': '.functionalUnit',
+        'message': f"must not be equal to {forbidden}",
+        'params': {
+            'siteType': site_type
+        }
+    }
 
 
 def validate_cycle_dates(cycle: dict):
@@ -122,7 +139,7 @@ def validate_crop_residue_complete(cycle: dict, site: dict):
 
     data_complete = cycle.get('completeness', {}).get(TermTermType.CROPRESIDUE.value, False)
     site_type = site.get('siteType')
-    return not data_complete or site_type not in SITE_TYPES_RESTRICTED or validate()
+    return not data_complete or site_type not in SITE_TYPES_CROP or validate()
 
 
 def validate_crop_residue_incomplete(cycle: dict, site: dict):
@@ -136,7 +153,7 @@ def validate_crop_residue_incomplete(cycle: dict, site: dict):
 
     data_complete = cycle.get('completeness', {}).get(TermTermType.CROPRESIDUE.value, False)
     site_type = site.get('siteType')
-    return data_complete or site_type not in SITE_TYPES_RESTRICTED or validate()
+    return data_complete or site_type not in SITE_TYPES_CROP or validate()
 
 
 def validate_siteDuration(cycle: dict):
@@ -273,7 +290,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_otherSites_cycleDuration(cycle),
         validate_possibleCoverCrop(cycle),
         validate_products_animals(cycle),
-        validate_set_treatment(cycle, source) if source else True
+        validate_set_treatment(cycle, source) if source else True,
+        validate_functionalUnit_not_1_ha(cycle, site) if site else True
     ]) + flatten(
         ([
             validate_list_model(cycle, 'emissions'),
