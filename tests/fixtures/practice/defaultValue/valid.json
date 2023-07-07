@@ -1,0 +1,15 @@
+{
+  "nodes": [
+    {
+      "type": "Practice",
+      "value": [
+        10
+      ],
+      "term": {
+        "@id": "irrigated",
+        "@type": "Term",
+        "termType": "waterRegime"
+      }
+    }
+  ]
+}

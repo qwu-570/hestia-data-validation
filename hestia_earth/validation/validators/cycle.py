@@ -24,7 +24,7 @@ from .input import (
 from .practice import (
     validate_cropResidueManagement, validate_longFallowPeriod, validate_excretaManagement, validate_no_tillage,
     validate_tillage_site_type, validate_tillage_values, validate_liveAnimal_system, validate_pastureGrass_key_units,
-    validate_has_pastureGrass, validate_pastureGrass_key_value, validate_waterRegime
+    validate_has_pastureGrass, validate_pastureGrass_key_value, validate_waterRegime, validate_defaultValue
 )
 from .product import (
     validate_economicValueShare, validate_value_empty, validate_value_0, validate_excreta,
@@ -365,6 +365,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_list_min_below_max(cycle, 'practices'),
             validate_list_value_between_min_max(cycle, 'practices'),
             validate_list_term_percent(cycle, 'practices'),
+            validate_defaultValue(cycle, 'practices'),
             validate_cropResidueManagement(cycle.get('practices')),
             validate_waterRegime(cycle.get('practices')),
             validate_longFallowPeriod(cycle.get('practices')),

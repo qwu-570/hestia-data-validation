@@ -3,7 +3,7 @@ from hestia_earth.utils.model import filter_list_term_type, find_term_match
 from hestia_earth.utils.tools import flatten, list_sum, non_empty_list
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 
-from hestia_earth.validation.utils import _filter_list_errors
+from hestia_earth.validation.utils import _filter_list_errors, get_term_lookup_value
 from hestia_earth.validation.terms import get_rice_terms
 
 
@@ -11,6 +11,25 @@ def _valid_list_sum(practices: list):
     values = flatten([p.get('value', []) for p in practices])
     values_number = [v for v in values if isinstance(v, int) or isinstance(v, float)]
     return list_sum(values_number), len(values) == len(values_number)
+
+
+def validate_defaultValue(data: dict, list_key: str = 'practices'):
+    def validate(values: tuple):
+        index, practice = values
+        term = practice.get('term', {})
+        has_value = len(practice.get('value', [])) > 0
+        default_value = get_term_lookup_value(term, 'defaultValue')
+        return has_value or default_value is None or {
+            'level': 'warning',
+            'dataPath': f".{list_key}[{index}]",
+            'message': 'should specify a value when Hestia has a default one',
+            'params': {
+                'term': term,
+                'expected': default_value
+            }
+        }
+
+    return _filter_list_errors(flatten(map(validate, enumerate(data.get(list_key, [])))))
 
 
 def validate_longFallowPeriod(practices: list):

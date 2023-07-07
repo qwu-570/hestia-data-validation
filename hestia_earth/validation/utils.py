@@ -4,6 +4,7 @@ from functools import reduce
 from datetime import datetime
 from hestia_earth.schema import NodeType, TermTermType, UNIQUENESS_FIELDS
 from hestia_earth.utils.api import download_hestia
+from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 from hestia_earth.utils.tools import list_average, safe_parse_date, non_empty_list
 from hestia_earth.utils.model import filter_list_term_type
 
@@ -182,3 +183,11 @@ def find_by_product(node: dict, product: dict, list_key: str = 'products'):
     keys = UNIQUENESS_FIELDS.get(node.get('type', node.get('@type')), {}).get(list_key, ['term.@id'])
     products = node.get(list_key, [])
     return next((p for p in products if _match_el(p, product, keys)), None)
+
+
+def get_term_lookup_value(term: dict, column: str):
+    table_name = f"{term.get('termType')}.csv" if term else None
+    value = get_table_value(
+        download_lookup(table_name), 'termid', term.get('@id'), column_name(column)
+    ) if table_name else None
+    return value

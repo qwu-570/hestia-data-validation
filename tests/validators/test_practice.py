@@ -5,6 +5,7 @@ from hestia_earth.schema import SiteSiteType
 
 from tests.utils import fixtures_path
 from hestia_earth.validation.validators.practice import (
+    validate_defaultValue,
     validate_cropResidueManagement,
     validate_waterRegime,
     validate_waterRegime_rice_products,
@@ -21,6 +22,33 @@ from hestia_earth.validation.validators.practice import (
 
 class_path = 'hestia_earth.validation.validators.practice'
 RICE_TERM_IDS = ['riceMeal', 'riceGrainInHuskUpland']
+
+
+def test_validate_defaultValue_valid():
+    # no practices should be valid
+    assert validate_defaultValue({}) is True
+
+    with open(f"{fixtures_path}/practice/defaultValue/valid.json") as f:
+        data = json.load(f)
+    assert validate_defaultValue(data, 'nodes') is True
+
+
+def test_validate_defaultValue_invalid():
+    with open(f"{fixtures_path}/practice/defaultValue/invalid.json") as f:
+        data = json.load(f)
+    assert validate_defaultValue(data, 'nodes') == {
+        'level': 'warning',
+        'dataPath': '.nodes[0]',
+        'message': 'should specify a value when Hestia has a default one',
+        'params': {
+            'term': {
+                '@type': 'Term',
+                '@id': 'irrigated',
+                'termType': 'waterRegime'
+            },
+            'expected': 100
+        }
+    }
 
 
 def test_validate_cropResidueManagement_valid():
