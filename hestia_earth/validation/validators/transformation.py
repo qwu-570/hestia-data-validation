@@ -69,9 +69,10 @@ def _validate_previous_product_value(cycle: dict, list_key: str, transformation:
     products = (previous_transformation or cycle).get('products', [])
 
     def validate_input(input_index: int):
-        input = list_sum(inputs[input_index].get('value', [0]))
-        product = list_sum(find_term_match(products, inputs[input_index].get('term', {}).get('@id')).get('value', [0]))
-        return product == 0 or not is_value_different(input, product * share / 100, 0.01) or {
+        input = list_sum(inputs[input_index].get('value', []), None)
+        term_id = inputs[input_index].get('term', {}).get('@id')
+        product = list_sum(find_term_match(products, term_id).get('value', []), None)
+        return any([not input, not product]) or not is_value_different(input, product * share / 100, 0.01) or {
             'level': 'error',
             'dataPath': f".transformations[{index}].inputs[{input_index}].value",
             'message': 'must be equal to previous product multiplied by the share'
