@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.22.7](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.22.6...v0.22.7) (2023-07-10)
+
+
+### Features
+
+* **cycle:** validate `functionalUnit` must not be `1 ha` on `agri-food processor` ([696e4fc](https://gitlab.com/hestia-earth/hestia-data-validation/commit/696e4fcc4874641d3509de7941a27bdc84948bad))
+* **practice:** validate should set `value` ([b43cd7f](https://gitlab.com/hestia-earth/hestia-data-validation/commit/b43cd7fab82f8fa50068b5ca13c53a8308b0cf2a))
+
+
+### Bug Fixes
+
+* **transformation:** handle no `value` on Input or Product ([898e541](https://gitlab.com/hestia-earth/hestia-data-validation/commit/898e5415f5de01d1a5c6c4c7827ca98f5ef08638))
+
 ### [0.22.6](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.22.5...v0.22.6) (2023-07-03)
 
 
