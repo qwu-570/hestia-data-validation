@@ -9,7 +9,9 @@
       "startDate": "1968-05-04",
       "endDate": "1978-12-01",
       "mass": 2500,
-      "@type": "Infrastructure"
+      "@type": "Infrastructure",
+      "defaultMethodClassification": "unsourced assumption",
+      "defaultMethodClassificationDescription": "description"
     },
     {
       "term": {
@@ -19,7 +21,9 @@
       "lifespan": 10,
       "endDate": "1978-12-01",
       "mass": 2500,
-      "@type": "Infrastructure"
+      "@type": "Infrastructure",
+      "defaultMethodClassification": "unsourced assumption",
+      "defaultMethodClassificationDescription": "description"
     },
     {
       "term": {
@@ -29,7 +33,9 @@
       "lifespan": 10.58,
       "startDate": "1968-05-04",
       "mass": 2500,
-      "@type": "Infrastructure"
+      "@type": "Infrastructure",
+      "defaultMethodClassification": "unsourced assumption",
+      "defaultMethodClassificationDescription": "description"
     },
     {
       "term": {
@@ -39,7 +45,9 @@
       "startDate": "1968-05-04",
       "endDate": "1978-12-01",
       "mass": 2500,
-      "@type": "Infrastructure"
+      "@type": "Infrastructure",
+      "defaultMethodClassification": "unsourced assumption",
+      "defaultMethodClassificationDescription": "description"
     }
   ]
 }
