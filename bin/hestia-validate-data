@@ -36,6 +36,7 @@ def validate_file(filepath: str):
     with open(filepath) as f:
         data = json.load(f)
 
+    print('Validating file', filepath)
     nodes = data if isinstance(data, list) else data.get('nodes', [data])
     results = validate(nodes)
     errors = list(map(lambda v: filter_by_level(v, 'error'), results))
