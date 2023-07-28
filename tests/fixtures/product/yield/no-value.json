@@ -6,6 +6,7 @@
   "site": {
     "id": "site",
     "type": "Site",
+    "siteType": "cropland",
     "country": {
       "@type": "Term",
       "@id": "GADM-GBR"

@@ -1,0 +1,51 @@
+{
+  "id": "fake-cycle",
+  "type": "Cycle",
+  "functionalUnit": "1 ha",
+  "site": {
+    "id": "fake-site",
+    "type": "Site",
+    "siteType": "animal housing",
+    "country": {
+      "@type": "Term",
+      "@id": "GADM-GBR"
+    }
+  },
+  "endDate": "1998",
+  "dataPrivate": true,
+  "defaultMethodClassification": "modelled",
+  "completeness": {
+    "fertiliser": false,
+    "soilAmendments": false,
+    "pesticidesAntibiotics": false,
+    "water": true,
+    "electricityFuel": false,
+    "products": false,
+    "cropResidue": false,
+    "excreta": true,
+    "animalFeed": true,
+    "other": false,
+    "material": false,
+    "transport": true,
+    "liveAnimals": true,
+    "waste": true,
+    "type": "Completeness",
+    "operations": true
+  },
+  "cycleDuration": 365,
+  "products": [
+    {
+      "term": {
+        "@type": "Term",
+        "termType": "crop",
+        "@id": "wheatGrain"
+      },
+      "value": [
+        7700
+      ],
+      "primary": true,
+      "@type": "Product"
+    }
+  ],
+  "defaultMethodClassificationDescription": "description"
+}

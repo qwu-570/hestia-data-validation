@@ -296,6 +296,12 @@ def test_validate_product_yield_handle_exception(*args):
     assert validate_product_yield(cycle, cycle.get('site')) is True
 
 
+def test_validate_product_yield_non_cropland(*args):
+    with open(f"{fixtures_path}/product/yield/invalid-sitetype.json") as f:
+        cycle = json.load(f)
+    assert validate_product_yield(cycle, cycle.get('site')) is True
+
+
 def test_validate_liveAnimal_requires_excreta_valid():
     # no products should be valid
     assert validate_liveAnimal_requires_excreta({}, 'products') is True

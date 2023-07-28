@@ -14,7 +14,7 @@ from hestia_earth.distribution.prior_irrigation import get_prior as get_prior_ir
 from hestia_earth.validation.log import logger
 from hestia_earth.validation.utils import _filter_list_errors, update_error_path, is_live_animal_cycle
 from hestia_earth.validation.distribution import UNIVARIATE_DEFAULT_THRESHOLD, validate as validate_distribution
-from .shared import validate_country
+from .shared import validate_country, CROP_SITE_TYPE
 
 MUST_INCLUDE_ID_COL = column_name('mustIncludeId')
 MUST_INCLUDE_ID_TERM_TYPES = [
@@ -31,10 +31,6 @@ FEED_SITE_TYPE = [
     SiteSiteType.CROPLAND.value,
     SiteSiteType.PERMANENT_PASTURE.value,
     SiteSiteType.ANIMAL_HOUSING.value
-]
-CROP_SITE_TYPE = [
-    SiteSiteType.CROPLAND.value,
-    SiteSiteType.GLASS_OR_HIGH_ACCESSIBLE_COVER.value
 ]
 
 

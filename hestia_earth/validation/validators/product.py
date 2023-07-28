@@ -8,6 +8,7 @@ from hestia_earth.distribution.prior_yield import get_prior
 from hestia_earth.validation.log import logger
 from hestia_earth.validation.utils import _list_sum, _filter_list_errors
 from hestia_earth.validation.distribution import UNIVARIATE_DEFAULT_THRESHOLD, validate as validate_distribution
+from .shared import CROP_SITE_TYPE
 
 
 def validate_economicValueShare(products: list):
@@ -187,7 +188,9 @@ def validate_product_yield(
     products = cycle.get(list_key, [])
 
     try:
-        return _filter_list_errors(map(_validate_product_yield(country, list_key, threshold), enumerate(products)))
+        return site.get('siteType') not in CROP_SITE_TYPE or (
+            _filter_list_errors(map(_validate_product_yield(country, list_key, threshold), enumerate(products)))
+        )
     except Exception as e:
         logger.error(f"Error validating using distribution: '{str(e)}'")
         return True

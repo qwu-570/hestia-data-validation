@@ -2,7 +2,7 @@ from concurrent.futures import ThreadPoolExecutor
 from functools import reduce
 from typing import List
 import re
-from hestia_earth.schema import TermTermType
+from hestia_earth.schema import TermTermType, SiteSiteType
 from hestia_earth.utils.api import download_hestia
 from hestia_earth.utils.model import filter_list_term_type
 from hestia_earth.utils.tools import flatten, list_sum, safe_parse_float, safe_parse_date
@@ -20,6 +20,12 @@ from hestia_earth.validation.utils import (
     _find_linked_node, _is_before_today, _get_dict_key,
     _list_except_item, _dict_without_key, hash_dict, _value_range_error
 )
+
+
+CROP_SITE_TYPE = [
+    SiteSiteType.CROPLAND.value,
+    SiteSiteType.GLASS_OR_HIGH_ACCESSIBLE_COVER.value
+]
 
 
 def validate_properties_same_length(node: dict, list_key: str, prop_key: str, prop_keys: list):
