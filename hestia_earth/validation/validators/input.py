@@ -1,3 +1,4 @@
+import traceback
 from hestia_earth.schema import NodeType, TermTermType, SiteSiteType
 from hestia_earth.utils.model import find_term_match, find_primary_product
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
@@ -150,8 +151,9 @@ def validate_input_distribution_value(
         inputs = cycle.get(list_key, [])
         validate_input = _validate_input_value(cycle, country, list_key, threshold)
         return site.get('siteType') not in CROP_SITE_TYPE or _filter_list_errors(map(validate_input, enumerate(inputs)))
-    except Exception as e:
-        logger.error(f"Error validating using distribution: '{str(e)}'")
+    except Exception:
+        stack = traceback.format_exc()
+        logger.error(f"Error validating using distribution: '{stack}'")
         return True
 
 
