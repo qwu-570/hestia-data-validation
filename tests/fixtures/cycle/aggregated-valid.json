@@ -1,0 +1,98 @@
+{
+  "id": "wheatGrain-china-2000-2009",
+  "type": "Cycle",
+  "startDate": "2000",
+  "endDate": "2009",
+  "functionalUnit": "1 ha",
+  "startDateDefinition": "start of year",
+  "defaultMethodClassification": "modelled",
+  "defaultMethodClassificationDescription": "aggregated data",
+  "site": {
+    "id": "wheatGrain-china-2000-2009",
+    "type": "Site"
+  },
+  "aggregated": true,
+  "completeness": {
+    "operations": false,
+    "electricityFuel": false,
+    "material": false,
+    "transport": false,
+    "fertiliser": false,
+    "soilAmendments": false,
+    "pesticidesAntibiotics": false,
+    "water": false,
+    "animalFeed": false,
+    "liveAnimals": false,
+    "other": false,
+    "products": false,
+    "cropResidue": false,
+    "excreta": false,
+    "waste": false,
+    "@type": "Completeness"
+  },
+  "inputs": [
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Urea (kg N)",
+        "termType": "inorganicFertiliser",
+        "@id": "ureaKgN",
+        "units": "kg N"
+      },
+      "isAnimalFeed": false,
+      "impactAssessmentIsProxy": false,
+      "value": [
+        207.5
+      ],
+      "statsDefinition": "cycles",
+      "observations": [
+        8
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Seed",
+        "termType": "other",
+        "@id": "seed",
+        "units": "kg"
+      },
+      "isAnimalFeed": false,
+      "impactAssessmentIsProxy": false,
+      "value": [
+        197.35373
+      ],
+      "statsDefinition": "cycles",
+      "observations": [
+        10
+      ],
+      "@type": "Input"
+    }
+  ],
+  "products": [
+    {
+      "term": {
+        "@type": "Term",
+        "termType": "crop",
+        "name": "Wheat, grain",
+        "units": "kg",
+        "@id": "wheatGrain"
+      },
+      "primary": true,
+      "value": [
+        4000
+      ],
+      "statsDefinition": "cycles",
+      "observations": [
+        10
+      ],
+      "economicValueShare": 91.18,
+      "@type": "Product"
+    }
+  ],
+  "dataPrivate": true,
+  "aggregatedQualityScore": 2,
+  "aggregatedQualityScoreMax": 4,
+  "cycleDuration": 365
+}

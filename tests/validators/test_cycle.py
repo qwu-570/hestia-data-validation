@@ -1,4 +1,5 @@
 from unittest.mock import patch
+import os
 import json
 from hestia_earth.schema import SiteSiteType, CycleFunctionalUnit
 
@@ -6,6 +7,7 @@ from tests.utils import fixtures_path
 from hestia_earth.validation.utils import _group_nodes
 from hestia_earth.validation.validators.cycle import (
     validate_cycle,
+    validate_cycle_aggregated,
     validate_cycle_dates,
     validate_cycleDuration,
     validate_economicValueShare,
@@ -21,6 +23,7 @@ from hestia_earth.validation.validators.cycle import (
     validate_functionalUnit_not_1_ha
 )
 
+fixtures_folder = os.path.join(fixtures_path, 'cycle')
 class_path = 'hestia_earth.validation.validators.cycle'
 cropResidue = [
     'aboveGroundCropResidueRemoved', 'aboveGroundCropResidueIncorporated', 'aboveGroundCropResidueTotal',
@@ -29,10 +32,16 @@ cropResidue = [
 ]
 
 
-def test_validate_valid():
-    with open(f"{fixtures_path}/cycle/valid.json") as f:
+def test_validate_cycle_valid():
+    with open(f"{fixtures_folder}/valid.json") as f:
         node = json.load(f)
     assert validate_cycle(node) == [True] * 78
+
+
+def test_validate_cycle_aggregated_valid():
+    with open(f"{fixtures_folder}/aggregated-valid.json") as f:
+        node = json.load(f)
+    assert validate_cycle_aggregated(node) == [True] * 1
 
 
 def test_validate_cycle_dates_valid():
@@ -124,13 +133,13 @@ def test_validate_economicValueShare_invalid():
 
 
 def test_validate_sum_aboveGroundCropResidue_valid():
-    with open(f"{fixtures_path}/cycle/aboveGroundCropResidue/valid.json") as f:
+    with open(f"{fixtures_folder}/aboveGroundCropResidue/valid.json") as f:
         data = json.load(f)
     assert validate_sum_aboveGroundCropResidue(data.get('products')) is True
 
 
 def test_validate_sum_aboveGroundCropResidue_invalid():
-    with open(f"{fixtures_path}/cycle/aboveGroundCropResidue/invalid.json") as f:
+    with open(f"{fixtures_folder}/aboveGroundCropResidue/invalid.json") as f:
         data = json.load(f)
     assert validate_sum_aboveGroundCropResidue(data.get('products')) == {
         'level': 'error',
@@ -142,14 +151,14 @@ def test_validate_sum_aboveGroundCropResidue_invalid():
 
 @patch(f"{class_path}.get_crop_residue_terms", return_value=cropResidue)
 def test_validate_crop_residue_complete_valid(*args):
-    with open(f"{fixtures_path}/cycle/cropResidue/complete/valid.json") as f:
+    with open(f"{fixtures_folder}/cropResidue/complete/valid.json") as f:
         data = json.load(f)
     assert validate_crop_residue_complete(data, data.get('site')) is True
 
 
 @patch(f"{class_path}.get_crop_residue_terms", return_value=cropResidue)
 def test_validate_crop_residue_complete_invalid(*args):
-    with open(f"{fixtures_path}/cycle/cropResidue/complete/invalid.json") as f:
+    with open(f"{fixtures_folder}/cropResidue/complete/invalid.json") as f:
         data = json.load(f)
     assert validate_crop_residue_complete(data, data.get('site')) == {
         'level': 'error',
@@ -159,13 +168,13 @@ def test_validate_crop_residue_complete_invalid(*args):
 
 
 def test_validate_crop_residue_incomplete_valid():
-    with open(f"{fixtures_path}/cycle/cropResidue/incomplete/valid.json") as f:
+    with open(f"{fixtures_folder}/cropResidue/incomplete/valid.json") as f:
         data = json.load(f)
     assert validate_crop_residue_incomplete(data, data.get('site')) is True
 
 
 def test_validate_crop_residue_incomplete_invalid():
-    with open(f"{fixtures_path}/cycle/cropResidue/incomplete/invalid.json") as f:
+    with open(f"{fixtures_folder}/cropResidue/incomplete/invalid.json") as f:
         data = json.load(f)
     assert validate_crop_residue_incomplete(data, data.get('site')) == {
         'level': 'warning',
@@ -175,21 +184,21 @@ def test_validate_crop_residue_incomplete_invalid():
 
 
 def test_validate_siteDuration_valid():
-    with open(f"{fixtures_path}/cycle/siteDuration/valid.json") as f:
+    with open(f"{fixtures_folder}/siteDuration/valid.json") as f:
         data = json.load(f)
     assert validate_siteDuration(data) is True
 
-    with open(f"{fixtures_path}/cycle/siteDuration/valid-no-siteDuration.json") as f:
+    with open(f"{fixtures_folder}/siteDuration/valid-no-siteDuration.json") as f:
         data = json.load(f)
     assert validate_siteDuration(data) is True
 
-    with open(f"{fixtures_path}/cycle/siteDuration/valid-otherSites.json") as f:
+    with open(f"{fixtures_folder}/siteDuration/valid-otherSites.json") as f:
         data = json.load(f)
     assert validate_siteDuration(data) is True
 
 
 def test_validate_siteDuration_invalid():
-    with open(f"{fixtures_path}/cycle/siteDuration/invalid.json") as f:
+    with open(f"{fixtures_folder}/siteDuration/invalid.json") as f:
         data = json.load(f)
     assert validate_siteDuration(data) == {
         'level': 'error',
@@ -197,7 +206,7 @@ def test_validate_siteDuration_invalid():
         'message': 'must be equal to cycleDuration'
     }
 
-    with open(f"{fixtures_path}/cycle/siteDuration/invalid-otherSites.json") as f:
+    with open(f"{fixtures_folder}/siteDuration/invalid-otherSites.json") as f:
         data = json.load(f)
     assert validate_siteDuration(data) == {
         'level': 'error',
@@ -207,17 +216,17 @@ def test_validate_siteDuration_invalid():
 
 
 def test_validate_otherSites_cycleDuration_valid():
-    with open(f"{fixtures_path}/cycle/otherSites/cycleDuration/valid.json") as f:
+    with open(f"{fixtures_folder}/otherSites/cycleDuration/valid.json") as f:
         data = json.load(f)
     assert validate_otherSites_cycleDuration(data) is True
 
-    with open(f"{fixtures_path}/cycle/otherSites/cycleDuration/valid-no-siteDuration.json") as f:
+    with open(f"{fixtures_folder}/otherSites/cycleDuration/valid-no-siteDuration.json") as f:
         data = json.load(f)
     assert validate_siteDuration(data) is True
 
 
 def test_validate_otherSites_cycleDuration_invalid():
-    with open(f"{fixtures_path}/cycle/otherSites/cycleDuration/invalid.json") as f:
+    with open(f"{fixtures_folder}/otherSites/cycleDuration/invalid.json") as f:
         data = json.load(f)
     assert validate_otherSites_cycleDuration(data) == {
         'level': 'error',
@@ -230,17 +239,17 @@ def test_validate_possibleCoverCrop_valid():
     # no products should be valid
     assert validate_possibleCoverCrop({}) is True
 
-    with open(f"{fixtures_path}/cycle/coverCrop/valid.json") as f:
+    with open(f"{fixtures_folder}/coverCrop/valid.json") as f:
         data = json.load(f)
     assert validate_possibleCoverCrop(data) is True
 
-    with open(f"{fixtures_path}/cycle/coverCrop/valid-not-coverCrop.json") as f:
+    with open(f"{fixtures_folder}/coverCrop/valid-not-coverCrop.json") as f:
         data = json.load(f)
     assert validate_possibleCoverCrop(data) is True
 
 
 def test_validate_possibleCoverCrop_error():
-    with open(f"{fixtures_path}/cycle/coverCrop/invalid.json") as f:
+    with open(f"{fixtures_folder}/coverCrop/invalid.json") as f:
         data = json.load(f)
     assert validate_possibleCoverCrop(data) == {
         'level': 'error',
@@ -275,13 +284,13 @@ def test_validate_products_animals_valid():
     # no products should be valid
     assert validate_products_animals({}) is True
 
-    with open(f"{fixtures_path}/cycle/products/animals/valid.json") as f:
+    with open(f"{fixtures_folder}/products/animals/valid.json") as f:
         data = json.load(f)
     assert validate_products_animals(data) is True
 
 
 def test_validate_products_animals_invalid():
-    with open(f"{fixtures_path}/cycle/products/animals/invalid.json") as f:
+    with open(f"{fixtures_folder}/products/animals/invalid.json") as f:
         data = json.load(f)
     assert validate_products_animals(data) == {
         'level': 'warning',
@@ -291,17 +300,17 @@ def test_validate_products_animals_invalid():
 
 
 def test_validate_single_linked_impact_assessment_valid():
-    with open(f"{fixtures_path}/cycle/product-single-ia/cycle.json") as f:
+    with open(f"{fixtures_folder}/product-single-ia/cycle.json") as f:
         cycle = json.load(f)
-    with open(f"{fixtures_path}/cycle/product-single-ia/valid.json") as f:
+    with open(f"{fixtures_folder}/product-single-ia/valid.json") as f:
         nodes = json.load(f).get('nodes')
     assert validate_single_linked_impact_assessment(cycle, _group_nodes(nodes)) is True
 
 
 def test_validate_single_linked_impact_assessment_invalid():
-    with open(f"{fixtures_path}/cycle/product-single-ia/cycle.json") as f:
+    with open(f"{fixtures_folder}/product-single-ia/cycle.json") as f:
         cycle = json.load(f)
-    with open(f"{fixtures_path}/cycle/product-single-ia/invalid.json") as f:
+    with open(f"{fixtures_folder}/product-single-ia/invalid.json") as f:
         nodes = json.load(f).get('nodes')
     assert validate_single_linked_impact_assessment(cycle, _group_nodes(nodes)) == {
         'level': 'error',

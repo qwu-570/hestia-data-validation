@@ -1,4 +1,5 @@
 from unittest.mock import patch
+import os
 import json
 from hestia_earth.schema import SiteSiteType
 
@@ -7,14 +8,15 @@ from hestia_earth.validation.validators.site import (
     validate_site, validate_site_dates, validate_site_coordinates, validate_siteType
 )
 
+fixtures_folder = os.path.join(fixtures_path, 'site')
 class_path = 'hestia_earth.validation.validators.site'
 
 
 @patch(f"{class_path}.validate_boundary_size", return_value=True)
 @patch(f"{class_path}.validate_region_size", return_value=True)
 @patch(f"{class_path}.validate_coordinates", return_value=True)
-def test_validate_valid(*args):
-    with open(f"{fixtures_path}/site/valid.json") as f:
+def test_validate_site_valid(*args):
+    with open(f"{fixtures_folder}/valid.json") as f:
         node = json.load(f)
     assert validate_site(node) == [True] * 33
 

@@ -1,0 +1,43 @@
+{
+  "id": "wheatGrain-china-2000-2009",
+  "type": "ImpactAssessment",
+  "startDate": "2000",
+  "endDate": "2009",
+  "product": {
+    "term": {
+      "@type": "Term",
+      "termType": "crop",
+      "name": "Wheat, grain",
+      "units": "kg",
+      "@id": "wheatGrain"
+    },
+    "value": [
+      3970.9
+    ],
+    "economicValueShare": 91.18,
+    "@type": "Product"
+  },
+  "functionalUnitQuantity": 1,
+  "allocationMethod": "none",
+  "organic": false,
+  "irrigated": false,
+  "country": {
+    "@type": "Term",
+    "termType": "region",
+    "name": "China",
+    "@id": "GADM-CHN"
+  },
+  "aggregated": true,
+  "aggregatedVersion": "0.15.3",
+  "cycle": {
+    "type": "Cycle",
+    "id": "wheatGrain-china-2000-2009"
+  },
+  "aggregatedQualityScore": 2,
+  "aggregatedQualityScoreMax": 4,
+  "site": {
+    "type": "Site",
+    "id": "wheatGrain-china-2000-2009"
+  },
+  "dataPrivate": true
+}

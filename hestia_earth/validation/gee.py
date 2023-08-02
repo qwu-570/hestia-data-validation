@@ -1,8 +1,10 @@
 import os
+from hestia_earth.schema import NodeType
 
 from .log import logger
 
 ENABLED = os.getenv('VALIDATE_SPATIAL', 'true') == 'true'
+ENABLE_TYPES = [NodeType.SITE.value, NodeType.ORGANISATION.value]
 MAX_AREA_SIZE = int(os.getenv('MAX_AREA_SIZE', '5000'))
 CACHING_ENABLED = os.getenv('SPATIAL_CACHING_ENABLED', 'true') == 'true'
 
@@ -10,7 +12,10 @@ _caching = {}
 
 
 def init_gee_by_nodes(nodes: list):
-    should_init = any([n.get('@type', n.get('type')) in ['Site', 'Organisation'] for n in nodes])
+    # need to validate for non-aggregated Site or Oganisation
+    should_init = any([
+        n.get('@type', n.get('type')) in ENABLE_TYPES for n in nodes if not n.get('aggregated', False)
+    ])
     if should_init and ENABLED:
         try:
             from hestia_earth.earth_engine import init_gee

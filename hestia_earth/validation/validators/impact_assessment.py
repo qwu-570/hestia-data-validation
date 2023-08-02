@@ -1,6 +1,9 @@
 from hestia_earth.utils.tools import flatten
 
 from hestia_earth.validation.utils import _find_linked_node, find_by_product
+from .aggregated_shared import (
+    validate_quality_score_min
+)
 from .shared import (
     validate_list_min_below_max, validate_region_in_country, validate_country, validate_is_region,
     validate_list_term_percent, validate_linked_source_privacy, validate_date_lt_today,
@@ -83,3 +86,9 @@ def validate_impact_assessment(impact_assessment: dict, node_map: dict = {}):
             validate_list_term_percent(impact_assessment, 'endpoints')
         ] if len(impact_assessment.get('endpoints', [])) > 0 else [])
     )
+
+
+def validate_impact_assessment_aggregated(impact_assessment: dict, node_map: dict = {}):
+    return flatten([
+        validate_quality_score_min(impact_assessment)
+    ])
