@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.23.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.22.7...v0.23.0) (2023-08-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* **requirements:** Requires schema version `22`.
+
+### Features
+
+* handle aggregated `Cycle` and `ImpactAssessment` ([ecac4bd](https://gitlab.com/hestia-earth/hestia-data-validation/commit/ecac4bd887a01054d0f987dcaa4c3e67e9b4bcfb))
+* **product:** restrict yield validation to cropland only ([34e194c](https://gitlab.com/hestia-earth/hestia-data-validation/commit/34e194c5fb99acffa728275e8a11d75d575004d1)), closes [#249](https://gitlab.com/hestia-earth/hestia-data-validation/issues/249)
+* **requirements:** use schema version `22` ([6acde13](https://gitlab.com/hestia-earth/hestia-data-validation/commit/6acde135908aae13b98cb8d1e420cf85252b0082))
+
 ### [0.22.7](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.22.6...v0.22.7) (2023-07-10)
 
 
