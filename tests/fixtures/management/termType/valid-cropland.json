@@ -1,0 +1,55 @@
+{
+  "id": "site",
+  "type": "Site",
+  "siteType": "cropland",
+  "country": {
+    "@id": "GADM-FRA",
+    "@type": "Term",
+    "name": "France"
+  },
+  "dataPrivate": true,
+  "defaultMethodClassification": "physical measurement",
+  "defaultMethodClassificationDescription": "description",
+  "management": [
+    {
+      "@type": "Management",
+      "term": {
+        "@id": "fullTillage",
+        "@type": "Term",
+        "termType": "tillage"
+      },
+      "startDate": "1990",
+      "endDate": "2005"
+    },
+    {
+      "@type": "Management",
+      "term": {
+        "@id": "residueBurnt",
+        "@type": "Term",
+        "termType": "cropResidueManagement"
+      },
+      "startDate": "1990",
+      "endDate": "2005"
+    },
+    {
+      "@type": "Management",
+      "term": {
+        "@id": "cropRotation",
+        "@type": "Term",
+        "termType": "landUseManagement"
+      },
+      "startDate": "1990",
+      "endDate": "2005"
+    },
+    {
+      "@type": "Management",
+      "term": {
+        "@id": "irrigated",
+        "@type": "Term",
+        "termType": "waterRegime"
+      },
+      "startDate": "1990",
+      "endDate": "2005"
+    }
+  ]
+}

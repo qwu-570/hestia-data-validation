@@ -9,9 +9,7 @@
       "startDate": "1968-05-04",
       "endDate": "1978-12-01",
       "mass": 2500,
-      "@type": "Infrastructure",
-      "defaultMethodClassification": "unsourced assumption",
-      "defaultMethodClassificationDescription": "description"
+      "@type": "Infrastructure"
     },
     {
       "term": {
@@ -22,9 +20,7 @@
       "startDate": "1968-05-04",
       "endDate": "1970-12-01",
       "mass": 2500,
-      "@type": "Infrastructure",
-      "defaultMethodClassification": "unsourced assumption",
-      "defaultMethodClassificationDescription": "description"
+      "@type": "Infrastructure"
     }
   ]
 }
