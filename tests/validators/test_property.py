@@ -3,6 +3,7 @@ import json
 from tests.utils import fixtures_path
 from hestia_earth.validation.validators.property import (
     validate_valueType,
+    validate_term_type,
     validate_default_value,
     validate_volatileSolidsContent
 )
@@ -32,6 +33,28 @@ def test_validate_valueType_invalid():
             'message': 'must be a boolean'
         }
     ]
+
+
+def test_validate_term_type_valid():
+    # no properties should be valid
+    assert validate_term_type({}, 'products') is True
+
+    with open(f"{fixtures_path}/property/termType/valid.json") as f:
+        data = json.load(f)
+    assert validate_term_type(data, 'products') is True
+
+
+def test_validate_term_type_invalid():
+    with open(f"{fixtures_path}/property/termType/invalid.json") as f:
+        data = json.load(f)
+    assert validate_term_type(data, 'products') == {
+        'level': 'error',
+        'dataPath': '.products[0].properties[0].termType',
+        'message': 'should be equal to one of the allowed values',
+        'params': {
+            'allowedValues': ['liveAnimal', 'liveAquaticSpecies']
+        }
+    }
 
 
 def test_validate_default_value_valid():

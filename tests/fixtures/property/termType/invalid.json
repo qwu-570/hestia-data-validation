@@ -1,0 +1,55 @@
+{
+  "id": "3",
+  "type": "Cycle",
+  "name": "Generic Crop, seed - Australia - 1968-2008",
+  "functionalUnit": "1 ha",
+  "site": {
+    "id": "1",
+    "type": "Site"
+  },
+  "dataPrivate": true,
+  "endDate": "2008-12",
+  "products": [
+    {
+      "term": {
+        "@id": "wheatGrain",
+        "@type": "Term",
+        "termType": "crop"
+      },
+      "value": [
+        2231.5
+      ],
+      "properties": [
+        {
+          "term": {
+            "@type": "Term",
+            "@id": "ageAtFirstDelivery"
+          },
+          "value": 10,
+          "@type": "Property"
+        }
+      ],
+      "type": "Product"
+    }
+  ],
+  "completeness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertiliser": true,
+    "other": true,
+    "pesticidesAntibiotics": true,
+    "soilAmendments": true,
+    "water": true,
+    "products": true,
+    "cropResidue": true,
+    "animalFeed": true,
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "liveAnimals": true,
+    "operations": true
+  },
+  "defaultMethodClassification": "modelled",
+  "defaultMethodClassificationDescription": "description"
+}

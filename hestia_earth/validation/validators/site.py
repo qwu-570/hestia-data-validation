@@ -17,7 +17,7 @@ from .measurement import (
     validate_require_startDate_endDate, validate_with_models, validate_value_length
 )
 from .property import (
-    validate_valueType as validate_properties_valueType, validate_default_value as validate_properties_default_value
+    validate_all as validate_properties
 )
 from .management import (
     validate_has_termTypes
@@ -144,8 +144,7 @@ def validate_site(site: dict, node_map: dict = {}):
             validate_depths(site.get('measurements')),
             validate_required_depths(site, 'measurements'),
             validate_term_unique(site.get('measurements')),
-            validate_properties_default_value(site, 'measurements'),
-            validate_properties_valueType(site, 'measurements'),
+            validate_properties(site, 'measurements'),
             validate_require_startDate_endDate(site, 'measurements'),
             validate_with_models(site, 'measurements'),
             validate_value_length(site, 'measurements')

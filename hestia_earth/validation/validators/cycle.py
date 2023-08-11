@@ -39,7 +39,7 @@ from .transformation import (
     validate_previous_transformation, validate_transformation_excretaManagement, validate_linked_emission
 )
 from .property import (
-    validate_valueType as validate_properties_valueType, validate_default_value as validate_properties_default_value,
+    validate_all as validate_properties,
     validate_volatileSolidsContent
 )
 
@@ -306,8 +306,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_list_term_percent(cycle, 'emissions'),
             validate_list_dates_length(cycle, 'emissions'),
             validate_list_date_lt_today(cycle, 'emissions', ['startDate', 'endDate']),
-            validate_properties_default_value(cycle, 'emissions'),
-            validate_properties_valueType(cycle, 'emissions'),
+            validate_properties(cycle, 'emissions'),
             validate_linked_terms(cycle, 'emissions', 'inputs', 'inputs', True),
             validate_linked_terms(cycle, 'emissions', 'transformation', 'transformations', True),
             validate_method_not_relevant(cycle, 'emissions'),
@@ -322,8 +321,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_list_min_below_max(cycle, 'inputs'),
             validate_list_value_between_min_max(cycle, 'inputs'),
             validate_list_term_percent(cycle, 'inputs'),
-            validate_properties_default_value(cycle, 'inputs'),
-            validate_properties_valueType(cycle, 'inputs'),
+            validate_properties(cycle, 'inputs'),
             validate_volatileSolidsContent(cycle, 'inputs'),
             validate_must_include_id(cycle['inputs']),
             validate_input_country(cycle, 'inputs'),
@@ -347,8 +345,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_value_empty(cycle.get('products')),
             validate_value_0(cycle.get('products')),
             validate_product_primary(cycle.get('products')),
-            validate_properties_default_value(cycle, 'products'),
-            validate_properties_valueType(cycle, 'products'),
+            validate_volatileSolidsContent(cycle, 'products'),
             validate_volatileSolidsContent(cycle, 'products'),
             validate_crop_residue_complete(cycle, site) if site else True,
             validate_crop_residue_incomplete(cycle, site) if site else True,
@@ -372,8 +369,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_cropResidueManagement(cycle.get('practices')),
             validate_waterRegime(cycle.get('practices')),
             validate_longFallowPeriod(cycle.get('practices')),
-            validate_properties_default_value(cycle, 'practices'),
-            validate_properties_valueType(cycle, 'practices'),
+            validate_volatileSolidsContent(cycle, 'practices'),
             validate_list_duplicate_values(cycle, 'practices', 'term.termType', TermTermType.EXCRETAMANAGEMENT.value),
             validate_excretaManagement(cycle, cycle.get('practices')),
             validate_no_tillage(cycle.get('practices')),
@@ -384,6 +380,9 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_pastureGrass_key_value(cycle, 'practices'),
             validate_has_pastureGrass(cycle, site, 'practices') if site else True
         ] if len(cycle.get('practices', [])) > 0 else []) +
+        ([
+            validate_volatileSolidsContent(cycle, 'animals')
+        ] if len(cycle.get('animals', [])) > 0 else []) +
         ([
             validate_list_dates(cycle, 'transformations'),
             validate_list_dates_after(cycle, 'startDate', 'transformations', ['startDate', 'endDate']),

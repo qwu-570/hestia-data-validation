@@ -19,7 +19,7 @@ def validate_valueType(node: dict, list_key: str):
     def is_valid(values: tuple):
         index, property = values
         term_id = property.get('term', {}).get('@id')
-        expected_value_type = get_table_value(lookup, 'termid', term_id, 'valuetype')
+        expected_value_type = get_table_value(lookup, 'termid', term_id, column_name('valueType'))
         value = property.get('value')
         return value is None or VALUE_TYPE_MATCH.get(expected_value_type, lambda v: True)(value) or {
             'level': 'error',
@@ -30,6 +30,39 @@ def validate_valueType(node: dict, list_key: str):
     def validate(values: tuple):
         index, blank_node = values
         errors = list(map(is_valid, enumerate(blank_node.get(PROPERTIES_KEY, []))))
+        return _filter_list_errors(
+            [update_error_path(error, list_key, index) for error in errors if error is not True]
+        )
+
+    return _filter_list_errors(flatten(map(validate, enumerate(node.get(list_key, [])))))
+
+
+def validate_term_type(node: dict, list_key: str):
+    lookup = download_lookup('property.csv')
+
+    def is_valid(blank_node: dict):
+        def check(values: tuple):
+            index, property = values
+            term_id = property.get('term', {}).get('@id')
+            term_types = get_table_value(lookup, 'termid', term_id, column_name('termTypesAllowed'))
+            expected_term_types = (term_types or 'all').split(';')
+            term_type = blank_node.get('term', {}).get('termType')
+            return any([
+                'all' in expected_term_types,
+                term_type in expected_term_types
+            ]) or {
+                'level': 'error',
+                'dataPath': f".{PROPERTIES_KEY}[{index}].termType",
+                'message': 'should be equal to one of the allowed values',
+                'params': {
+                    'allowedValues': expected_term_types
+                }
+            }
+        return check
+
+    def validate(values: tuple):
+        index, blank_node = values
+        errors = list(map(is_valid(blank_node), enumerate(blank_node.get(PROPERTIES_KEY, []))))
         return _filter_list_errors(
             [update_error_path(error, list_key, index) for error in errors if error is not True]
         )
@@ -137,3 +170,11 @@ def validate_volatileSolidsContent(node: dict, list_key: str):
         )
 
     return _filter_list_errors(flatten(map(validate, enumerate(node.get(list_key, [])))))
+
+
+def validate_all(node: dict, list_key: str):
+    return _filter_list_errors([
+        validate_default_value(node, list_key),
+        validate_term_type(node, list_key),
+        validate_valueType(node, list_key)
+    ])
