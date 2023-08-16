@@ -41,9 +41,23 @@
         "@id": "wheatGrain"
       },
       "value": [
-        7700
+        6700
       ],
+      "variety": "variety 1",
       "primary": true,
+      "@type": "Product"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "termType": "crop",
+        "@id": "wheatGrain"
+      },
+      "value": [
+        1000
+      ],
+      "variety": "variety 3",
+      "primary": false,
       "@type": "Product"
     }
   ],

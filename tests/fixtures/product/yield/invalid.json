@@ -41,9 +41,25 @@
         "@id": "wheatGrain"
       },
       "value": [
-        1000
+        900
       ],
+      "variety": "variety 1",
       "primary": true,
+      "@type": "Product"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "termType": "crop",
+        "name": "Wheat, grain",
+        "units": "kg",
+        "@id": "wheatGrain"
+      },
+      "value": [
+        102, 98
+      ],
+      "variety": "variety 3",
+      "primary": false,
       "@type": "Product"
     }
   ],
