@@ -2,7 +2,7 @@ import traceback
 from hestia_earth.schema import TermTermType, CycleFunctionalUnit
 from hestia_earth.utils.model import find_primary_product, filter_list_term_type
 from hestia_earth.utils.lookup import get_table_value, download_lookup, column_name
-from hestia_earth.utils.tools import list_sum, flatten, non_empty_list
+from hestia_earth.utils.tools import list_sum, list_average, flatten, non_empty_list
 from hestia_earth.distribution.posterior_yield import get_post
 from hestia_earth.distribution.prior_yield import get_prior
 
@@ -187,6 +187,19 @@ def validate_product_yield(
 ):
     country = site.get('country', {})
     products = cycle.get(list_key, [])
+
+    unique_product_terms = set([p.get('term', {}).get('@id') for p in products if p.get('value') is not None])
+
+    values = [list_sum(flatten([list_average(p.get('value', []), default=None) for p in products
+                       if p.get('term', {}).get('@id') == term]),
+                       default=None) for term in unique_product_terms]
+
+    def _find_first_matching_term(term: str, value: list):
+        match = [p for p in products if p.get('term', {}).get('@id') == term][0]
+        match.update({'value': value})
+        return match
+
+    products = [_find_first_matching_term(term, [v]) for term, v in zip(unique_product_terms, values)]
 
     try:
         return site.get('siteType') not in CROP_SITE_TYPE or (
