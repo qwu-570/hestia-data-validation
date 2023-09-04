@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.23.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.23.0...v0.23.1) (2023-09-04)
+
+
+### Features
+
+* **management:** add validation on `termType` should contain 1 entry ([4593861](https://gitlab.com/hestia-earth/hestia-data-validation/commit/45938615d9fcff955c4894bf17b094ccbff54bf8))
+* **property:** validate blank node `termType` allowed ([df7d259](https://gitlab.com/hestia-earth/hestia-data-validation/commit/df7d259ce4d2587d2e39823a3411bce379ba4a5d))
+* **requirements:** set min distribution version to `0.0.14` ([0b84e4a](https://gitlab.com/hestia-earth/hestia-data-validation/commit/0b84e4af6236df96f00caf86816ff29e784cd291))
+
 ## [0.23.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.22.7...v0.23.0) (2023-08-02)
 
 
