@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.23.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.23.1...v0.23.2) (2023-09-11)
+
+
+### Bug Fixes
+
+* **aggregated:** set level to `warning` for organic or irrigated nodes ([b103aa6](https://gitlab.com/hestia-earth/hestia-data-validation/commit/b103aa675aa2311b7d703376fd9c6d005151251c))
+
 ### [0.23.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.23.0...v0.23.1) (2023-09-04)
 
 
