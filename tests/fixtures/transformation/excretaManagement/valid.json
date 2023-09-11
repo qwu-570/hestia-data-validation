@@ -46,7 +46,8 @@
             "@id": "excretaMixturesKgN",
             "@type": "Term",
             "termType": "excreta"
-          }
+          },
+          "fromCycle": true
         }
       ]
     }

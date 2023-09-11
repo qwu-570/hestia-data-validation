@@ -70,7 +70,8 @@
           "value": [
             0.06609999999999999
           ],
-          "@type": "Input"
+          "@type": "Input",
+          "fromCycle": true
         }
       ],
       "@type": "Transformation"

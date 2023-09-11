@@ -436,7 +436,8 @@
           },
           "value": [
             150
-          ]
+          ],
+          "fromCycle": true
         },
         {
           "@type": "Input",
@@ -449,7 +450,8 @@
           },
           "value": [
             25
-          ]
+          ],
+          "fromCycle": true
         }
       ],
       "emissions": [

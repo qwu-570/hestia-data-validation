@@ -17,7 +17,8 @@
           "@type": "Term",
           "@id": "excretaDairyCattleKgN",
           "termType": "excreta"
-        }
+        },
+        "fromCycle": true
       }
     ],
     "products": [

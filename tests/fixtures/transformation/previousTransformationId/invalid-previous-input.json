@@ -55,7 +55,8 @@
           "term": {
             "@type": "Term",
             "@id": "wheatGrain"
-          }
+          },
+          "fromCycle": true
         }
       ],
       "products": [
@@ -86,7 +87,8 @@
           "term": {
             "@type": "Term",
             "@id": "wheatGrain"
-          }
+          },
+          "fromCycle": true
         }
       ]
     }
