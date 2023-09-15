@@ -8,6 +8,7 @@ def get_fuel_terms():
     """
     Find all "liquid" `fuel` terms from the Glossary:
     - https://hestia.earth/glossary?termType=fuel&query=gasoline
+    - https://hestia.earth/glossary?termType=fuel&query=petrol
     - https://hestia.earth/glossary?termType=fuel&query=diesel
 
     Returns
@@ -33,6 +34,11 @@ def get_fuel_terms():
                 {
                     "regexp": {
                         "name": "*gasoline*"
+                    }
+                },
+                {
+                    "regexp": {
+                        "name": "*petrol*"
                     }
                 },
                 {

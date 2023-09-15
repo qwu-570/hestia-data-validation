@@ -65,7 +65,7 @@ def test_validate_cropland_warning():
 
 
 FUEL_IDS = [
-    'gasoline',
+    'petrol',
     'diesel'
 ]
 

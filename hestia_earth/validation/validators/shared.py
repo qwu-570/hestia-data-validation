@@ -8,7 +8,6 @@ from hestia_earth.utils.model import filter_list_term_type
 from hestia_earth.utils.tools import flatten, list_sum, safe_parse_float, safe_parse_date
 from hestia_earth.utils.lookup import download_lookup, get_table_value
 
-from hestia_earth.validation.geojson import get_geojson_area
 from hestia_earth.validation.gee import (
     MAX_AREA_SIZE, is_enabled as gee_is_enabled, id_to_level, get_region_id, get_region_distance
 )
@@ -316,65 +315,33 @@ def validate_coordinates(node: dict, region_key='region'):
     }
 
 
-def need_validate_area(node: dict): return 'area' in node and 'boundary' in node
+def need_validate_area(node: dict):
+    return all(['area' in node, 'boundary' in node, 'boundaryArea' in node])
 
 
 def validate_area(node: dict):
     threshold = 0.05
-
-    try:
-        value = round(node.get('area'), 1)
-        expected_value = get_geojson_area(node.get('boundary'))
-        delta = value_difference(value, expected_value) if expected_value else 0
-        return delta < threshold or {
-            'level': 'warning',
-            'dataPath': '.area',
-            'message': 'should be equal to boundary',
-            'params': {
-                'current': value,
-                'expected': expected_value,
-                'delta': delta * 100,
-                'threshold': threshold
-            }
-        }
-    except KeyError:
-        # if getting the geojson fails, the geojson format is invalid
-        # and the schema validation step will detect it
-        return True
-
-
-def validate_area_size(node: dict):
-    area = node.get('area', 0) / 100
-    return area < MAX_AREA_SIZE or {
+    value = round(node.get('area', 0), 1)
+    expected_value = round(node.get('boundaryArea', 0), 1)
+    delta = value_difference(value, expected_value) if expected_value else 0
+    return delta < threshold or {
         'level': 'warning',
         'dataPath': '.area',
-        'message': 'should be lower than max size',
+        'message': 'should be equal to boundary',
         'params': {
-            'current': area,
-            'expected': MAX_AREA_SIZE
+            'current': value,
+            'expected': expected_value,
+            'delta': delta * 100,
+            'threshold': threshold
         }
     }
 
 
-def need_validate_boundary_size(node: dict):
-    return all([
-        gee_is_enabled(),
-        not need_validate_coordinates(node),
-        'boundary' in node
-    ])
-
-
-def validate_boundary_size(node: dict):
-    boundary = node.get('boundary')
-    try:
-        from hestia_earth.earth_engine.boundary import get_size_km2
-        # get_boundary_size might throw error is geometry has too many edges
-        area = get_size_km2(boundary) if boundary else 0
-    except Exception:
-        area = 0
+def validate_boundary_area(node: dict):
+    area = node.get('boundaryArea', 0) / 100
     return area < MAX_AREA_SIZE or {
         'level': 'warning',
-        'dataPath': '.boundary',
+        'dataPath': '.boundaryArea',
         'message': 'should be lower than max size',
         'params': {
             'current': area,
@@ -387,7 +354,7 @@ def need_validate_region_size(node: dict):
     return all([
         gee_is_enabled(),
         not need_validate_coordinates(node),
-        not need_validate_boundary_size(node),
+        'boundaryArea' not in node,
         'region' in node or 'country' in node
     ])
 

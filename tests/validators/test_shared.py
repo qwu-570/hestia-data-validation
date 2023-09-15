@@ -10,8 +10,8 @@ from hestia_earth.validation.validators.shared import (
     need_validate_coordinates, validate_list_term_percent, validate_empty_fields, validate_linked_source_privacy,
     validate_list_dates_length, validate_date_lt_today, validate_list_date_lt_today,
     value_difference, is_value_different, validate_list_model, validate_list_model_config,
-    validate_properties_same_length, validate_list_duplicate_values, validate_nodes_duplicates, validate_area_size,
-    validate_boundary_size, need_validate_boundary_size, validate_region_size, need_validate_region_size,
+    validate_properties_same_length, validate_list_duplicate_values, validate_nodes_duplicates, validate_boundary_area,
+    validate_region_size, need_validate_region_size,
     validate_private_has_source, validate_list_value_between_min_max, validate_list_dates_after,
     validate_duplicated_term_units
 )
@@ -357,26 +357,20 @@ def test_validate_is_region_invalid():
 
 
 def test_validate_area_valid():
-    with open(f"{fixtures_path}/shared/area/valid.json") as f:
-        node = json.load(f)
-    assert validate_area(node) is True
-
-    # will return valid if the geojson is malformed
-    del node['boundary']['features'][0]['type']
+    node = {'area': 4, 'boundaryArea': 4}
     assert validate_area(node) is True
 
 
 def test_validate_area_invalid():
-    with open(f"{fixtures_path}/shared/area/invalid.json") as f:
-        node = json.load(f)
+    node = {'area': 4, 'boundaryArea': 5}
     assert validate_area(node) == {
         'level': 'warning',
         'dataPath': '.area',
         'message': 'should be equal to boundary',
         'params': {
-            'current': 4.5,
-            'expected': 13.8,
-            'delta': 67.39,
+            'current': 4,
+            'expected': 5,
+            'delta': 20,
             'threshold': 0.05
         }
     }
@@ -821,56 +815,22 @@ def test_validate_nodes_duplicates_invalid():
     }]
 
 
-def test_validate_area_size_valid():
+def test_validate_boundary_area_valid():
     # no area => valid
-    assert validate_area_size({}) is True
+    assert validate_boundary_area({}) is True
 
     area = 5000
-    assert validate_area_size({'area': area}) is True
+    assert validate_boundary_area({'boundaryArea': area}) is True
 
 
-def test_validate_area_size_warning():
+def test_validate_boundary_area_warning():
     area = 520000
-    assert validate_area_size({'area': area}) == {
+    assert validate_boundary_area({'boundaryArea': area}) == {
         'level': 'warning',
-        'dataPath': '.area',
+        'dataPath': '.boundaryArea',
         'message': 'should be lower than max size',
         'params': {
             'current': 5200,
-            'expected': 5000
-        }
-    }
-
-
-@patch(f"{class_path}.gee_is_enabled", return_value=True)
-def test_need_validate_boundary_size(*args):
-    node = {}
-    assert not need_validate_boundary_size(node)
-
-    node['boundary'] = 10
-    assert need_validate_boundary_size(node) is True
-
-    node['latitude'] = 10
-    node['longitude'] = 10
-    assert not need_validate_boundary_size(node)
-
-
-@patch('hestia_earth.earth_engine.boundary.get_size_km2', return_value=2500)
-def test_validate_boundary_size_valid(*args):
-    # no boundary => valid
-    assert validate_boundary_size({}) is True
-    # boundary below max size => valid
-    assert validate_boundary_size({'boundary': True}) is True
-
-
-@patch('hestia_earth.earth_engine.boundary.get_size_km2', return_value=10000)
-def test_validate_boundary_size_warning(*args):
-    assert validate_boundary_size({'boundary': True}) == {
-        'level': 'warning',
-        'dataPath': '.boundary',
-        'message': 'should be lower than max size',
-        'params': {
-            'current': 10000,
             'expected': 5000
         }
     }

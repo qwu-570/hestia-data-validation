@@ -12,13 +12,13 @@ fixtures_folder = os.path.join(fixtures_path, 'site')
 class_path = 'hestia_earth.validation.validators.site'
 
 
-@patch(f"{class_path}.validate_boundary_size", return_value=True)
+@patch(f"{class_path}.validate_boundary_area", return_value=True)
 @patch(f"{class_path}.validate_region_size", return_value=True)
 @patch(f"{class_path}.validate_coordinates", return_value=True)
 def test_validate_site_valid(*args):
     with open(f"{fixtures_folder}/valid.json") as f:
         node = json.load(f)
-    assert validate_site(node) == [True] * 34
+    assert validate_site(node) == [True] * 33
 
 
 def test_validate_site_dates_valid():
