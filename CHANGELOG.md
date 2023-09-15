@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.23.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.23.2...v0.23.3) (2023-09-15)
+
+
+### Features
+
+* use `boundaryArea` instead of calculating `boundary` area ([7b3842c](https://gitlab.com/hestia-earth/hestia-data-validation/commit/7b3842c04d6682ea748481524701aedc50d28b61))
+
 ### [0.23.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.23.1...v0.23.2) (2023-09-11)
 
 
