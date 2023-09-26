@@ -44,10 +44,9 @@ from .property import (
 )
 
 
-SITE_TYPES_CROP = [
+SITE_TYPES_CROP_RESIDUE = [
     SiteSiteType.CROPLAND.value,
-    SiteSiteType.GLASS_OR_HIGH_ACCESSIBLE_COVER.value,
-    SiteSiteType.PERMANENT_PASTURE.value
+    SiteSiteType.GLASS_OR_HIGH_ACCESSIBLE_COVER.value
 ]
 SITE_TYPES_NOT_1_HA = [
     SiteSiteType.AGRI_FOOD_PROCESSOR.value
@@ -137,12 +136,15 @@ def validate_crop_residue_complete(cycle: dict, site: dict):
         return all([len(practices) > 0, sum_above_ground > 0, sum_below_ground > 0]) or {
             'level': 'error',
             'dataPath': '',
-            'message': 'must specify the fate of cropResidue'
+            'message': 'must specify the fate of cropResidue',
+            'params': {
+                'siteType': SITE_TYPES_CROP_RESIDUE
+            }
         }
 
     data_complete = cycle.get('completeness', {}).get(TermTermType.CROPRESIDUE.value, False)
     site_type = site.get('siteType')
-    return not data_complete or site_type not in SITE_TYPES_CROP or validate()
+    return not data_complete or site_type not in SITE_TYPES_CROP_RESIDUE or validate()
 
 
 def validate_crop_residue_incomplete(cycle: dict, site: dict):
@@ -151,12 +153,15 @@ def validate_crop_residue_incomplete(cycle: dict, site: dict):
         return any([len(practices) > 0, sum_above_ground > 0, sum_below_ground > 0]) or {
             'level': 'warning',
             'dataPath': '',
-            'message': 'should specify the fate of cropResidue'
+            'message': 'should specify the fate of cropResidue',
+            'params': {
+                'siteType': SITE_TYPES_CROP_RESIDUE
+            }
         }
 
     data_complete = cycle.get('completeness', {}).get(TermTermType.CROPRESIDUE.value, False)
     site_type = site.get('siteType')
-    return data_complete or site_type not in SITE_TYPES_CROP or validate()
+    return data_complete or site_type not in SITE_TYPES_CROP_RESIDUE or validate()
 
 
 def validate_siteDuration(cycle: dict):

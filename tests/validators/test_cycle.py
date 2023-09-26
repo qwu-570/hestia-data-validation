@@ -163,7 +163,10 @@ def test_validate_crop_residue_complete_invalid(*args):
     assert validate_crop_residue_complete(data, data.get('site')) == {
         'level': 'error',
         'dataPath': '',
-        'message': 'must specify the fate of cropResidue'
+        'message': 'must specify the fate of cropResidue',
+        'params': {
+            'siteType': ['cropland', 'glass or high accessible cover']
+        }
     }
 
 
@@ -179,7 +182,10 @@ def test_validate_crop_residue_incomplete_invalid():
     assert validate_crop_residue_incomplete(data, data.get('site')) == {
         'level': 'warning',
         'dataPath': '',
-        'message': 'should specify the fate of cropResidue'
+        'message': 'should specify the fate of cropResidue',
+        'params': {
+            'siteType': ['cropland', 'glass or high accessible cover']
+        }
     }
 
 
