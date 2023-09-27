@@ -2,6 +2,8 @@ from concurrent.futures import ThreadPoolExecutor
 from functools import reduce
 from typing import List
 import re
+import traceback
+import numpy as np
 from hestia_earth.schema import TermTermType, SiteSiteType
 from hestia_earth.utils.api import download_hestia
 from hestia_earth.utils.model import filter_list_term_type
@@ -19,6 +21,10 @@ from hestia_earth.validation.utils import (
     _find_linked_node, _is_before_today, _get_dict_key,
     _list_except_item, _dict_without_key, hash_dict, _value_range_error
 )
+from hestia_earth.distribution.utils.MCMC_bivariate import calculate_fit_2d
+from hestia_earth.distribution.cycle import YIELD_COLUMN, FERTILISER_COLUMNS, PESTICIDE_COLUMN
+from hestia_earth.validation.distribution import UNIVARIATE_DEFAULT_THRESHOLD, column_to_value
+from hestia_earth.validation.log import logger
 
 
 CROP_SITE_TYPE = [
@@ -640,3 +646,62 @@ def validate_duplicated_term_units(node: dict, list_key: str, term_types: List[T
         }
 
     return _filter_list_errors(map(validate, enumerate(blank_nodes)))
+
+
+def _validate_yield_bivariate(product_value: float, threshold: float, country_id: str, product_id: str, inputs: list):
+    test_columns = FERTILISER_COLUMNS[:3] + [PESTICIDE_COLUMN]
+
+    def cal_2d(product_value: float, column: str):
+        inp_val = column_to_value(column, inputs)
+        rt = calculate_fit_2d([inp_val, product_value], country_id, product_id, [column, YIELD_COLUMN])
+        return rt[0] if inp_val > 0 else 1.0
+
+    passes = [cal_2d(product_value, col) >= 0.05 for col in test_columns]
+    return all(passes), None if all(passes) else product_value, np.array(test_columns)[~np.array(passes)]
+
+
+def _validate_product_yield_bivariate(country: dict, list_key: str, threshold: float, inputs=[]):
+    country_id = country.get('@id')
+
+    def validate(values: tuple):
+        index, product = values
+
+        product_id = product.get('term', {}).get('@id')
+        product_value = list_sum(product.get('value', []))
+
+        valid, outlier, outlier_input_ids = _validate_yield_bivariate(
+                product_value, threshold, country_id, product_id, inputs=inputs
+            )
+        return valid or [
+            {
+                'level': 'warning',
+                'dataPath': f".{list_key}[{index}].value",
+                'message': f'combined with {input_id} value is outside confidence interval',
+                'params': {
+                    'term': product.get('term', {}),
+                    'country': country,
+                    'outliers': outlier,
+                    'threshold': threshold
+                }
+            } for input_id in outlier_input_ids
+        ]
+    return validate
+
+
+def validate_product_yield_bivariate(
+    cycle: dict, site: dict, list_key: str = 'products', threshold: float = UNIVARIATE_DEFAULT_THRESHOLD
+):
+    country = site.get('country', {})
+    products = cycle.get(list_key, [])
+    inputs = cycle.get('inputs', [])
+
+    try:
+        return site.get('siteType') not in CROP_SITE_TYPE or (
+            _filter_list_errors(map(_validate_product_yield_bivariate(
+                        country, list_key, threshold, inputs=inputs
+                    ), enumerate(products)))
+        )
+    except Exception:
+        stack = traceback.format_exc()
+        logger.error(f"Error validating using bivariate distribution: '{stack}'")
+        return True
