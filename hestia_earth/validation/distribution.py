@@ -1,4 +1,6 @@
 import os
+from hestia_earth.distribution.cycle import FERTILISER_COLUMNS, PESTICIDE_COLUMN, sum_pesticides, sum_fertilisers
+
 
 ENABLED = os.getenv('VALIDATE_DISTRIBUTION', 'true') == 'true'
 
@@ -21,3 +23,14 @@ def validate(values: list, threshold: float, get_mu_sd):
         outliers = [y for y in values if not _min <= y <= _max] if mu is not None else []
         return all(passes), outliers, max(_min, 0), _max
     return exec() if ENABLED else (True, [], None, None)
+
+
+def column_to_value(column: str, inputs: dict):
+    cycle = {'inputs': inputs}
+    fertilisers_values = sum_fertilisers(cycle)
+    if column in FERTILISER_COLUMNS:
+        # term_id = _FERT_GROUPS[column.strip(')').split('(kg ')[-1]]
+        # return [list_average(i.get('value', [])) for i in inputs if i.get('term', {}).get('@id', []) == term_id]
+        return fertilisers_values[column]
+    elif column == PESTICIDE_COLUMN:
+        return sum_pesticides(cycle)

@@ -1,5 +1,7 @@
 from unittest.mock import patch
 import json
+import os
+import pandas as pd
 from hestia_earth.schema import TermTermType
 
 from tests.utils import fixtures_path
@@ -13,7 +15,7 @@ from hestia_earth.validation.validators.shared import (
     validate_properties_same_length, validate_list_duplicate_values, validate_nodes_duplicates, validate_boundary_area,
     validate_region_size, need_validate_region_size,
     validate_private_has_source, validate_list_value_between_min_max, validate_list_dates_after,
-    validate_duplicated_term_units
+    validate_duplicated_term_units, validate_product_yield_bivariate
 )
 from hestia_earth.validation.validators.cycle import PRODUCTS_MODEL_CONFIG
 
@@ -951,5 +953,69 @@ def test_validate_duplicated_term_units_invalid():
                 },
                 'units': ['kg liveweight', 'kg cold carcass weight']
             }
+        }
+    ]
+
+
+def fake_generate_likl_file():
+    def run(country_id, product_id, *args):
+        likl_file = os.path.join(fixtures_path, 'shared', 'mv', f"{'_'.join([country_id, product_id])}.csv")
+        return pd.read_csv(likl_file, na_values='-') if os.path.exists(likl_file) else pd.DataFrame()
+    return run
+
+
+@patch("hestia_earth.distribution.utils.MCMC_bivariate.generate_likl_file", side_effect=fake_generate_likl_file())
+def test_validate_product_yield_bivariate_valid(*args):
+    with open(f"{fixtures_path}/shared/mv/valid_with_valid_inputs.json") as f:
+        cycle = json.load(f)
+    assert validate_product_yield_bivariate(cycle, cycle.get('site')) is True
+
+
+@patch("hestia_earth.distribution.utils.MCMC_bivariate.generate_likl_file", side_effect=fake_generate_likl_file())
+def test_validate_product_yield_bivariate_invalid(*args):
+    with open(f"{fixtures_path}/shared/mv/valid_with_invalid_inputs.json") as f:
+        cycle = json.load(f)
+    assert validate_product_yield_bivariate(cycle, cycle.get('site')) == [
+        {
+            'level': 'warning',
+            'dataPath': '.products[0].value',
+            'message': "combined with Phosphorus (kg P2O5) value is outside confidence interval",
+            'params':
+                {
+                    'term':
+                        {
+                            '@type': 'Term',
+                            'termType': 'crop',
+                            '@id': 'wheatGrain'
+                        },
+                    'country':
+                        {
+                            '@type': 'Term',
+                            '@id': 'GADM-GBR'
+                        },
+                    'outliers': 7700,
+                    'threshold': 0.95
+                }
+        },
+        {
+            'level': 'warning',
+            'dataPath': '.products[0].value',
+            'message': "combined with pesticideUnspecifiedAi value is outside confidence interval",
+            'params':
+                {
+                    'term':
+                        {
+                            '@type': 'Term',
+                            'termType': 'crop',
+                            '@id': 'wheatGrain'
+                        },
+                    'country':
+                        {
+                            '@type': 'Term',
+                            '@id': 'GADM-GBR'
+                        },
+                    'outliers': 7700,
+                    'threshold': 0.95
+                }
         }
     ]

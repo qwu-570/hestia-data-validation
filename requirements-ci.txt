@@ -2,3 +2,4 @@ hestia_earth.models>=0.48.0
 hestia_earth.earth_engine>=0.2.1
 boto3
 botocore
+scipy

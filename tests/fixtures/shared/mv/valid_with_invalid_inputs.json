@@ -1,0 +1,173 @@
+{
+  "id": "fake-cycle",
+  "type": "Cycle",
+  "functionalUnit": "1 ha",
+  "site": {
+    "id": "fake-site",
+    "type": "Site",
+    "siteType": "cropland",
+    "country": {
+      "@type": "Term",
+      "@id": "GADM-GBR"
+    }
+  },
+  "endDate": "1998",
+  "dataPrivate": true,
+  "defaultMethodClassification": "modelled",
+  "completeness": {
+    "fertiliser": false,
+    "soilAmendments": false,
+    "pesticidesAntibiotics": false,
+    "water": true,
+    "electricityFuel": false,
+    "products": false,
+    "cropResidue": false,
+    "excreta": true,
+    "animalFeed": true,
+    "other": false,
+    "material": false,
+    "transport": true,
+    "liveAnimals": true,
+    "waste": true,
+    "type": "Completeness",
+    "operations": true
+  },
+  "cycleDuration": 365,
+  "products": [
+    {
+      "term": {
+        "@type": "Term",
+        "termType": "crop",
+        "@id": "wheatGrain"
+      },
+      "value": [
+        7700
+      ],
+      "primary": true,
+      "@type": "Product"
+    }
+  ],
+  "inputs": [
+    {
+      "term": {
+        "@type": "Term",
+        "@id": "ureaKgN",
+        "termType": "inorganicFertiliser",
+        "units": "kg N"
+      },
+      "value": [
+        25
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "@id": "ammoniumSulphateKgN",
+        "termType": "inorganicFertiliser",
+        "units": "kg N"
+      },
+      "value": [
+        25
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "@id": "inorganicNitrogenFertiliserUnspecifiedKgN",
+        "termType": "inorganicFertiliser",
+        "units": "kg N"
+      },
+      "value": [
+        100
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "@id": "inorganicPotassiumFertiliserUnspecifiedKgK2O",
+        "termType": "inorganicFertiliser",
+        "units": "kg K2O"
+      },
+      "value": [
+        200
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "@id": "inorganicPhosphorusFertiliserUnspecifiedKgP2O5",
+        "termType": "inorganicFertiliser",
+        "units": "kg P2O5"
+      },
+      "value": [
+        400
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "@id": "CAS-110-17-8",
+        "termType": "pesticideAI",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        250
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "@id": "CAS-498-15-7",
+        "termType": "pesticideAI",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        0.4
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "@id": "008MesoFertiliser",
+        "termType": "pesticideBrandName",
+        "units": "kg"
+      },
+      "value": [
+        18.3
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "@id": "waterMarine",
+        "termType": "water",
+        "units": "m3"
+      },
+      "value": [
+        250
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "@id": "waterRiverStream",
+        "termType": "water",
+        "units": "m3"
+      },
+      "value": [
+        300
+      ],
+      "@type": "Input"
+    }
+  ],
+  "defaultMethodClassificationDescription": "description"
+}
