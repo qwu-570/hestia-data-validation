@@ -1,0 +1,25 @@
+{
+  "id": "site",
+  "type": "Site",
+  "siteType": "cropland",
+  "country": {
+    "@id": "GADM-FRA",
+    "@type": "Term",
+    "name": "France"
+  },
+  "dataPrivate": true,
+  "defaultMethodClassification": "physical measurement",
+  "defaultMethodClassificationDescription": "description",
+  "management": [
+    {
+      "@type": "Management",
+      "term": {
+        "@id": "fullTillage",
+        "@type": "Term",
+        "termType": "tillage"
+      },
+      "startDate": "1990",
+      "endDate": "2005"
+    }
+  ]
+}

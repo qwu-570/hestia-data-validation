@@ -1,4 +1,4 @@
-from hestia_earth.schema import SiteSiteType, TermTermType
+from hestia_earth.schema import SiteSiteType
 from hestia_earth.utils.tools import flatten
 
 from hestia_earth.validation.gee import fetch_data_by_coordinates
@@ -20,7 +20,7 @@ from .property import (
     validate_all as validate_properties
 )
 from .management import (
-    validate_has_termTypes
+    validate_has_termTypes, validate_exists
 )
 
 
@@ -111,16 +111,8 @@ def validate_site(site: dict, node_map: dict = {}):
         validate_area(site) if need_validate_area(site) else True,
         validate_boundary_area(site),
         validate_region_size(site) if need_validate_region_size(site) else True,
-        validate_has_termTypes(site, [
-            TermTermType.CROPRESIDUEMANAGEMENT,
-            TermTermType.LANDUSEMANAGEMENT,
-            TermTermType.TILLAGE,
-            TermTermType.WATERREGIME
-        ], SiteSiteType.CROPLAND),
-        validate_has_termTypes(site, [
-            TermTermType.LANDUSEMANAGEMENT,
-            TermTermType.WATERREGIME
-        ], SiteSiteType.PERMANENT_PASTURE)
+        validate_has_termTypes(site),
+        validate_exists(site)
     ] + flatten(
         ([
             validate_list_dates(site, 'infrastructure'),
