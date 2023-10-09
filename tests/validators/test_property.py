@@ -49,10 +49,11 @@ def test_validate_term_type_invalid():
         data = json.load(f)
     assert validate_term_type(data, 'products') == {
         'level': 'error',
-        'dataPath': '.products[0].properties[0].termType',
-        'message': 'should be equal to one of the allowed values',
+        'dataPath': '.products[0].properties[0].term.termType',
+        'message': 'can not be used on this termType',
         'params': {
-            'allowedValues': ['liveAnimal', 'liveAquaticSpecies']
+            'current': 'crop',
+            'expected': ['liveAnimal', 'liveAquaticSpecies']
         }
     }
 

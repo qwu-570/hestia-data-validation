@@ -52,10 +52,11 @@ def validate_term_type(node: dict, list_key: str):
                 term_type in expected_term_types
             ]) or {
                 'level': 'error',
-                'dataPath': f".{PROPERTIES_KEY}[{index}].termType",
-                'message': 'should be equal to one of the allowed values',
+                'dataPath': f".{PROPERTIES_KEY}[{index}].term.termType",
+                'message': 'can not be used on this termType',
                 'params': {
-                    'allowedValues': expected_term_types
+                    'current': term_type,
+                    'expected': expected_term_types
                 }
             }
         return check
