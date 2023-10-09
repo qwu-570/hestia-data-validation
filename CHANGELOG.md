@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.23.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.23.3...v0.23.4) (2023-10-09)
+
+
+### Features
+
+* **management:** validate must contain at least one blank node ([3e4705c](https://gitlab.com/hestia-earth/hestia-data-validation/commit/3e4705c16673408f812cc7ed553ebe8b61dc7729))
+
+
+### Bug Fixes
+
+* **cycle:** remove `cropResidue` validation on `permanent pasture` ([2cb813e](https://gitlab.com/hestia-earth/hestia-data-validation/commit/2cb813e51401cb6bcea70962e8b3f6b3306b0b6c))
+* **management:** validate `termType` only if blank nodes are present ([f50cd5e](https://gitlab.com/hestia-earth/hestia-data-validation/commit/f50cd5e39ec1da7a93f9897724bdf8615304c897))
+* **property:** fix incorrect error path ([bf78afe](https://gitlab.com/hestia-earth/hestia-data-validation/commit/bf78afe48772b08b1141f7fe71972e09a17f3b73))
+
 ### [0.23.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.23.2...v0.23.3) (2023-09-15)
 
 
