@@ -66,6 +66,11 @@ def test_validate_has_termTypes_valid():
         TermTermType.WATERREGIME
     ], SiteSiteType.PERMANENT_PASTURE) is True
 
+    with open(f"{fixtures_folder}/termType/valid-no-management.json") as f:
+        site = json.load(f)
+
+    assert validate_has_termTypes(site, [], SiteSiteType.PERMANENT_PASTURE) is True
+
 
 def test_validate_has_termTypes_invalid():
     with open(f"{fixtures_folder}/termType/invalid-cropland.json") as f:

@@ -1,0 +1,13 @@
+{
+  "id": "site",
+  "type": "Site",
+  "siteType": "cropland",
+  "country": {
+    "@id": "GADM-FRA",
+    "@type": "Term",
+    "name": "France"
+  },
+  "dataPrivate": true,
+  "defaultMethodClassification": "physical measurement",
+  "defaultMethodClassificationDescription": "description"
+}

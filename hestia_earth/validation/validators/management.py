@@ -18,6 +18,7 @@ def validate_has_termType(site: dict, term_type: TermTermType, site_type: SiteSi
 
 
 def validate_has_termTypes(site: dict, term_types: List[TermTermType], site_type: SiteSiteType):
-    return _filter_list_errors([
+    blank_nodes = site.get('management', [])
+    return len(blank_nodes) == 0 or _filter_list_errors([
         validate_has_termType(site, term_type, site_type=site_type) for term_type in term_types
     ])

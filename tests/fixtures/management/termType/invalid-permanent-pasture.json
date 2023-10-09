@@ -9,5 +9,17 @@
   },
   "dataPrivate": true,
   "defaultMethodClassification": "physical measurement",
-  "defaultMethodClassificationDescription": "description"
+  "defaultMethodClassificationDescription": "description",
+  "management": [
+    {
+      "@type": "Management",
+      "term": {
+        "@id": "residueBurnt",
+        "@type": "Term",
+        "termType": "cropResidueManagement"
+      },
+      "startDate": "1990",
+      "endDate": "2005"
+    }
+  ]
 }
