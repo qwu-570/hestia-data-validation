@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.24.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.23.4...v0.24.0) (2023-10-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* Validation using models requires version `0.52.0`.
+
+* update models to `0.52.0` and earth engine to `0.3.0` ([a5f0d89](https://gitlab.com/hestia-earth/hestia-data-validation/commit/a5f0d8916ecf5117d14ae2e32ba31d4723f6d290))
+
 ### [0.23.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.23.3...v0.23.4) (2023-10-09)
 
 
