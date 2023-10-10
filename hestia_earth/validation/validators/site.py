@@ -58,16 +58,18 @@ def validate_siteType(site: dict):
     site_type = site.get('siteType')
     values = SITE_TYPES_VALID_VALUES.get(site_type, [])
     values_str = ', '.join(map(lambda v: str(v), values))
+    coordinates = {
+        'latitude': site.get('latitude'),
+        'longitude': site.get('longitude')
+    }
+    collection = {
+        'collection': 'MODIS/006/MCD12Q1',
+        'band_name': 'LC_Prop2',
+        'year': '2019'
+    }
 
     def validate():
-        value = fetch_data_by_coordinates(
-            collection='MODIS/006/MCD12Q1',
-            ee_type='raster_by_period',
-            band_name='LC_Prop2',
-            year='2019',
-            latitude=site.get('latitude'),
-            longitude=site.get('longitude')
-        ).get('mean')
+        value = fetch_data_by_coordinates(ee_type='raster_by_period', collection=collection, coordinates=coordinates)
         return value in values
 
     return len(values) == 0 or validate() or {

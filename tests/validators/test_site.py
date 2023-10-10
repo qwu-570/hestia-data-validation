@@ -50,7 +50,7 @@ def test_validate_site_coordinates(*args):
     assert not validate_site_coordinates(site)
 
 
-@patch(f"{class_path}.fetch_data_by_coordinates", return_value={'mean': 25})
+@patch(f"{class_path}.fetch_data_by_coordinates", return_value=25)
 def test_validate_siteType_valid(*args):
     site = {
         'siteType': SiteSiteType.FOREST.value,
@@ -67,7 +67,7 @@ def test_validate_siteType_valid(*args):
     assert validate_siteType(site) is True
 
 
-@patch(f"{class_path}.fetch_data_by_coordinates", return_value={'mean': 30})
+@patch(f"{class_path}.fetch_data_by_coordinates", return_value=30)
 def test_validate_siteType_invalid(*args):
     site = {
         'siteType': SiteSiteType.CROPLAND.value,

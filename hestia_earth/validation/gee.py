@@ -54,23 +54,37 @@ def _run_with_cache(func_name: str, args: dict, func):
         return func()
 
 
-def fetch_data_by_coordinates(**kwargs):
+def fetch_data_by_coordinates(ee_type: str, collection: dict, coordinates: dict):
     from hestia_earth.earth_engine.coordinates import run
-    return _run_with_cache('fetch_data_by_coordinates',
-                           kwargs,
-                           lambda *args: run(kwargs).get('features', [])[0].get('properties'))
+    data = {
+        'ee_type': ee_type,
+        'collections': [collection],
+        'coordinates': [coordinates]
+    }
+
+    def return_data():
+        results = run(data)
+        return results[0] if len(results) > 0 else None
+
+    return _run_with_cache('fetch_data_by_coordinates', data, return_data)
 
 
-def get_region_id(gid: str, **kwargs):
+def get_region_id(gid: str, latitude: float, longitude: float):
+    coordinates = {
+        'latitude': latitude,
+        'longitude': longitude
+    }
+
     try:
         level = id_to_level(gid)
-        field = f"GID_{level}"
         id = fetch_data_by_coordinates(
-            collection=f"users/hestiaplatform/gadm36_{level}",
             ee_type='vector',
-            fields=field,
-            **kwargs
-        ).get(field)
+            collection={
+                'collection': f"users/hestiaplatform/gadm36_{level}",
+                'fields': f"GID_{level}"
+            },
+            coordinates=coordinates
+        )
         return None if id is None else f"GADM-{id}"
     except Exception:
         return None
