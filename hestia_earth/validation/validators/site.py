@@ -69,7 +69,7 @@ def validate_siteType(site: dict):
     }
 
     def validate():
-        value = fetch_data_by_coordinates(ee_type='raster_by_period', collection=collection, coordinates=coordinates)
+        value = fetch_data_by_coordinates(ee_type='raster', collection=collection, coordinates=coordinates)
         return value in values
 
     return len(values) == 0 or validate() or {
