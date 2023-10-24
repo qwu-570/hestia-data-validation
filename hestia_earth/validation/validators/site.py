@@ -1,7 +1,7 @@
 from hestia_earth.schema import SiteSiteType
 from hestia_earth.utils.tools import flatten
 
-from hestia_earth.validation.gee import fetch_data_by_coordinates
+from hestia_earth.validation.gee import get_cached_data
 from .shared import (
     validate_dates, validate_list_dates, validate_list_dates_format, validate_list_min_below_max,
     validate_list_min_max_lookup, validate_list_dates_after,
@@ -58,18 +58,9 @@ def validate_siteType(site: dict):
     site_type = site.get('siteType')
     values = SITE_TYPES_VALID_VALUES.get(site_type, [])
     values_str = ', '.join(map(lambda v: str(v), values))
-    coordinates = {
-        'latitude': site.get('latitude'),
-        'longitude': site.get('longitude')
-    }
-    collection = {
-        'collection': 'MODIS/006/MCD12Q1',
-        'band_name': 'LC_Prop2',
-        'year': '2019'
-    }
 
     def validate():
-        value = fetch_data_by_coordinates(ee_type='raster', collection=collection, coordinates=coordinates)
+        value = get_cached_data(site, 'siteType', 2019)
         return value in values
 
     return len(values) == 0 or validate() or {

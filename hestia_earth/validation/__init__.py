@@ -28,7 +28,7 @@ def validate(nodes: List[dict]):
     """
     now = current_time_ms()
     auto_mock()
-    init_gee_by_nodes(nodes)
+    nodes = init_gee_by_nodes(nodes)
     with ThreadPoolExecutor() as executor:
         results = list(executor.map(validate_node(_group_nodes(nodes), _hash_nodes(nodes)), nodes))
     logger.info('time=%s, unit=ms', current_time_ms() - now)

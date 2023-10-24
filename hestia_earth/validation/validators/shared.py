@@ -296,16 +296,16 @@ def validate_country(node: dict):
 def need_validate_coordinates(node: dict): return gee_is_enabled() and 'latitude' in node and 'longitude' in node
 
 
-def validate_coordinates(node: dict, region_key='region'):
+def validate_coordinates(node: dict):
     latitude = node.get('latitude')
     longitude = node.get('longitude')
     country = node.get('country', {})
-    region = node.get(region_key)
+    region = node.get('region')
     gadm_id = region.get('@id') if region else country.get('@id')
-    id = get_region_id(gadm_id, latitude=latitude, longitude=longitude)
+    id = get_region_id(node)
     return gadm_id == id or {
         'level': 'error',
-        'dataPath': f".{region_key}" if region else '.country',
+        'dataPath': '.region' if region else '.country',
         'message': 'does not contain latitude and longitude',
         'params': {
             'current': gadm_id,
