@@ -1,5 +1,5 @@
 hestia_earth.schema==23.*
 hestia_earth.utils>=0.11.0
-hestia_earth.distribution==0.0.15
+hestia_earth.distribution>=0.1.0
 requests
 python-dateutil

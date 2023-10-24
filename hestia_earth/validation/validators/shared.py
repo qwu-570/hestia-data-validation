@@ -21,7 +21,7 @@ from hestia_earth.validation.utils import (
     _find_linked_node, _is_before_today, _get_dict_key,
     _list_except_item, _dict_without_key, hash_dict, _value_range_error
 )
-from hestia_earth.distribution.utils.MCMC_bivariate import calculate_fit_2d
+from hestia_earth.distribution.utils.MCMC_mv import calculate_fit_2d
 from hestia_earth.distribution.cycle import YIELD_COLUMN, FERTILISER_COLUMNS, PESTICIDE_COLUMN
 from hestia_earth.validation.distribution import UNIVARIATE_DEFAULT_THRESHOLD, column_to_value
 from hestia_earth.validation.log import logger

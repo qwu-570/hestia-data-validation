@@ -964,14 +964,14 @@ def fake_generate_likl_file():
     return run
 
 
-@patch("hestia_earth.distribution.utils.MCMC_bivariate.generate_likl_file", side_effect=fake_generate_likl_file())
+@patch("hestia_earth.distribution.utils.MCMC_mv.generate_likl_file", side_effect=fake_generate_likl_file())
 def test_validate_product_yield_bivariate_valid(*args):
     with open(f"{fixtures_path}/shared/mv/valid_with_valid_inputs.json") as f:
         cycle = json.load(f)
     assert validate_product_yield_bivariate(cycle, cycle.get('site')) is True
 
 
-@patch("hestia_earth.distribution.utils.MCMC_bivariate.generate_likl_file", side_effect=fake_generate_likl_file())
+@patch("hestia_earth.distribution.utils.MCMC_mv.generate_likl_file", side_effect=fake_generate_likl_file())
 def test_validate_product_yield_bivariate_invalid(*args):
     with open(f"{fixtures_path}/shared/mv/valid_with_invalid_inputs.json") as f:
         cycle = json.load(f)
