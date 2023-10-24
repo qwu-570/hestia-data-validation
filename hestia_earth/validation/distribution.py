@@ -19,5 +19,5 @@ def validate(values: list, threshold: float, get_mu_sd):
         _max = mu+(z*sd) if mu is not None else None
         passes = [_min <= y <= _max if mu is not None else True for y in values]
         outliers = [y for y in values if not _min <= y <= _max] if mu is not None else []
-        return all(passes), outliers, max(_min, 0), _max
+        return all(passes), outliers, max(_min or 0, 0), _max
     return exec() if ENABLED else (True, [], None, None)
