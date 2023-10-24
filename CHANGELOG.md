@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.25.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.24.0...v0.25.0) (2023-10-24)
+
+
+### ⚠ BREAKING CHANGES
+
+* **site:** Min required version of `hestia_earth.earth_engine` is `0.4.0`.
+
+### Bug Fixes
+
+* **distribution:** handle no `min` value ([7fa7cc8](https://gitlab.com/hestia-earth/hestia-data-validation/commit/7fa7cc8adb2656b9feb0531d5d7ec63af23ae991))
+
+
+* **site:** update `earth_engine` to `0.4.0` ([0b469f6](https://gitlab.com/hestia-earth/hestia-data-validation/commit/0b469f62ca5bb3177ac7b6e0a7af6d47aa45bb72))
+
 ## [0.24.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.23.4...v0.24.0) (2023-10-10)
 
 
