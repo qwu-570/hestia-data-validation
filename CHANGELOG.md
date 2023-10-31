@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.25.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.25.0...v0.25.1) (2023-10-31)
+
+
+### Bug Fixes
+
+* **bin:** fix encoding issue with numpy ([dafc4f5](https://gitlab.com/hestia-earth/hestia-data-validation/commit/dafc4f5e60ec2c7981672691208a6671f6525a17))
+
 ## [0.25.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.24.0...v0.25.0) (2023-10-24)
 
 
