@@ -6,6 +6,20 @@ import glob
 import json
 from hestia_earth.utils.tools import flatten
 from hestia_earth.validation import validate
+import numpy as np
+
+
+# fix error "Object of type int64 is not JSON serializable"
+class NpEncoder(json.JSONEncoder):
+    def default(self, obj):
+        if isinstance(obj, np.integer):
+            return int(obj)
+        if isinstance(obj, np.floating):
+            return float(obj)
+        if isinstance(obj, np.ndarray):
+            return obj.tolist()
+        return super(NpEncoder, self).default(obj)
+
 
 # disable GEE_API
 os.environ['VALIDATE_SPATIAL'] = 'false'
@@ -29,7 +43,7 @@ def filter_by_level(values: list, level: str):
 
 
 def error_to_string(errors: list, warnings: list):
-    return json.dumps({'errors': errors, 'warnings': warnings}, indent=2)
+    return json.dumps({'errors': errors, 'warnings': warnings}, indent=2, cls=NpEncoder)
 
 
 def validate_file(filepath: str):
