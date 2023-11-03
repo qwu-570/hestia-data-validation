@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.25.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.25.1...v0.25.2) (2023-11-03)
+
+
+### Features
+
+* **gee:** handle caching years ([5e341b9](https://gitlab.com/hestia-earth/hestia-data-validation/commit/5e341b9ee119a237f4a04edb5b33c665ebccc2f2))
+
 ### [0.25.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.25.0...v0.25.1) (2023-10-31)
 
 
