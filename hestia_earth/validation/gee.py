@@ -48,7 +48,7 @@ def _cache_nodes(nodes: list):
 
     cached_nodes = _run_values([
         (n, 0) for n in nodes  # expecting tuple with area_size
-    ], ParamType.COORDINATES, _RASTERS, _VECTORS)
+    ], ParamType.COORDINATES, _RASTERS, _VECTORS, years=[])
     nodes_mapping = reduce(lambda prev, curr: prev | {_node_key(curr): curr}, cached_nodes, {})
 
     logger.info('Done caching in %sms', current_time_ms() - now)
@@ -80,8 +80,7 @@ def is_enabled():
     if ENABLED:
         try:
             from hestia_earth.earth_engine.version import VERSION
-            logger.debug("Using earth_engine version %s", VERSION)
-            return True
+            return isinstance(VERSION, str)
         except ImportError:
             logger.error("Run `pip install hestia_earth.earth_engine` to use geospatial validation")
 

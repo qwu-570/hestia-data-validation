@@ -120,7 +120,6 @@ def validate_sum_aboveGroundCropResidue(products: list):
 
 def _crop_residue_fate(cycle: dict):
     practices = filter_list_term_type(cycle.get('practices', []), TermTermType.CROPRESIDUEMANAGEMENT)
-
     products = filter_list_term_type(cycle.get('products', []), TermTermType.CROPRESIDUE)
     terms = get_crop_residue_terms()
     above_terms = list(filter(lambda term: term.startswith('above'), terms))

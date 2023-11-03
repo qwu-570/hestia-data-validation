@@ -1,4 +1,4 @@
-hestia_earth.models>=0.53.6
+hestia_earth.models>=0.53.11
 hestia_earth.earth_engine>=0.4.3
 boto3
 botocore
