@@ -1,6 +1,8 @@
 import os
 from inspect import getmembers, isfunction
 import json
+
+from hestia_earth.validation.log import logger
 from hestia_earth.validation import terms
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -43,7 +45,7 @@ def _load_results():
 def _find_search_result(query: dict):
     search_results = _load_results()
     res = next((n for n in search_results if n['query'] == query), {})
-    print('mocking search result', res)
+    logger.debug('mocking search result: %s', res)
     return list(map(lambda id: {'@type': 'Term', '@id': id}, res.get('results', [])))
 
 
