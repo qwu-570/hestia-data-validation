@@ -6,7 +6,7 @@ from hestia_earth.utils.tools import current_time_ms
 from .log import logger
 from .validators import validate_node
 from .utils import _group_nodes, _hash_nodes
-from .mocking import auto_mock
+from .terms import preload_all_terms
 from .gee import init_gee_by_nodes
 
 __path__ = extend_path(__path__, __name__)
@@ -27,7 +27,7 @@ def validate(nodes: List[dict]):
         The list of errors for each node, which can be empty if no errors detected.
     """
     now = current_time_ms()
-    auto_mock()
+    preload_all_terms()
     nodes = init_gee_by_nodes(nodes)
     with ThreadPoolExecutor() as executor:
         results = list(executor.map(validate_node(_group_nodes(nodes), _hash_nodes(nodes)), nodes))

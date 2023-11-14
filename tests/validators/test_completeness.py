@@ -2,7 +2,7 @@ import json
 from unittest.mock import patch
 from hestia_earth.schema import SiteSiteType, TermTermType
 
-from tests.utils import fixtures_path
+from tests.utils import FUEL_TERM_IDS, fixtures_path, fake_get_terms
 from hestia_earth.validation.validators.completeness import (
     validate_completeness, _validate_all_values, _validate_cropland, _validate_material, _validate_animalFeed
 )
@@ -10,7 +10,8 @@ from hestia_earth.validation.validators.completeness import (
 class_path = 'hestia_earth.validation.validators.completeness'
 
 
-def test_validate_completeness_valid():
+@patch(f"{class_path}.get_terms", side_effect=fake_get_terms)
+def test_validate_completeness_valid(*args):
     with open(f"{fixtures_path}/completeness/valid.json") as f:
         data = json.load(f)
     assert validate_completeness({'completeness': data}) is True
@@ -64,13 +65,7 @@ def test_validate_cropland_warning():
     ]
 
 
-FUEL_IDS = [
-    'petrol',
-    'diesel'
-]
-
-
-@patch(f"{class_path}.get_fuel_terms", return_value=FUEL_IDS)
+@patch(f"{class_path}.get_terms", side_effect=fake_get_terms)
 def test_validate_material_valid(*args):
     with open(f"{fixtures_path}/completeness/material/valid-incomplete.json") as f:
         data = json.load(f)
@@ -85,7 +80,7 @@ def test_validate_material_valid(*args):
     assert _validate_material(data) is True
 
 
-@patch(f"{class_path}.get_fuel_terms", return_value=FUEL_IDS)
+@patch(f"{class_path}.get_terms", side_effect=fake_get_terms)
 def test_validate_material_error(*args):
     with open(f"{fixtures_path}/completeness/material/error.json") as f:
         data = json.load(f)
@@ -94,17 +89,12 @@ def test_validate_material_error(*args):
         'dataPath': '.completeness.material',
         'message': 'must be set to false when specifying fuel use',
         'params': {
-            'allowedValues': FUEL_IDS
+            'allowedValues': FUEL_TERM_IDS
         }
     }
 
 
-FORAGE_IDS = [
-    'wheatFreshForage'
-]
-
-
-@patch(f"{class_path}.get_forage_terms", return_value=FORAGE_IDS)
+@patch(f"{class_path}.get_terms", side_effect=fake_get_terms)
 def test_validate_animalFeed_valid(*args):
     with open(f"{fixtures_path}/completeness/animalFeed/valid-animals.json") as f:
         data = json.load(f)
@@ -119,7 +109,7 @@ def test_validate_animalFeed_valid(*args):
     assert _validate_animalFeed(data, data.get('site')) is True
 
 
-@patch(f"{class_path}.get_forage_terms", return_value=FORAGE_IDS)
+@patch(f"{class_path}.get_terms", side_effect=fake_get_terms)
 def test_validate_animalFeed_error(*args):
     with open(f"{fixtures_path}/completeness/animalFeed/error-animals.json") as f:
         data = json.load(f)

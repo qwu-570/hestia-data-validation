@@ -2,7 +2,7 @@ from hestia_earth.utils.lookup import download_lookup, get_table_value, column_n
 from hestia_earth.utils.tools import flatten
 
 from hestia_earth.validation.utils import _filter_list_errors
-from hestia_earth.validation.terms import get_methodModels
+from hestia_earth.validation.terms import TERMS_QUERY, get_terms
 
 IGNORE_MODELS = [
     'aggregatedModels'  # used only for aggregations, should not be shown as possible values
@@ -25,7 +25,7 @@ def _is_method_allowed(lookup, term_id: str, model: str):
 
 def validate_characterisedIndicator_model(node: dict, list_key: str):
     lookup = download_lookup('characterisedIndicator-model-mapping.csv', keep_in_memory=False)
-    models = get_methodModels()
+    models = get_terms(TERMS_QUERY.MODEL)
 
     def validate(values: tuple):
         index, value = values

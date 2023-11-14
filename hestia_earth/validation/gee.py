@@ -103,11 +103,13 @@ def get_region_id(node: dict):
 
 
 def get_region_distance(gid: str, latitude: float, longitude: float):
-    global _caching
+    def exec_func():
+        return round(get_distance_to_coordinates(gid, latitude=latitude, longitude=longitude) / 1000)
+
     try:
         from hestia_earth.earth_engine.gadm import get_distance_to_coordinates
         return _run_with_cache('get_region_distance',
                                {'gid': gid, 'latitude': latitude, 'longitude': longitude},
-                               round(get_distance_to_coordinates(gid, latitude=latitude, longitude=longitude) / 1000))
+                               exec_func)
     except Exception:
         return None

@@ -4,7 +4,6 @@
 [![Coverage Report](https://gitlab.com/hestia-earth/hestia-data-validation/badges/master/coverage.svg)](https://gitlab.com/hestia-earth/hestia-data-validation/commits/master)
 [![Documentation Status](https://readthedocs.org/projects/hestia-data-validation/badge/?version=latest)](https://hestia-data-validation.readthedocs.io/en/latest/?badge=latest)
 
-
 ## Install
 
 ```bash
@@ -20,7 +19,14 @@ from hestia_earth.validation import validate
 errors = validate(nodes)
 ```
 
-Note: if you want to validate existing data (with `@type` and `@id` fields), please set the following environment variable:
+Note 1: if you want to validate existing data (with `@type` and `@id` fields), please set the following environment variable:
+
 ```
 VALIDATE_EXISTING_NODES=true
+```
+
+Note 2: to skip searching for terms using the Hestia API, please enable mocking:
+
+```
+ENABLE_MOCKING=true
 ```

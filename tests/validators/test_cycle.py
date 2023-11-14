@@ -3,7 +3,7 @@ import os
 import json
 from hestia_earth.schema import SiteSiteType, CycleFunctionalUnit
 
-from tests.utils import fixtures_path
+from tests.utils import fixtures_path, fake_get_terms
 from hestia_earth.validation.utils import _group_nodes
 from hestia_earth.validation.validators.cycle import (
     validate_cycle,
@@ -25,14 +25,10 @@ from hestia_earth.validation.validators.cycle import (
 
 fixtures_folder = os.path.join(fixtures_path, 'cycle')
 class_path = 'hestia_earth.validation.validators.cycle'
-cropResidue = [
-    'aboveGroundCropResidueRemoved', 'aboveGroundCropResidueIncorporated', 'aboveGroundCropResidueTotal',
-    'aboveGroundCropResidueLeftOnField', 'aboveGroundCropResidueBurnt',
-    'belowGroundCropResidue'
-]
 
 
-def test_validate_cycle_valid():
+@patch('hestia_earth.validation.validators.completeness.get_terms', return_value=fake_get_terms)
+def test_validate_cycle_valid(*args):
     with open(f"{fixtures_folder}/valid.json") as f:
         node = json.load(f)
     assert validate_cycle(node) == [True] * 75
@@ -149,14 +145,14 @@ def test_validate_sum_aboveGroundCropResidue_invalid():
     }
 
 
-@patch(f"{class_path}.get_crop_residue_terms", return_value=cropResidue)
+@patch(f"{class_path}.get_terms", side_effect=fake_get_terms)
 def test_validate_crop_residue_complete_valid(*args):
     with open(f"{fixtures_folder}/cropResidue/complete/valid.json") as f:
         data = json.load(f)
     assert validate_crop_residue_complete(data, data.get('site')) is True
 
 
-@patch(f"{class_path}.get_crop_residue_terms", return_value=cropResidue)
+@patch(f"{class_path}.get_terms", side_effect=fake_get_terms)
 def test_validate_crop_residue_complete_invalid(*args):
     with open(f"{fixtures_folder}/cropResidue/complete/invalid.json") as f:
         data = json.load(f)
@@ -170,13 +166,15 @@ def test_validate_crop_residue_complete_invalid(*args):
     }
 
 
-def test_validate_crop_residue_incomplete_valid():
+@patch(f"{class_path}.get_terms", side_effect=fake_get_terms)
+def test_validate_crop_residue_incomplete_valid(*args):
     with open(f"{fixtures_folder}/cropResidue/incomplete/valid.json") as f:
         data = json.load(f)
     assert validate_crop_residue_incomplete(data, data.get('site')) is True
 
 
-def test_validate_crop_residue_incomplete_invalid():
+@patch(f"{class_path}.get_terms", side_effect=fake_get_terms)
+def test_validate_crop_residue_incomplete_invalid(*args):
     with open(f"{fixtures_folder}/cropResidue/incomplete/invalid.json") as f:
         data = json.load(f)
     assert validate_crop_residue_incomplete(data, data.get('site')) == {

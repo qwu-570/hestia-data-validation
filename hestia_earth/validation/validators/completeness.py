@@ -3,7 +3,7 @@ from hestia_earth.utils.model import filter_list_term_type
 from hestia_earth.utils.tools import list_sum
 
 from hestia_earth.validation.utils import _filter_list_errors, is_live_animal_cycle
-from hestia_earth.validation.terms import get_fuel_terms, get_forage_terms
+from hestia_earth.validation.terms import TERMS_QUERY, get_terms
 
 
 def _validate_cropland(data_completeness: dict, site: dict):
@@ -47,7 +47,7 @@ def _has_terms(cycle: dict, term_ids: list, allow_no_value: bool = True):
 
 def _validate_material(cycle: dict):
     is_complete = cycle.get('completeness', {}).get(TermTermType.MATERIAL.value, False)
-    fuel_ids = get_fuel_terms()
+    fuel_ids = get_terms(TERMS_QUERY.FUEL)
     return not is_complete or not _has_terms(cycle, fuel_ids, allow_no_value=True) or _has_material_terms(cycle) or {
         'level': 'error',
         'dataPath': f".completeness.{TermTermType.MATERIAL.value}",
@@ -62,7 +62,7 @@ def _validate_animalFeed(cycle: dict, site: dict):
     is_complete = cycle.get('completeness', {}).get('animalFeed', False)
     site_type = site.get('siteType')
     is_liveAnimal = is_live_animal_cycle(cycle)
-    has_forage = _has_terms(cycle, get_forage_terms(), allow_no_value=False) if is_liveAnimal else False
+    has_forage = _has_terms(cycle, get_terms(TERMS_QUERY.FORAGE), allow_no_value=False) if is_liveAnimal else False
     return not is_complete or site_type not in [
         SiteSiteType.CROPLAND.value,
         SiteSiteType.PERMANENT_PASTURE.value,

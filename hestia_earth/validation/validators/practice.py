@@ -4,7 +4,7 @@ from hestia_earth.utils.tools import flatten, list_sum, non_empty_list
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 
 from hestia_earth.validation.utils import _filter_list_errors, get_term_lookup_value
-from hestia_earth.validation.terms import get_rice_terms
+from hestia_earth.validation.terms import TERMS_QUERY, get_terms
 
 
 def _valid_list_sum(practices: list):
@@ -80,7 +80,7 @@ def validate_waterRegime(practices: list):
 
 
 def validate_waterRegime_rice_products(cycle: dict, list_key: str = 'practices'):
-    all_rice_product_ids = get_rice_terms()
+    all_rice_product_ids = get_terms(TERMS_QUERY.RICE)
     products = cycle.get('products', [])
     rice_products = non_empty_list([
         find_term_match(products, term_id, None) for term_id in all_rice_product_ids

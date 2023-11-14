@@ -7,7 +7,7 @@ from hestia_earth.utils.lookup import get_table_value, download_lookup, column_n
 from hestia_earth.validation.utils import (
     _filter_list_errors, _find_linked_node, _value_average, _list_sum_terms, is_same_product
 )
-from hestia_earth.validation.terms import get_crop_residue_terms
+from hestia_earth.validation.terms import TERMS_QUERY, get_terms
 from .aggregated_shared import (
     validate_quality_score_min
 )
@@ -121,7 +121,7 @@ def validate_sum_aboveGroundCropResidue(products: list):
 def _crop_residue_fate(cycle: dict):
     practices = filter_list_term_type(cycle.get('practices', []), TermTermType.CROPRESIDUEMANAGEMENT)
     products = filter_list_term_type(cycle.get('products', []), TermTermType.CROPRESIDUE)
-    terms = get_crop_residue_terms()
+    terms = get_terms(TERMS_QUERY.CROP_RESIDUE)
     above_terms = list(filter(lambda term: term.startswith('above'), terms))
     sum_above_ground = _list_sum_terms(products, above_terms)
     below_terms = list(filter(lambda term: term.startswith('below'), terms))

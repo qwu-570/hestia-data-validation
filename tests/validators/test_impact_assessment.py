@@ -1,7 +1,8 @@
+from unittest.mock import patch
 import os
 import json
 
-from tests.utils import fixtures_path
+from tests.utils import fixtures_path, fake_get_terms
 from hestia_earth.validation.validators.impact_assessment import (
     validate_impact_assessment,
     validate_impact_assessment_aggregated,
@@ -12,7 +13,8 @@ from hestia_earth.validation.validators.impact_assessment import (
 fixtures_folder = os.path.join(fixtures_path, 'impactAssessment')
 
 
-def test_validate_impact_assessment_valid():
+@patch('hestia_earth.validation.validators.indicator.get_terms', return_value=fake_get_terms)
+def test_validate_impact_assessment_valid(*args):
     with open(f"{fixtures_folder}/valid.json") as f:
         node = json.load(f)
     assert validate_impact_assessment(node) == [True] * 19

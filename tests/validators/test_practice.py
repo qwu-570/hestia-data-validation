@@ -1,9 +1,8 @@
 from unittest.mock import patch
 import json
-
 from hestia_earth.schema import SiteSiteType
 
-from tests.utils import fixtures_path
+from tests.utils import fixtures_path, fake_get_terms
 from hestia_earth.validation.validators.practice import (
     validate_defaultValue,
     validate_cropResidueManagement,
@@ -21,7 +20,6 @@ from hestia_earth.validation.validators.practice import (
 )
 
 class_path = 'hestia_earth.validation.validators.practice'
-RICE_TERM_IDS = ['riceMeal', 'riceGrainInHuskUpland']
 
 
 def test_validate_defaultValue_valid():
@@ -95,7 +93,7 @@ def test_validate_waterRegime_invalid():
     }
 
 
-@patch(f"{class_path}.get_rice_terms", return_value=RICE_TERM_IDS)
+@patch(f"{class_path}.get_terms", side_effect=fake_get_terms)
 def test_validate_waterRegime_rice_products_valid(*args):
     # no practices should be valid
     assert validate_waterRegime_rice_products({}, 'practices') is True
@@ -105,7 +103,7 @@ def test_validate_waterRegime_rice_products_valid(*args):
     assert validate_waterRegime_rice_products(cycle) is True
 
 
-@patch(f"{class_path}.get_rice_terms", return_value=RICE_TERM_IDS)
+@patch(f"{class_path}.get_terms", side_effect=fake_get_terms)
 def test_validate_waterRegime_rice_products_invalid(*args):
     with open(f"{fixtures_path}/practice/waterRegime/rice/invalid.json") as f:
         cycle = json.load(f)
