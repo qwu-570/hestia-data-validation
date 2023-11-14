@@ -30,11 +30,11 @@
   },
   "homepage": "https://gitlab.com/hestia-earth/hestia-data-validation#readme",
   "devDependencies": {
-    "@commitlint/cli": "^17.6.5",
-    "@commitlint/config-conventional": "^17.6.5",
-    "@hestia-earth/json-schema": "^23.1.0",
-    "@hestia-earth/schema": "^23.1.0",
-    "@hestia-earth/schema-validation": "^23.1.0",
+    "@commitlint/cli": "^17.8.1",
+    "@commitlint/config-conventional": "^17.8.1",
+    "@hestia-earth/json-schema": "^24.1.0",
+    "@hestia-earth/schema": "^24.1.0",
+    "@hestia-earth/schema-validation": "^24.1.0",
     "husky": "^4.3.8",
     "standard-version": "^9.5.0"
   },
