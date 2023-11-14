@@ -38,6 +38,14 @@ def _run_with_cache(func_name: str, args: dict, func):
     return _caching[key]
 
 
+def _should_cache_node(node: dict):
+    return all([
+        node.get('@type', node.get('type')) in ENABLE_TYPES,
+        not node.get('aggregated', False),
+        'latitude' in node and 'longitude' in node
+    ])
+
+
 def _node_key(node: dict): return '/'.join([node.get('type', node.get('@type')), node.get('id', node.get('@id'))])
 
 
@@ -47,7 +55,7 @@ def _cache_nodes(nodes: list):
     now = current_time_ms()
 
     cached_nodes = _run_values([
-        (n, 0) for n in nodes  # expecting tuple with area_size
+        (n, 0) for n in filter(_should_cache_node, nodes)  # expecting tuple with area_size
     ], ParamType.COORDINATES, _RASTERS, _VECTORS, years=[])
     nodes_mapping = reduce(lambda prev, curr: prev | {_node_key(curr): curr}, cached_nodes, {})
 
@@ -58,21 +66,15 @@ def _cache_nodes(nodes: list):
 
 def init_gee_by_nodes(nodes: list):
     # need to validate for non-aggregated Site or Oganisation with coordinates
-    enabled_nodes = [
-        n for n in nodes if all([
-            n.get('@type', n.get('type')) in ENABLE_TYPES,
-            not n.get('aggregated', False),
-            'latitude' in n and 'longitude' in n
-        ])
-    ]
+    enabled_nodes = list(filter(_should_cache_node, nodes))
     should_init = len(enabled_nodes) > 0
-    if should_init and ENABLED:
-        try:
-            from hestia_earth.earth_engine import init_gee
-        except ImportError:
-            logger.error("Run `pip install hestia_earth.earth_engine` to use geospatial validation")
+    if should_init and is_enabled():
+        from hestia_earth.earth_engine import init_gee
         init_gee()
-        return _cache_nodes(enabled_nodes)
+        try:
+            return _cache_nodes(nodes)
+        except Exception as e:
+            logger.error(f"An error occured while caching nodes on EE: {str(e)}")
     return nodes
 
 
