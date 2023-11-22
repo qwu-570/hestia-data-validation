@@ -234,6 +234,29 @@ def validate_products_animals(cycle: dict):
     }
 
 
+def validate_stocking_density(cycle: dict, site: dict):
+    """
+    Incite users to add the practice "Stocking density" on relative functionalUnit and permanent pasture.
+    """
+    term_id = 'stockingDensityPermanentPastureAverage'
+    is_relative = cycle.get('functionalUnit') == CycleFunctionalUnit.RELATIVE.value
+    is_permanent_pasture = site.get('siteType') == SiteSiteType.PERMANENT_PASTURE.value
+    products = cycle.get('products', [])
+    has_animals = any([
+        len(filter_list_term_type(products, [TermTermType.LIVEANIMAL, TermTermType.ANIMALPRODUCT])) > 0,
+        len(cycle.get('animals', [])) > 0
+    ])
+    has_practice = find_term_match(cycle.get('practices', []), term_id, None) is not None
+    return not all([is_relative, is_permanent_pasture, has_animals]) or has_practice or {
+        'level': 'warning',
+        'dataPath': '.practices',
+        'message': f"should add the term {term_id}",
+        'params': {
+            'expected': term_id
+        }
+    }
+
+
 def _filter_same_cycle(cycle: dict):
     def filter(impact_assessment: dict):
         ia_cycle = impact_assessment.get('cycle', {})
@@ -298,7 +321,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_possibleCoverCrop(cycle),
         validate_products_animals(cycle),
         validate_set_treatment(cycle, source) if source else True,
-        validate_functionalUnit_not_1_ha(cycle, site) if site else True
+        validate_functionalUnit_not_1_ha(cycle, site) if site else True,
+        validate_stocking_density(cycle, site) if site else True
     ]) + flatten(
         ([
             validate_list_model(cycle, 'emissions'),

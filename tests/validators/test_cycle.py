@@ -20,7 +20,8 @@ from hestia_earth.validation.validators.cycle import (
     validate_set_treatment,
     validate_products_animals,
     validate_single_linked_impact_assessment,
-    validate_functionalUnit_not_1_ha
+    validate_functionalUnit_not_1_ha,
+    validate_stocking_density
 )
 
 fixtures_folder = os.path.join(fixtures_path, 'cycle')
@@ -31,7 +32,7 @@ class_path = 'hestia_earth.validation.validators.cycle'
 def test_validate_cycle_valid(*args):
     with open(f"{fixtures_folder}/valid.json") as f:
         node = json.load(f)
-    assert validate_cycle(node) == [True] * 75
+    assert validate_cycle(node) == [True] * 76
 
 
 def test_validate_cycle_aggregated_valid():
@@ -360,5 +361,40 @@ def test_validate_functionalUnit_not_1_ha_invalid():
         'message': 'must not be equal to 1 ha',
         'params': {
             'siteType': site.get('siteType')
+        }
+    }
+
+
+def test_validate_stocking_density_valid():
+    # no products should be valid
+    assert validate_stocking_density({}, {}) is True
+
+    with open(f"{fixtures_folder}/practices/stockingDensityPermanentPastureAverage/valid.json") as f:
+        cycle = json.load(f)
+
+    # not permanent pasture is valid
+    site = {'siteType': SiteSiteType.CROPLAND.value}
+    assert validate_stocking_density(cycle, site) is True
+
+    # permanent pasture is valid
+    site = {'siteType': SiteSiteType.PERMANENT_PASTURE.value}
+    assert validate_stocking_density(cycle, site) is True
+
+
+def test_validate_stocking_density_invalid():
+    with open(f"{fixtures_folder}/practices/stockingDensityPermanentPastureAverage/invalid.json") as f:
+        cycle = json.load(f)
+
+    # not permanent pasture is valid
+    site = {'siteType': SiteSiteType.CROPLAND.value}
+    assert validate_stocking_density(cycle, site) is True
+
+    site = {'siteType': SiteSiteType.PERMANENT_PASTURE.value}
+    assert validate_stocking_density(cycle, site) == {
+        'level': 'warning',
+        'dataPath': '.practices',
+        'message': 'should add the term stockingDensityPermanentPastureAverage',
+        'params': {
+            'expected': 'stockingDensityPermanentPastureAverage'
         }
     }
