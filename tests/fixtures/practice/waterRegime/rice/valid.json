@@ -13,21 +13,25 @@
   "functionalUnit": "1 ha",
   "completeness": {
     "@type": "Completeness",
-    "operations": false,
     "electricityFuel": false,
     "material": true,
     "transport": true,
     "fertiliser": true,
-    "soilAmendments": true,
-    "pesticidesAntibiotics": true,
     "water": true,
     "animalFeed": true,
-    "liveAnimals": true,
-    "other": false,
-    "products": true,
     "cropResidue": false,
     "excreta": true,
-    "waste": false
+    "waste": false,
+    "seed": false,
+    "pesticideVeterinaryDrug": true,
+    "liveAnimalInput": true,
+    "operation": false,
+    "soilAmendment": true,
+    "product": true,
+    "otherChemical": false,
+    "grazedForage": false,
+    "ingredient": false,
+    "animalHerd": false
   },
   "products": [
     {

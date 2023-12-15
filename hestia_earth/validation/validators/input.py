@@ -99,7 +99,7 @@ def _get_stats_by_group_key(key: str, country_id: str, product_id: str, input_id
 
 def _completeness_key(key: str):
     return 'fertiliser' if key in FERTILISER_COLUMNS else (
-        'pesticidesAntibiotics' if key == PESTICIDE_COLUMN
+        'pesticideVeterinaryDrug' if key == PESTICIDE_COLUMN
         else 'water' if key == IRRIGATION_COLUMN
         else ''
     )

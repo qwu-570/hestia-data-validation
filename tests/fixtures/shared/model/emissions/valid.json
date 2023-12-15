@@ -26,7 +26,7 @@
         "name": "Seed",
         "units": "kg",
         "definition": "The seed of a crop.",
-        "termType": "other"
+        "termType": "seed"
       },
       "value": [
         120
@@ -79,19 +79,23 @@
     "electricityFuel": true,
     "material": true,
     "fertiliser": true,
-    "other": true,
-    "soilAmendments": true,
-    "pesticidesAntibiotics": true,
     "water": true,
-    "products": true,
     "cropResidue": false,
     "animalFeed": true,
     "@type": "Completeness",
     "transport": false,
     "excreta": true,
     "waste": true,
-    "liveAnimals": true,
-    "operations": true
+    "seed": true,
+    "pesticideVeterinaryDrug": true,
+    "liveAnimalInput": true,
+    "operation": true,
+    "soilAmendment": true,
+    "product": true,
+    "otherChemical": false,
+    "grazedForage": false,
+    "ingredient": false,
+    "animalHerd": false
   },
   "defaultMethodClassification": "modelled",
   "defaultMethodClassificationDescription": "description"

@@ -13,22 +13,26 @@
   },
   "aggregated": true,
   "completeness": {
-    "operations": false,
     "electricityFuel": false,
     "material": false,
     "transport": false,
     "fertiliser": false,
-    "soilAmendments": false,
-    "pesticidesAntibiotics": false,
     "water": false,
     "animalFeed": false,
-    "liveAnimals": false,
-    "other": false,
-    "products": false,
     "cropResidue": false,
     "excreta": false,
     "waste": false,
-    "@type": "Completeness"
+    "@type": "Completeness",
+    "seed": false,
+    "pesticideVeterinaryDrug": false,
+    "liveAnimalInput": false,
+    "operation": false,
+    "soilAmendment": false,
+    "product": false,
+    "otherChemical": false,
+    "grazedForage": false,
+    "ingredient": false,
+    "animalHerd": false
   },
   "inputs": [
     {
@@ -54,7 +58,7 @@
       "term": {
         "@type": "Term",
         "name": "Seed",
-        "termType": "other",
+        "termType": "seed",
         "@id": "seed",
         "units": "kg"
       },

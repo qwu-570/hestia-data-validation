@@ -39,7 +39,7 @@ def test_validate_linked_terms_invalid():
                     '@id': 'seed',
                     '@type': 'Term',
                     'name': 'Seed',
-                    'termType': 'other'
+                    'termType': 'seed'
                 }
             ]
         }
