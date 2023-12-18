@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.27.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.26.0...v0.27.0) (2023-12-18)
+
+
+### ⚠ BREAKING CHANGES
+
+* Min schema version required is `25.0.0`.
+
+### Features
+
+* **cycle:** validate stocking density specified on permanent pasture ([c337054](https://gitlab.com/hestia-earth/hestia-data-validation/commit/c337054f749f9b1cfbbb06bb40be64b90a98688e))
+* update to schema 25 ([2c13934](https://gitlab.com/hestia-earth/hestia-data-validation/commit/2c139349e6933a4631de8fb78118a41443151edc))
+
 ## [0.26.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.25.4...v0.26.0) (2023-11-21)
 
 
