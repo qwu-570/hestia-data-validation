@@ -19,8 +19,7 @@
         "term": {
           "@id": "maizeGrain",
           "@type": "Term"
-        },
-        "fate": "sold"
+        }
       },
       "functionalUnitQuantity": 1,
       "dataPrivate": true,

@@ -169,20 +169,19 @@ def _match_el(source: dict, dest: dict, fields: list):
             _get_dict_key(source, keys[0]) or [],
             _get_dict_key(dest, keys[0]) or [],
             keys[1]
-        ) if is_list else (_get_dict_key(dest, key) is None or _get_dict_key(source, key) == _get_dict_key(dest, key))
+        ) if is_list else _get_dict_key(source, key) == _get_dict_key(dest, key)
 
     return all(map(match, fields))
-
-
-def is_same_product(p1: dict, p2: dict):
-    keys = UNIQUENESS_FIELDS.get(NodeType.CYCLE.value).get('products', ['term.@id'])
-    return _match_el(p1, p2, keys)
 
 
 def find_by_product(node: dict, product: dict, list_key: str = 'products'):
     keys = UNIQUENESS_FIELDS.get(node.get('type', node.get('@type')), {}).get(list_key, ['term.@id'])
     products = node.get(list_key, [])
     return next((p for p in products if _match_el(p, product, keys)), None)
+
+
+def is_same_product(p1: dict, p2: dict):
+    return find_by_product({'type': NodeType.CYCLE.value, 'products': [p1]}, p2)
 
 
 def get_term_lookup_value(term: dict, column: str):

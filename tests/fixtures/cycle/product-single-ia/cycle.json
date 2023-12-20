@@ -38,8 +38,7 @@
       "term": {
         "@id": "maizeGrain",
         "@type": "Term"
-      },
-      "fate": "sold"
+      }
     },
     {
       "@type": "Product",

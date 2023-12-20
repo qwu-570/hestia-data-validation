@@ -20,7 +20,7 @@
           "@id": "maizeGrain",
           "@type": "Term"
         },
-        "fate": "sold"
+        "fate": "saved for seeds"
       },
       "functionalUnitQuantity": 1,
       "dataPrivate": true,
@@ -47,7 +47,7 @@
           "@id": "maizeGrain",
           "@type": "Term"
         },
-        "fate": "sold"
+        "fate": "saved for seeds"
       },
       "functionalUnitQuantity": 1,
       "dataPrivate": true,

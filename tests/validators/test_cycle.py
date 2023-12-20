@@ -319,7 +319,7 @@ def test_validate_single_linked_impact_assessment_invalid():
         nodes = json.load(f).get('nodes')
     assert validate_single_linked_impact_assessment(cycle, _group_nodes(nodes)) == {
         'level': 'error',
-        'dataPath': '.products[0].term',
+        'dataPath': '.products[1].term',
         'message': 'multiple ImpactAssessment are associated with this Product',
         'params': {
             'product': {
@@ -328,7 +328,7 @@ def test_validate_single_linked_impact_assessment_invalid():
                     '@type': 'Term',
                     '@id': 'maizeGrain'
                 },
-                'fate': 'sold'
+                'fate': 'saved for seeds'
             },
             'node': {
                 'type': 'Cycle',
