@@ -153,22 +153,22 @@ def is_live_animal_cycle(cycle: dict):
 
 
 def _match_list_el(source: list, dest: list, key: str):
-    src_values = non_empty_list([x.get(key) for x in source])
-    dest_values = non_empty_list([x.get(key) for x in dest])
+    src_values = non_empty_list([_get_dict_key(x, key) for x in source])
+    dest_values = non_empty_list([_get_dict_key(x, key) for x in dest])
     return sorted(src_values) == sorted(dest_values)
 
 
 def _match_el(source: dict, dest: dict, fields: list):
     def match(key: str):
         keys = key.split('.')
-        is_list = len(keys) == 2 and (
-            isinstance(source.get(keys[0]), list) or
-            isinstance(dest.get(keys[0]), list)
+        is_list = len(keys) >= 2 and (
+            isinstance(_get_dict_key(source, keys[0]), list) or
+            isinstance(_get_dict_key(dest, keys[0]), list)
         )
         return _match_list_el(
             _get_dict_key(source, keys[0]) or [],
             _get_dict_key(dest, keys[0]) or [],
-            keys[1]
+            '.'.join(keys[1:])
         ) if is_list else _get_dict_key(source, key) == _get_dict_key(dest, key)
 
     return all(map(match, fields))
