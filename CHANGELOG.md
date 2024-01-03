@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.28.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.27.0...v0.28.0) (2024-01-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* Min schema version required is `26.0.0`.
+
+### Features
+
+* update to schema 26 ([166b931](https://gitlab.com/hestia-earth/hestia-data-validation/commit/166b9316bf573919bf605ca0538b5e2399ee6306))
+
+
+### Bug Fixes
+
+* **completeness:** use `grazedForage` instead of `animalFeed` ([b18dac8](https://gitlab.com/hestia-earth/hestia-data-validation/commit/b18dac81d42c9854e6c189f114ac2be81223eb8b))
+* **cycle:** fix validate unique IA linked to product with different unique fields ([cefba1b](https://gitlab.com/hestia-earth/hestia-data-validation/commit/cefba1bf27dc7ab2c64ef2ab5266d031fb36f153))
+* **practice:** validate pastureGrass key is `landCover` ([701a3ef](https://gitlab.com/hestia-earth/hestia-data-validation/commit/701a3ef02c96f4f6e1021a0fe316b82d52ebc854))
+
 ## [0.27.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.26.0...v0.27.0) (2023-12-18)
 
 
