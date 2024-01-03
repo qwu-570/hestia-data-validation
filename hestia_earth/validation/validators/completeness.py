@@ -58,8 +58,8 @@ def _validate_material(cycle: dict):
     }
 
 
-def _validate_animalFeed(cycle: dict, site: dict):
-    is_complete = cycle.get('completeness', {}).get('animalFeed', False)
+def _validate_grazedForage(cycle: dict, site: dict):
+    is_complete = cycle.get('completeness', {}).get('grazedForage', False)
     site_type = site.get('siteType')
     is_liveAnimal = is_live_animal_cycle(cycle)
     has_forage = _has_terms(cycle, get_terms(TERMS_QUERY.FORAGE), allow_no_value=False) if is_liveAnimal else False
@@ -68,7 +68,7 @@ def _validate_animalFeed(cycle: dict, site: dict):
         SiteSiteType.PERMANENT_PASTURE.value,
     ] or not is_liveAnimal or has_forage or {
         'level': 'error',
-        'dataPath': '.completeness.animalFeed',
+        'dataPath': '.completeness.grazedForage',
         'message': 'must have inputs representing the forage when set to true',
         'params': {
             'siteType': site_type
@@ -82,5 +82,5 @@ def validate_completeness(cycle: dict, site=None):
         _validate_all_values(data_completeness),
         _validate_material(cycle),
         _validate_cropland(data_completeness, site) if site else True,
-        _validate_animalFeed(cycle, site) if site else True
+        _validate_grazedForage(cycle, site) if site else True
     ])

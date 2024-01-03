@@ -17,25 +17,20 @@
         "@type": "Term",
         "@id": "wheatFreshForage",
         "termType": "crop"
-      }
+      },
+      "value": [10]
     }
   ],
-  "products": [
+  "animals": [
     {
-      "@type": "Product",
+      "@type": "Animal",
       "term": {
         "@type": "Term",
         "@id": "broilerChicken",
         "termType": "liveAnimal"
-      }
-    },
-    {
-      "@type": "Product",
-      "term": {
-        "@type": "Term",
-        "@id": "excretaKgN",
-        "termType": "excreta"
-      }
+      },
+      "referencePeriod": "average",
+      "value": 1
     }
   ],
   "completeness": {
@@ -56,7 +51,7 @@
     "soilAmendment": true,
     "product": true,
     "otherChemical": false,
-    "grazedForage": false,
+    "grazedForage": true,
     "ingredient": false,
     "animalHerd": false
   },

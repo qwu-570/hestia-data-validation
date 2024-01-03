@@ -10,14 +10,27 @@
   },
   "dataPrivate": true,
   "endDate": "2012",
-  "products": [
+  "inputs": [
     {
-      "@type": "Product",
+      "@type": "Input",
       "term": {
         "@type": "Term",
-        "@id": "excretaKgN",
-        "termType": "excreta"
-      }
+        "@id": "wheatCrop",
+        "termType": "crop"
+      },
+      "value": [10]
+    }
+  ],
+  "animals": [
+    {
+      "@type": "Animal",
+      "term": {
+        "@type": "Term",
+        "@id": "broilerChicken",
+        "termType": "liveAnimal"
+      },
+      "referencePeriod": "average",
+      "value": 1
     }
   ],
   "completeness": {
@@ -38,7 +51,7 @@
     "soilAmendment": true,
     "product": true,
     "otherChemical": false,
-    "grazedForage": false,
+    "grazedForage": true,
     "ingredient": false,
     "animalHerd": false
   },

@@ -10,28 +10,7 @@
   },
   "dataPrivate": true,
   "endDate": "2012",
-  "inputs": [
-    {
-      "@type": "Input",
-      "term": {
-        "@type": "Term",
-        "@id": "wheatFreshForage",
-        "termType": "crop"
-      },
-      "value": [
-        10
-      ]
-    }
-  ],
   "products": [
-    {
-      "@type": "Product",
-      "term": {
-        "@type": "Term",
-        "@id": "broilerChicken",
-        "termType": "liveAnimal"
-      }
-    },
     {
       "@type": "Product",
       "term": {
@@ -59,7 +38,7 @@
     "soilAmendment": true,
     "product": true,
     "otherChemical": false,
-    "grazedForage": false,
+    "grazedForage": true,
     "ingredient": false,
     "animalHerd": false
   },
