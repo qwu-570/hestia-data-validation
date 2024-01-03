@@ -207,20 +207,20 @@ def validate_liveAnimal_system(data: dict):
 PASTURE_GRASS_TERM_ID = 'pastureGrass'
 
 
-def validate_pastureGrass_key_units(data: dict, list_key: str = 'practices'):
-    validate_key_units = 'ha'
+def validate_pastureGrass_key_termType(data: dict, list_key: str = 'practices'):
+    validate_key_termType = TermTermType.LANDCOVER.value
 
     def validate(values: tuple):
         index, practice = values
         term_id = practice.get('term', {}).get('@id')
-        key_units = practice.get('key', {}).get('units')
-        return term_id != PASTURE_GRASS_TERM_ID or not key_units or key_units == validate_key_units or {
+        key_termType = practice.get('key', {}).get('termType')
+        return term_id != PASTURE_GRASS_TERM_ID or not key_termType or key_termType == validate_key_termType or {
             'level': 'error',
             'dataPath': f".{list_key}[{index}].key",
-            'message': f"{PASTURE_GRASS_TERM_ID} key units must be '{validate_key_units}'",
+            'message': f"{PASTURE_GRASS_TERM_ID} key termType must be '{validate_key_termType}'",
             'params': {
-                'value': key_units,
-                'expected': validate_key_units,
+                'value': key_termType,
+                'expected': validate_key_termType,
                 'term': practice.get('key', {})
             }
         }

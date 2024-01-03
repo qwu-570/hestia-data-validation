@@ -8,9 +8,7 @@
   "key": {
     "@type": "Term",
     "@id": "alfalfaFreshForage",
-    "units": "kg"
+    "termType": "forage"
   },
-  "value": [
-    30
-  ]
+  "value": [30]
 }

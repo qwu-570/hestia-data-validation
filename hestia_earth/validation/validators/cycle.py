@@ -26,7 +26,7 @@ from .input import (
 )
 from .practice import (
     validate_cropResidueManagement, validate_longFallowPeriod, validate_excretaManagement, validate_no_tillage,
-    validate_tillage_site_type, validate_tillage_values, validate_liveAnimal_system, validate_pastureGrass_key_units,
+    validate_tillage_site_type, validate_tillage_values, validate_liveAnimal_system, validate_pastureGrass_key_termType,
     validate_has_pastureGrass, validate_pastureGrass_key_value, validate_waterRegime, validate_defaultValue
 )
 from .product import (
@@ -404,7 +404,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_tillage_site_type(cycle.get('practices'), site) if site else True,
             validate_tillage_values(cycle.get('practices')),
             validate_liveAnimal_system(cycle),
-            validate_pastureGrass_key_units(cycle, 'practices'),
+            validate_pastureGrass_key_termType(cycle, 'practices'),
             validate_pastureGrass_key_value(cycle, 'practices'),
             validate_has_pastureGrass(cycle, site, 'practices') if site else True
         ] if len(cycle.get('practices', [])) > 0 else []) +

@@ -8,9 +8,7 @@
   "key": {
     "@type": "Term",
     "@id": "alfalfaPlant",
-    "units": "ha"
+    "termType": "landCover"
   },
-  "value": [
-    30
-  ]
+  "value": [30]
 }

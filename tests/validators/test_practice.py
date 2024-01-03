@@ -14,7 +14,7 @@ from hestia_earth.validation.validators.practice import (
     validate_tillage_site_type,
     validate_tillage_values,
     validate_liveAnimal_system,
-    validate_pastureGrass_key_units,
+    validate_pastureGrass_key_termType,
     validate_pastureGrass_key_value,
     validate_has_pastureGrass
 )
@@ -289,26 +289,26 @@ def test_validate_liveAnimal_system_invalid():
     }
 
 
-def test_validate_pastureGrass_key_units_valid():
+def test_validate_pastureGrass_key_termType_valid():
     # no practices should be valid
-    assert validate_pastureGrass_key_units({}) is True
+    assert validate_pastureGrass_key_termType({}) is True
 
-    with open(f"{fixtures_path}/practice/pastureGrass/key-units/valid.json") as f:
+    with open(f"{fixtures_path}/practice/pastureGrass/key-termType/valid.json") as f:
         practice = json.load(f)
-    assert validate_pastureGrass_key_units({'practices': [practice]}) is True
+    assert validate_pastureGrass_key_termType({'practices': [practice]}) is True
 
 
-def test_validate_pastureGrass_key_units_invalid():
-    with open(f"{fixtures_path}/practice/pastureGrass/key-units/invalid.json") as f:
+def test_validate_pastureGrass_key_termType_invalid():
+    with open(f"{fixtures_path}/practice/pastureGrass/key-termType/invalid.json") as f:
         practice = json.load(f)
-    assert validate_pastureGrass_key_units({'practices': [practice]}) == {
+    assert validate_pastureGrass_key_termType({'practices': [practice]}) == {
         'level': 'error',
         'dataPath': '.practices[0].key',
-        'message': "pastureGrass key units must be 'ha'",
+        'message': "pastureGrass key termType must be 'landCover'",
         'params': {
-            'expected': 'ha',
-            'term': {'@id': 'alfalfaFreshForage', '@type': 'Term', 'units': 'kg'},
-            'value': 'kg'
+            'expected': 'landCover',
+            'term': {'@id': 'alfalfaFreshForage', '@type': 'Term', 'termType': 'forage'},
+            'value': 'forage'
         }
     }
 
