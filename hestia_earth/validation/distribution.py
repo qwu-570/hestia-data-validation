@@ -1,4 +1,5 @@
 import os
+import math
 
 ENABLED = os.getenv('VALIDATE_DISTRIBUTION', 'true') == 'true'
 
@@ -17,7 +18,7 @@ def validate(values: list, threshold: float, get_mu_sd):
         mu, sd = get_mu_sd()
         _min = mu-(z*sd) if mu is not None else None
         _max = mu+(z*sd) if mu is not None else None
-        passes = [_min <= y <= _max if mu is not None else True for y in values]
+        passes = [_min <= y <= _max if all([mu is not None, not math.isnan(y)]) else True for y in values]
         outliers = [y for y in values if not _min <= y <= _max] if mu is not None else []
         return all(passes), outliers, max(_min or 0, 0), _max
     return exec() if ENABLED else (True, [], None, None)
