@@ -148,7 +148,7 @@ def test_validate_excreta_error():
                 'units': 'kg N'
             },
             'current': 'excretaCamelsKgN',
-            'expected': ['excretaKgN', 'excretaPoultryKgN']
+            'expected': ['excretaKgN', 'excretaPoultryKgN', 'excretaMixturesKgN']
         }
     }
 
