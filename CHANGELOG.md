@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.28.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.28.0...v0.28.1) (2024-01-22)
+
+
+### Bug Fixes
+
+* **distribution:** handle value is `nan` ([391bb4b](https://gitlab.com/hestia-earth/hestia-data-validation/commit/391bb4bea631caa1e4a2b5beace0409c48406f8f)), closes [#289](https://gitlab.com/hestia-earth/hestia-data-validation/issues/289)
+
 ## [0.28.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.27.0...v0.28.0) (2024-01-03)
 
 
