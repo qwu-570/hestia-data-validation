@@ -8,6 +8,11 @@ from hestia_earth.utils.lookup import download_lookup, get_table_value, column_n
 from hestia_earth.utils.tools import list_average, safe_parse_date, non_empty_list
 from hestia_earth.utils.model import filter_list_term_type
 
+ANIMAL_TERM_TYPES = [
+    TermTermType.LIVEANIMAL,
+    TermTermType.LIVEAQUATICSPECIES
+]
+
 
 def _next_error(values: list): return next((x for x in values if x is not True), True)
 
@@ -140,15 +145,16 @@ def _node_year(node: dict):
 
 
 def is_live_animal_cycle(cycle: dict):
+    blank_nodes = cycle.get('animals', []) + cycle.get('products', [])
+    animals = filter_list_term_type(blank_nodes, ANIMAL_TERM_TYPES)
+    return len(animals) > 0
+
+
+def contains_grazing_animals(cycle: dict):
+    blank_nodes = cycle.get('animals', []) + cycle.get('products', [])
+    animals = filter_list_term_type(blank_nodes, ANIMAL_TERM_TYPES)
     return any([
-        len(filter_list_term_type(cycle.get('animals', []), [
-            TermTermType.LIVEANIMAL,
-            TermTermType.LIVEAQUATICSPECIES
-        ])) > 0,
-        len(filter_list_term_type(cycle.get('products', []), [
-            TermTermType.LIVEANIMAL,
-            TermTermType.LIVEAQUATICSPECIES
-        ])) > 0
+        v for v in animals if get_term_lookup_value(v.get('term', {}), 'isGrazingAnimal')
     ])
 
 

@@ -108,6 +108,10 @@ def test_validate_grazedForage_valid(*args):
         data = json.load(f)
     assert _validate_grazedForage(data, data.get('site')) is True
 
+    with open(f"{fixtures_path}/completeness/grazedForage/valid-not-grazing-liveAnimal.json") as f:
+        data = json.load(f)
+    assert _validate_grazedForage(data, data.get('site')) is True
+
 
 @patch(f"{class_path}.get_terms", side_effect=fake_get_terms)
 def test_validate_grazedForage_error(*args):

@@ -26,7 +26,7 @@
       "@type": "Animal",
       "term": {
         "@type": "Term",
-        "@id": "broilerChicken",
+        "@id": "buffaloBull",
         "termType": "liveAnimal"
       },
       "referencePeriod": "average",
