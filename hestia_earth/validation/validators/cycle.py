@@ -308,6 +308,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
     """
     site = _find_linked_node(node_map, cycle.get('site', {}))
     source = _find_linked_node(node_map, cycle.get('defaultSource', {}))
+    other_sites = [_find_linked_node(node_map, s) for s in cycle.get('otherSites', [])]
     return flatten([
         validate_cycle_dates(cycle),
         validate_date_lt_today(cycle, 'startDate'),
@@ -315,7 +316,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_linked_source_privacy(cycle, 'defaultSource', node_map),
         validate_private_has_source(cycle, 'defaultSource'),
         validate_cycleDuration(cycle) if _should_validate_cycleDuration(cycle) else True,
-        validate_completeness(cycle, site) if 'completeness' in cycle else True,
+        validate_completeness(cycle, site, other_sites) if 'completeness' in cycle else True,
         validate_siteDuration(cycle),
         validate_otherSites_cycleDuration(cycle),
         validate_possibleCoverCrop(cycle),

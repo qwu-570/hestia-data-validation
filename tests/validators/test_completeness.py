@@ -4,7 +4,12 @@ from hestia_earth.schema import SiteSiteType, TermTermType
 
 from tests.utils import FUEL_TERM_IDS, fixtures_path, fake_get_terms
 from hestia_earth.validation.validators.completeness import (
-    validate_completeness, _validate_all_values, _validate_cropland, _validate_material, _validate_grazedForage
+    validate_completeness,
+    _validate_all_values,
+    _validate_cropland,
+    _validate_material,
+    _validate_grazedForage,
+    _validate_ingredient
 )
 
 class_path = 'hestia_earth.validation.validators.completeness'
@@ -134,5 +139,45 @@ def test_validate_grazedForage_error(*args):
         'message': 'must have inputs representing the forage when set to true',
         'params': {
             'siteType': 'permanent pasture'
+        }
+    }
+
+
+@patch(f"{class_path}.get_terms", side_effect=fake_get_terms)
+def test_validate_ingredient_valid(*args):
+    with open(f"{fixtures_path}/completeness/ingredient/valid.json") as f:
+        data = json.load(f)
+    assert _validate_ingredient(data, data.get('site')) is True
+
+    with open(f"{fixtures_path}/completeness/ingredient/valid-agri-food-processor-complete.json") as f:
+        data = json.load(f)
+    assert _validate_ingredient(data, data.get('site')) is True
+
+    with open(f"{fixtures_path}/completeness/ingredient/valid-agri-food-processor-incomplete.json") as f:
+        data = json.load(f)
+    assert _validate_ingredient(data, data.get('site')) is True
+
+
+@patch(f"{class_path}.get_terms", side_effect=fake_get_terms)
+def test_validate_ingredient_error(*args):
+    with open(f"{fixtures_path}/completeness/ingredient/invalid.json") as f:
+        data = json.load(f)
+    assert _validate_ingredient(data, data.get('site')) == {
+        'level': 'error',
+        'dataPath': '.completeness.ingredient',
+        'message': 'ingredients should be complete',
+        'params': {
+            'siteType': 'cropland'
+        }
+    }
+
+    with open(f"{fixtures_path}/completeness/ingredient/invalid-agri-food-processor.json") as f:
+        data = json.load(f)
+    assert _validate_ingredient(data, data.get('site')) == {
+        'level': 'error',
+        'dataPath': '.completeness.ingredient',
+        'message': 'must have inputs to represent ingredients',
+        'params': {
+            'siteType': 'agri-food processor'
         }
     }

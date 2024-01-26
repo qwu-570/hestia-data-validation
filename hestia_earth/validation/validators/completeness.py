@@ -1,4 +1,5 @@
-from hestia_earth.schema import SiteSiteType, TermTermType
+from typing import List
+from hestia_earth.schema import Completeness, SiteSiteType, TermTermType
 from hestia_earth.utils.model import filter_list_term_type
 from hestia_earth.utils.tools import list_sum
 
@@ -6,11 +7,18 @@ from hestia_earth.validation.utils import _filter_list_errors, contains_grazing_
 from hestia_earth.validation.terms import TERMS_QUERY, get_terms
 
 
+def _validate_completeness_fields(fields: List[str]):
+    all_fields = Completeness().required
+    assert all([f in all_fields for f in fields])
+
+
 def _validate_cropland(data_completeness: dict, site: dict):
     validate_keys = [
         'animalFeed',
         TermTermType.EXCRETA.value
     ]
+    _validate_completeness_fields(validate_keys)
+
     site_type = site.get('siteType')
 
     def validate_key(key: str):
@@ -46,11 +54,14 @@ def _has_terms(cycle: dict, term_ids: list, allow_no_value: bool = True):
 
 
 def _validate_material(cycle: dict):
-    is_complete = cycle.get('completeness', {}).get(TermTermType.MATERIAL.value, False)
+    completenes_key = TermTermType.MATERIAL.value
+    _validate_completeness_fields([completenes_key])
+
+    is_complete = cycle.get('completeness', {}).get(completenes_key, False)
     fuel_ids = get_terms(TERMS_QUERY.FUEL)
     return not is_complete or not _has_terms(cycle, fuel_ids, allow_no_value=True) or _has_material_terms(cycle) or {
         'level': 'error',
-        'dataPath': f".completeness.{TermTermType.MATERIAL.value}",
+        'dataPath': f".completeness.{completenes_key}",
         'message': 'must be set to false when specifying fuel use',
         'params': {
             'allowedValues': fuel_ids
@@ -59,7 +70,10 @@ def _validate_material(cycle: dict):
 
 
 def _validate_grazedForage(cycle: dict, site: dict):
-    is_complete = cycle.get('completeness', {}).get('grazedForage', False)
+    completenes_key = 'grazedForage'
+    _validate_completeness_fields([completenes_key])
+
+    is_complete = cycle.get('completeness', {}).get(completenes_key, False)
     site_type = site.get('siteType')
     has_grazing_animal = contains_grazing_animals(cycle)
     has_forage = _has_terms(cycle, get_terms(TERMS_QUERY.FORAGE), allow_no_value=False) if has_grazing_animal else False
@@ -68,7 +82,7 @@ def _validate_grazedForage(cycle: dict, site: dict):
         SiteSiteType.PERMANENT_PASTURE.value,
     ] or not has_grazing_animal or has_forage or {
         'level': 'error',
-        'dataPath': '.completeness.grazedForage',
+        'dataPath': f".completeness.{completenes_key}",
         'message': 'must have inputs representing the forage when set to true',
         'params': {
             'siteType': site_type
@@ -76,11 +90,44 @@ def _validate_grazedForage(cycle: dict, site: dict):
     }
 
 
-def validate_completeness(cycle: dict, site=None):
+def _validate_ingredient(cycle: dict, site: dict, other_sites: list = []):
+    completenes_key = 'ingredient'
+    _validate_completeness_fields([completenes_key])
+
+    is_complete = cycle.get('completeness', {}).get(completenes_key, False)
+    site_types = [site.get('siteType')] + [s.get('siteType') for s in other_sites]
+    has_inputs = len(cycle.get('inputs', [])) > 0
+    is_processor = any([site_type == SiteSiteType.AGRI_FOOD_PROCESSOR.value for site_type in site_types])
+
+    return (
+        # if complete, agri-processor must have inputs
+        not is_processor or has_inputs or {
+            'level': 'error',
+            'dataPath': f".completeness.{completenes_key}",
+            'message': 'must have inputs to represent ingredients',
+            'params': {
+                'siteType': site.get('siteType')
+            }
+        }
+    ) if is_complete else (
+        # only agri-food processor can be incomplete
+        is_processor or {
+            'level': 'error',
+            'dataPath': f".completeness.{completenes_key}",
+            'message': 'ingredients should be complete',
+            'params': {
+                'siteType': site.get('siteType')
+            }
+        }
+    )
+
+
+def validate_completeness(cycle: dict, site=None, other_sites=[]):
     data_completeness = cycle.get('completeness', {})
     return _filter_list_errors([
         _validate_all_values(data_completeness),
         _validate_material(cycle),
         _validate_cropland(data_completeness, site) if site else True,
-        _validate_grazedForage(cycle, site) if site else True
+        _validate_grazedForage(cycle, site) if site else True,
+        _validate_ingredient(cycle, site, other_sites) if site else True
     ])
