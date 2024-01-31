@@ -22,11 +22,14 @@ MUST_INCLUDE_ID_TERM_TYPES = [
     TermTermType.INORGANICFERTILISER.value
 ]
 FEED_TERM_TYPES = [
-    TermTermType.CROP.value,
     TermTermType.ANIMALPRODUCT.value,
+    TermTermType.CROP.value,
     TermTermType.FEEDFOODADDITIVE.value,
     TermTermType.FORAGE.value,
-    TermTermType.LIVEAQUATICSPECIES.value
+    TermTermType.LIVEANIMAL.value,
+    TermTermType.LIVEAQUATICSPECIES.value,
+    TermTermType.PROCESSEDFOOD.value,
+    TermTermType.WASTE.value
 ]
 FEED_SITE_TYPE = [
     SiteSiteType.CROPLAND.value,
