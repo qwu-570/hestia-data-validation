@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.28.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.28.1...v0.28.2) (2024-02-02)
+
+
+### Features
+
+* **completeness:** allow `animals` inputs to validate `grazedForage` ([6b162ba](https://gitlab.com/hestia-earth/hestia-data-validation/commit/6b162baac6ae52723545cfe51a049e081311d4c9))
+* **completeness:** update `grazedForage` to check only grazing animals ([d6962e2](https://gitlab.com/hestia-earth/hestia-data-validation/commit/d6962e21669551228feea15d14f478644e967894))
+* **completeness:** validate `ingredient` ([04759d4](https://gitlab.com/hestia-earth/hestia-data-validation/commit/04759d41f4b67d78e132e56c0a75efb8739b31fb)), closes [#294](https://gitlab.com/hestia-earth/hestia-data-validation/issues/294) [#295](https://gitlab.com/hestia-earth/hestia-data-validation/issues/295)
+* **input:** validate animal inputs for `isAnimalFeed` ([5fe0d95](https://gitlab.com/hestia-earth/hestia-data-validation/commit/5fe0d9598b0a70bf803b4a9a62c57b751f554580))
+* **measurement:** validate more measurements ([b08445e](https://gitlab.com/hestia-earth/hestia-data-validation/commit/b08445e7a1e568776a8d3be28805e677c311bf97))
+
+
+### Bug Fixes
+
+* **input:** require `processedFood` and `waste` to specify `isAnimalFeed` ([e9a1dba](https://gitlab.com/hestia-earth/hestia-data-validation/commit/e9a1dbae948e49ba7ce6065b82a8d23ff8f718ea))
+
 ### [0.28.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.28.0...v0.28.1) (2024-01-22)
 
 
