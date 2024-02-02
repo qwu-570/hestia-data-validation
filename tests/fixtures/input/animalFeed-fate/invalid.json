@@ -42,9 +42,7 @@
         "name": "Maize, grain",
         "termType": "crop"
       },
-      "value": [
-        250
-      ]
+      "value": [250]
     }
   ],
   "animals": [
@@ -58,7 +56,19 @@
         "termType": "liveAnimal"
       },
       "value": 15,
-      "referencePeriod": "average"
+      "referencePeriod": "average",
+      "inputs": [
+        {
+          "@type": "Input",
+          "term": {
+            "@id": "maizeGrain",
+            "@type": "Term",
+            "name": "Maize, grain",
+            "termType": "crop"
+          },
+          "value": [250]
+        }
+      ]
     }
   ],
   "products": [
@@ -71,9 +81,7 @@
         "units": "number",
         "termType": "liveAnimal"
       },
-      "value": [
-        10
-      ]
+      "value": [10]
     },
     {
       "@type": "Product",

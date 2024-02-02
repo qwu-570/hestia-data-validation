@@ -362,14 +362,21 @@ def test_validate_animalFeed_requires_isAnimalFeed_valid():
 
     with open(f"{fixtures_path}/input/animalFeed-fate/valid.json") as f:
         cycle = json.load(f)
-    assert validate_animalFeed_requires_isAnimalFeed(cycle, cycle.get('site'), 'inputs') is True
+    assert validate_animalFeed_requires_isAnimalFeed(cycle, cycle.get('site')) is True
 
 
 def test_validate_animalFeed_requires_isAnimalFeed_invalid():
     with open(f"{fixtures_path}/input/animalFeed-fate/invalid.json") as f:
         cycle = json.load(f)
-    assert validate_animalFeed_requires_isAnimalFeed(cycle, cycle.get('site'), 'inputs') == {
-        'level': 'error',
-        'dataPath': '.inputs[0]',
-        'message': 'must specify is it an animal feed'
-    }
+    assert validate_animalFeed_requires_isAnimalFeed(cycle, cycle.get('site')) == [
+        {
+            'level': 'error',
+            'dataPath': '.inputs[0]',
+            'message': 'must specify is it an animal feed'
+        },
+        {
+            'level': 'error',
+            'dataPath': '.animals[0].inputs[0]',
+            'message': 'must specify is it an animal feed'
+        }
+    ]

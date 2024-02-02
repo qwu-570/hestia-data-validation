@@ -323,7 +323,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_products_animals(cycle),
         validate_set_treatment(cycle, source) if source else True,
         validate_functionalUnit_not_1_ha(cycle, site) if site else True,
-        validate_stocking_density(cycle, site) if site else True
+        validate_stocking_density(cycle, site) if site else True,
+        validate_animalFeed_requires_isAnimalFeed(cycle, site) if site else True
     ]) + flatten(
         ([
             validate_list_model(cycle, 'emissions'),
@@ -356,7 +357,6 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_input_country(cycle, 'inputs'),
             validate_related_impacts(cycle, 'inputs', node_map),
             validate_input_distribution_value(cycle, site, 'inputs') if site else True,
-            validate_animalFeed_requires_isAnimalFeed(cycle, site, 'inputs') if site else True,
             validate_duplicated_term_units(cycle, 'inputs', DUPLICATED_TERM_UNITS_TERM_TYPES)
         ] if len(cycle.get('inputs', [])) > 0 else []) +
         ([

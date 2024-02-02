@@ -2,7 +2,7 @@ import traceback
 from hestia_earth.schema import NodeType, TermTermType, SiteSiteType
 from hestia_earth.utils.model import find_term_match, find_primary_product
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
-from hestia_earth.utils.tools import non_empty_list
+from hestia_earth.utils.tools import non_empty_list, flatten
 from hestia_earth.distribution.cycle import (
     group_cycle_inputs, get_input_group, FERTILISER_COLUMNS, PESTICIDE_COLUMN, IRRIGATION_COLUMN
 )
@@ -160,7 +160,7 @@ def validate_input_distribution_value(
         return True
 
 
-def validate_animalFeed_requires_isAnimalFeed(cycle: dict, site: dict, list_key: str = 'inputs'):
+def validate_animalFeed_requires_isAnimalFeed(cycle: dict, site: dict):
     site_type = site.get('siteType')
     is_liveAnimal = is_live_animal_cycle(cycle)
 
@@ -169,9 +169,19 @@ def validate_animalFeed_requires_isAnimalFeed(cycle: dict, site: dict, list_key:
         term_type = input.get('term', {}).get('termType')
         return term_type not in FEED_TERM_TYPES or input.get('isAnimalFeed') is not None or {
             'level': 'error',
-            'dataPath': f".{list_key}[{index}]",
+            'dataPath': f".inputs[{index}]",
             'message': 'must specify is it an animal feed'
         }
 
-    return site_type not in FEED_SITE_TYPE or not is_liveAnimal or \
-        _filter_list_errors(map(validate, enumerate(cycle.get(list_key, []))))
+    def validate_animal(values: tuple):
+        index, blank_node = values
+        errors = list(map(validate, enumerate(blank_node.get('inputs', []))))
+        return _filter_list_errors(
+            [update_error_path(error, 'animals', index) for error in errors if error is not True]
+        )
+
+    return site_type not in FEED_SITE_TYPE or not is_liveAnimal or _filter_list_errors(
+        flatten(list(map(validate, enumerate(cycle.get('inputs', [])))) + [
+            list(map(validate_animal, enumerate(cycle.get('animals', []))))
+        ])
+    )
