@@ -1,7 +1,7 @@
 from typing import List
 from hestia_earth.schema import Completeness, SiteSiteType, TermTermType
 from hestia_earth.utils.model import filter_list_term_type
-from hestia_earth.utils.tools import list_sum
+from hestia_earth.utils.tools import list_sum, flatten
 
 from hestia_earth.validation.utils import _filter_list_errors, contains_grazing_animals
 from hestia_earth.validation.terms import TERMS_QUERY, get_terms
@@ -48,9 +48,9 @@ def _has_material_terms(cycle: dict):
     return len(materials) > 0 and list_sum(materials[0].get('value', [0])) > 0
 
 
-def _has_terms(cycle: dict, term_ids: list, allow_no_value: bool = True):
-    inputs = [input for input in cycle.get('inputs', []) if input.get('term', {}).get('@id') in term_ids]
-    return len(inputs) > 0 if allow_no_value else any([len(input.get('value', [])) > 0 for input in inputs])
+def _has_terms(blank_nodes: list, term_ids: list, allow_no_value: bool = True):
+    values = [v for v in blank_nodes if v.get('term', {}).get('@id') in term_ids]
+    return len(values) > 0 if allow_no_value else any([len(v.get('value', [])) > 0 for v in values])
 
 
 def _validate_material(cycle: dict):
@@ -59,7 +59,7 @@ def _validate_material(cycle: dict):
 
     is_complete = cycle.get('completeness', {}).get(completenes_key, False)
     fuel_ids = get_terms(TERMS_QUERY.FUEL)
-    return not is_complete or not _has_terms(cycle, fuel_ids, allow_no_value=True) or _has_material_terms(cycle) or {
+    return not is_complete or not _has_terms(cycle.get('inputs', []), fuel_ids, True) or _has_material_terms(cycle) or {
         'level': 'error',
         'dataPath': f".completeness.{completenes_key}",
         'message': 'must be set to false when specifying fuel use',
@@ -76,7 +76,14 @@ def _validate_grazedForage(cycle: dict, site: dict):
     is_complete = cycle.get('completeness', {}).get(completenes_key, False)
     site_type = site.get('siteType')
     has_grazing_animal = contains_grazing_animals(cycle)
-    has_forage = _has_terms(cycle, get_terms(TERMS_QUERY.FORAGE), allow_no_value=False) if has_grazing_animal else False
+
+    forage_terms = get_terms(TERMS_QUERY.FORAGE) if has_grazing_animal else []
+    has_forage = _has_terms(
+        flatten(cycle.get('inputs', []) + [a.get('inputs', []) for a in cycle.get('animals', [])]),
+        forage_terms,
+        allow_no_value=False
+    ) if has_grazing_animal else False
+
     return not is_complete or site_type not in [
         SiteSiteType.CROPLAND.value,
         SiteSiteType.PERMANENT_PASTURE.value,

@@ -105,6 +105,10 @@ def test_validate_grazedForage_valid(*args):
         data = json.load(f)
     assert _validate_grazedForage(data, data.get('site')) is True
 
+    with open(f"{fixtures_path}/completeness/grazedForage/valid-animal-inputs.json") as f:
+        data = json.load(f)
+    assert _validate_grazedForage(data, data.get('site')) is True
+
     with open(f"{fixtures_path}/completeness/grazedForage/valid-products.json") as f:
         data = json.load(f)
     assert _validate_grazedForage(data, data.get('site')) is True

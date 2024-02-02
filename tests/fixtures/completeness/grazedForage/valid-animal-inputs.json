@@ -1,0 +1,60 @@
+{
+  "id": "id",
+  "type": "Cycle",
+  "name": "cycle",
+  "functionalUnit": "1 ha",
+  "site": {
+    "id": "1",
+    "type": "Site",
+    "siteType": "permanent pasture"
+  },
+  "dataPrivate": true,
+  "endDate": "2012",
+  "animals": [
+    {
+      "@type": "Animal",
+      "term": {
+        "@type": "Term",
+        "@id": "buffaloBull",
+        "termType": "liveAnimal"
+      },
+      "referencePeriod": "average",
+      "value": 1,
+      "inputs": [
+        {
+          "@type": "Input",
+          "term": {
+            "@type": "Term",
+            "@id": "wheatFreshForage",
+            "termType": "crop"
+          },
+          "value": [10]
+        }
+      ]
+    }
+  ],
+  "completeness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertiliser": true,
+    "water": true,
+    "cropResidue": true,
+    "animalFeed": true,
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "seed": true,
+    "pesticideVeterinaryDrug": true,
+    "liveAnimalInput": true,
+    "operation": true,
+    "soilAmendment": true,
+    "product": true,
+    "otherChemical": false,
+    "grazedForage": true,
+    "ingredient": false,
+    "animalHerd": false
+  },
+  "defaultMethodClassification": "modelled",
+  "defaultMethodClassificationDescription": "description"
+}
