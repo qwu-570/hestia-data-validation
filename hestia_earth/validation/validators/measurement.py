@@ -1,3 +1,4 @@
+import importlib
 from functools import reduce
 from hestia_earth.schema import TermTermType
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
@@ -10,19 +11,11 @@ from .shared import need_validate_coordinates, value_difference
 
 SOIL_TEXTURE_IDS = ['sandContent', 'siltContent', 'clayContent']
 
-
-def _precipitationAnnual(site: dict, measurement: dict):
-    from hestia_earth.models.geospatialDatabase.precipitationAnnual import _run
-    year = _node_year(measurement)
-    result = _run(site, year) if year and need_validate_coordinates(site) else None
-    return result
-
-
 MEASUREMENTS_MODELS = {
-    'precipitationAnnual': [
-        'geospatialDatabase',
-        _precipitationAnnual
-    ]
+    'precipitationAnnual': {'model': 'geospatialDatabase', 'runByYear': True},
+    'precipitationLongTermAnnualMean': {'model': 'geospatialDatabase', 'runByYear': False},
+    'temperatureAnnual': {'model': 'geospatialDatabase', 'runByYear': True},
+    'temperatureLongTermAnnualMean': {'model': 'geospatialDatabase', 'runByYear': False}
 }
 
 
@@ -189,16 +182,30 @@ def validate_require_startDate_endDate(site: dict, list_key: str):
     return _filter_list_errors(flatten(map(validate, enumerate(site.get(list_key, [])))))
 
 
+def _run_from_model(site: dict, blank_node: dict):
+    term_id = blank_node.get('term', {}).get('@id')
+    params = MEASUREMENTS_MODELS.get(term_id, {})
+    year = _node_year(blank_node)
+    should_run = need_validate_coordinates(site)
+    model_run = importlib.import_module(
+        f"hestia_earth.models.{params.get('model')}.{term_id}"
+    )._run if params.get('model') else None
+    return (
+        model_run(site, year) if params.get('runByYear', False) else model_run(site)
+    ) if all([params.get('model'), should_run]) else None
+
+
 def validate_with_models(site: dict, list_key: str):
     threshold = 0.25
 
     def validate(values: tuple):
         index, blank_node = values
-        term_id = blank_node.get('term', {}).get('@id')
         value = blank_node.get('value', [0])
         value = list_sum(value, value)
-        model, model_run = MEASUREMENTS_MODELS.get(term_id, [None, None])
-        expected_node = model_run(site, blank_node) if model else {}
+        expected_node = _run_from_model(site, blank_node) or {}
+        expected_method_model = (
+            (expected_node[0] or {}) if isinstance(expected_node, list) else expected_node
+        ).get('methodModel', {})
         expected_value = value_from_model(expected_node) if expected_node else value
         delta = value_difference(value, expected_value) if expected_value else 0
         data_path = '' if blank_node.get('value') is None else '.value'
@@ -208,7 +215,7 @@ def validate_with_models(site: dict, list_key: str):
             'message': 'the measurement provided might be in error',
             'params': {
                 'term': blank_node.get('term', {}),
-                'model': expected_node.get('methodModel', {}),
+                'model': expected_method_model,
                 'current': value,
                 'expected': expected_value,
                 'delta': delta * 100,
