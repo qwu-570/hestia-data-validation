@@ -222,7 +222,11 @@ def test_validate_list_value_between_min_max_invalid():
     assert validate_list_value_between_min_max(node, 'list') == {
         'level': 'error',
         'dataPath': '.list[0].value',
-        'message': 'must be between min and max'
+        'message': 'must be between min and max',
+        'params': {
+            'max': 10,
+            'min': 0,
+        }
     }
     node = {
         'list': [{
@@ -234,7 +238,11 @@ def test_validate_list_value_between_min_max_invalid():
     assert validate_list_value_between_min_max(node, 'list') == {
         'level': 'error',
         'dataPath': '.list[0].value',
-        'message': 'must be between min and max'
+        'message': 'must be between min and max',
+        'params': {
+            'max': [10, 20],
+            'min': [1, 10],
+        }
     }
 
 

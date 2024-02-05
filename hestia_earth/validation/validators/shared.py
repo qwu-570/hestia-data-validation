@@ -147,8 +147,9 @@ def validate_list_dates_length(node: dict, list_key: str):
 
 def _is_value_below(value1, value2):
     compare_lists = isinstance(value1, list) and isinstance(value2, list)
+    # allow 1% of rounding error
     return any([value1 is None, value2 is None]) or (
-        _is_list_value_below(value1, value2) if compare_lists else value1 <= value2
+        _is_list_value_below(value1, value2) if compare_lists else value1 <= (value2 * 1.01)
     )
 
 
@@ -169,7 +170,11 @@ def validate_list_value_between_min_max(node: dict, list_key: str):
         return all([_is_value_below(value, max), _is_value_below(min, value)]) or {
             'level': 'error',
             'dataPath': f".{list_key}[{index}].value",
-            'message': 'must be between min and max'
+            'message': 'must be between min and max',
+            'params': {
+                'min': min,
+                'max': max
+            }
         }
 
     return _next_error(list(map(validate, enumerate(node.get(list_key, [])))))
