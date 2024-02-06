@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.28.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.28.2...v0.28.3) (2024-02-06)
+
+
+### Features
+
+* **shared:** allow 1% rounding error on min/max error ([182d9ba](https://gitlab.com/hestia-earth/hestia-data-validation/commit/182d9ba32baaed29fe1682e592672a92d6803c32))
+
+
+### Bug Fixes
+
+* **practice:** fix check long fallow ratio below 5 years not 5 days ([c8da4dd](https://gitlab.com/hestia-earth/hestia-data-validation/commit/c8da4dd5879029b162677eaf8bd1b4595c63064d))
+
 ### [0.28.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.28.1...v0.28.2) (2024-02-02)
 
 
