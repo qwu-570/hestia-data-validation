@@ -13,6 +13,8 @@ from .source import validate_source
 
 # disable validation based on `@type`
 VALIDATE_EXISTING_NODES = os.getenv('VALIDATE_EXISTING_NODES', 'false') == 'true'
+# only run basic validation or complete validation
+VALIDATE_AGGREGATED_AVANCED = os.getenv('VALIDATE_AGGREGATED_AVANCED', 'false') == 'true'
 VALIDATE_TYPE = {
     SchemaType.CYCLE.value: lambda n, nodes: validate_cycle(n, nodes),
     SchemaType.IMPACTASSESSMENT.value: lambda n, nodes: validate_impact_assessment(n, nodes),
@@ -21,8 +23,12 @@ VALIDATE_TYPE = {
     SchemaType.SOURCE.value: lambda n, nodes: validate_source(n, nodes)
 }
 VALIDATE_TYPE_AGGREGATED = {
-    SchemaType.CYCLE.value: lambda n, nodes: validate_cycle_aggregated(n, nodes),
-    SchemaType.IMPACTASSESSMENT.value: lambda n, nodes: validate_impact_assessment_aggregated(n, nodes)
+    SchemaType.CYCLE.value: lambda n, nodes: validate_cycle_aggregated(n, nodes) + (
+        validate_cycle(n, nodes) if VALIDATE_AGGREGATED_AVANCED else []
+    ),
+    SchemaType.IMPACTASSESSMENT.value: lambda n, nodes: validate_impact_assessment_aggregated(n, nodes) + (
+        validate_impact_assessment(n, nodes) if VALIDATE_AGGREGATED_AVANCED else []
+    )
 }
 SKIP_VALIDATE_DUPLICATES = [
     SchemaType.ACTOR.value,

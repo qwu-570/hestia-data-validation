@@ -33,7 +33,7 @@ def main(args):
         data = json.load(f)
 
     print(f"processing {filepath}")
-    data = validate(data.get('nodes', data))
+    data = validate(data if isinstance(data, list) else data.get('nodes', [data]))
 
     with open(f"{filepath.split('.')[0]}-validated.json", 'w') as f:
         f.write(json.dumps(data, indent=2, ensure_ascii=False, cls=NpEncoder))
