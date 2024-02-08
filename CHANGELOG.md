@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.28.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.28.3...v0.28.4) (2024-02-08)
+
+
+### Features
+
+* **validation:** add env var to validate aggregated data fully ([7104731](https://gitlab.com/hestia-earth/hestia-data-validation/commit/71047314c1cf7a63275369bdd6ec305a6affde87))
+
 ### [0.28.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.28.2...v0.28.3) (2024-02-06)
 
 
