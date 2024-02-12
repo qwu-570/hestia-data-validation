@@ -100,8 +100,11 @@ def _value_range_error(value: int, minimum: int, maximum: int):
 def _list_sum(values: list, prop: str): return sum(map(lambda v: _safe_cast(v.get(prop, 0), float, 0.0), values))
 
 
-def _list_sum_terms(values: list, term_ids=[]):
-    return sum([_value_average(node) for node in values if node.get('term', {}).get('@id') in term_ids])
+def list_sum_terms(values: list, term_ids=[], default=None):
+    average_values = non_empty_list([
+        _value_average(node, default=default) for node in values if node.get('term', {}).get('@id') in term_ids
+    ])
+    return sum(average_values) if average_values else None
 
 
 def _compare_values(x, y):

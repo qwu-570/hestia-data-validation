@@ -5,7 +5,7 @@ from hestia_earth.utils.model import find_term_match, filter_list_term_type
 from hestia_earth.utils.lookup import get_table_value, download_lookup, column_name
 
 from hestia_earth.validation.utils import (
-    _filter_list_errors, _find_linked_node, _value_average, _list_sum_terms, is_same_product
+    _filter_list_errors, _find_linked_node, _value_average, list_sum_terms, is_same_product
 )
 from hestia_earth.validation.terms import TERMS_QUERY, get_terms
 from .aggregated_shared import (
@@ -123,16 +123,16 @@ def _crop_residue_fate(cycle: dict):
     products = filter_list_term_type(cycle.get('products', []), TermTermType.CROPRESIDUE)
     terms = get_terms(TERMS_QUERY.CROP_RESIDUE)
     above_terms = list(filter(lambda term: term.startswith('above'), terms))
-    sum_above_ground = _list_sum_terms(products, above_terms)
+    sum_above_ground = list_sum_terms(products, above_terms)
     below_terms = list(filter(lambda term: term.startswith('below'), terms))
-    sum_below_ground = _list_sum_terms(products, below_terms)
+    sum_below_ground = list_sum_terms(products, below_terms)
     return (practices, sum_above_ground, sum_below_ground)
 
 
 def validate_crop_residue_complete(cycle: dict, site: dict):
     def validate():
         practices, sum_above_ground, sum_below_ground = _crop_residue_fate(cycle)
-        return all([len(practices) > 0, sum_above_ground > 0, sum_below_ground > 0]) or {
+        return all([len(practices) > 0, sum_above_ground, sum_below_ground is not None]) or {
             'level': 'error',
             'dataPath': '',
             'message': 'must specify the fate of cropResidue',
@@ -149,7 +149,7 @@ def validate_crop_residue_complete(cycle: dict, site: dict):
 def validate_crop_residue_incomplete(cycle: dict, site: dict):
     def validate():
         practices, sum_above_ground, sum_below_ground = _crop_residue_fate(cycle)
-        return any([len(practices) > 0, sum_above_ground > 0, sum_below_ground > 0]) or {
+        return any([len(practices) > 0, sum_above_ground, sum_below_ground is not None]) or {
             'level': 'warning',
             'dataPath': '',
             'message': 'should specify the fate of cropResidue',
