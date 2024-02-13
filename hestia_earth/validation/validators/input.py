@@ -26,7 +26,6 @@ FEED_TERM_TYPES = [
     TermTermType.CROP.value,
     TermTermType.FEEDFOODADDITIVE.value,
     TermTermType.FORAGE.value,
-    TermTermType.LIVEANIMAL.value,
     TermTermType.LIVEAQUATICSPECIES.value,
     TermTermType.PROCESSEDFOOD.value,
     TermTermType.WASTE.value
