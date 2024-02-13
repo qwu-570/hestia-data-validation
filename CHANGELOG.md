@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.28.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.28.4...v0.28.5) (2024-02-13)
+
+
+### Bug Fixes
+
+* **cycle:** allow below crop residue is `0` ([f1437e0](https://gitlab.com/hestia-earth/hestia-data-validation/commit/f1437e0e08594b8f348abef77b8b7bd080bc959d))
+
 ### [0.28.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.28.3...v0.28.4) (2024-02-08)
 
 
