@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.28.6](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.28.5...v0.28.6) (2024-02-15)
+
+
+### Bug Fixes
+
+* handle floating errors on min/max check ([c28b4c2](https://gitlab.com/hestia-earth/hestia-data-validation/commit/c28b4c2ed40d03a13860fb6e5112cf1771763f5b))
+* **input:** do not require `isAnimalFeed` on `liveAnimal` ([e7db8a8](https://gitlab.com/hestia-earth/hestia-data-validation/commit/e7db8a8846f50d2099e59635f1c2608b23c554b9)), closes [#301](https://gitlab.com/hestia-earth/hestia-data-validation/issues/301)
+
 ### [0.28.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.28.4...v0.28.5) (2024-02-13)
 
 
