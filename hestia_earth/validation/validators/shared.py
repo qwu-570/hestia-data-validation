@@ -1,4 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor
+from decimal import Decimal
 from functools import reduce
 from typing import List
 import re
@@ -147,9 +148,12 @@ def validate_list_dates_length(node: dict, list_key: str):
 
 def _is_value_below(value1, value2):
     compare_lists = isinstance(value1, list) and isinstance(value2, list)
-    # allow 1% of rounding error
     return any([value1 is None, value2 is None]) or (
-        _is_list_value_below(value1, value2) if compare_lists else value1 <= (value2 * 1.01)
+        _is_list_value_below(value1, value2) if compare_lists else any([
+            # allow 1% of rounding error
+            value1 <= value2 * 1.01,
+            Decimal(str(value1)) <= Decimal(str(value2))
+        ])
     )
 
 
