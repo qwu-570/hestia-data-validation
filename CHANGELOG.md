@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.28.7](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.28.6...v0.28.7) (2024-02-16)
+
+
+### Bug Fixes
+
+* **indicator:** fix validation of land transformation ([5b67ee6](https://gitlab.com/hestia-earth/hestia-data-validation/commit/5b67ee63950015d95f98ed9368f3a060849cb19f))
+
 ### [0.28.6](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.28.5...v0.28.6) (2024-02-15)
 
 
