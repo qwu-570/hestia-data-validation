@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.28.8](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.28.7...v0.28.8) (2024-02-19)
+
+
+### Features
+
+* **models:** use env var `VALIDATE_MODELS_SKIP` to skip validation models ([39455f4](https://gitlab.com/hestia-earth/hestia-data-validation/commit/39455f44e1efe3e4c12401b835baa02f07b1708d))
+
 ### [0.28.7](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.28.6...v0.28.7) (2024-02-16)
 
 
