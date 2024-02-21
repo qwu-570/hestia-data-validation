@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.28.9](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.28.8...v0.28.9) (2024-02-21)
+
+
+### Features
+
+* **impact-assessment:** disable validation of aggregated `impacts` using models ([1778f9b](https://gitlab.com/hestia-earth/hestia-data-validation/commit/1778f9b380bb2681e64048e31c6f97024b23609e))
+* **shared:** handle variable tolerance for models result ([62aea4c](https://gitlab.com/hestia-earth/hestia-data-validation/commit/62aea4c9c574f98d901f2ad818c97566347cbc52))
+
 ### [0.28.8](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.28.7...v0.28.8) (2024-02-19)
 
 
