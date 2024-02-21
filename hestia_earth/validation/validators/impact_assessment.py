@@ -77,7 +77,7 @@ def validate_impact_assessment(impact_assessment: dict, node_map: dict = {}):
             validate_list_min_below_max(impact_assessment, 'impacts'),
             validate_list_value_between_min_max(impact_assessment, 'impacts'),
             validate_list_term_percent(impact_assessment, 'impacts'),
-            validate_list_model(impact_assessment, 'impacts'),
+            validate_list_model(impact_assessment, 'impacts') if not impact_assessment.get('aggregated') else True,
             validate_characterisedIndicator_model(impact_assessment, 'impacts')
         ] if len(impact_assessment.get('impacts', [])) > 0 else []) +
         ([

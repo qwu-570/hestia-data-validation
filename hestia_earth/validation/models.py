@@ -1,12 +1,10 @@
 import importlib
 import os
-import json
 from hestia_earth.utils.tools import list_sum
 
 from .log import logger
 
 ENABLED = os.getenv('VALIDATE_MODELS', 'true') == 'true'
-SKIP_MODELS = json.loads(os.getenv('VALIDATE_MODELS_SKIP', '[]'))
 
 
 def is_enabled():
@@ -51,10 +49,6 @@ def method_tier_from_model(result):
     )
 
 
-def _skip_model(model: str, term_id: str):
-    return next((m for m in SKIP_MODELS if m.get('model') == model and m.get('value') == term_id), None) is not None
-
-
 def _import_model(name: str):
     return importlib.import_module(f"hestia_earth.models.{name}").run
 
@@ -77,7 +71,7 @@ def run_model(model: str, term_id: str, data: dict):
     Any
         The result of the model, which can be a single `dict` or a list of `dict`s.
     """
-    return _import_model(model)(term_id, data) if not _skip_model(model, term_id) else None
+    return _import_model(model)(term_id, data)
 
 
 def run_model_from_node(node: dict, data: dict):
