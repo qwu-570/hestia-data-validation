@@ -7,7 +7,7 @@ from hestia_earth.schema import TermTermType, SiteSiteType
 from hestia_earth.utils.api import download_hestia
 from hestia_earth.utils.model import filter_list_term_type
 from hestia_earth.utils.tools import flatten, list_sum, safe_parse_float, safe_parse_date
-from hestia_earth.utils.lookup import download_lookup, get_table_value
+from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 
 from hestia_earth.validation.gee import (
     MAX_AREA_SIZE, is_enabled as gee_is_enabled, id_to_level, get_region_id, get_region_distance
@@ -204,8 +204,8 @@ def validate_list_min_max_lookup(node: dict, list_key: list, list_key_field='val
         term_id = blank_node.get('term', {}).get('@id')
         term_type = blank_node.get('term', {}).get('termType')
         lookup = download_lookup(f"{term_type}.csv")
-        mininum = safe_parse_float(get_table_value(lookup, 'termid', term_id, 'minimum'), None)
-        maximum = safe_parse_float(get_table_value(lookup, 'termid', term_id, 'maximum'), None)
+        mininum = safe_parse_float(get_table_value(lookup, 'termid', term_id, column_name('minimum')), None)
+        maximum = safe_parse_float(get_table_value(lookup, 'termid', term_id, column_name('maximum')), None)
         value = _value_average(blank_node, None, list_key_field)
         error = _value_range_error(value, mininum, maximum) if value is not None else False
         return error is False or ({
@@ -493,9 +493,20 @@ def _parse_node_value(node: dict):
     )
 
 
-def _validate_list_model(node: dict, list_key: str, max_delta: float = 0.05):
+def _get_term_recalculated_max_delta(term: dict):
+    term_id = term.get('@id')
+    col_name = 'valueToleranceToHestiaRecalculatedValue'
+    return safe_parse_float(
+        get_table_value(download_lookup('emission.csv'), 'termid', term_id, column_name(col_name)),
+        5
+    ) / 100
+
+
+def _validate_list_model(node: dict, list_key: str):
     def validate(values: tuple):
         index, blank_node = values
+        term = blank_node.get('term', {})
+        max_delta = _get_term_recalculated_max_delta(term)
         try:
             method_tier = blank_node.get('methodTier')
             value = _parse_node_value(blank_node)
@@ -510,7 +521,7 @@ def _validate_list_model(node: dict, list_key: str, max_delta: float = 0.05):
                 'message': 'the value provided is not consistent with the model result',
                 'params': {
                     'model': blank_node.get('methodModel', {}),
-                    'term': blank_node.get('term', {}),
+                    'term': term,
                     'current': value,
                     'expected': expected_value,
                     'delta': delta * 100,

@@ -657,9 +657,14 @@ def test_is_value_different():
     assert not is_value_different(110, 100, 0.1)
 
 
-def test_validate_list_model_valid():
+@patch('hestia_earth.models.utils.property.get_node_property', return_value=None)
+def test_validate_list_model_valid(*args):
     # validating Cycle.emissions
     with open(f"{fixtures_path}/shared/model/emissions/valid.json") as f:
+        cycle = json.load(f)
+    assert validate_list_model(cycle, 'emissions') is True
+
+    with open(f"{fixtures_path}/shared/model/emissions/valid-variable-tolerance.json") as f:
         cycle = json.load(f)
     assert validate_list_model(cycle, 'emissions') is True
 
@@ -669,7 +674,8 @@ def test_validate_list_model_valid():
     assert validate_list_model(impact, 'impacts') is True
 
 
-def test_validate_list_model_invalid():
+@patch('hestia_earth.models.utils.property.get_node_property', return_value=None)
+def test_validate_list_model_invalid(*args):
     # validating Cycle.emissions
     with open(f"{fixtures_path}/shared/model/emissions/invalid.json") as f:
         cycle = json.load(f)
