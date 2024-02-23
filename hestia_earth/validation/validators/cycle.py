@@ -49,7 +49,8 @@ SITE_TYPES_CROP_RESIDUE = [
     SiteSiteType.GLASS_OR_HIGH_ACCESSIBLE_COVER.value
 ]
 SITE_TYPES_NOT_1_HA = [
-    SiteSiteType.AGRI_FOOD_PROCESSOR.value
+    SiteSiteType.AGRI_FOOD_PROCESSOR.value,
+    SiteSiteType.FOOD_RETAILER.value
 ]
 PRODUCTS_MODEL_CONFIG = {
     'aboveGroundCropResidueTotal': {
@@ -65,16 +66,17 @@ DUPLICATED_TERM_UNITS_TERM_TYPES = [
 ]
 
 
-def validate_functionalUnit_not_1_ha(cycle: dict, site: dict):
-    site_type = site.get('siteType')
+def validate_functionalUnit_not_1_ha(cycle: dict, site: dict, other_sites=[]):
+    site_types = [site.get('siteType')] + [s.get('siteType') for s in other_sites]
     value = cycle.get('functionalUnit')
     forbidden = CycleFunctionalUnit._1_HA.value
-    return site_type not in SITE_TYPES_NOT_1_HA or value != forbidden or {
+    invalid_site_type = next((site_type for site_type in site_types if site_type in SITE_TYPES_NOT_1_HA), None)
+    return value != forbidden or not invalid_site_type or {
         'level': 'error',
         'dataPath': '.functionalUnit',
         'message': f"must not be equal to {forbidden}",
         'params': {
-            'siteType': site_type
+            'siteType': invalid_site_type
         }
     }
 
@@ -322,7 +324,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_possibleCoverCrop(cycle),
         validate_products_animals(cycle),
         validate_set_treatment(cycle, source) if source else True,
-        validate_functionalUnit_not_1_ha(cycle, site) if site else True,
+        validate_functionalUnit_not_1_ha(cycle, site, other_sites) if site else True,
         validate_stocking_density(cycle, site) if site else True,
         validate_animalFeed_requires_isAnimalFeed(cycle, site) if site else True
     ]) + flatten(
