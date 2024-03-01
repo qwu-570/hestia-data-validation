@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.28.10](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.28.9...v0.28.10) (2024-03-01)
+
+
+### Features
+
+* **cycle:** validate `1 ha` forbidden on `food retailer` siteType ([3abb095](https://gitlab.com/hestia-earth/hestia-data-validation/commit/3abb09501d9c34a225e78d83705c4873487e6a8f))
+* **impact-assessment:** remove skip validating impacts on aggregated ([8519793](https://gitlab.com/hestia-earth/hestia-data-validation/commit/8519793dfb6f05604cf3b8de5b79801b11a08de9))
+
+
+### Bug Fixes
+
+* handle `otherSites` without `siteType` ([e42b48d](https://gitlab.com/hestia-earth/hestia-data-validation/commit/e42b48d27629d49fc40cab1d35aacf06d51dde68))
+
 ### [0.28.9](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.28.8...v0.28.9) (2024-02-21)
 
 
