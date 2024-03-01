@@ -10,26 +10,7 @@
   },
   "dataPrivate": true,
   "endDate": "2012",
-  "inputs": [
-    {
-      "@type": "Input",
-      "term": {
-        "@type": "Term",
-        "@id": "wheatFreshForage",
-        "termType": "crop"
-      },
-      "value": [10]
-    }
-  ],
   "products": [
-    {
-      "@type": "Product",
-      "term": {
-        "@type": "Term",
-        "@id": "buffaloBull",
-        "termType": "liveAnimal"
-      }
-    },
     {
       "@type": "Product",
       "term": {
@@ -57,9 +38,9 @@
     "soilAmendment": true,
     "product": true,
     "otherChemical": false,
-    "grazedForage": true,
+    "freshForage": true,
     "ingredient": false,
-    "animalHerd": false
+    "animalPopulation": false
   },
   "defaultMethodClassification": "modelled",
   "defaultMethodClassificationDescription": "description"

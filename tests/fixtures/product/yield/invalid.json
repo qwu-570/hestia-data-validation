@@ -32,9 +32,9 @@
     "soilAmendment": false,
     "product": false,
     "otherChemical": false,
-    "grazedForage": false,
+    "freshForage": false,
     "ingredient": false,
-    "animalHerd": false
+    "animalPopulation": false
   },
   "cycleDuration": 365,
   "products": [
@@ -44,9 +44,7 @@
         "termType": "crop",
         "@id": "wheatGrain"
       },
-      "value": [
-        1000
-      ],
+      "value": [1000],
       "primary": true,
       "@type": "Product"
     }

@@ -26,9 +26,9 @@
     "soilAmendment": true,
     "product": true,
     "otherChemical": false,
-    "grazedForage": false,
+    "freshForage": false,
     "ingredient": false,
-    "animalHerd": false
+    "animalPopulation": false
   },
   "defaultMethodClassification": "modelled",
   "defaultMethodClassificationDescription": "description",
@@ -63,9 +63,7 @@
             "units": "kg N",
             "termType": "excreta"
           },
-          "value": [
-            150
-          ],
+          "value": [150],
           "fromCycle": true
         },
         {
@@ -77,9 +75,7 @@
             "units": "kg",
             "termType": "crop"
           },
-          "value": [
-            25
-          ],
+          "value": [25],
           "fromCycle": true
         }
       ],
@@ -93,9 +89,7 @@
             "units": "kg CH4",
             "termType": "emission"
           },
-          "value": [
-            8.7
-          ],
+          "value": [8.7],
           "methodModel": {
             "@id": "emeaEea2019",
             "@type": "Term",
@@ -115,9 +109,7 @@
             "units": "kg N",
             "termType": "excreta"
           },
-          "value": [
-            160
-          ]
+          "value": [160]
         }
       ]
     },

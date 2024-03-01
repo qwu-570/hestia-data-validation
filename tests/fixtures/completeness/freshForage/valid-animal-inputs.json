@@ -10,22 +10,27 @@
   },
   "dataPrivate": true,
   "endDate": "2012",
-  "products": [
+  "animals": [
     {
-      "@type": "Product",
+      "@type": "Animal",
       "term": {
         "@type": "Term",
-        "@id": "broilerChicken",
+        "@id": "buffaloBull",
         "termType": "liveAnimal"
-      }
-    },
-    {
-      "@type": "Product",
-      "term": {
-        "@type": "Term",
-        "@id": "excretaKgN",
-        "termType": "excreta"
-      }
+      },
+      "referencePeriod": "average",
+      "value": 1,
+      "inputs": [
+        {
+          "@type": "Input",
+          "term": {
+            "@type": "Term",
+            "@id": "wheatFreshForage",
+            "termType": "crop"
+          },
+          "value": [10]
+        }
+      ]
     }
   ],
   "completeness": {
@@ -46,9 +51,9 @@
     "soilAmendment": true,
     "product": true,
     "otherChemical": false,
-    "grazedForage": true,
+    "freshForage": true,
     "ingredient": false,
-    "animalHerd": false
+    "animalPopulation": false
   },
   "defaultMethodClassification": "modelled",
   "defaultMethodClassificationDescription": "description"

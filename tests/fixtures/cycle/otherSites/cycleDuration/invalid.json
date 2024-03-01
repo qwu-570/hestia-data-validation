@@ -27,10 +27,7 @@
       "type": "Site"
     }
   ],
-  "otherSitesDuration": [
-    10,
-    30
-  ],
+  "otherSitesDuration": [10, 30],
   "completeness": {
     "type": "Completeness",
     "electricityFuel": true,
@@ -49,9 +46,9 @@
     "soilAmendment": true,
     "product": true,
     "otherChemical": false,
-    "grazedForage": false,
+    "freshForage": false,
     "ingredient": false,
-    "animalHerd": false
+    "animalPopulation": false
   },
   "defaultMethodClassification": "modelled",
   "defaultMethodClassificationDescription": "description"

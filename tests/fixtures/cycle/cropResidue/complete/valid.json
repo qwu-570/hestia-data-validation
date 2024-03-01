@@ -24,9 +24,7 @@
         "@id": "aboveGroundCropResidueTotal",
         "termType": "cropResidue"
       },
-      "value": [
-        120
-      ]
+      "value": [120]
     },
     {
       "type": "Product",
@@ -36,9 +34,7 @@
         "@id": "belowGroundCropResidue",
         "termType": "cropResidue"
       },
-      "value": [
-        50
-      ]
+      "value": [50]
     }
   ],
   "practices": [
@@ -50,9 +46,7 @@
         "name": "Residue removed",
         "termType": "cropResidueManagement"
       },
-      "value": [
-        73
-      ]
+      "value": [73]
     }
   ],
   "completeness": {
@@ -73,9 +67,9 @@
     "soilAmendment": true,
     "product": true,
     "otherChemical": false,
-    "grazedForage": false,
+    "freshForage": false,
     "ingredient": false,
-    "animalHerd": false
+    "animalPopulation": false
   },
   "defaultMethodClassification": "modelled",
   "defaultMethodClassificationDescription": "description"

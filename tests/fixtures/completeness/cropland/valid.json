@@ -16,7 +16,7 @@
   "soilAmendment": false,
   "product": false,
   "otherChemical": false,
-  "grazedForage": false,
+  "freshForage": false,
   "ingredient": false,
-  "animalHerd": false
+  "animalPopulation": false
 }

@@ -69,8 +69,8 @@ def _validate_material(cycle: dict):
     }
 
 
-def _validate_grazedForage(cycle: dict, site: dict):
-    completenes_key = 'grazedForage'
+def _validate_freshForage(cycle: dict, site: dict):
+    completenes_key = 'freshForage'
     _validate_completeness_fields([completenes_key])
 
     is_complete = cycle.get('completeness', {}).get(completenes_key, False)
@@ -136,6 +136,6 @@ def validate_completeness(cycle: dict, site=None, other_sites=[]):
         _validate_all_values(data_completeness),
         _validate_material(cycle),
         _validate_cropland(data_completeness, site) if site else True,
-        _validate_grazedForage(cycle, site) if site else True,
+        _validate_freshForage(cycle, site) if site else True,
         _validate_ingredient(cycle, site, other_sites) if site else True
     ])

@@ -30,9 +30,9 @@
     "soilAmendment": false,
     "product": false,
     "otherChemical": false,
-    "grazedForage": false,
+    "freshForage": false,
     "ingredient": false,
-    "animalHerd": false
+    "animalPopulation": false
   },
   "inputs": [
     {
@@ -45,13 +45,9 @@
       },
       "isAnimalFeed": false,
       "impactAssessmentIsProxy": false,
-      "value": [
-        207.5
-      ],
+      "value": [207.5],
       "statsDefinition": "cycles",
-      "observations": [
-        8
-      ],
+      "observations": [8],
       "@type": "Input"
     },
     {
@@ -64,13 +60,9 @@
       },
       "isAnimalFeed": false,
       "impactAssessmentIsProxy": false,
-      "value": [
-        197.35373
-      ],
+      "value": [197.35373],
       "statsDefinition": "cycles",
-      "observations": [
-        10
-      ],
+      "observations": [10],
       "@type": "Input"
     }
   ],
@@ -84,13 +76,9 @@
         "@id": "wheatGrain"
       },
       "primary": true,
-      "value": [
-        4000
-      ],
+      "value": [4000],
       "statsDefinition": "cycles",
-      "observations": [
-        10
-      ],
+      "observations": [10],
       "economicValueShare": 91.18,
       "@type": "Product"
     }

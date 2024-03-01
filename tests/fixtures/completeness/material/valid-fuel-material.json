@@ -17,9 +17,7 @@
         "@id": "diesel",
         "termType": "fuel"
       },
-      "value": [
-        10
-      ]
+      "value": [10]
     },
     {
       "@type": "Input",
@@ -28,9 +26,7 @@
         "@id": "concrete",
         "termType": "material"
       },
-      "value": [
-        10
-      ]
+      "value": [10]
     }
   ],
   "completeness": {
@@ -51,9 +47,9 @@
     "soilAmendment": true,
     "product": true,
     "otherChemical": false,
-    "grazedForage": false,
+    "freshForage": false,
     "ingredient": false,
-    "animalHerd": false
+    "animalPopulation": false
   },
   "defaultMethodClassification": "modelled",
   "defaultMethodClassificationDescription": "description"

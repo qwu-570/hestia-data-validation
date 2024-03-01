@@ -17,9 +17,7 @@
         "@id": "adzukiBeanVines",
         "units": "ha"
       },
-      "value": [
-        1
-      ]
+      "value": [1]
     }
   ],
   "completeness": {
@@ -40,9 +38,9 @@
     "soilAmendment": true,
     "product": true,
     "otherChemical": false,
-    "grazedForage": false,
+    "freshForage": false,
     "ingredient": false,
-    "animalHerd": false
+    "animalPopulation": false
   },
   "defaultMethodClassification": "modelled",
   "defaultMethodClassificationDescription": "description"

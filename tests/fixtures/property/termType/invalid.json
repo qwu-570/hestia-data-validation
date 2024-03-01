@@ -16,9 +16,7 @@
         "@type": "Term",
         "termType": "crop"
       },
-      "value": [
-        2231.5
-      ],
+      "value": [2231.5],
       "properties": [
         {
           "term": {
@@ -50,9 +48,9 @@
     "soilAmendment": true,
     "product": true,
     "otherChemical": false,
-    "grazedForage": false,
+    "freshForage": false,
     "ingredient": false,
-    "animalHerd": false
+    "animalPopulation": false
   },
   "defaultMethodClassification": "modelled",
   "defaultMethodClassificationDescription": "description"

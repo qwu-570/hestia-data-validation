@@ -33,9 +33,7 @@
         "@id": "model"
       },
       "methodTier": "tier 3",
-      "value": [
-        1
-      ]
+      "value": [1]
     },
     {
       "type": "Emission",
@@ -49,9 +47,7 @@
         "@id": "model"
       },
       "methodTier": "tier 3",
-      "value": [
-        1
-      ],
+      "value": [1],
       "inputs": [
         {
           "@id": "seed",
@@ -73,9 +69,7 @@
         "@id": "model"
       },
       "methodTier": "tier 2",
-      "value": [
-        1
-      ],
+      "value": [1],
       "inputs": []
     }
   ],
@@ -97,9 +91,9 @@
     "soilAmendment": true,
     "product": true,
     "otherChemical": false,
-    "grazedForage": false,
+    "freshForage": false,
     "ingredient": false,
-    "animalHerd": false
+    "animalPopulation": false
   },
   "defaultMethodClassification": "modelled",
   "defaultMethodClassificationDescription": "description"

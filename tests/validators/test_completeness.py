@@ -8,7 +8,7 @@ from hestia_earth.validation.validators.completeness import (
     _validate_all_values,
     _validate_cropland,
     _validate_material,
-    _validate_grazedForage,
+    _validate_freshForage,
     _validate_ingredient
 )
 
@@ -100,46 +100,46 @@ def test_validate_material_error(*args):
 
 
 @patch(f"{class_path}.get_terms", side_effect=fake_get_terms)
-def test_validate_grazedForage_valid(*args):
-    with open(f"{fixtures_path}/completeness/grazedForage/valid-animals.json") as f:
+def test_validate_freshForage_valid(*args):
+    with open(f"{fixtures_path}/completeness/freshForage/valid-animals.json") as f:
         data = json.load(f)
-    assert _validate_grazedForage(data, data.get('site')) is True
+    assert _validate_freshForage(data, data.get('site')) is True
 
-    with open(f"{fixtures_path}/completeness/grazedForage/valid-animal-inputs.json") as f:
+    with open(f"{fixtures_path}/completeness/freshForage/valid-animal-inputs.json") as f:
         data = json.load(f)
-    assert _validate_grazedForage(data, data.get('site')) is True
+    assert _validate_freshForage(data, data.get('site')) is True
 
-    with open(f"{fixtures_path}/completeness/grazedForage/valid-products.json") as f:
+    with open(f"{fixtures_path}/completeness/freshForage/valid-products.json") as f:
         data = json.load(f)
-    assert _validate_grazedForage(data, data.get('site')) is True
+    assert _validate_freshForage(data, data.get('site')) is True
 
-    with open(f"{fixtures_path}/completeness/grazedForage/valid-not-liveAnimal.json") as f:
+    with open(f"{fixtures_path}/completeness/freshForage/valid-not-liveAnimal.json") as f:
         data = json.load(f)
-    assert _validate_grazedForage(data, data.get('site')) is True
+    assert _validate_freshForage(data, data.get('site')) is True
 
-    with open(f"{fixtures_path}/completeness/grazedForage/valid-not-grazing-liveAnimal.json") as f:
+    with open(f"{fixtures_path}/completeness/freshForage/valid-not-grazing-liveAnimal.json") as f:
         data = json.load(f)
-    assert _validate_grazedForage(data, data.get('site')) is True
+    assert _validate_freshForage(data, data.get('site')) is True
 
 
 @patch(f"{class_path}.get_terms", side_effect=fake_get_terms)
-def test_validate_grazedForage_error(*args):
-    with open(f"{fixtures_path}/completeness/grazedForage/error-animals.json") as f:
+def test_validate_freshForage_error(*args):
+    with open(f"{fixtures_path}/completeness/freshForage/error-animals.json") as f:
         data = json.load(f)
-    assert _validate_grazedForage(data, data.get('site')) == {
+    assert _validate_freshForage(data, data.get('site')) == {
         'level': 'error',
-        'dataPath': '.completeness.grazedForage',
+        'dataPath': '.completeness.freshForage',
         'message': 'must have inputs representing the forage when set to true',
         'params': {
             'siteType': 'permanent pasture'
         }
     }
 
-    with open(f"{fixtures_path}/completeness/grazedForage/error-products.json") as f:
+    with open(f"{fixtures_path}/completeness/freshForage/error-products.json") as f:
         data = json.load(f)
-    assert _validate_grazedForage(data, data.get('site')) == {
+    assert _validate_freshForage(data, data.get('site')) == {
         'level': 'error',
-        'dataPath': '.completeness.grazedForage',
+        'dataPath': '.completeness.freshForage',
         'message': 'must have inputs representing the forage when set to true',
         'params': {
             'siteType': 'permanent pasture'

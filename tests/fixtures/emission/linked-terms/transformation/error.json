@@ -22,9 +22,7 @@
         "@id": "model"
       },
       "methodTier": "tier 3",
-      "value": [
-        1
-      ]
+      "value": [1]
     },
     {
       "type": "Emission",
@@ -38,9 +36,7 @@
         "@id": "model"
       },
       "methodTier": "tier 3",
-      "value": [
-        1
-      ],
+      "value": [1],
       "transformation": {
         "@id": "compostingInVessel",
         "@type": "Term",
@@ -67,9 +63,7 @@
             "@id": "excretaKgN",
             "units": "kg N"
           },
-          "value": [
-            0.06609999999999999
-          ],
+          "value": [0.06609999999999999],
           "@type": "Input",
           "fromCycle": true
         }
@@ -95,9 +89,9 @@
     "soilAmendment": true,
     "product": true,
     "otherChemical": false,
-    "grazedForage": false,
+    "freshForage": false,
     "ingredient": false,
-    "animalHerd": false
+    "animalPopulation": false
   },
   "defaultMethodClassification": "modelled",
   "defaultMethodClassificationDescription": "description"

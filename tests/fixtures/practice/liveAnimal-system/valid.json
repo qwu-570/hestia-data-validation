@@ -18,9 +18,7 @@
         "@id": "broilerChicken",
         "termType": "liveAnimal"
       },
-      "value": [
-        32.96
-      ]
+      "value": [32.96]
     },
     {
       "type": "Product",
@@ -60,9 +58,9 @@
     "soilAmendment": true,
     "product": true,
     "otherChemical": false,
-    "grazedForage": false,
+    "freshForage": false,
     "ingredient": false,
-    "animalHerd": false
+    "animalPopulation": false
   },
   "defaultMethodClassification": "modelled",
   "defaultMethodClassificationDescription": "description"

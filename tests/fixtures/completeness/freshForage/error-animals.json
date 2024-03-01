@@ -10,14 +10,27 @@
   },
   "dataPrivate": true,
   "endDate": "2012",
-  "products": [
+  "inputs": [
     {
-      "@type": "Product",
+      "@type": "Input",
       "term": {
         "@type": "Term",
-        "@id": "excretaKgN",
-        "termType": "excreta"
-      }
+        "@id": "wheatCrop",
+        "termType": "crop"
+      },
+      "value": [10]
+    }
+  ],
+  "animals": [
+    {
+      "@type": "Animal",
+      "term": {
+        "@type": "Term",
+        "@id": "buffaloBull",
+        "termType": "liveAnimal"
+      },
+      "referencePeriod": "average",
+      "value": 1
     }
   ],
   "completeness": {
@@ -38,9 +51,9 @@
     "soilAmendment": true,
     "product": true,
     "otherChemical": false,
-    "grazedForage": true,
+    "freshForage": true,
     "ingredient": false,
-    "animalHerd": false
+    "animalPopulation": false
   },
   "defaultMethodClassification": "modelled",
   "defaultMethodClassificationDescription": "description"

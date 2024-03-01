@@ -19,9 +19,9 @@
     "soilAmendment": true,
     "product": true,
     "otherChemical": false,
-    "grazedForage": false,
+    "freshForage": false,
     "ingredient": false,
-    "animalHerd": false
+    "animalPopulation": false
   },
   "defaultMethodClassification": "modelled",
   "name": "cycle",
@@ -45,9 +45,7 @@
         "termType": "inorganicFertiliser",
         "units": "kg N"
       },
-      "value": [
-        25
-      ],
+      "value": [25],
       "@type": "Input"
     },
     {
@@ -57,9 +55,7 @@
         "termType": "inorganicFertiliser",
         "units": "kg N"
       },
-      "value": [
-        25
-      ],
+      "value": [25],
       "@type": "Input"
     },
     {
@@ -69,9 +65,7 @@
         "termType": "inorganicFertiliser",
         "units": "kg N"
       },
-      "value": [
-        100
-      ],
+      "value": [100],
       "@type": "Input"
     },
     {
@@ -81,9 +75,7 @@
         "termType": "inorganicFertiliser",
         "units": "kg K2O"
       },
-      "value": [
-        80
-      ],
+      "value": [80],
       "@type": "Input"
     },
     {
@@ -93,9 +85,7 @@
         "termType": "inorganicFertiliser",
         "units": "kg P2O5"
       },
-      "value": [
-        40
-      ],
+      "value": [40],
       "@type": "Input"
     }
   ],

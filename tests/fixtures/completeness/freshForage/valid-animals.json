@@ -15,7 +15,7 @@
       "@type": "Input",
       "term": {
         "@type": "Term",
-        "@id": "wheatCrop",
+        "@id": "wheatFreshForage",
         "termType": "crop"
       },
       "value": [10]
@@ -51,9 +51,9 @@
     "soilAmendment": true,
     "product": true,
     "otherChemical": false,
-    "grazedForage": true,
+    "freshForage": true,
     "ingredient": false,
-    "animalHerd": false
+    "animalPopulation": false
   },
   "defaultMethodClassification": "modelled",
   "defaultMethodClassificationDescription": "description"

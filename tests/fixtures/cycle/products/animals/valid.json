@@ -27,9 +27,9 @@
     "soilAmendment": true,
     "product": true,
     "otherChemical": false,
-    "grazedForage": false,
+    "freshForage": false,
     "ingredient": false,
-    "animalHerd": false
+    "animalPopulation": false
   },
   "defaultMethodClassification": "modelled",
   "defaultMethodClassificationDescription": "description",
@@ -43,9 +43,7 @@
         "units": "head",
         "termType": "liveAnimal"
       },
-      "value": [
-        100
-      ]
+      "value": [100]
     },
     {
       "@type": "Product",

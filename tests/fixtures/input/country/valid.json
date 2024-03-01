@@ -19,9 +19,7 @@
         "name": "Diesel",
         "@id": "diesel"
       },
-      "value": [
-        32.96
-      ]
+      "value": [32.96]
     },
     {
       "type": "Input",
@@ -30,9 +28,7 @@
         "name": "Generic Seed",
         "@id": "genericSeed"
       },
-      "value": [
-        40
-      ],
+      "value": [40],
       "country": {
         "@type": "Term",
         "@id": "GADM-GBR"
@@ -59,9 +55,9 @@
     "soilAmendment": true,
     "product": true,
     "otherChemical": false,
-    "grazedForage": false,
+    "freshForage": false,
     "ingredient": false,
-    "animalHerd": false
+    "animalPopulation": false
   },
   "defaultMethodClassification": "modelled",
   "defaultMethodClassificationDescription": "description"

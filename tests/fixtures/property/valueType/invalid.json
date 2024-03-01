@@ -17,9 +17,7 @@
         "name": "Above Ground Crop Residue Total",
         "@id": "aboveGroundCropResidueTotal"
       },
-      "value": [
-        3451.52155
-      ]
+      "value": [3451.52155]
     },
     {
       "term": {
@@ -30,9 +28,7 @@
         "definition": "The grain, including outer husk.",
         "termType": "crop"
       },
-      "value": [
-        2231.5
-      ],
+      "value": [2231.5],
       "properties": [
         {
           "term": {
@@ -72,9 +68,9 @@
     "soilAmendment": true,
     "product": true,
     "otherChemical": false,
-    "grazedForage": false,
+    "freshForage": false,
     "ingredient": false,
-    "animalHerd": false
+    "animalPopulation": false
   },
   "defaultMethodClassification": "modelled",
   "defaultMethodClassificationDescription": "description"

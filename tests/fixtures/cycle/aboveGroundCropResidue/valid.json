@@ -22,9 +22,7 @@
         "name": "Above Ground Crop Residue Total",
         "@id": "aboveGroundCropResidueTotal"
       },
-      "value": [
-        120
-      ]
+      "value": [120]
     },
     {
       "type": "Product",
@@ -33,9 +31,7 @@
         "name": "Above Ground Crop Residue Burnt",
         "@id": "aboveGroundCropResidueBurnt"
       },
-      "value": [
-        50
-      ]
+      "value": [50]
     },
     {
       "type": "Product",
@@ -44,9 +40,7 @@
         "name": "Above Ground Crop Residue Left On Field",
         "@id": "aboveGroundCropResidueLeftOnField"
       },
-      "value": [
-        50
-      ]
+      "value": [50]
     }
   ],
   "completeness": {
@@ -67,9 +61,9 @@
     "soilAmendment": true,
     "product": true,
     "otherChemical": false,
-    "grazedForage": false,
+    "freshForage": false,
     "ingredient": false,
-    "animalHerd": false
+    "animalPopulation": false
   },
   "defaultMethodClassification": "modelled",
   "defaultMethodClassificationDescription": "description"

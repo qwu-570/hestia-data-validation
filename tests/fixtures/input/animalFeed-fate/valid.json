@@ -19,9 +19,9 @@
     "soilAmendment": true,
     "product": true,
     "otherChemical": false,
-    "grazedForage": false,
+    "freshForage": false,
     "ingredient": false,
-    "animalHerd": false
+    "animalPopulation": false
   },
   "name": "cycle",
   "functionalUnit": "1 ha",
@@ -42,9 +42,7 @@
         "name": "Maize, grain",
         "termType": "crop"
       },
-      "value": [
-        250
-      ],
+      "value": [250],
       "isAnimalFeed": true
     }
   ],
@@ -72,9 +70,7 @@
         "units": "number",
         "termType": "liveAnimal"
       },
-      "value": [
-        10
-      ]
+      "value": [10]
     },
     {
       "@type": "Product",

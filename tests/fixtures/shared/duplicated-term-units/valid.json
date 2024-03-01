@@ -22,9 +22,9 @@
     "soilAmendment": true,
     "product": true,
     "otherChemical": false,
-    "grazedForage": false,
+    "freshForage": false,
     "ingredient": false,
-    "animalHerd": false
+    "animalPopulation": false
   },
   "defaultMethodClassification": "modelled",
   "defaultMethodClassificationDescription": "description",
@@ -41,9 +41,7 @@
         "units": "kg",
         "termType": "organicFertiliser"
       },
-      "value": [
-        385
-      ]
+      "value": [385]
     }
   ]
 }
