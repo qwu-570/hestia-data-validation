@@ -1,7 +1,7 @@
 from typing import List
 from hestia_earth.schema import Completeness, SiteSiteType, TermTermType
 from hestia_earth.utils.model import filter_list_term_type
-from hestia_earth.utils.tools import list_sum, flatten
+from hestia_earth.utils.tools import list_sum, flatten, non_empty_list
 
 from hestia_earth.validation.utils import _filter_list_errors, contains_grazing_animals
 from hestia_earth.validation.terms import TERMS_QUERY, get_terms
@@ -102,7 +102,8 @@ def _validate_ingredient(cycle: dict, site: dict, other_sites: list = []):
     _validate_completeness_fields([completenes_key])
 
     is_complete = cycle.get('completeness', {}).get(completenes_key, False)
-    site_types = [site.get('siteType')] + [s.get('siteType') for s in other_sites]
+    all_sites = non_empty_list([site] + (other_sites or []))
+    site_types = non_empty_list([s.get('siteType') for s in all_sites])
     has_inputs = len(cycle.get('inputs', [])) > 0
     is_processor = any([site_type == SiteSiteType.AGRI_FOOD_PROCESSOR.value for site_type in site_types])
 

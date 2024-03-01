@@ -1,5 +1,5 @@
 from hestia_earth.schema import NodeType, SiteSiteType, TermTermType, CycleFunctionalUnit
-from hestia_earth.utils.tools import flatten, list_sum
+from hestia_earth.utils.tools import flatten, list_sum, non_empty_list
 from hestia_earth.utils.date import diff_in_days, is_in_days
 from hestia_earth.utils.model import find_term_match, filter_list_term_type
 from hestia_earth.utils.lookup import get_table_value, download_lookup, column_name
@@ -66,8 +66,9 @@ DUPLICATED_TERM_UNITS_TERM_TYPES = [
 ]
 
 
-def validate_functionalUnit_not_1_ha(cycle: dict, site: dict, other_sites=[]):
-    site_types = [site.get('siteType')] + [s.get('siteType') for s in other_sites]
+def validate_functionalUnit_not_1_ha(cycle: dict, site: dict, other_sites: list = []):
+    all_sites = non_empty_list([site] + (other_sites or []))
+    site_types = non_empty_list([s.get('siteType') for s in all_sites])
     value = cycle.get('functionalUnit')
     forbidden = CycleFunctionalUnit._1_HA.value
     invalid_site_type = next((site_type for site_type in site_types if site_type in SITE_TYPES_NOT_1_HA), None)
@@ -310,7 +311,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
     """
     site = _find_linked_node(node_map, cycle.get('site', {}))
     source = _find_linked_node(node_map, cycle.get('defaultSource', {}))
-    other_sites = [_find_linked_node(node_map, s) for s in cycle.get('otherSites', [])]
+    other_sites = non_empty_list([_find_linked_node(node_map, s) for s in cycle.get('otherSites', [])])
     return flatten([
         validate_cycle_dates(cycle),
         validate_date_lt_today(cycle, 'startDate'),
