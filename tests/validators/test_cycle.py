@@ -7,7 +7,6 @@ from tests.utils import fixtures_path, fake_get_terms
 from hestia_earth.validation.utils import _group_nodes
 from hestia_earth.validation.validators.cycle import (
     validate_cycle,
-    validate_cycle_aggregated,
     validate_cycle_dates,
     validate_cycleDuration,
     validate_economicValueShare,
@@ -33,12 +32,6 @@ def test_validate_cycle_valid(*args):
     with open(f"{fixtures_folder}/valid.json") as f:
         node = json.load(f)
     assert validate_cycle(node) == [True] * 76
-
-
-def test_validate_cycle_aggregated_valid():
-    with open(f"{fixtures_folder}/aggregated-valid.json") as f:
-        node = json.load(f)
-    assert validate_cycle_aggregated(node) == [True] * 1
 
 
 def test_validate_cycle_dates_valid():

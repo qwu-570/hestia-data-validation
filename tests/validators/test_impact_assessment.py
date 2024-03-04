@@ -5,7 +5,6 @@ import json
 from tests.utils import fixtures_path, fake_get_terms
 from hestia_earth.validation.validators.impact_assessment import (
     validate_impact_assessment,
-    validate_impact_assessment_aggregated,
     validate_linked_cycle_product,
     validate_linked_cycle_endDate
 )
@@ -18,12 +17,6 @@ def test_validate_impact_assessment_valid(*args):
     with open(f"{fixtures_folder}/valid.json") as f:
         node = json.load(f)
     assert validate_impact_assessment(node) == [True] * 19
-
-
-def test_validate_impact_assessment_aggregated_valid():
-    with open(f"{fixtures_folder}/aggregated-valid.json") as f:
-        node = json.load(f)
-    assert validate_impact_assessment_aggregated(node) == [True] * 1
 
 
 def test_validate_linked_cycle_product_valid():

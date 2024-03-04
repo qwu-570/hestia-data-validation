@@ -8,9 +8,6 @@ from hestia_earth.validation.utils import (
     _filter_list_errors, _find_linked_node, _value_average, list_sum_terms, is_same_product
 )
 from hestia_earth.validation.terms import TERMS_QUERY, get_terms
-from .aggregated_shared import (
-    validate_quality_score_min
-)
 from .shared import (
     validate_dates, validate_list_dates, validate_list_dates_after, validate_date_lt_today, validate_list_min_below_max,
     validate_list_term_percent, validate_linked_source_privacy, validate_list_dates_length, validate_list_date_lt_today,
@@ -425,9 +422,3 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_linked_emission(cycle, 'transformations')
         ] if len(cycle.get('transformations', [])) > 0 else [])
     )
-
-
-def validate_cycle_aggregated(cycle: dict, node_map: dict = {}):
-    return flatten([
-        validate_quality_score_min(cycle)
-    ])
