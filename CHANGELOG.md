@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.29.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.28.10...v0.29.0) (2024-03-05)
+
+
+### ⚠ BREAKING CHANGES
+
+* **completenesss:** Min schema version is `27.0.0`.
+
+### Features
+
+* **completenesss:** use `freshForage` instead of `grazedForage` ([571582a](https://gitlab.com/hestia-earth/hestia-data-validation/commit/571582ab308925d784f4737cc7cdd25b1bb97b41))
+* remove specific validation for aggregated data ([0d59773](https://gitlab.com/hestia-earth/hestia-data-validation/commit/0d5977396d39e72b2750578d017d6d41ae89fc37))
+
 ### [0.28.10](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.28.9...v0.28.10) (2024-03-01)
 
 
