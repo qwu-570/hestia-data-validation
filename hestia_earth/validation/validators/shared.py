@@ -297,21 +297,21 @@ _VALIDATE_SUM_100_PERCENT_FILTER = {
 
 
 def _validate_list_sum_100_percent(cycle: dict, list_key: str, term_type: TermTermType, with_min_value: bool):
-    # only account for practices with `%` or `% area` units
-    practices = [
+    blank_nodes = [
         p for p in filter_list_term_type(cycle.get(list_key, []), term_type) if all([
+            # only account for practices with `%` or `% area` units
             p.get('term', {}).get('units', '').startswith('%'),
             _VALIDATE_SUM_100_PERCENT_FILTER.get(term_type, lambda *args: True)(p)
         ])
     ]
     min_value = 99.5
     max_value = 100.5
-    total_value, valid_sum = valid_list_sum(practices)
+    total_value, valid_sum = valid_list_sum(blank_nodes)
     valid = all([
         total_value <= max_value,
         not with_min_value or min_value <= total_value
     ])
-    return not practices or valid or {
+    return not blank_nodes or valid or {
         'level': 'error',
         'dataPath': f".{list_key}",
         'message': f"value should sum to {'' if with_min_value else 'maximum '}100 across all {term_type.value}",
@@ -328,6 +328,26 @@ def validate_list_sum_100_percent(
     return _filter_list_errors([
         _validate_list_sum_100_percent(node, list_key, term_type, with_min_value) for term_type in term_types
     ])
+
+
+def validate_list_percent_requires_value(node: dict, list_key: str, term_types: List[TermTermType] = []):
+    term_types_str = [t.value for t in term_types]
+
+    def validate(values: tuple):
+        index, blank_node = values
+        term = blank_node.get('term', {})
+        validate_value = all([
+            term.get('termType') in term_types_str,
+            term.get('units', '').startswith('%')
+        ])
+        value = blank_node.get('value', [])
+        return not validate_value or len(value) > 0 or {
+            'level': 'error',
+            'dataPath': f".{list_key}[{index}].value",
+            'message': "should have required property 'value'"
+        }
+
+    return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
 
 
 def validate_is_region(node: dict, region_key='region'):

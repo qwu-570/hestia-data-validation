@@ -35,7 +35,8 @@ from hestia_earth.validation.validators.shared import (
     validate_list_value_between_min_max,
     validate_list_dates_after,
     validate_duplicated_term_units,
-    validate_list_sum_100_percent
+    validate_list_sum_100_percent,
+    validate_list_percent_requires_value
 )
 from hestia_earth.validation.validators.cycle import PRODUCTS_MODEL_CONFIG
 
@@ -1028,4 +1029,24 @@ def test_validate_list_sum_100_percent():
             'sum': 110,
             'max': 100.5
         }
+    }
+
+
+def test_validate_list_percent_requires_value_valid():
+    # no practices should be valid
+    cycle = {'practices': []}
+    assert validate_list_percent_requires_value(cycle, 'practices', _LIST_SUM_100_TERM_TYPES) is True
+
+    with open(f"{fixtures_folder}/list-percent-value/valid.json") as f:
+        cycle = json.load(f)
+    assert validate_list_percent_requires_value(cycle, 'practices', _LIST_SUM_100_TERM_TYPES) is True
+
+
+def test_validate_list_percent_requires_value_invalid():
+    with open(f"{fixtures_folder}/list-percent-value/invalid.json") as f:
+        cycle = json.load(f)
+    assert validate_list_percent_requires_value(cycle, 'practices', _LIST_SUM_100_TERM_TYPES) == {
+        'level': 'error',
+        'dataPath': '.practices[0].value',
+        'message': "should have required property 'value'"
     }

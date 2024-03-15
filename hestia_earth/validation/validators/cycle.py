@@ -13,7 +13,9 @@ from .shared import (
     validate_list_term_percent, validate_linked_source_privacy, validate_list_dates_length, validate_list_date_lt_today,
     validate_list_model, validate_list_model_config, validate_list_dates_format,
     validate_list_duplicate_values, validate_private_has_source, validate_list_value_between_min_max,
-    validate_duplicated_term_units, validate_list_sum_100_percent
+    validate_duplicated_term_units,
+    validate_list_sum_100_percent,
+    validate_list_percent_requires_value
 )
 from .animal import validate_has_animals
 from .emission import validate_linked_terms, validate_method_not_relevant, validate_methodTier_not_relevant
@@ -406,6 +408,9 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_list_term_percent(cycle, 'practices'),
             validate_list_sum_100_percent(cycle, 'practices', PRACTICE_SUM_100_TERM_TYPES, with_min_value=True),
             validate_list_sum_100_percent(cycle, 'practices', PRACTICE_SUM_100_MAX_TERM_TYPES),
+            validate_list_percent_requires_value(
+                cycle, 'practices', PRACTICE_SUM_100_TERM_TYPES + PRACTICE_SUM_100_MAX_TERM_TYPES
+            ),
             validate_defaultValue(cycle, 'practices'),
             validate_longFallowPeriod(cycle.get('practices')),
             validate_volatileSolidsContent(cycle, 'practices'),
