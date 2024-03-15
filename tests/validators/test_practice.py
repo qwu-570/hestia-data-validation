@@ -5,14 +5,11 @@ from hestia_earth.schema import SiteSiteType
 from tests.utils import fixtures_path, fake_get_terms
 from hestia_earth.validation.validators.practice import (
     validate_defaultValue,
-    validate_cropResidueManagement,
-    validate_waterRegime,
     validate_waterRegime_rice_products,
     validate_longFallowPeriod,
     validate_excretaManagement,
     validate_no_tillage,
     validate_tillage_site_type,
-    validate_tillage_values,
     validate_liveAnimal_system,
     validate_pastureGrass_key_termType,
     validate_pastureGrass_key_value,
@@ -49,50 +46,6 @@ def test_validate_defaultValue_invalid():
     }
 
 
-def test_validate_cropResidueManagement_valid():
-    # no practices should be valid
-    assert validate_cropResidueManagement([]) is True
-
-    with open(f"{fixtures_path}/practice/cropResidueManagement/valid.json") as f:
-        data = json.load(f)
-    assert validate_cropResidueManagement(data.get('nodes')) is True
-
-
-def test_validate_cropResidueManagement_invalid():
-    with open(f"{fixtures_path}/practice/cropResidueManagement/invalid.json") as f:
-        data = json.load(f)
-    assert validate_cropResidueManagement(data.get('nodes')) == {
-        'level': 'error',
-        'dataPath': '.practices',
-        'message': 'value should sum to 100 or less across crop residue management practices',
-        'params': {
-            'sum': 110
-        }
-    }
-
-
-def test_validate_waterRegime_valid():
-    # no practices should be valid
-    assert validate_waterRegime([]) is True
-
-    with open(f"{fixtures_path}/practice/waterRegime/valid.json") as f:
-        data = json.load(f)
-    assert validate_waterRegime(data.get('nodes')) is True
-
-
-def test_validate_waterRegime_invalid():
-    with open(f"{fixtures_path}/practice/waterRegime/invalid.json") as f:
-        data = json.load(f)
-    assert validate_waterRegime(data.get('nodes')) == {
-        'level': 'error',
-        'dataPath': '.practices',
-        'message': 'value should sum to 100 or less across water regime practices',
-        'params': {
-            'sum': 110
-        }
-    }
-
-
 @patch(f"{class_path}.get_terms", side_effect=fake_get_terms)
 def test_validate_waterRegime_rice_products_valid(*args):
     # no practices should be valid
@@ -114,7 +67,7 @@ def test_validate_waterRegime_rice_products_invalid(*args):
         'params': {
             'term': {
                 '@type': 'Term',
-                '@id': 'numberOfIrrigations',
+                '@id': 'irrigated',
                 'termType': 'waterRegime'
             },
             'products': [{
@@ -211,62 +164,6 @@ def test_validate_tillage_site_type_warning():
         'level': 'warning',
         'dataPath': '.practices',
         'message': 'should contain a tillage practice'
-    }
-
-
-def test_validate_tillage_values_valid():
-    # no practices should be valid
-    assert validate_tillage_values([]) is True
-
-    with open(f"{fixtures_path}/practice/tillage-values/valid-no-values.json") as f:
-        data = json.load(f)
-    assert validate_tillage_values(data.get('nodes')) is True
-
-    with open(f"{fixtures_path}/practice/tillage-values/valid-with-values.json") as f:
-        data = json.load(f)
-    assert validate_tillage_values(data.get('nodes')) is True
-
-
-def test_validate_tillage_values_invalid():
-    with open(f"{fixtures_path}/practice/tillage-values/invalid-all-values.json") as f:
-        data = json.load(f)
-    assert validate_tillage_values(data.get('nodes')) == {
-        'level': 'error',
-        'dataPath': '.practices',
-        'message': 'sum not equal to 100% for tillage practices',
-        'params': {
-            'sum': 90
-        }
-    }
-
-    with open(f"{fixtures_path}/practice/tillage-values/invalid-mixed-values.json") as f:
-        data = json.load(f)
-    assert validate_tillage_values(data.get('nodes')) == {
-        'level': 'error',
-        'dataPath': '.practices',
-        'message': 'must set value for every tillage practice'
-    }
-
-    with open(f"{fixtures_path}/practice/tillage-values/invalid-no-values.json") as f:
-        data = json.load(f)
-    assert validate_tillage_values(data.get('nodes')) == {
-        'level': 'error',
-        'dataPath': '.practices',
-        'message': 'can only have 1 tillage practice without a value',
-        'params': {
-            'current': [
-                {
-                    "@id": "stripTillage",
-                    "@type": "Term",
-                    "termType": "tillage"
-                },
-                {
-                    "@id": "mulchTillage",
-                    "@type": "Term",
-                    "termType": "tillage"
-                }
-            ]
-        }
     }
 
 

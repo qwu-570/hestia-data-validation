@@ -5,19 +5,42 @@ from hestia_earth.schema import TermTermType
 from tests.utils import fixtures_path
 from hestia_earth.validation.utils import _group_nodes, _hash_nodes
 from hestia_earth.validation.validators.shared import (
-    validate_dates, validate_list_dates, validate_list_min_below_max, validate_list_min_max_lookup,
-    validate_country, validate_region_in_country, validate_is_region, validate_area, validate_coordinates,
-    need_validate_coordinates, validate_list_term_percent, validate_empty_fields, validate_linked_source_privacy,
-    validate_list_dates_length, validate_date_lt_today, validate_list_date_lt_today,
-    value_difference, is_value_different, validate_list_model, validate_list_model_config,
-    validate_properties_same_length, validate_list_duplicate_values, validate_nodes_duplicates, validate_boundary_area,
-    validate_region_size, need_validate_region_size,
-    validate_private_has_source, validate_list_value_between_min_max, validate_list_dates_after,
-    validate_duplicated_term_units
+    validate_dates,
+    validate_list_dates,
+    validate_list_min_below_max,
+    validate_list_min_max_lookup,
+    validate_country,
+    validate_region_in_country,
+    validate_is_region,
+    validate_area,
+    validate_coordinates,
+    need_validate_coordinates,
+    validate_list_term_percent,
+    validate_empty_fields,
+    validate_linked_source_privacy,
+    validate_list_dates_length,
+    validate_date_lt_today,
+    validate_list_date_lt_today,
+    value_difference,
+    is_value_different,
+    validate_list_model,
+    validate_list_model_config,
+    validate_properties_same_length,
+    validate_list_duplicate_values,
+    validate_nodes_duplicates,
+    validate_boundary_area,
+    validate_region_size,
+    need_validate_region_size,
+    validate_private_has_source,
+    validate_list_value_between_min_max,
+    validate_list_dates_after,
+    validate_duplicated_term_units,
+    validate_list_sum_100_percent
 )
 from hestia_earth.validation.validators.cycle import PRODUCTS_MODEL_CONFIG
 
 class_path = 'hestia_earth.validation.validators.shared'
+fixtures_folder = f"{fixtures_path}/shared"
 
 
 def test_validate_dates():
@@ -250,13 +273,13 @@ def test_validate_list_min_max_lookup_valid():
     # no measurements should be valid
     assert validate_list_min_max_lookup({}, 'measurements') is True
 
-    with open(f"{fixtures_path}/shared/min-max/value-valid.json") as f:
+    with open(f"{fixtures_folder}/min-max/value-valid.json") as f:
         data = json.load(f)
     assert validate_list_min_max_lookup(data, 'measurements') is True
 
 
 def test_validate_list_min_max_lookup_invalid():
-    with open(f"{fixtures_path}/shared/min-max/value-above.json") as f:
+    with open(f"{fixtures_folder}/min-max/value-above.json") as f:
         data = json.load(f)
     assert validate_list_min_max_lookup(data, 'measurements') == {
         'level': 'error',
@@ -264,7 +287,7 @@ def test_validate_list_min_max_lookup_invalid():
         'message': 'should be below 25000.0'
     }
 
-    with open(f"{fixtures_path}/shared/min-max/value-below.json") as f:
+    with open(f"{fixtures_folder}/min-max/value-below.json") as f:
         data = json.load(f)
     assert validate_list_min_max_lookup(data, 'measurements') == {
         'level': 'error',
@@ -386,7 +409,7 @@ def test_validate_area_invalid():
 
 @patch(f"{class_path}.get_region_id", return_value='GADM-GBR')
 def test_validate_coordinates_valid(*args):
-    with open(f"{fixtures_path}/shared/coordinates/valid.json") as f:
+    with open(f"{fixtures_folder}/coordinates/valid.json") as f:
         node = json.load(f)
     assert validate_coordinates(node) is True
 
@@ -394,7 +417,7 @@ def test_validate_coordinates_valid(*args):
 @patch(f"{class_path}.get_region_distance", return_value=5)
 @patch(f"{class_path}.get_region_id", return_value='GADM-GBR')
 def test_validate_coordinates_invalid(*args):
-    with open(f"{fixtures_path}/shared/coordinates/invalid.json") as f:
+    with open(f"{fixtures_folder}/coordinates/invalid.json") as f:
         node = json.load(f)
     assert validate_coordinates(node) == {
         'level': 'error',
@@ -419,13 +442,13 @@ def test_need_validate_coordinates(*args):
 
 
 def test_validate_list_term_percent_valid():
-    with open(f"{fixtures_path}/shared/unit-percent/valid.json") as f:
+    with open(f"{fixtures_folder}/unit-percent/valid.json") as f:
         node = json.load(f)
     assert validate_list_term_percent(node, 'measurements') is True
 
 
 def test_validate_list_term_percent_invalid():
-    with open(f"{fixtures_path}/shared/unit-percent/invalid.json") as f:
+    with open(f"{fixtures_folder}/unit-percent/invalid.json") as f:
         node = json.load(f)
     assert validate_list_term_percent(node, 'measurements') == {
         'level': 'error',
@@ -435,7 +458,7 @@ def test_validate_list_term_percent_invalid():
 
 
 def test_validate_list_term_percent_warning():
-    with open(f"{fixtures_path}/shared/unit-percent/warning.json") as f:
+    with open(f"{fixtures_folder}/unit-percent/warning.json") as f:
         node = json.load(f)
     assert validate_list_term_percent(node, 'measurements') == [{
         'level': 'warning',
@@ -660,16 +683,16 @@ def test_is_value_different():
 @patch('hestia_earth.models.utils.property.get_node_property', return_value=None)
 def test_validate_list_model_valid(*args):
     # validating Cycle.emissions
-    with open(f"{fixtures_path}/shared/model/emissions/valid.json") as f:
+    with open(f"{fixtures_folder}/model/emissions/valid.json") as f:
         cycle = json.load(f)
     assert validate_list_model(cycle, 'emissions') is True
 
-    with open(f"{fixtures_path}/shared/model/emissions/valid-variable-tolerance.json") as f:
+    with open(f"{fixtures_folder}/model/emissions/valid-variable-tolerance.json") as f:
         cycle = json.load(f)
     assert validate_list_model(cycle, 'emissions') is True
 
     # validating ImpactAssessment.impacts
-    with open(f"{fixtures_path}/shared/model/impacts/valid.json") as f:
+    with open(f"{fixtures_folder}/model/impacts/valid.json") as f:
         impact = json.load(f)
     assert validate_list_model(impact, 'impacts') is True
 
@@ -677,7 +700,7 @@ def test_validate_list_model_valid(*args):
 @patch('hestia_earth.models.utils.property.get_node_property', return_value=None)
 def test_validate_list_model_invalid(*args):
     # validating Cycle.emissions
-    with open(f"{fixtures_path}/shared/model/emissions/invalid.json") as f:
+    with open(f"{fixtures_folder}/model/emissions/invalid.json") as f:
         cycle = json.load(f)
     assert validate_list_model(cycle, 'emissions') == {
         'level': 'error',
@@ -705,7 +728,7 @@ def test_validate_list_model_invalid(*args):
     }
 
     # validating ImpactAssessment.impacts
-    with open(f"{fixtures_path}/shared/model/impacts/invalid.json") as f:
+    with open(f"{fixtures_folder}/model/impacts/invalid.json") as f:
         impact = json.load(f)
     assert validate_list_model(impact, 'impacts') == {
         "level": "error",
@@ -735,19 +758,19 @@ def test_validate_list_model_invalid(*args):
 
 def test_validate_list_model_config_valid():
     # validating Cycle.products
-    with open(f"{fixtures_path}/shared/model/products/valid.json") as f:
+    with open(f"{fixtures_folder}/model/products/valid.json") as f:
         data = json.load(f)
     assert validate_list_model_config(data, 'products', PRODUCTS_MODEL_CONFIG) is True
 
     # missing value should skip validation
-    with open(f"{fixtures_path}/shared/model/products/valid-no-value.json") as f:
+    with open(f"{fixtures_folder}/model/products/valid-no-value.json") as f:
         data = json.load(f)
     assert validate_list_model_config(data, 'products', PRODUCTS_MODEL_CONFIG) is True
 
 
 def test_validate_list_model_config_invalid():
     # validating Cycle.products
-    with open(f"{fixtures_path}/shared/model/products/warning.json") as f:
+    with open(f"{fixtures_folder}/model/products/warning.json") as f:
         data = json.load(f)
     assert validate_list_model_config(data, 'products', PRODUCTS_MODEL_CONFIG) == {
         'level': 'warning',
@@ -774,7 +797,7 @@ def test_validate_list_model_config_invalid():
 
 
 def test_validate_properties_same_length_valid():
-    with open(f"{fixtures_path}/shared/properties-same-length/valid.json") as f:
+    with open(f"{fixtures_folder}/properties-same-length/valid.json") as f:
         data = json.load(f)
     assert validate_properties_same_length(data, 'products', 'endDate', ['startDate']) is True
 
@@ -786,7 +809,7 @@ def test_validate_properties_same_length_valid():
 
 
 def test_validate_properties_same_length_invalid():
-    with open(f"{fixtures_path}/shared/properties-same-length/invalid.json") as f:
+    with open(f"{fixtures_folder}/properties-same-length/invalid.json") as f:
         data = json.load(f)
     assert validate_properties_same_length(data, 'products', 'endDate', ['startDate']) == {
         'level': 'error',
@@ -796,13 +819,13 @@ def test_validate_properties_same_length_invalid():
 
 
 def test_validate_list_duplicate_values_valid():
-    with open(f"{fixtures_path}/shared/properties-duplicate-values/valid.json") as f:
+    with open(f"{fixtures_folder}/properties-duplicate-values/valid.json") as f:
         data = json.load(f)
     assert validate_list_duplicate_values(data, 'practices', 'term.termType', 'excretaManagement') is True
 
 
 def test_validate_list_duplicate_values_invalid():
-    with open(f"{fixtures_path}/shared/properties-duplicate-values/invalid.json") as f:
+    with open(f"{fixtures_folder}/properties-duplicate-values/invalid.json") as f:
         data = json.load(f)
     prop = 'term.termType'
     value = 'excretaManagement'
@@ -814,13 +837,13 @@ def test_validate_list_duplicate_values_invalid():
 
 
 def test_validate_nodes_duplicates_valid():
-    with open(f"{fixtures_path}/shared/data-duplicates/valid.json") as f:
+    with open(f"{fixtures_folder}/data-duplicates/valid.json") as f:
         nodes = json.load(f)
     assert validate_nodes_duplicates(nodes[0], _hash_nodes(nodes)) == []
 
 
 def test_validate_nodes_duplicates_invalid():
-    with open(f"{fixtures_path}/shared/data-duplicates/warning.json") as f:
+    with open(f"{fixtures_folder}/data-duplicates/warning.json") as f:
         nodes = json.load(f)
     assert validate_nodes_duplicates(nodes[0], _hash_nodes(nodes)) == [{
         'level': 'warning',
@@ -896,13 +919,13 @@ def test_validate_duplicated_term_units_valid():
     # no blank nodes should be valid
     assert validate_duplicated_term_units({}, 'inputs', [TermTermType.ORGANICFERTILISER]) is True
 
-    with open(f"{fixtures_path}/shared/duplicated-term-units/valid.json") as f:
+    with open(f"{fixtures_folder}/duplicated-term-units/valid.json") as f:
         data = json.load(f)
     assert validate_duplicated_term_units(data, 'inputs', [TermTermType.ORGANICFERTILISER]) is True
 
 
 def test_validate_duplicated_term_units_invalid():
-    with open(f"{fixtures_path}/shared/duplicated-term-units/invalid-organicFertiliser.json") as f:
+    with open(f"{fixtures_folder}/duplicated-term-units/invalid-organicFertiliser.json") as f:
         data = json.load(f)
     assert validate_duplicated_term_units(data, 'inputs', [TermTermType.ORGANICFERTILISER]) == [
         {
@@ -935,7 +958,7 @@ def test_validate_duplicated_term_units_invalid():
         }
     ]
 
-    with open(f"{fixtures_path}/shared/duplicated-term-units/invalid-animalProduct.json") as f:
+    with open(f"{fixtures_folder}/duplicated-term-units/invalid-animalProduct.json") as f:
         data = json.load(f)
     assert validate_duplicated_term_units(data, 'products', [TermTermType.ANIMALPRODUCT]) == [
         {
@@ -967,3 +990,42 @@ def test_validate_duplicated_term_units_invalid():
             }
         }
     ]
+
+
+_LIST_SUM_100_TERM_TYPES = [TermTermType.CROPRESIDUEMANAGEMENT]
+
+
+def test_validate_list_sum_100_percent():
+    # no practices should be valid
+    cycle = {'practices': []}
+    assert validate_list_sum_100_percent(cycle, 'practices', _LIST_SUM_100_TERM_TYPES) is True
+
+    with open(f"{fixtures_folder}/list-values-sum-100/total-90.json") as f:
+        cycle = json.load(f)
+    assert validate_list_sum_100_percent(cycle, 'practices', _LIST_SUM_100_TERM_TYPES, with_min_value=True) == {
+        'level': 'error',
+        'dataPath': '.practices',
+        'message': 'value should sum to 100 across all cropResidueManagement',
+        'params': {
+            'sum': 90,
+            'min': 99.5,
+            'max': 100.5
+        }
+    }
+    assert validate_list_sum_100_percent(cycle, 'practices', _LIST_SUM_100_TERM_TYPES, with_min_value=False) is True
+
+    with open(f"{fixtures_folder}/list-values-sum-100/total-100.json") as f:
+        cycle = json.load(f)
+    assert validate_list_sum_100_percent(cycle, 'practices', _LIST_SUM_100_TERM_TYPES) is True
+
+    with open(f"{fixtures_folder}/list-values-sum-100/total-110.json") as f:
+        cycle = json.load(f)
+    assert validate_list_sum_100_percent(cycle, 'practices', _LIST_SUM_100_TERM_TYPES, with_min_value=False) == {
+        'level': 'error',
+        'dataPath': '.practices',
+        'message': 'value should sum to maximum 100 across all cropResidueManagement',
+        'params': {
+            'sum': 110,
+            'max': 100.5
+        }
+    }

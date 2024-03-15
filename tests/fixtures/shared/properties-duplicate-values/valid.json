@@ -1,4 +1,30 @@
 {
+  "id": "3",
+  "type": "Cycle",
+  "completeness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertiliser": true,
+    "water": true,
+    "cropResidue": true,
+    "animalFeed": true,
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "seed": true,
+    "pesticideVeterinaryDrug": true,
+    "liveAnimalInput": true,
+    "operation": true,
+    "soilAmendment": true,
+    "product": true,
+    "otherChemical": false,
+    "freshForage": false,
+    "ingredient": false,
+    "animalPopulation": false
+  },
+  "defaultMethodClassification": "modelled",
+  "defaultMethodClassificationDescription": "description",
   "name": "cycle",
   "functionalUnit": "1 ha",
   "description": "cCTSRN0",
@@ -27,31 +53,5 @@
         "termType": "animalManagement"
       }
     }
-  ],
-  "id": "3",
-  "type": "Cycle",
-  "completeness": {
-    "type": "Completeness",
-    "electricityFuel": true,
-    "material": true,
-    "fertiliser": true,
-    "water": true,
-    "cropResidue": true,
-    "animalFeed": true,
-    "transport": false,
-    "excreta": true,
-    "waste": true,
-    "seed": true,
-    "pesticideVeterinaryDrug": true,
-    "liveAnimalInput": true,
-    "operation": true,
-    "soilAmendment": true,
-    "product": true,
-    "otherChemical": false,
-    "freshForage": false,
-    "ingredient": false,
-    "animalPopulation": false
-  },
-  "defaultMethodClassification": "modelled",
-  "defaultMethodClassificationDescription": "description"
+  ]
 }

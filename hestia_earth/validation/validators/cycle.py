@@ -13,7 +13,7 @@ from .shared import (
     validate_list_term_percent, validate_linked_source_privacy, validate_list_dates_length, validate_list_date_lt_today,
     validate_list_model, validate_list_model_config, validate_list_dates_format,
     validate_list_duplicate_values, validate_private_has_source, validate_list_value_between_min_max,
-    validate_duplicated_term_units
+    validate_duplicated_term_units, validate_list_sum_100_percent
 )
 from .animal import validate_has_animals
 from .emission import validate_linked_terms, validate_method_not_relevant, validate_methodTier_not_relevant
@@ -22,9 +22,9 @@ from .input import (
     validate_animalFeed_requires_isAnimalFeed
 )
 from .practice import (
-    validate_cropResidueManagement, validate_longFallowPeriod, validate_excretaManagement, validate_no_tillage,
-    validate_tillage_site_type, validate_tillage_values, validate_liveAnimal_system, validate_pastureGrass_key_termType,
-    validate_has_pastureGrass, validate_pastureGrass_key_value, validate_waterRegime, validate_defaultValue
+    validate_longFallowPeriod, validate_excretaManagement, validate_no_tillage,
+    validate_tillage_site_type, validate_liveAnimal_system, validate_pastureGrass_key_termType,
+    validate_has_pastureGrass, validate_pastureGrass_key_value, validate_defaultValue
 )
 from .product import (
     validate_economicValueShare, validate_value_empty, validate_value_0, validate_excreta,
@@ -60,6 +60,16 @@ PRODUCTS_MODEL_CONFIG = {
 DUPLICATED_TERM_UNITS_TERM_TYPES = [
     TermTermType.ANIMALPRODUCT,
     TermTermType.ORGANICFERTILISER
+]
+# sum of all values with same termTpe must be exactly 100
+PRACTICE_SUM_100_TERM_TYPES = [
+    TermTermType.TILLAGE,
+    TermTermType.WATERREGIME
+]
+# sum of all values with same termTpe must be maximum 100
+PRACTICE_SUM_100_MAX_TERM_TYPES = [
+    TermTermType.CROPRESIDUEMANAGEMENT,
+    TermTermType.LANDCOVER
 ]
 
 
@@ -394,16 +404,15 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_list_min_below_max(cycle, 'practices'),
             validate_list_value_between_min_max(cycle, 'practices'),
             validate_list_term_percent(cycle, 'practices'),
+            validate_list_sum_100_percent(cycle, 'practices', PRACTICE_SUM_100_TERM_TYPES, with_min_value=True),
+            validate_list_sum_100_percent(cycle, 'practices', PRACTICE_SUM_100_MAX_TERM_TYPES),
             validate_defaultValue(cycle, 'practices'),
-            validate_cropResidueManagement(cycle.get('practices')),
-            validate_waterRegime(cycle.get('practices')),
             validate_longFallowPeriod(cycle.get('practices')),
             validate_volatileSolidsContent(cycle, 'practices'),
             validate_list_duplicate_values(cycle, 'practices', 'term.termType', TermTermType.EXCRETAMANAGEMENT.value),
             validate_excretaManagement(cycle, cycle.get('practices')),
             validate_no_tillage(cycle.get('practices')),
             validate_tillage_site_type(cycle.get('practices'), site) if site else True,
-            validate_tillage_values(cycle.get('practices')),
             validate_liveAnimal_system(cycle),
             validate_pastureGrass_key_termType(cycle, 'practices'),
             validate_pastureGrass_key_value(cycle, 'practices'),

@@ -268,6 +268,68 @@ def validate_list_term_percent(node: dict, list_key: str):
     return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
 
 
+def valid_list_sum(blank_nodes: list):
+    values = flatten([p.get('value', []) for p in blank_nodes])
+    values_number = [v for v in values if isinstance(v, int) or isinstance(v, float)]
+    return list_sum(values_number), len(values) == len(values_number)
+
+
+def _is_waterRegime_sum(practice: dict):
+    term = practice.get('term')
+    term_id = term.get('@id')
+    lookup = download_lookup(f"{term.get('termType')}.csv")
+    value = get_table_value(lookup, 'termid', term_id, column_name('percentAreaSumIs100'))
+    return not (not value)
+
+
+def _is_tillage_sum(practice: dict):
+    term = practice.get('term')
+    term_id = term.get('@id')
+    lookup = download_lookup(f"{term.get('termType')}.csv")
+    value = get_table_value(lookup, 'termid', term_id, column_name('unique'))
+    return not (not value)
+
+
+_VALIDATE_SUM_100_PERCENT_FILTER = {
+    TermTermType.TILLAGE: _is_tillage_sum,
+    TermTermType.WATERREGIME: _is_waterRegime_sum
+}
+
+
+def _validate_list_sum_100_percent(cycle: dict, list_key: str, term_type: TermTermType, with_min_value: bool):
+    # only account for practices with `%` or `% area` units
+    practices = [
+        p for p in filter_list_term_type(cycle.get(list_key, []), term_type) if all([
+            p.get('term', {}).get('units', '').startswith('%'),
+            _VALIDATE_SUM_100_PERCENT_FILTER.get(term_type, lambda *args: True)(p)
+        ])
+    ]
+    min_value = 99.5
+    max_value = 100.5
+    total_value, valid_sum = valid_list_sum(practices)
+    valid = all([
+        total_value <= max_value,
+        not with_min_value or min_value <= total_value
+    ])
+    return not practices or valid or {
+        'level': 'error',
+        'dataPath': f".{list_key}",
+        'message': f"value should sum to {'' if with_min_value else 'maximum '}100 across all {term_type.value}",
+        'params': {
+            'sum': total_value,
+            'max': max_value
+        } | ({'min': min_value} if with_min_value else {})
+    }
+
+
+def validate_list_sum_100_percent(
+    node: dict, list_key: str, term_types: List[TermTermType] = [], with_min_value: bool = True
+):
+    return _filter_list_errors([
+        _validate_list_sum_100_percent(node, list_key, term_type, with_min_value) for term_type in term_types
+    ])
+
+
 def validate_is_region(node: dict, region_key='region'):
     region_id = node.get(region_key, {}).get('@id', '')
     level = id_to_level(region_id)
