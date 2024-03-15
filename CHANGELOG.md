@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.29.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.29.0...v0.29.1) (2024-03-15)
+
+
+### Features
+
+* **cycle:** validate list of practices must have a `value` ([13d40eb](https://gitlab.com/hestia-earth/hestia-data-validation/commit/13d40eba464331331498ecd762e24f5ffb23a3ee))
+
 ## [0.29.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.28.10...v0.29.0) (2024-03-05)
 
 
