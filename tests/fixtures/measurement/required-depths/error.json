@@ -22,9 +22,7 @@
         "@type": "Term",
         "termType": "measurement"
       },
-      "value": [
-        40
-      ],
+      "value": [40],
       "depthUpper": 30,
       "depthLower": 50,
       "methodClassification": "unsourced assumption"
@@ -36,9 +34,7 @@
         "@type": "Term",
         "termType": "measurement"
       },
-      "value": [
-        25
-      ],
+      "value": [25],
       "depthUpper": 30,
       "depthLower": 50,
       "methodClassification": "unsourced assumption"
@@ -50,9 +46,7 @@
         "@type": "Term",
         "termType": "measurement"
       },
-      "value": [
-        35
-      ],
+      "value": [35],
       "depthUpper": 30,
       "depthLower": 50,
       "methodClassification": "unsourced assumption"
@@ -60,9 +54,9 @@
     {
       "@type": "Measurement",
       "term": {
-        "@id": "clayLoamSoilTexture",
+        "@id": "organicCarbonPerHa",
         "@type": "Term",
-        "termType": "soilTexture"
+        "termType": "measurement"
       },
       "methodClassification": "unsourced assumption"
     }

@@ -1,6 +1,5 @@
 import importlib
 from functools import reduce
-from hestia_earth.schema import TermTermType
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 from hestia_earth.utils.tools import list_sum, non_empty_list, safe_parse_float, flatten
 
@@ -108,30 +107,28 @@ def validate_depths(measurements: list):
 
 
 def validate_required_depths(site: dict, list_key: str):
-    values = site.get(list_key, [])
-    required_has_depths = any(filter(
-        lambda v: v.get('term', {}).get('@id') in SOIL_TEXTURE_IDS and (
-            v.get('depthUpper') or v.get('depthLower')
-        ),
-        values
-    ))
-
     def validate(values: tuple):
         index, measurement = values
         term = measurement.get('term', {})
         term_id = term.get('@id')
         term_type = term.get('termType')
         lookup = download_lookup(f"{term_type}.csv")
-        with_depth = get_table_value(lookup, 'termid', term_id, column_name('recommendAddingDepth'))
+        depth_error = get_table_value(lookup, 'termid', term_id, column_name('depthSensitive'))
+        depth_warning = get_table_value(lookup, 'termid', term_id, column_name('recommendAddingDepth'))
         has_depths = measurement.get('depthUpper') is not None and measurement.get('depthLower') is not None
-        level = 'error' if all([required_has_depths, term_type == TermTermType.SOILTEXTURE.value]) else 'warning'
-        return not with_depth or with_depth == '' or has_depths or {
-            'level': level,
-            'dataPath': f".{list_key}[{index}]",
-            'message': f"{'must' if level == 'error' else 'should'} set both depthUpper and depthLower"
-        }
+        return has_depths or (
+            {
+                'level': 'error',
+                'dataPath': f".{list_key}[{index}]",
+                'message': 'must set both depthUpper and depthLower'
+            } if depth_error else {
+                'level': 'warning',
+                'dataPath': f".{list_key}[{index}]",
+                'message': 'should set both depthUpper and depthLower'
+            } if depth_warning else True
+        )
 
-    return _filter_list_errors(map(validate, enumerate(values)))
+    return _filter_list_errors(map(validate, enumerate(site.get(list_key, []))))
 
 
 def validate_term_unique(measurements: list):
