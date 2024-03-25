@@ -48,7 +48,7 @@
       "@type": "Practice",
       "term": {
         "@type": "Term",
-        "@id": "irrigated",
+        "@id": "irrigatedTypeUnspecified",
         "termType": "waterRegime"
       }
     }

@@ -24,7 +24,7 @@
     {
       "@type": "Management",
       "term": {
-        "@id": "irrigated",
+        "@id": "irrigatedTypeUnspecified",
         "@type": "Term",
         "termType": "waterRegime"
       },

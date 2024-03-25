@@ -3,9 +3,9 @@
     {
       "type": "Practice",
       "term": {
-        "@id": "irrigated",
+        "@id": "monocultureSimpleBatchProduction",
         "@type": "Term",
-        "termType": "waterRegime"
+        "termType": "aquacultureManagement"
       }
     }
   ]

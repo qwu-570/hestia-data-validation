@@ -38,8 +38,8 @@ def test_validate_defaultValue_invalid():
         'params': {
             'term': {
                 '@type': 'Term',
-                '@id': 'irrigated',
-                'termType': 'waterRegime'
+                '@id': 'monocultureSimpleBatchProduction',
+                'termType': 'aquacultureManagement'
             },
             'expected': 100
         }
@@ -67,7 +67,7 @@ def test_validate_waterRegime_rice_products_invalid(*args):
         'params': {
             'term': {
                 '@type': 'Term',
-                '@id': 'irrigated',
+                '@id': 'irrigatedTypeUnspecified',
                 'termType': 'waterRegime'
             },
             'products': [{
