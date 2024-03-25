@@ -199,3 +199,53 @@ def get_term_lookup_value(term: dict, column: str):
         download_lookup(table_name), 'termid', term.get('@id'), column_name(column)
     ) if table_name else None
     return value
+
+
+def group_blank_nodes(nodes: list, by_sum: bool = True):
+    """
+    Group a list of blank nodes using:
+    - the `depthUpper` and `depthLower`
+    - the `startDate` and `endDate`
+    - the lookup group `sumMax100Group` or `sumIs100Group` if specified
+
+    Parameters
+    ----------
+    nodes : list
+        List of blank nodes with their index.
+    by_sum : bool
+        Group blank nodes using the key to sum to 100% (`sumMax100Group` and `sumIs100Group`).
+    """
+    def group_by(group: dict, values: tuple):
+        index, blank_node = values
+        term = blank_node.get('term', {})
+        lookup = download_lookup(f"{term.get('termType')}.csv")
+        sum_below_100_group = get_table_value(lookup, 'termid', term.get('@id'), column_name('sumMax100Group')) \
+            if lookup is not None else None
+        sum_equal_100_group = get_table_value(lookup, 'termid', term.get('@id'), column_name('sumIs100Group')) \
+            if lookup is not None else None
+        keys = non_empty_list([
+            str(blank_node.get('depthUpper', '')),
+            str(blank_node.get('depthLower', '')),
+            blank_node.get('startDate'),
+            blank_node.get('endDate')
+        ] + ([
+            sum_below_100_group,
+            sum_equal_100_group
+        ] if by_sum else []))
+        key = '-'.join(keys) if len(keys) > 0 else 'default'
+
+        if not by_sum or all([
+            blank_node.get('value', []),
+            any([sum_below_100_group, sum_equal_100_group])
+        ]):
+            group[key] = group.get(key, []) + [{
+                'index': index,
+                'node': blank_node
+            } | ({
+                'sumMax100Group': sum_below_100_group,
+                'sumIs100Group': sum_equal_100_group
+            } if by_sum else {})]
+
+        return group
+
+    return reduce(group_by, nodes, {})

@@ -4,11 +4,10 @@
       "@type": "Measurement",
       "term": {
         "@id": "sandContent",
-        "@type": "Term"
+        "@type": "Term",
+        "termType": "measurement"
       },
-      "value": [
-        80
-      ],
+      "value": [80],
       "depthUpper": 0,
       "depthLower": 30,
       "methodClassification": "unsourced assumption"
@@ -17,11 +16,10 @@
       "@type": "Measurement",
       "term": {
         "@id": "siltContent",
-        "@type": "Term"
+        "@type": "Term",
+        "termType": "measurement"
       },
-      "value": [
-        10
-      ],
+      "value": [10],
       "depthUpper": 0,
       "depthLower": 30,
       "methodClassification": "unsourced assumption"
@@ -30,11 +28,10 @@
       "@type": "Measurement",
       "term": {
         "@id": "clayContent",
-        "@type": "Term"
+        "@type": "Term",
+        "termType": "measurement"
       },
-      "value": [
-        10
-      ],
+      "value": [10],
       "depthUpper": 0,
       "depthLower": 30,
       "methodClassification": "unsourced assumption"
@@ -43,7 +40,8 @@
       "@type": "Measurement",
       "term": {
         "@id": "sandSoilTexture",
-        "@type": "Term"
+        "@type": "Term",
+        "termType": "soilTexture"
       },
       "depthUpper": 0,
       "depthLower": 30,
@@ -53,11 +51,10 @@
       "@type": "Measurement",
       "term": {
         "@id": "sandContent",
-        "@type": "Term"
+        "@type": "Term",
+        "termType": "measurement"
       },
-      "value": [
-        60
-      ],
+      "value": [60],
       "depthUpper": 30,
       "depthLower": 50,
       "methodClassification": "unsourced assumption"
@@ -66,11 +63,10 @@
       "@type": "Measurement",
       "term": {
         "@id": "siltContent",
-        "@type": "Term"
+        "@type": "Term",
+        "termType": "measurement"
       },
-      "value": [
-        20
-      ],
+      "value": [20],
       "depthUpper": 30,
       "depthLower": 50,
       "methodClassification": "unsourced assumption"
@@ -79,11 +75,10 @@
       "@type": "Measurement",
       "term": {
         "@id": "clayContent",
-        "@type": "Term"
+        "@type": "Term",
+        "termType": "measurement"
       },
-      "value": [
-        20
-      ],
+      "value": [20],
       "depthUpper": 30,
       "depthLower": 50,
       "methodClassification": "unsourced assumption"
@@ -92,7 +87,8 @@
       "@type": "Measurement",
       "term": {
         "@id": "clayLoamSoilTexture",
-        "@type": "Term"
+        "@type": "Term",
+        "termType": "soilTexture"
       },
       "depthUpper": 30,
       "depthLower": 50,

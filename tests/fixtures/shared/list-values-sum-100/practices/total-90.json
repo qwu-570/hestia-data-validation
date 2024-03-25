@@ -41,9 +41,7 @@
       "term": {
         "@id": "residueIncorporated",
         "@type": "Term",
-        "name": "Residue incorporated",
-        "termType": "cropResidueManagement",
-        "units": "%"
+        "termType": "cropResidueManagement"
       }
     },
     {
@@ -52,9 +50,7 @@
       "term": {
         "@id": "residueLeftOnField",
         "@type": "Term",
-        "name": "Residue left on field",
-        "termType": "cropResidueManagement",
-        "units": "%"
+        "termType": "cropResidueManagement"
       }
     }
   ]

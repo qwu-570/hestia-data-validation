@@ -1,15 +1,36 @@
 {
-  "nodes": [
+  "id": "site",
+  "type": "Site",
+  "siteType": "cropland",
+  "dataPrivate": true,
+  "country": {
+    "@id": "GADM-FRA",
+    "@type": "Term",
+    "name": "France"
+  },
+  "defaultMethodClassification": "physical measurement",
+  "defaultMethodClassificationDescription": "description",
+  "measurements": [
+    {
+      "type": "Measurement",
+      "term": {
+        "@id": "clayContent",
+        "@type": "Term",
+        "termType": "measurement"
+      },
+      "value": [60],
+      "depthUpper": 30,
+      "depthLower": 50,
+      "methodClassification": "unsourced assumption"
+    },
     {
       "type": "Measurement",
       "term": {
         "@id": "sandContent",
         "@type": "Term",
-        "name": "Sand content"
+        "termType": "measurement"
       },
-      "value": [
-        30
-      ],
+      "value": [30],
       "depthUpper": 0,
       "depthLower": 30,
       "methodClassification": "unsourced assumption"
@@ -19,11 +40,9 @@
       "term": {
         "@id": "siltContent",
         "@type": "Term",
-        "name": "Silt content"
+        "termType": "measurement"
       },
-      "value": [
-        30
-      ],
+      "value": [30],
       "depthUpper": 0,
       "depthLower": 30,
       "methodClassification": "unsourced assumption"
@@ -33,27 +52,11 @@
       "term": {
         "@id": "clayContent",
         "@type": "Term",
-        "name": "Clay content"
+        "termType": "measurement"
       },
-      "value": [
-        30
-      ],
+      "value": [50],
       "depthUpper": 0,
       "depthLower": 30,
-      "methodClassification": "unsourced assumption"
-    },
-    {
-      "type": "Measurement",
-      "term": {
-        "@id": "clayContent",
-        "@type": "Term",
-        "name": "Clay content"
-      },
-      "value": [
-        60
-      ],
-      "depthUpper": 30,
-      "depthLower": 50,
       "methodClassification": "unsourced assumption"
     }
   ]

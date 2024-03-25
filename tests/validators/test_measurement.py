@@ -10,55 +10,6 @@ from hestia_earth.validation.validators.measurement import (
 class_path = 'hestia_earth.validation.validators.measurement'
 
 
-def test_validate_soilTexture_invalid():
-    # 90% on same depthUpper / depthLower
-    with open(f"{fixtures_path}/measurement/soilTexture/low-value.json") as f:
-        data = json.load(f)
-    assert validate_soilTexture(data.get('nodes')) == [
-        {
-            'level': 'error',
-            'dataPath': '.measurements[0]',
-            'message': 'sum not equal to 100% for sandContent, siltContent, clayContent'
-        },
-        {
-            'level': 'error',
-            'dataPath': '.measurements[1]',
-            'message': 'sum not equal to 100% for sandContent, siltContent, clayContent'
-        },
-        {
-            'level': 'error',
-            'dataPath': '.measurements[2]',
-            'message': 'sum not equal to 100% for sandContent, siltContent, clayContent'
-        }
-    ]
-
-    # remove all depthUpper / depthLower
-    with open(f"{fixtures_path}/measurement/soilTexture/no-depth-high-value.json") as f:
-        data = json.load(f)
-    assert validate_soilTexture(data.get('nodes')) == [
-        {
-            'level': 'error',
-            'dataPath': '.measurements[0]',
-            'message': 'sum not equal to 100% for sandContent, siltContent, clayContent'
-        },
-        {
-            'level': 'error',
-            'dataPath': '.measurements[1]',
-            'message': 'sum not equal to 100% for sandContent, siltContent, clayContent'
-        },
-        {
-            'level': 'error',
-            'dataPath': '.measurements[2]',
-            'message': 'sum not equal to 100% for sandContent, siltContent, clayContent'
-        },
-        {
-            'level': 'error',
-            'dataPath': '.measurements[3]',
-            'message': 'sum not equal to 100% for sandContent, siltContent, clayContent'
-        }
-    ]
-
-
 def test_validate_soilTexture_invalid_percent():
     with open(f"{fixtures_path}/measurement/soilTexture/percent-invalid.json") as f:
         data = json.load(f)
@@ -70,7 +21,8 @@ def test_validate_soilTexture_invalid_percent():
             'params': {
                 'term': {
                     '@type': 'Term',
-                    '@id': 'sandContent'
+                    '@id': 'sandContent',
+                    'termType': 'measurement'
                 },
                 'range': {'min': 86, 'max': 100}
             }
@@ -82,7 +34,8 @@ def test_validate_soilTexture_invalid_percent():
             'params': {
                 'term': {
                     '@type': 'Term',
-                    '@id': 'sandContent'
+                    '@id': 'sandContent',
+                    'termType': 'measurement'
                 },
                 'range': {'min': 20, 'max': 45}
             }
@@ -94,7 +47,8 @@ def test_validate_soilTexture_invalid_percent():
             'params': {
                 'term': {
                     '@type': 'Term',
-                    '@id': 'clayContent'
+                    '@id': 'clayContent',
+                    'termType': 'measurement'
                 },
                 'range': {'min': 27, 'max': 40}
             }
@@ -105,21 +59,6 @@ def test_validate_soilTexture_invalid_percent():
 def test_validate_soilTexture_valid():
     # no measurements should be valid
     assert validate_soilTexture([]) is True
-
-    # missing element same depthUpper / depthLower
-    with open(f"{fixtures_path}/measurement/soilTexture/missing-soil.json") as f:
-        data = json.load(f)
-    assert validate_soilTexture(data.get('nodes')) is True
-
-    # simple no depth
-    with open(f"{fixtures_path}/measurement/soilTexture/no-depth-valid.json") as f:
-        data = json.load(f)
-    assert validate_soilTexture(data.get('nodes')) is True
-
-    # missing at least 1 value
-    with open(f"{fixtures_path}/measurement/soilTexture/missing-values.json") as f:
-        data = json.load(f)
-    assert validate_soilTexture(data.get('nodes')) is True
 
     # missing value on texture
     with open(f"{fixtures_path}/measurement/soilTexture/missing-texture-value.json") as f:

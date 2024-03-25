@@ -1,15 +1,24 @@
 {
-  "nodes": [
+  "id": "site",
+  "type": "Site",
+  "siteType": "cropland",
+  "dataPrivate": true,
+  "country": {
+    "@id": "GADM-FRA",
+    "@type": "Term",
+    "name": "France"
+  },
+  "defaultMethodClassification": "physical measurement",
+  "defaultMethodClassificationDescription": "description",
+  "measurements": [
     {
       "type": "Measurement",
       "term": {
         "@id": "sandContent",
         "@type": "Term",
-        "name": "Sand content"
+        "termType": "measurement"
       },
-      "value": [
-        30
-      ],
+      "value": [30],
       "methodClassification": "unsourced assumption"
     },
     {
@@ -17,11 +26,9 @@
       "term": {
         "@id": "siltContent",
         "@type": "Term",
-        "name": "Silt content"
+        "termType": "measurement"
       },
-      "value": [
-        30
-      ],
+      "value": [30],
       "methodClassification": "unsourced assumption"
     },
     {
@@ -29,23 +36,19 @@
       "term": {
         "@id": "clayContent",
         "@type": "Term",
-        "name": "Clay content"
+        "termType": "measurement"
       },
-      "value": [
-        30
-      ],
+      "value": [60],
       "methodClassification": "unsourced assumption"
     },
     {
       "type": "Measurement",
       "term": {
-        "@id": "clayContent",
+        "@id": "rainfallAnnual",
         "@type": "Term",
-        "name": "Clay content"
+        "termType": "measurement"
       },
-      "value": [
-        60
-      ],
+      "value": [200],
       "methodClassification": "unsourced assumption"
     }
   ]

@@ -406,8 +406,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_list_min_below_max(cycle, 'practices'),
             validate_list_value_between_min_max(cycle, 'practices'),
             validate_list_term_percent(cycle, 'practices'),
-            validate_list_sum_100_percent(cycle, 'practices', PRACTICE_SUM_100_TERM_TYPES, with_min_value=True),
-            validate_list_sum_100_percent(cycle, 'practices', PRACTICE_SUM_100_MAX_TERM_TYPES),
+            validate_list_sum_100_percent(cycle, 'practices'),
             validate_list_percent_requires_value(
                 cycle, 'practices', PRACTICE_SUM_100_TERM_TYPES + PRACTICE_SUM_100_MAX_TERM_TYPES
             ),

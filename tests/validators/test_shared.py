@@ -993,59 +993,146 @@ def test_validate_duplicated_term_units_invalid():
     ]
 
 
-_LIST_SUM_100_TERM_TYPES = [TermTermType.CROPRESIDUEMANAGEMENT]
-
-
-def test_validate_list_sum_100_percent():
+def test_validate_list_sum_100_percent_valid():
     # no practices should be valid
     cycle = {'practices': []}
-    assert validate_list_sum_100_percent(cycle, 'practices', _LIST_SUM_100_TERM_TYPES) is True
+    assert validate_list_sum_100_percent(cycle, 'practices') is True
 
-    with open(f"{fixtures_folder}/list-values-sum-100/total-90.json") as f:
+    with open(f"{fixtures_folder}/list-values-sum-100/practices/total-90.json") as f:
         cycle = json.load(f)
-    assert validate_list_sum_100_percent(cycle, 'practices', _LIST_SUM_100_TERM_TYPES, with_min_value=True) == {
-        'level': 'error',
-        'dataPath': '.practices',
-        'message': 'value should sum to 100 across all cropResidueManagement',
-        'params': {
-            'sum': 90,
-            'min': 99.5,
-            'max': 100.5
+    assert validate_list_sum_100_percent(cycle, 'practices') is True
+
+    with open(f"{fixtures_folder}/list-values-sum-100/practices/total-100.json") as f:
+        cycle = json.load(f)
+    assert validate_list_sum_100_percent(cycle, 'practices') is True
+
+    # missing element same depthUpper / depthLower
+    with open(f"{fixtures_folder}/list-values-sum-100/measurements/missing-soil.json") as f:
+        site = json.load(f)
+    assert validate_list_sum_100_percent(site, 'measurements') is True
+
+    # simple no depth
+    with open(f"{fixtures_folder}/list-values-sum-100/measurements/no-depth-valid.json") as f:
+        site = json.load(f)
+    assert validate_list_sum_100_percent(site, 'measurements') is True
+
+
+def test_validate_list_sum_100_percent_invalid():
+    with open(f"{fixtures_folder}/list-values-sum-100/practices/total-110.json") as f:
+        cycle = json.load(f)
+    assert validate_list_sum_100_percent(cycle, 'practices') == [
+        {
+            'level': 'error',
+            'dataPath': '.practices[0]',
+            'message': 'value should sum to maximum 100 across all values',
+            'params': {
+                'sum': 110,
+                'max': 100.5,
+                'termIds': ['residueIncorporated', 'residueLeftOnField']
+            }
+        },
+        {
+            'level': 'error',
+            'dataPath': '.practices[1]',
+            'message': 'value should sum to maximum 100 across all values',
+            'params': {
+                'sum': 110,
+                'max': 100.5,
+                'termIds': ['residueIncorporated', 'residueLeftOnField']
+            }
         }
-    }
-    assert validate_list_sum_100_percent(cycle, 'practices', _LIST_SUM_100_TERM_TYPES, with_min_value=False) is True
+    ]
 
-    with open(f"{fixtures_folder}/list-values-sum-100/total-100.json") as f:
-        cycle = json.load(f)
-    assert validate_list_sum_100_percent(cycle, 'practices', _LIST_SUM_100_TERM_TYPES) is True
-
-    with open(f"{fixtures_folder}/list-values-sum-100/total-110.json") as f:
-        cycle = json.load(f)
-    assert validate_list_sum_100_percent(cycle, 'practices', _LIST_SUM_100_TERM_TYPES, with_min_value=False) == {
-        'level': 'error',
-        'dataPath': '.practices',
-        'message': 'value should sum to maximum 100 across all cropResidueManagement',
-        'params': {
-            'sum': 110,
-            'max': 100.5
+    # 90% on same depthUpper / depthLower
+    with open(f"{fixtures_folder}/list-values-sum-100/measurements/with-depth-high-value.json") as f:
+        site = json.load(f)
+    assert validate_list_sum_100_percent(site, 'measurements') == [
+        {
+            'level': 'error',
+            'dataPath': '.measurements[1]',
+            'message': 'value should sum to maximum 100 across all values',
+            'params': {
+                'sum': 110,
+                'max': 100.5,
+                'termIds': ['sandContent', 'siltContent', 'clayContent']
+            }
+        },
+        {
+            'level': 'error',
+            'dataPath': '.measurements[2]',
+            'message': 'value should sum to maximum 100 across all values',
+            'params': {
+                'sum': 110,
+                'max': 100.5,
+                'termIds': ['sandContent', 'siltContent', 'clayContent']
+            }
+        },
+        {
+            'level': 'error',
+            'dataPath': '.measurements[3]',
+            'message': 'value should sum to maximum 100 across all values',
+            'params': {
+                'sum': 110,
+                'max': 100.5,
+                'termIds': ['sandContent', 'siltContent', 'clayContent']
+            }
         }
-    }
+    ]
+
+    # remove all depthUpper / depthLower
+    with open(f"{fixtures_folder}/list-values-sum-100/measurements/no-depth-high-value.json") as f:
+        site = json.load(f)
+    assert validate_list_sum_100_percent(site, 'measurements') == [
+        {
+            'level': 'error',
+            'dataPath': '.measurements[0]',
+            'message': 'value should sum to maximum 100 across all values',
+            'params': {
+                'sum': 120,
+                'max': 100.5,
+                'termIds': ['sandContent', 'siltContent', 'clayContent']
+            }
+        },
+        {
+            'level': 'error',
+            'dataPath': '.measurements[1]',
+            'message': 'value should sum to maximum 100 across all values',
+            'params': {
+                'sum': 120,
+                'max': 100.5,
+                'termIds': ['sandContent', 'siltContent', 'clayContent']
+            }
+        },
+        {
+            'level': 'error',
+            'dataPath': '.measurements[2]',
+            'message': 'value should sum to maximum 100 across all values',
+            'params': {
+                'sum': 120,
+                'max': 100.5,
+                'termIds': ['sandContent', 'siltContent', 'clayContent']
+            }
+        }
+    ]
+
+
+_REQUIRES_VALUE_TERM_TYPES = [TermTermType.CROPRESIDUEMANAGEMENT]
 
 
 def test_validate_list_percent_requires_value_valid():
     # no practices should be valid
     cycle = {'practices': []}
-    assert validate_list_percent_requires_value(cycle, 'practices', _LIST_SUM_100_TERM_TYPES) is True
+    assert validate_list_percent_requires_value(cycle, 'practices', _REQUIRES_VALUE_TERM_TYPES) is True
 
     with open(f"{fixtures_folder}/list-percent-value/valid.json") as f:
         cycle = json.load(f)
-    assert validate_list_percent_requires_value(cycle, 'practices', _LIST_SUM_100_TERM_TYPES) is True
+    assert validate_list_percent_requires_value(cycle, 'practices', _REQUIRES_VALUE_TERM_TYPES) is True
 
 
 def test_validate_list_percent_requires_value_invalid():
     with open(f"{fixtures_folder}/list-percent-value/invalid.json") as f:
         cycle = json.load(f)
-    assert validate_list_percent_requires_value(cycle, 'practices', _LIST_SUM_100_TERM_TYPES) == {
+    assert validate_list_percent_requires_value(cycle, 'practices', _REQUIRES_VALUE_TERM_TYPES) == {
         'level': 'error',
         'dataPath': '.practices[0].value',
         'message': "should have required property 'value'"

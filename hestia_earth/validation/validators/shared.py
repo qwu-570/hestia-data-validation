@@ -18,7 +18,8 @@ from hestia_earth.validation.models import (
 from hestia_earth.validation.utils import (
     update_error_path, _filter_list_errors, _next_error, _value_average, _is_number,
     _find_linked_node, _is_before_today, _get_dict_key,
-    _list_except_item, _dict_without_key, hash_dict, _value_range_error
+    _list_except_item, _dict_without_key, hash_dict, _value_range_error,
+    group_blank_nodes
 )
 
 
@@ -274,60 +275,33 @@ def valid_list_sum(blank_nodes: list):
     return list_sum(values_number), len(values) == len(values_number)
 
 
-def _is_waterRegime_sum(practice: dict):
-    term = practice.get('term')
-    term_id = term.get('@id')
-    lookup = download_lookup(f"{term.get('termType')}.csv")
-    value = get_table_value(lookup, 'termid', term_id, column_name('percentAreaSumIs100'))
-    return not (not value)
-
-
-def _is_tillage_sum(practice: dict):
-    term = practice.get('term')
-    term_id = term.get('@id')
-    lookup = download_lookup(f"{term.get('termType')}.csv")
-    value = get_table_value(lookup, 'termid', term_id, column_name('unique'))
-    return not (not value)
-
-
-_VALIDATE_SUM_100_PERCENT_FILTER = {
-    TermTermType.TILLAGE: _is_tillage_sum,
-    TermTermType.WATERREGIME: _is_waterRegime_sum
-}
-
-
-def _validate_list_sum_100_percent(cycle: dict, list_key: str, term_type: TermTermType, with_min_value: bool):
-    blank_nodes = [
-        p for p in filter_list_term_type(cycle.get(list_key, []), term_type) if all([
-            # only account for practices with `%` or `% area` units
-            p.get('term', {}).get('units', '').startswith('%'),
-            _VALIDATE_SUM_100_PERCENT_FILTER.get(term_type, lambda *args: True)(p)
+def validate_list_sum_100_percent(node: dict, list_key: str):
+    def validate(values: list):
+        term_ids = [v['node'].get('term', {}).get('@id') for v in values]
+        total_value, valid_sum = valid_list_sum([v['node'] for v in values])
+        blank_node = values[0]
+        min_value = 99.5
+        max_value = 100.5
+        sum_equal_100 = blank_node.get('sumIs100Group')
+        valid = all([
+            total_value <= max_value,
+            not sum_equal_100 or total_value >= min_value
         ])
-    ]
-    min_value = 99.5
-    max_value = 100.5
-    total_value, valid_sum = valid_list_sum(blank_nodes)
-    valid = all([
-        total_value <= max_value,
-        not with_min_value or min_value <= total_value
-    ])
-    return not blank_nodes or valid or {
-        'level': 'error',
-        'dataPath': f".{list_key}",
-        'message': f"value should sum to {'' if with_min_value else 'maximum '}100 across all {term_type.value}",
-        'params': {
-            'sum': total_value,
-            'max': max_value
-        } | ({'min': min_value} if with_min_value else {})
-    }
+        return valid or [
+            {
+                'level': 'error',
+                'dataPath': f".{list_key}[{value.get('index')}]",
+                'message': f"value should sum to {'' if sum_equal_100 else 'maximum '}100 across all values",
+                'params': {
+                    'termIds': term_ids,
+                    'sum': total_value,
+                    'max': max_value
+                } | ({'min': min_value} if sum_equal_100 else {})
+            } for value in values
+        ]
 
-
-def validate_list_sum_100_percent(
-    node: dict, list_key: str, term_types: List[TermTermType] = [], with_min_value: bool = True
-):
-    return _filter_list_errors([
-        _validate_list_sum_100_percent(node, list_key, term_type, with_min_value) for term_type in term_types
-    ])
+    groupped_values = group_blank_nodes(enumerate(node.get(list_key, []))).values()
+    return _filter_list_errors(flatten(map(validate, groupped_values)))
 
 
 def validate_list_percent_requires_value(node: dict, list_key: str, term_types: List[TermTermType] = []):

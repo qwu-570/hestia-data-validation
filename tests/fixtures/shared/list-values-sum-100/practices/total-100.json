@@ -41,20 +41,16 @@
       "term": {
         "@id": "residueIncorporated",
         "@type": "Term",
-        "name": "Residue incorporated",
-        "termType": "cropResidueManagement",
-        "units": "%"
+        "termType": "cropResidueManagement"
       }
     },
     {
       "type": "Practice",
-      "value": [90],
+      "value": [80],
       "term": {
         "@id": "residueLeftOnField",
         "@type": "Term",
-        "name": "Residue left on field",
-        "termType": "cropResidueManagement",
-        "units": "%"
+        "termType": "cropResidueManagement"
       }
     }
   ]
