@@ -37,16 +37,29 @@
       "@type": "Product",
       "term": {
         "@id": "maizeGrain",
-        "@type": "Term"
-      }
+        "@type": "Term",
+        "termType": "crop"
+      },
+      "value": [10]
     },
     {
       "@type": "Product",
       "term": {
         "@id": "maizeGrain",
-        "@type": "Term"
+        "@type": "Term",
+        "termType": "crop"
       },
-      "fate": "saved for seeds"
+      "fate": "saved for seeds",
+      "value": [20]
+    },
+    {
+      "@type": "Product",
+      "term": {
+        "@id": "nitrogenUptakeWholeCrop",
+        "@type": "Term",
+        "termType": "crop"
+      },
+      "value": [30]
     }
   ],
   "defaultMethodClassificationDescription": "description"

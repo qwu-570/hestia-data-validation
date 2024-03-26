@@ -279,19 +279,39 @@ def _filter_same_cycle(cycle: dict):
     return filter
 
 
-def validate_single_linked_impact_assessment(cycle: dict, node_map: dict = {}):
+def _should_have_linked_impact_assessment(product: dict):
+    term = product.get('term', {})
+    lookup = download_lookup(f"{term.get('termType')}.csv")
+    should_generate_ia = get_table_value(lookup, 'termid', term.get('@id'), column_name('generateImpactAssessment'))
+    return all([
+        list_sum(product.get('value', [])) > 0,
+        product.get('economicValueShare', 1) != 0,
+        product.get('price', 1) != 0,
+        product.get('revenue', 1) != 0,
+        should_generate_ia
+    ])
+
+
+def validate_linked_impact_assessment(cycle: dict, node_map: dict = {}):
+    """
+    Validate that every product that should have an ImpactAssessment, actually has one.
+    In some cases, the same product could be added multiple times with different unique properties, in which case
+    an ImpactAssessment should exist for each.
+    """
     uploaded_impact_assessments = node_map.get(NodeType.IMPACTASSESSMENT.value, {}).values()
     related_impact_assessments = list(filter(_filter_same_cycle(cycle), uploaded_impact_assessments))
 
     def validate(values: tuple):
         index, product = values
         same_products = [v for v in related_impact_assessments if is_same_product(product, v.get('product', {}))]
-        return len(same_products) <= 1 or {
+        message = 'multiple ImpactAssessment are associated with this Product' if len(same_products) > 1 else \
+            'no ImpactAssessment are associated with this Product'
+        return len(same_products) == 1 or {
             'level': 'error',
             'dataPath': f".products[{index}].term",
-            'message': 'multiple ImpactAssessment are associated with this Product',
+            'message': message,
             'params': {
-                'product': product,
+                'product': product.get('term', {}),
                 'node': {
                     'type': 'Cycle',
                     'id': cycle.get('id', cycle.get('@id'))
@@ -299,7 +319,9 @@ def validate_single_linked_impact_assessment(cycle: dict, node_map: dict = {}):
             }
         }
 
-    return _filter_list_errors(flatten(map(validate, enumerate(cycle.get('products', [])))))
+    products = enumerate(cycle.get('products', []))
+    products = [(index, product) for index, product in products if _should_have_linked_impact_assessment(product)]
+    return _filter_list_errors(flatten(map(validate, products)))
 
 
 def validate_cycle(cycle: dict, node_map: dict = {}):
@@ -372,7 +394,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_duplicated_term_units(cycle, 'inputs', DUPLICATED_TERM_UNITS_TERM_TYPES)
         ] if len(cycle.get('inputs', [])) > 0 else []) +
         ([
-            validate_single_linked_impact_assessment(cycle, node_map),
+            validate_linked_impact_assessment(cycle, node_map),
             validate_list_dates(cycle, 'products'),
             validate_list_dates_after(cycle, 'startDate', 'products', ['startDate', 'endDate', 'dates']),
             validate_list_dates_format(cycle, 'products'),

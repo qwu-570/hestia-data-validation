@@ -18,7 +18,7 @@ from hestia_earth.validation.validators.cycle import (
     validate_possibleCoverCrop,
     validate_set_treatment,
     validate_products_animals,
-    validate_single_linked_impact_assessment,
+    validate_linked_impact_assessment,
     validate_functionalUnit_not_1_ha,
     validate_stocking_density
 )
@@ -297,38 +297,89 @@ def test_validate_products_animals_invalid():
     }
 
 
-def test_validate_single_linked_impact_assessment_valid():
-    with open(f"{fixtures_folder}/product-single-ia/cycle.json") as f:
+def test_validate_linked_impact_assessment_valid():
+    with open(f"{fixtures_folder}/product-linked-ia/cycle.json") as f:
         cycle = json.load(f)
-    with open(f"{fixtures_folder}/product-single-ia/valid.json") as f:
+    with open(f"{fixtures_folder}/product-linked-ia/valid.json") as f:
         nodes = json.load(f).get('nodes')
-    assert validate_single_linked_impact_assessment(cycle, _group_nodes(nodes)) is True
+    assert validate_linked_impact_assessment(cycle, _group_nodes(nodes)) is True
 
 
-def test_validate_single_linked_impact_assessment_invalid():
-    with open(f"{fixtures_folder}/product-single-ia/cycle.json") as f:
+def test_validate_linked_impact_assessment_invalid():
+    with open(f"{fixtures_folder}/product-linked-ia/cycle.json") as f:
         cycle = json.load(f)
-    with open(f"{fixtures_folder}/product-single-ia/invalid.json") as f:
-        nodes = json.load(f).get('nodes')
-    assert validate_single_linked_impact_assessment(cycle, _group_nodes(nodes)) == {
-        'level': 'error',
-        'dataPath': '.products[1].term',
-        'message': 'multiple ImpactAssessment are associated with this Product',
-        'params': {
-            'product': {
-                '@type': 'Product',
-                'term': {
+
+    assert validate_linked_impact_assessment(cycle, {}) == [
+        {
+            'level': 'error',
+            'dataPath': '.products[0].term',
+            'message': 'no ImpactAssessment are associated with this Product',
+            'params': {
+                'product': {
                     '@type': 'Term',
-                    '@id': 'maizeGrain'
+                    '@id': 'maizeGrain',
+                    'termType': 'crop'
                 },
-                'fate': 'saved for seeds'
-            },
-            'node': {
-                'type': 'Cycle',
-                'id': 'fake-cycle'
+                'node': {
+                    'type': 'Cycle',
+                    'id': 'fake-cycle'
+                }
+            }
+        },
+        {
+            'level': 'error',
+            'dataPath': '.products[1].term',
+            'message': 'no ImpactAssessment are associated with this Product',
+            'params': {
+                'product': {
+                    '@type': 'Term',
+                    '@id': 'maizeGrain',
+                    'termType': 'crop'
+                },
+                'node': {
+                    'type': 'Cycle',
+                    'id': 'fake-cycle'
+                }
             }
         }
-    }
+    ]
+
+    with open(f"{fixtures_folder}/product-linked-ia/invalid-multiple.json") as f:
+        nodes = json.load(f).get('nodes')
+    assert validate_linked_impact_assessment(cycle, _group_nodes(nodes)) == [
+        {
+            'level': 'error',
+            'dataPath': '.products[0].term',
+            'message': 'no ImpactAssessment are associated with this Product',
+            'params': {
+                'product': {
+                    '@type': 'Term',
+                    '@id': 'maizeGrain',
+                    'termType': 'crop'
+                },
+                'node': {
+                    'type': 'Cycle',
+                    'id': 'fake-cycle'
+                }
+            }
+        },
+        {
+            'level': 'error',
+            'dataPath': '.products[1].term',
+            'message': 'multiple ImpactAssessment are associated with this Product',
+            'params': {
+                'product': {
+                    '@type': 'Term',
+                    '@id': 'maizeGrain',
+                    'termType': 'crop'
+                },
+                'node': {
+                    'type': 'Cycle',
+                    'id': 'fake-cycle'
+                }
+            }
+        }
+    ]
 
 
 def test_validate_functionalUnit_not_1_ha_valid():
