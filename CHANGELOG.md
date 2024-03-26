@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.29.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.29.1...v0.29.2) (2024-03-26)
+
+
+### Features
+
+* **cycle:** validate every product has a linked IA ([466b9ad](https://gitlab.com/hestia-earth/hestia-data-validation/commit/466b9ad4e0e42794dc683c87ca93fcff14c03e8e))
+* **measurement:** use `depthSensitive` to flag error on missing depths ([12eba2c](https://gitlab.com/hestia-earth/hestia-data-validation/commit/12eba2cb80319c8ce6472386a52cd568a2cd6ffb))
+
 ### [0.29.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.29.0...v0.29.1) (2024-03-15)
 
 
