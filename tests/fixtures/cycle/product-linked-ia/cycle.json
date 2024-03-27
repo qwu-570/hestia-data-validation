@@ -60,6 +60,15 @@
         "termType": "crop"
       },
       "value": [30]
+    },
+    {
+      "@type": "Product",
+      "term": {
+        "@id": "wheatPlant",
+        "@type": "Term",
+        "termType": "landCover"
+      },
+      "value": [30]
     }
   ],
   "defaultMethodClassificationDescription": "description"

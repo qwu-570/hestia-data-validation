@@ -307,70 +307,11 @@
       "type": "Product",
       "term": {
         "@type": "Term",
-        "name": "Generic Crop, seed",
-        "@id": "genericCropSeed"
+        "@id": "wheatPlant",
+        "termType": "landCover"
       },
-      "description": "Wheat, grain; Barley, grain",
-      "value": [2300],
-      "economicValueShare": 100,
-      "properties": [
-        {
-          "type": "Property",
-          "term": {
-            "@type": "Term",
-            "name": "Dry Matter",
-            "@id": "dryMatter"
-          },
-          "value": 87.5
-        }
-      ]
-    },
-    {
-      "type": "Product",
-      "term": {
-        "@type": "Term",
-        "name": "Generic Crop, straw",
-        "@id": "genericCropStraw"
-      },
-      "value": [3450],
-      "properties": [
-        {
-          "type": "Property",
-          "term": {
-            "@type": "Term",
-            "name": "Dry Matter",
-            "@id": "dryMatter"
-          },
-          "value": 90
-        },
-        {
-          "type": "Property",
-          "term": {
-            "@type": "Term",
-            "name": "Burning Efficiency",
-            "@id": "burningEfficiency"
-          },
-          "value": 90
-        },
-        {
-          "type": "Property",
-          "term": {
-            "@type": "Term",
-            "name": "Nitrogen Content",
-            "@id": "nitrogenContent"
-          },
-          "value": 0.7
-        },
-        {
-          "type": "Property",
-          "term": {
-            "@type": "Term",
-            "name": "Carbon Content",
-            "@id": "carbonContent"
-          },
-          "value": 40
-        }
-      ]
+      "primary": true,
+      "value": [100]
     }
   ],
   "transformations": [
@@ -401,10 +342,7 @@
           "@type": "Input",
           "term": {
             "@type": "Term",
-            "name": "Generic Crop, straw",
-            "@id": "genericCropStraw",
-            "units": "kg",
-            "termType": "crop"
+            "@id": "wheatPlant"
           },
           "value": [25],
           "fromCycle": true

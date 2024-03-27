@@ -288,7 +288,7 @@ def _should_have_linked_impact_assessment(product: dict):
         product.get('economicValueShare', 1) != 0,
         product.get('price', 1) != 0,
         product.get('revenue', 1) != 0,
-        should_generate_ia
+        str(should_generate_ia).lower() != 'false'
     ])
 
 
