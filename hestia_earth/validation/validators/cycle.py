@@ -1,3 +1,4 @@
+import os
 from hestia_earth.schema import NodeType, SiteSiteType, TermTermType, CycleFunctionalUnit
 from hestia_earth.utils.tools import flatten, list_sum, non_empty_list
 from hestia_earth.utils.date import diff_in_days, is_in_days
@@ -42,6 +43,8 @@ from .property import (
     validate_volatileSolidsContent
 )
 
+
+_VALIDATE_LINKED_IA = os.getenv('VALIDATE_LINKED_IA', 'true') == 'true'
 
 SITE_TYPES_CROP_RESIDUE = [
     SiteSiteType.CROPLAND.value,
@@ -394,7 +397,10 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_duplicated_term_units(cycle, 'inputs', DUPLICATED_TERM_UNITS_TERM_TYPES)
         ] if len(cycle.get('inputs', [])) > 0 else []) +
         ([
-            validate_linked_impact_assessment(cycle, node_map),
+            # skip validation for aggregated Cycle as we only auto-generate IAs
+            cycle.get('aggregated', False) or
+            not _VALIDATE_LINKED_IA
+            or validate_linked_impact_assessment(cycle, node_map),
             validate_list_dates(cycle, 'products'),
             validate_list_dates_after(cycle, 'startDate', 'products', ['startDate', 'endDate', 'dates']),
             validate_list_dates_format(cycle, 'products'),
