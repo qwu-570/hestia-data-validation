@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.29.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.29.2...v0.29.3) (2024-03-27)
+
+
+### Bug Fixes
+
+* **cycle:** handle `generateImpactAssessment` stored as a string ([e73cd4e](https://gitlab.com/hestia-earth/hestia-data-validation/commit/e73cd4ef03bea2ac6222a1ef7171bc80bd4b57c8))
+
 ### [0.29.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.29.1...v0.29.2) (2024-03-26)
 
 
