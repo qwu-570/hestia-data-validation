@@ -1135,5 +1135,15 @@ def test_validate_list_percent_requires_value_invalid():
     assert validate_list_percent_requires_value(cycle, 'practices', _REQUIRES_VALUE_TERM_TYPES) == {
         'level': 'error',
         'dataPath': '.practices[0].value',
-        'message': "should have required property 'value'"
+        'message': "should have required property 'value'",
+        'params': {
+            'term': {
+                '@id': 'residueIncorporated',
+                '@type': 'Term',
+                'name': 'Residue incorporated',
+                'termType': 'cropResidueManagement',
+                'units': '%',
+            },
+            'missingProperty': 'value'
+        }
     }
