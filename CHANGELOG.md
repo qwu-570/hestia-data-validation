@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.29.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.29.3...v0.29.4) (2024-03-27)
+
+
+### Features
+
+* **cycle:** skip validating linked IA on aggregated Cycle ([137f03e](https://gitlab.com/hestia-earth/hestia-data-validation/commit/137f03e003579b8bff6eaa4c848e850197206ba8))
+
+
+### Bug Fixes
+
+* **shared:** add missing param `missingProperty` ([5a392e9](https://gitlab.com/hestia-earth/hestia-data-validation/commit/5a392e99e36a2ed6955abefeaab8cd4162c505fd))
+
 ### [0.29.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.29.2...v0.29.3) (2024-03-27)
 
 
