@@ -317,7 +317,7 @@ def validate_list_percent_requires_value(node: dict, list_key: str, term_types: 
         value = blank_node.get('value', [])
         return not validate_value or len(value) > 0 or {
             'level': 'error',
-            'dataPath': f".{list_key}[{index}].value",
+            'dataPath': f".{list_key}[{index}]",
             'message': "should have required property 'value'",
             'params': {
                 'term': term,

@@ -1134,7 +1134,7 @@ def test_validate_list_percent_requires_value_invalid():
         cycle = json.load(f)
     assert validate_list_percent_requires_value(cycle, 'practices', _REQUIRES_VALUE_TERM_TYPES) == {
         'level': 'error',
-        'dataPath': '.practices[0].value',
+        'dataPath': '.practices[0]',
         'message': "should have required property 'value'",
         'params': {
             'term': {
