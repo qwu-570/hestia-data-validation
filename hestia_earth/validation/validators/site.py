@@ -1,4 +1,4 @@
-from hestia_earth.schema import SiteSiteType
+from hestia_earth.schema import SiteSiteType, TermTermType
 from hestia_earth.utils.tools import flatten
 
 from hestia_earth.validation.gee import get_cached_data
@@ -9,7 +9,10 @@ from .shared import (
     validate_area, need_validate_area, validate_list_term_percent, validate_linked_source_privacy,
     validate_list_date_lt_today, validate_date_lt_today, validate_boundary_area,
     validate_region_size, need_validate_region_size,
-    validate_private_has_source, validate_list_value_between_min_max, validate_list_sum_100_percent
+    validate_private_has_source,
+    validate_list_value_between_min_max,
+    validate_list_sum_100_percent,
+    validate_list_percent_requires_value
 )
 from .infrastructure import validate_lifespan
 from .measurement import (
@@ -40,6 +43,11 @@ SITE_TYPES_VALID_VALUES = {
     SiteSiteType.CROPLAND.value: [25, 35, 36],
     SiteSiteType.FOREST.value: [10, 20, 25]
 }
+MEASUREMENT_REQUIRES_VALUE_TERM_TYPES = [
+    TermTermType.SOILTEXTURE,
+    TermTermType.SOILTYPE,
+    TermTermType.USDASOILTYPE
+]
 
 
 def validate_site_dates(site: dict):
@@ -125,6 +133,7 @@ def validate_site(site: dict, node_map: dict = {}):
             validate_list_min_max_lookup(site, 'measurements', 'max'),
             validate_list_term_percent(site, 'measurements'),
             validate_list_sum_100_percent(site, 'measurements'),
+            validate_list_percent_requires_value(site, 'measurements', MEASUREMENT_REQUIRES_VALUE_TERM_TYPES),
             validate_soilTexture(site.get('measurements')),
             validate_depths(site.get('measurements')),
             validate_required_depths(site, 'measurements'),
