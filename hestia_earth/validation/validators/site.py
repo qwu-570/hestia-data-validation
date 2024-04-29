@@ -1,7 +1,8 @@
-from hestia_earth.schema import SiteSiteType, TermTermType
-from hestia_earth.utils.tools import flatten
+from hestia_earth.schema import NodeType, SiteSiteType, TermTermType
+from hestia_earth.utils.tools import flatten, safe_parse_date
 
 from hestia_earth.validation.gee import get_cached_data
+from hestia_earth.validation.utils import find_related_nodes
 from .shared import (
     validate_dates, validate_list_dates, validate_list_dates_format, validate_list_min_below_max,
     validate_list_min_max_lookup, validate_list_dates_after,
@@ -82,6 +83,47 @@ def validate_siteType(site: dict):
     }
 
 
+def _parse_cycle_date(date: str, is_end_date: bool = False):
+    value = date if len(date) == 10 else f"{date}-01" if len(date) == 7 else (
+        f"{date}-12-31" if is_end_date else f"{date}-01-01"
+    )
+    return safe_parse_date(value)
+
+
+def validate_cycle_dates(cycles: list):
+    # compute list of all days existing between start and end date of the cycles
+    values = [(
+        cycle,
+        _parse_cycle_date(cycle.get('startDate')) if cycle.get('startDate') else None,
+        _parse_cycle_date(cycle.get('endDate'), is_end_date=True)
+    ) for cycle in cycles]
+
+    day = 60 * 60 * 24  # 1 day step range
+    days = flatten(
+        list(range(int(start_date.timestamp()), int(end_date.timestamp()) + day, day))
+        if start_date else [int(end_date.timestamp())]
+        for _cycle, start_date, end_date in values
+    )
+
+    seen = set()
+    duplicated_dates = [x for x in days if x in seen or seen.add(x)]
+    duplicated_cycles = [cycle for cycle, start_date, end_date in values if any([
+        (
+            int(start_date.timestamp()) <= date <= int(end_date.timestamp())
+            if start_date else date == int(end_date.timestamp())
+        ) for date in duplicated_dates
+    ])]
+
+    return not len(duplicated_dates) or {
+        'level': 'error',
+        'dataPath': '',
+        'message': 'multiple cycles on the same site cannot overlap',
+        'params': {
+            'ids': [c.get('@id', c.get('id')) for c in duplicated_cycles]
+        }
+    }
+
+
 def validate_site(site: dict, node_map: dict = {}):
     """
     Validates a single `Site`.
@@ -98,6 +140,7 @@ def validate_site(site: dict, node_map: dict = {}):
     List
         The list of errors for the `Site`, which can be empty if no errors detected.
     """
+    cycles = find_related_nodes(node_map, site, related_key='site', related_type=NodeType.CYCLE)
     return [
         validate_site_dates(site),
         validate_date_lt_today(site, 'startDate'),
@@ -113,7 +156,8 @@ def validate_site(site: dict, node_map: dict = {}):
         validate_boundary_area(site),
         validate_region_size(site) if need_validate_region_size(site) else True,
         validate_has_termTypes(site),
-        validate_exists(site)
+        validate_exists(site),
+        validate_cycle_dates(cycles) if cycles else True
     ] + flatten(
         ([
             validate_list_dates(site, 'infrastructure'),

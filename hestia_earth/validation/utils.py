@@ -134,8 +134,37 @@ def _download_linked_node(node: dict):
     return data if (data or {}).get('@id') == node.get('@id') else None
 
 
-def _find_linked_node(node_map: dict, node: dict):
+def find_linked_node(node_map: dict, node: dict):
+    """
+    Find the Node by type and id in the list of nodes.
+    """
     return node_map.get(node.get('type'), {}).get(node.get('id')) or _download_linked_node(node)
+
+
+def find_related_nodes(node_map: dict, node: dict, related_key: str, related_type: NodeType):
+    """
+    Find all nodes related to the same node via a key.
+    Example: find all Cycles related to a Site via the key "site".
+
+    Parameters
+    ----------
+    node_map : dict
+        The list of all nodes to do cross-validation, grouped by `type` and `id`.
+    node : dict
+        The node the other nodes should be related to.
+    related_key : str
+        How the other nodes are related to the `node`.
+    related_type : NodeType
+        The type of the related nodes.
+
+    Returns
+    -------
+    List[dict]
+        The list of nodes related to the `node`.
+    """
+    node_id = node.get('@id', node.get('id'))
+    nodes = node_map.get(related_type.value, {}).values()
+    return [n for n in nodes if n.get(related_key).get('@id', n.get(related_key).get('id')) == node_id]
 
 
 def _is_before_today(date: str): return safe_parse_date(date).date() <= datetime.now().date()

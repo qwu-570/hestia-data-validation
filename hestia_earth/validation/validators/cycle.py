@@ -6,7 +6,7 @@ from hestia_earth.utils.model import find_term_match, filter_list_term_type
 from hestia_earth.utils.lookup import get_table_value, download_lookup, column_name
 
 from hestia_earth.validation.utils import (
-    _filter_list_errors, _find_linked_node, _value_average, list_sum_terms, is_same_product
+    _filter_list_errors, find_linked_node, _value_average, list_sum_terms, is_same_product
 )
 from hestia_earth.validation.terms import TERMS_QUERY, get_terms
 from .shared import (
@@ -343,9 +343,9 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
     List
         The list of errors for the `Cycle`, which can be empty if no errors detected.
     """
-    site = _find_linked_node(node_map, cycle.get('site', {}))
-    source = _find_linked_node(node_map, cycle.get('defaultSource', {}))
-    other_sites = non_empty_list([_find_linked_node(node_map, s) for s in cycle.get('otherSites', [])])
+    site = find_linked_node(node_map, cycle.get('site', {}))
+    source = find_linked_node(node_map, cycle.get('defaultSource', {}))
+    other_sites = non_empty_list([find_linked_node(node_map, s) for s in cycle.get('otherSites', [])])
     return flatten([
         validate_cycle_dates(cycle),
         validate_date_lt_today(cycle, 'startDate'),

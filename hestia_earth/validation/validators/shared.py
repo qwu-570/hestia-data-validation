@@ -17,7 +17,7 @@ from hestia_earth.validation.models import (
 )
 from hestia_earth.validation.utils import (
     update_error_path, _filter_list_errors, _next_error, _value_average, _is_number,
-    _find_linked_node, _is_before_today, _get_dict_key,
+    find_linked_node, _is_before_today, _get_dict_key,
     _list_except_item, _dict_without_key, hash_dict, _value_range_error,
     group_blank_nodes
 )
@@ -473,7 +473,7 @@ def validate_empty_fields(node: dict):
 
 
 def validate_linked_source_privacy(node: dict, key: str, node_map: dict = {}):
-    related_source = _find_linked_node(node_map, node.get(key, {}))
+    related_source = find_linked_node(node_map, node.get(key, {}))
     node_privacy = node.get('dataPrivate')
     related_source_privacy = related_source.get('dataPrivate') if related_source else None
     return related_source_privacy is None or node_privacy == related_source_privacy or {

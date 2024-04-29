@@ -1,6 +1,6 @@
 from hestia_earth.utils.tools import flatten
 
-from hestia_earth.validation.utils import _find_linked_node, find_by_product
+from hestia_earth.validation.utils import find_linked_node, find_by_product
 from .shared import (
     validate_list_min_below_max, validate_region_in_country, validate_country, validate_is_region,
     validate_list_term_percent, validate_linked_source_privacy, validate_date_lt_today,
@@ -51,7 +51,7 @@ def validate_impact_assessment(impact_assessment: dict, node_map: dict = {}):
     List
         The list of errors for the `ImpactAssessment`, which can be empty if no errors detected.
     """
-    cycle = _find_linked_node(node_map, impact_assessment.get('cycle', {}))
+    cycle = find_linked_node(node_map, impact_assessment.get('cycle', {}))
     return [
         validate_date_lt_today(impact_assessment, 'startDate'),
         validate_date_lt_today(impact_assessment, 'endDate'),

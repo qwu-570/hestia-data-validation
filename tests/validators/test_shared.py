@@ -587,8 +587,8 @@ def test_validate_linked_source_privacy_invalid():
     }
 
 
-@patch(f"{class_path}._find_linked_node")
-def test_validate_linked_source_privacy_indexed(mock_find_linked_node):
+@patch(f"{class_path}.find_linked_node")
+def test_validate_linked_source_privacy_indexed(mockfind_linked_node):
     node = {
         'source': {
             '@type': 'Source',
@@ -596,10 +596,10 @@ def test_validate_linked_source_privacy_indexed(mock_find_linked_node):
         },
         'dataPrivate': True
     }
-    mock_find_linked_node.return_value = {'dataPrivate': True}
+    mockfind_linked_node.return_value = {'dataPrivate': True}
     assert validate_linked_source_privacy(node, 'source') is True
 
-    mock_find_linked_node.return_value = {'dataPrivate': False}
+    mockfind_linked_node.return_value = {'dataPrivate': False}
     assert validate_linked_source_privacy(node, 'source') == {
         'level': 'error',
         'dataPath': '.dataPrivate',

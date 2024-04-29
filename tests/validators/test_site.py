@@ -5,7 +5,7 @@ from hestia_earth.schema import SiteSiteType
 
 from tests.utils import fixtures_path
 from hestia_earth.validation.validators.site import (
-    validate_site, validate_site_dates, validate_site_coordinates, validate_siteType
+    validate_site, validate_site_dates, validate_site_coordinates, validate_siteType, validate_cycle_dates
 )
 
 fixtures_folder = os.path.join(fixtures_path, 'site')
@@ -18,7 +18,7 @@ class_path = 'hestia_earth.validation.validators.site'
 def test_validate_site_valid(*args):
     with open(f"{fixtures_folder}/valid.json") as f:
         node = json.load(f)
-    assert validate_site(node) == [True] * 35
+    assert validate_site(node) == [True] * 36
 
 
 def test_validate_site_dates_valid():
@@ -91,4 +91,45 @@ def test_validate_siteType_invalid(*args):
         'dataPath': '.siteType',
         'message': 'The coordinates you have provided are not in a known forest '
         'area according to the MODIS Land Cover classification (MCD12Q1.006, LCCS2, bands 10, 20, 25).'
+    }
+
+
+def test_validate_cycle_dates_valid():
+    cycles = [{'endDate': '2020'}, {'endDate': '2021'}]
+    assert validate_cycle_dates(cycles) is True
+
+    cycles = [
+        {'startDate': '2020-01-01', 'endDate': '2020-06-30'},
+        {'startDate': '2020-07-01', 'endDate': '2020-12-31'}
+    ]
+    assert validate_cycle_dates(cycles) is True
+
+
+def test_validate_cycle_dates_invalid():
+    cycles = [
+        {'id': 'cycle1', 'endDate': '2020'},
+        {'id': 'cycle2', 'endDate': '2020'},
+        {'id': 'cycle3', 'endDate': '2021'}
+    ]
+    assert validate_cycle_dates(cycles) == {
+        'level': 'error',
+        'dataPath': '',
+        'message': 'multiple cycles on the same site cannot overlap',
+        'params': {
+            'ids': ['cycle1', 'cycle2']
+        }
+    }
+
+    cycles = [
+        {'id': 'cycle1', 'startDate': '2020-01-01', 'endDate': '2020-07-02'},
+        {'id': 'cycle2', 'startDate': '2020-07-01', 'endDate': '2020-12-31'},
+        {'id': 'cycle3', 'startDate': '2021-01-01', 'endDate': '2021-12-31'}
+    ]
+    assert validate_cycle_dates(cycles) == {
+        'level': 'error',
+        'dataPath': '',
+        'message': 'multiple cycles on the same site cannot overlap',
+        'params': {
+            'ids': ['cycle1', 'cycle2']
+        }
     }
