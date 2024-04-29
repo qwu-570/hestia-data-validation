@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.29.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.29.4...v0.29.5) (2024-04-29)
+
+
+### Features
+
+* **site:** require value for measurment with units `% area` ([df38dce](https://gitlab.com/hestia-earth/hestia-data-validation/commit/df38dce0eb4640eac3dada6c94bd3810ee9399de))
+* **site:** validate cycles linked by ia on the same site ([49cea32](https://gitlab.com/hestia-earth/hestia-data-validation/commit/49cea32ca909d1e19e1455c4050e0268d3871cd7))
+* **site:** validate multiple Cycle overlapping in dates ([6fc595f](https://gitlab.com/hestia-earth/hestia-data-validation/commit/6fc595f5b85f32b1121b4188a557aa4a9094a2be))
+
+
+### Bug Fixes
+
+* **shared:** fix `dataPath` on required `value` field ([1bfe28a](https://gitlab.com/hestia-earth/hestia-data-validation/commit/1bfe28a1719c6e78f16dfc98a7303afab3ec8fc7))
+
 ### [0.29.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.29.3...v0.29.4) (2024-03-27)
 
 
