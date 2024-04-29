@@ -4,8 +4,14 @@ import json
 from hestia_earth.schema import SiteSiteType
 
 from tests.utils import fixtures_path
+from hestia_earth.validation.utils import _group_nodes
 from hestia_earth.validation.validators.site import (
-    validate_site, validate_site_dates, validate_site_coordinates, validate_siteType, validate_cycle_dates
+    validate_site,
+    validate_site_dates,
+    validate_site_coordinates,
+    validate_siteType,
+    validate_cycle_dates,
+    validate_cycles_linked_ia
 )
 
 fixtures_folder = os.path.join(fixtures_path, 'site')
@@ -18,7 +24,7 @@ class_path = 'hestia_earth.validation.validators.site'
 def test_validate_site_valid(*args):
     with open(f"{fixtures_folder}/valid.json") as f:
         node = json.load(f)
-    assert validate_site(node) == [True] * 36
+    assert validate_site(node) == [True] * 37
 
 
 def test_validate_site_dates_valid():
@@ -131,5 +137,26 @@ def test_validate_cycle_dates_invalid():
         'message': 'multiple cycles on the same site cannot overlap',
         'params': {
             'ids': ['cycle1', 'cycle2']
+        }
+    }
+
+
+def test_validate_cycles_linked_ia_valid():
+    with open(f"{fixtures_folder}/cycles-linked-ia/valid.json") as f:
+        nodes = json.load(f).get('nodes')
+    cycles = [c for c in nodes if c.get('type') == 'Cycle']
+    assert validate_cycles_linked_ia(cycles, _group_nodes(nodes)) is True
+
+
+def test_validate_cycles_linked_ia_invalid():
+    with open(f"{fixtures_folder}/cycles-linked-ia/invalid.json") as f:
+        nodes = json.load(f).get('nodes')
+    cycles = [c for c in nodes if c.get('type') == 'Cycle']
+    assert validate_cycles_linked_ia(cycles, _group_nodes(nodes)) == {
+        'level': 'error',
+        'dataPath': '',
+        'message': 'cycles linked together cannot be added to the same site',
+        'params': {
+            'ids': ['2']
         }
     }

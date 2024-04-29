@@ -1,8 +1,10 @@
+import json
+import re
 from hestia_earth.schema import NodeType, SiteSiteType, TermTermType
-from hestia_earth.utils.tools import flatten, safe_parse_date
+from hestia_earth.utils.tools import flatten, safe_parse_date, non_empty_list
 
 from hestia_earth.validation.gee import get_cached_data
-from hestia_earth.validation.utils import find_related_nodes
+from hestia_earth.validation.utils import find_linked_node, find_related_nodes
 from .shared import (
     validate_dates, validate_list_dates, validate_list_dates_format, validate_list_min_below_max,
     validate_list_min_max_lookup, validate_list_dates_after,
@@ -124,6 +126,38 @@ def validate_cycle_dates(cycles: list):
     }
 
 
+def _extract_linked_data(cycle: dict, node_map: dict = {}):
+    cycle_str = json.dumps(cycle)
+    match = re.search(r'"impactAssessment":[\s]{([^}]*)}', cycle_str)
+    nodes = [json.loads('{' + v + '}') for v in match.groups()] if match else []
+    linked_impact_asessments = non_empty_list([find_linked_node(node_map, {
+        'type': NodeType.IMPACTASSESSMENT.value,
+        'id': n.get('@id', n.get('id'))
+    }) for n in nodes])
+    linked_cycles = [n.get('cycle', {}) for n in linked_impact_asessments]
+    linked_cycle_ids = set([n.get('@id', n.get('id')) for n in linked_cycles])
+    return (cycle.get('@id', cycle.get('id')), linked_cycle_ids)
+
+
+def validate_cycles_linked_ia(cycles: list, node_map: dict = {}):
+    linked_data = [_extract_linked_data(cycle, node_map) for cycle in cycles]
+
+    cycle_ids = set([n.get('@id', n.get('id')) for n in cycles])
+    incorrect_cycle_ids = set(flatten([
+        [cycle_id] + list(linked_cycle_ids.intersection(cycle_ids))
+        for cycle_id, linked_cycle_ids in linked_data if linked_cycle_ids.intersection(cycle_ids)
+    ]))
+
+    return not incorrect_cycle_ids or {
+        'level': 'error',
+        'dataPath': '',
+        'message': 'cycles linked together cannot be added to the same site',
+        'params': {
+            'ids': list(incorrect_cycle_ids)
+        }
+    }
+
+
 def validate_site(site: dict, node_map: dict = {}):
     """
     Validates a single `Site`.
@@ -157,7 +191,8 @@ def validate_site(site: dict, node_map: dict = {}):
         validate_region_size(site) if need_validate_region_size(site) else True,
         validate_has_termTypes(site),
         validate_exists(site),
-        validate_cycle_dates(cycles) if cycles else True
+        validate_cycle_dates(cycles) if cycles else True,
+        validate_cycles_linked_ia(cycles, node_map) if cycles else True
     ] + flatten(
         ([
             validate_list_dates(site, 'infrastructure'),

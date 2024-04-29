@@ -1,0 +1,127 @@
+{
+  "nodes": [
+    {
+      "id": "1",
+      "type": "Cycle",
+      "functionalUnit": "1 ha",
+      "site": {
+        "id": "1",
+        "type": "Site"
+      },
+      "dataPrivate": true,
+      "endDate": "2008-12",
+      "cycleDuration": 100,
+      "completeness": {
+        "type": "Completeness",
+        "electricityFuel": true,
+        "material": true,
+        "fertiliser": true,
+        "water": true,
+        "cropResidue": true,
+        "animalFeed": true,
+        "transport": false,
+        "excreta": true,
+        "waste": true,
+        "seed": true,
+        "pesticideVeterinaryDrug": true,
+        "liveAnimalInput": true,
+        "operation": true,
+        "soilAmendment": true,
+        "product": true,
+        "otherChemical": false,
+        "freshForage": false,
+        "ingredient": false,
+        "animalPopulation": false
+      },
+      "defaultMethodClassification": "modelled",
+      "defaultMethodClassificationDescription": "description"
+    },
+    {
+      "id": "2",
+      "type": "Cycle",
+      "functionalUnit": "1 ha",
+      "site": {
+        "id": "1",
+        "type": "Site"
+      },
+      "dataPrivate": true,
+      "endDate": "2008-12",
+      "cycleDuration": 100,
+      "completeness": {
+        "type": "Completeness",
+        "electricityFuel": true,
+        "material": true,
+        "fertiliser": true,
+        "water": true,
+        "cropResidue": true,
+        "animalFeed": true,
+        "transport": false,
+        "excreta": true,
+        "waste": true,
+        "seed": true,
+        "pesticideVeterinaryDrug": true,
+        "liveAnimalInput": true,
+        "operation": true,
+        "soilAmendment": true,
+        "product": true,
+        "otherChemical": false,
+        "freshForage": false,
+        "ingredient": false,
+        "animalPopulation": false
+      },
+      "defaultMethodClassification": "modelled",
+      "defaultMethodClassificationDescription": "description",
+      "inputs": [
+        {
+          "type": "Input",
+          "term": {
+            "@type": "Term",
+            "@id": "excretaKgN",
+            "termType": "excreta"
+          },
+          "impactAssessment": {
+            "type": "ImpactAssessment",
+            "id": "1"
+          },
+          "impactAssessmentIsProxy": false
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "type": "ImpactAssessment",
+      "cycle": {
+        "id": "3",
+        "type": "Cycle"
+      },
+      "product": {
+        "@type": "Product",
+        "term": {
+          "@id": "maizeGrain",
+          "@type": "Term"
+        }
+      },
+      "functionalUnitQuantity": 1,
+      "allocationMethod": "economic",
+      "endDate": "2008",
+      "dataPrivate": true,
+      "country": {
+        "@id": "GADM-FRA",
+        "@type": "Term",
+        "name": "France"
+      }
+    },
+    {
+      "id": "1",
+      "type": "Site",
+      "siteType": "cropland",
+      "name": "Field 1",
+      "dataPrivate": true,
+      "country": {
+        "@id": "GADM-FRA",
+        "@type": "Term",
+        "name": "France"
+      }
+    }
+  ]
+}
