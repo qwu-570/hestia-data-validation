@@ -78,6 +78,9 @@ def validate_excretaManagement(node: dict, practices: list):
 
 
 NO_TILLAGE_ID = 'noTillage'
+FULL_TILLAGE_ID = 'fullTillage'
+TILLAGE_DEPTH_ID = 'tillageDepth'
+NB_TILLAGES_ID = 'numberOfTillages'
 
 
 def _practice_is_tillage(practice: dict):
@@ -110,6 +113,45 @@ def validate_tillage_site_type(practices: list, site: dict):
         'dataPath': '.practices',
         'message': 'should contain a tillage practice'
     }
+
+
+def validate_tillage_values(practices: list):
+    tillage_100_index = next((index for index in range(0, len(practices)) if all([
+        practices[index].get('term', {}).get('termType') == TermTermType.TILLAGE.value,
+        list_sum(practices[index].get('value', [0])) == 100
+    ])), -1)
+    tillage_100_practice = practices[tillage_100_index] if tillage_100_index >= 0 else None
+    tillage_100_term = (tillage_100_practice or {}).get('term', {})
+
+    tillage_depth_practice = find_term_match(practices, TILLAGE_DEPTH_ID)
+    nb_tillages_practice = find_term_match(practices, NB_TILLAGES_ID)
+    error_message = (
+        'cannot use no tillage if depth or number of tillages is not 0' if all([
+            tillage_100_term.get('@id') == NO_TILLAGE_ID,
+            any([
+                tillage_depth_practice and list_sum(tillage_depth_practice.get('value', [0])) > 0,
+                nb_tillages_practice and list_sum(nb_tillages_practice.get('value', [0])) > 0
+            ])
+
+        ])
+        else 'cannot use full tillage if depth or number of tillages is 0' if all([
+            tillage_100_term.get('@id') == FULL_TILLAGE_ID,
+            any([
+                tillage_depth_practice and list_sum(tillage_depth_practice.get('value', [1])) == 0,
+                nb_tillages_practice and list_sum(nb_tillages_practice.get('value', [1])) == 0
+            ])
+        ])
+        else 'must use no tillage when number of tillages is 0' if all([
+            tillage_100_term.get('@id') != NO_TILLAGE_ID,
+            nb_tillages_practice and list_sum(nb_tillages_practice.get('value', [1])) == 0
+        ])
+        else None
+    ) if tillage_100_practice else None
+    return {
+        'level': 'error',
+        'dataPath': f".practices[{tillage_100_index}]",
+        'message': error_message
+    } if error_message else True
 
 
 def validate_liveAnimal_system(data: dict):

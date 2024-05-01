@@ -10,6 +10,7 @@ from hestia_earth.validation.validators.practice import (
     validate_excretaManagement,
     validate_no_tillage,
     validate_tillage_site_type,
+    validate_tillage_values,
     validate_liveAnimal_system,
     validate_pastureGrass_key_termType,
     validate_pastureGrass_key_value,
@@ -164,6 +165,41 @@ def test_validate_tillage_site_type_warning():
         'level': 'warning',
         'dataPath': '.practices',
         'message': 'should contain a tillage practice'
+    }
+
+
+def test_validate_tillage_values_valid():
+    # no practices should be valid
+    assert validate_tillage_values([]) is True
+
+    with open(f"{fixtures_path}/practice/tillage-values/valid.json") as f:
+        cycle = json.load(f)
+    assert validate_tillage_values(cycle.get('practices')) is True
+
+
+def test_validate_tillage_values_invalid():
+    with open(f"{fixtures_path}/practice/tillage-values/invalid-noTillage.json") as f:
+        cycle = json.load(f)
+    assert validate_tillage_values(cycle.get('practices')) == {
+        'level': 'error',
+        'dataPath': '.practices[0]',
+        'message': 'cannot use no tillage if depth or number of tillages is not 0'
+    }
+
+    with open(f"{fixtures_path}/practice/tillage-values/invalid-fullTillage.json") as f:
+        cycle = json.load(f)
+    assert validate_tillage_values(cycle.get('practices')) == {
+        'level': 'error',
+        'dataPath': '.practices[0]',
+        'message': 'cannot use full tillage if depth or number of tillages is 0'
+    }
+
+    with open(f"{fixtures_path}/practice/tillage-values/invalid-minimumTillage.json") as f:
+        cycle = json.load(f)
+    assert validate_tillage_values(cycle.get('practices')) == {
+        'level': 'error',
+        'dataPath': '.practices[0]',
+        'message': 'must use no tillage when number of tillages is 0'
     }
 
 

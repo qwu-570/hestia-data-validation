@@ -27,7 +27,8 @@ from .input import (
 from .practice import (
     validate_longFallowPeriod, validate_excretaManagement, validate_no_tillage,
     validate_tillage_site_type, validate_liveAnimal_system, validate_pastureGrass_key_termType,
-    validate_has_pastureGrass, validate_pastureGrass_key_value, validate_defaultValue
+    validate_has_pastureGrass, validate_pastureGrass_key_value, validate_defaultValue,
+    validate_tillage_values
 )
 from .product import (
     validate_economicValueShare, validate_value_empty, validate_value_0, validate_excreta,
@@ -444,6 +445,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_list_duplicate_values(cycle, 'practices', 'term.termType', TermTermType.EXCRETAMANAGEMENT.value),
             validate_excretaManagement(cycle, cycle.get('practices')),
             validate_no_tillage(cycle.get('practices')),
+            validate_tillage_values(cycle.get('practices')),
             validate_tillage_site_type(cycle.get('practices'), site) if site else True,
             validate_liveAnimal_system(cycle),
             validate_pastureGrass_key_termType(cycle, 'practices'),
