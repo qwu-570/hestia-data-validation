@@ -20,7 +20,8 @@ from hestia_earth.validation.validators.cycle import (
     validate_products_animals,
     validate_linked_impact_assessment,
     validate_functionalUnit_not_1_ha,
-    validate_stocking_density
+    validate_stocking_density,
+    validate_animal_product_mapping
 )
 
 fixtures_folder = os.path.join(fixtures_path, 'cycle')
@@ -31,7 +32,7 @@ class_path = 'hestia_earth.validation.validators.cycle'
 def test_validate_cycle_valid(*args):
     with open(f"{fixtures_folder}/valid.json") as f:
         node = json.load(f)
-    assert validate_cycle(node) == [True] * 76
+    assert validate_cycle(node) == [True] * 77
 
 
 def test_validate_cycle_dates_valid():
@@ -440,5 +441,36 @@ def test_validate_stocking_density_invalid():
         'message': 'should add the term stockingDensityPermanentPastureAverage',
         'params': {
             'expected': 'stockingDensityPermanentPastureAverage'
+        }
+    }
+
+
+def test_validate_animal_product_mapping_valid():
+    # no products should be valid
+    assert validate_animal_product_mapping({}) is True
+
+    with open(f"{fixtures_folder}/liveAnimal-animalProduct-mapping/valid.json") as f:
+        cycle = json.load(f)
+    assert validate_animal_product_mapping(cycle) is True
+
+
+def test_validate_animal_product_mapping_invalid():
+    with open(f"{fixtures_folder}/liveAnimal-animalProduct-mapping/invalid.json") as f:
+        cycle = json.load(f)
+    assert validate_animal_product_mapping(cycle) == {
+        'level': 'error',
+        'dataPath': '.products[0].term',
+        'message': 'is not an allowed animalProduct',
+        'params': {
+            'expected': [
+                'fatDairyCattle',
+                'hidesDairyCattleFresh',
+                'meatDairyCattleColdCarcassWeight',
+                'meatDairyCattleColdDressedCarcassWeight',
+                'meatDairyCattleLiveweight',
+                'offalDairyCattle',
+                'offalDairyCattleEdible',
+                'offalDairyCattleInedible'
+            ]
         }
     }

@@ -328,6 +328,39 @@ def validate_linked_impact_assessment(cycle: dict, node_map: dict = {}):
     return _filter_list_errors(flatten(map(validate, products)))
 
 
+def _allowed_animal_ids(lookup, term: dict):
+    value = get_table_value(lookup, 'termid', term.get('@id'), column_name('allowedAnimalProductTermIds'))
+    return (value or '').split(';')
+
+
+def validate_animal_product_mapping(cycle: dict):
+    """
+    Validate mapping between the `liveAnimal` in the `Animal` blank nodes, and the Cycle `Product` as `animalProduct`.
+    """
+    live_animals = filter_list_term_type(cycle.get('animals', []), TermTermType.LIVEANIMAL)
+    lookup = download_lookup(f"{TermTermType.LIVEANIMAL.value}.csv") if live_animals else None
+    allowed_term_ids = sorted(list(set(
+        non_empty_list(flatten([_allowed_animal_ids(lookup, v.get('term', {})) for v in live_animals]))
+    )))
+
+    def validate(values: tuple):
+        index, product = values
+        term = product.get('term', {})
+        term_id = term.get('@id')
+        is_animal_product = term.get('termType') == TermTermType.ANIMALPRODUCT.value
+        return not is_animal_product or term_id in allowed_term_ids or {
+            'level': 'error',
+            'dataPath': f".products[{index}].term",
+            'message': 'is not an allowed animalProduct',
+            'params': {
+                'expected': allowed_term_ids
+            }
+        }
+
+    products = enumerate(cycle.get('products', []))
+    return _filter_list_errors(flatten(map(validate, products))) if allowed_term_ids else True
+
+
 def validate_cycle(cycle: dict, node_map: dict = {}):
     """
     Validates a single `Cycle`.
@@ -362,7 +395,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_set_treatment(cycle, source) if source else True,
         validate_functionalUnit_not_1_ha(cycle, site, other_sites) if site else True,
         validate_stocking_density(cycle, site) if site else True,
-        validate_animalFeed_requires_isAnimalFeed(cycle, site) if site else True
+        validate_animalFeed_requires_isAnimalFeed(cycle, site) if site else True,
+        validate_animal_product_mapping(cycle)
     ]) + flatten(
         ([
             validate_list_model(cycle, 'emissions'),
