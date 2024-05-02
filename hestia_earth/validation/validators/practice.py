@@ -52,7 +52,7 @@ def validate_waterRegime_rice_products(cycle: dict, list_key: str = 'practices')
         index, practice = values
         term = practice.get('term', {})
         term_id = term.get('@id')
-        allowed_product_ids = get_table_value(lookup, 'termid', term_id, column_name('allowedRiceTermId')).split(';')
+        allowed_product_ids = get_table_value(lookup, 'termid', term_id, column_name('allowedRiceTermIds')).split(';')
         not_allowed = list(filter(lambda p: p.get('term').get('@id') not in allowed_product_ids, rice_products))
         return len(not_allowed) == 0 or {
             'level': 'error',
