@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.29.6](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.29.5...v0.29.6) (2024-05-02)
+
+
+### Features
+
+* **practice:** validate tillage values ([c5ba356](https://gitlab.com/hestia-earth/hestia-data-validation/commit/c5ba35616aab5c19e2836406721ec2bd3ba5fdfd))
+* **site:** validate overlapping cycles on certain `siteType` ([81f6439](https://gitlab.com/hestia-earth/hestia-data-validation/commit/81f6439d4771237dc8497a95cca37f221c0bcf32))
+
 ### [0.29.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.29.4...v0.29.5) (2024-04-29)
 
 
