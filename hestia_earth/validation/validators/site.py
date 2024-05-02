@@ -85,6 +85,16 @@ def validate_siteType(site: dict):
     }
 
 
+def _should_validate_cycle_dates(site: dict):
+    site_type = site.get('siteType')
+    return site_type in [
+        SiteSiteType.CROPLAND.value,
+        SiteSiteType.FOREST.value,
+        SiteSiteType.OTHER_NATURAL_VEGETATION.value,
+        SiteSiteType.PERMANENT_PASTURE.value
+    ]
+
+
 def _parse_cycle_date(date: str, is_end_date: bool = False):
     value = date if len(date) == 10 else f"{date}-01" if len(date) == 7 else (
         f"{date}-12-31" if is_end_date else f"{date}-01-01"
@@ -191,7 +201,7 @@ def validate_site(site: dict, node_map: dict = {}):
         validate_region_size(site) if need_validate_region_size(site) else True,
         validate_has_termTypes(site),
         validate_exists(site),
-        validate_cycle_dates(cycles) if cycles else True,
+        validate_cycle_dates(cycles) if cycles and _should_validate_cycle_dates(site) else True,
         validate_cycles_linked_ia(cycles, node_map) if cycles else True
     ] + flatten(
         ([
