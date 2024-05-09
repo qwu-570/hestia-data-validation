@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.29.7](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.29.6...v0.29.7) (2024-05-09)
+
+
+### Features
+
+* **cycle:** validate allowed `animalProduct` from `liveAnimal` ([3f4ded0](https://gitlab.com/hestia-earth/hestia-data-validation/commit/3f4ded0f392b70b99655f5cbfbf17e8abe108646))
+* **impact-assessment:** fallback validate product in Cycle unique ([68fdd19](https://gitlab.com/hestia-earth/hestia-data-validation/commit/68fdd191e888c4ceff64f990168c709a030dda6c))
+
 ### [0.29.6](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.29.5...v0.29.6) (2024-05-02)
 
 
