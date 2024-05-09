@@ -1,6 +1,6 @@
 from hestia_earth.utils.tools import flatten
 
-from hestia_earth.validation.utils import find_linked_node, find_by_product
+from hestia_earth.validation.utils import find_linked_node, find_by_product, find_by_unique_product
 from .shared import (
     validate_list_min_below_max, validate_region_in_country, validate_country, validate_is_region,
     validate_list_term_percent, validate_linked_source_privacy, validate_date_lt_today,
@@ -11,8 +11,8 @@ from .indicator import validate_characterisedIndicator_model, validate_landTrans
 
 def validate_linked_cycle_product(impact_assessment: dict, cycle: dict):
     product = impact_assessment.get('product', {})
-    has_product = find_by_product(cycle, product) is not None
-    return has_product or {
+    cycle_product = find_by_product(cycle, product) or find_by_unique_product(cycle, product)
+    return cycle_product is not None or {
         'level': 'error',
         'dataPath': '.product',
         'message': 'should be included in the cycle products',

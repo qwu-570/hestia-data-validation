@@ -212,6 +212,15 @@ def _match_el(source: dict, dest: dict, fields: list):
     return all(map(match, fields))
 
 
+def find_by_unique_product(node: dict, product: dict, list_key: str = 'products'):
+    """
+    Fallback to finding a product with unique keys if a single product has the same `term.@id`.
+    """
+    products = node.get(list_key, [])
+    products = [p for p in products if _match_el(p, product, ['term.@id'])]
+    return products[0] if len(products) == 1 else None
+
+
 def find_by_product(node: dict, product: dict, list_key: str = 'products'):
     keys = UNIQUENESS_FIELDS.get(node.get('type', node.get('@type')), {}).get(list_key, ['term.@id'])
     products = node.get(list_key, [])
