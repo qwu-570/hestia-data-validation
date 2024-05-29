@@ -13,8 +13,9 @@ def validate_defaultValue(data: dict, list_key: str = 'practices'):
         index, practice = values
         term = practice.get('term', {})
         has_value = len(practice.get('value', [])) > 0
+        is_value_required = any([term.get('units', '').startswith('%')])
         default_value = get_term_lookup_value(term, 'defaultValue')
-        return has_value or default_value is None or {
+        return has_value or default_value is None or is_value_required or {
             'level': 'warning',
             'dataPath': f".{list_key}[{index}]",
             'message': 'should specify a value when Hestia has a default one',
