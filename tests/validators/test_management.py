@@ -6,7 +6,8 @@ from tests.utils import fixtures_path
 from hestia_earth.validation.validators.management import (
     validate_has_termType,
     validate_has_termTypes,
-    validate_exists
+    validate_exists,
+    validate_fallow_dates
 )
 
 fixtures_folder = os.path.join(fixtures_path, 'management')
@@ -132,4 +133,31 @@ def test_validate_exists_invalid():
         'level': 'warning',
         'dataPath': '.management',
         'message': 'should contain at least one management node'
+    }
+
+
+def test_validate_defaultValue_valid():
+    # no practices should be valid
+    assert validate_fallow_dates({}) is True
+
+    with open(f"{fixtures_folder}/fallow-dates/valid.json") as f:
+        data = json.load(f)
+    assert validate_fallow_dates(data, 'management') is True
+
+
+def test_validate_defaultValue_invalid():
+    with open(f"{fixtures_folder}/fallow-dates/invalid.json") as f:
+        data = json.load(f)
+    assert validate_fallow_dates(data, 'management') == {
+        'level': 'error',
+        'dataPath': '.management[0]',
+        'message': 'duration must be in specified interval',
+        'params': {
+            'term': {
+                '@type': 'Term',
+                '@id': 'shortFallow'
+            },
+            'current': 730,
+            'expected': 'less-than-1-year'
+        }
     }

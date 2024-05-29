@@ -1,0 +1,24 @@
+{
+  "id": "site",
+  "type": "Site",
+  "siteType": "cropland",
+  "country": {
+    "@id": "GADM-FRA",
+    "@type": "Term",
+    "name": "France"
+  },
+  "dataPrivate": true,
+  "defaultMethodClassification": "physical measurement",
+  "defaultMethodClassificationDescription": "description",
+  "management": [
+    {
+      "@type": "Management",
+      "term": {
+        "@id": "shortFallow",
+        "@type": "Term"
+      },
+      "startDate": "2020-01-01",
+      "endDate": "2021-12-31"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import os
 from unittest.mock import patch
 import json
 from hestia_earth.schema import SiteSiteType
@@ -18,19 +19,20 @@ from hestia_earth.validation.validators.practice import (
 )
 
 class_path = 'hestia_earth.validation.validators.practice'
+fixtures_folder = os.path.join(fixtures_path, 'practice')
 
 
 def test_validate_defaultValue_valid():
     # no practices should be valid
     assert validate_defaultValue({}) is True
 
-    with open(f"{fixtures_path}/practice/defaultValue/valid.json") as f:
+    with open(f"{fixtures_folder}/defaultValue/valid.json") as f:
         data = json.load(f)
     assert validate_defaultValue(data, 'nodes') is True
 
 
 def test_validate_defaultValue_invalid():
-    with open(f"{fixtures_path}/practice/defaultValue/invalid.json") as f:
+    with open(f"{fixtures_folder}/defaultValue/invalid.json") as f:
         data = json.load(f)
     assert validate_defaultValue(data, 'nodes') == {
         'level': 'warning',
@@ -52,14 +54,14 @@ def test_validate_waterRegime_rice_products_valid(*args):
     # no practices should be valid
     assert validate_waterRegime_rice_products({}, 'practices') is True
 
-    with open(f"{fixtures_path}/practice/waterRegime/rice/valid.json") as f:
+    with open(f"{fixtures_folder}/waterRegime/rice/valid.json") as f:
         cycle = json.load(f)
     assert validate_waterRegime_rice_products(cycle) is True
 
 
 @patch(f"{class_path}.get_terms", side_effect=fake_get_terms)
 def test_validate_waterRegime_rice_products_invalid(*args):
-    with open(f"{fixtures_path}/practice/waterRegime/rice/invalid.json") as f:
+    with open(f"{fixtures_folder}/waterRegime/rice/invalid.json") as f:
         cycle = json.load(f)
     assert validate_waterRegime_rice_products(cycle) == {
         'level': 'error',
@@ -84,13 +86,13 @@ def test_validate_longFallowPeriod_valid():
     # no practices should be valid
     assert validate_longFallowPeriod([]) is True
 
-    with open(f"{fixtures_path}/practice/longFallowPeriod/valid.json") as f:
+    with open(f"{fixtures_folder}/longFallowPeriod/valid.json") as f:
         data = json.load(f)
     assert validate_longFallowPeriod(data.get('nodes')) is True
 
 
 def test_validate_longFallowPeriod_invalid():
-    with open(f"{fixtures_path}/practice/longFallowPeriod/invalid.json") as f:
+    with open(f"{fixtures_folder}/longFallowPeriod/invalid.json") as f:
         data = json.load(f)
     assert validate_longFallowPeriod(data.get('nodes')) == {
         'level': 'error',
@@ -103,13 +105,13 @@ def test_validate_excretaManagement_valid():
     # no practices should be valid
     assert validate_excretaManagement({}, []) is True
 
-    with open(f"{fixtures_path}/practice/excretaManagement/valid.json") as f:
+    with open(f"{fixtures_folder}/excretaManagement/valid.json") as f:
         cycle = json.load(f)
     assert validate_excretaManagement(cycle, cycle.get('practices')) is True
 
 
 def test_validate_excretaManagement_invalid():
-    with open(f"{fixtures_path}/practice/excretaManagement/invalid.json") as f:
+    with open(f"{fixtures_folder}/excretaManagement/invalid.json") as f:
         cycle = json.load(f)
     assert validate_excretaManagement(cycle, cycle.get('practices')) == {
         'level': 'error',
@@ -122,18 +124,18 @@ def test_validate_no_tillage_valid():
     # no practices should be valid
     assert validate_no_tillage([]) is True
 
-    with open(f"{fixtures_path}/practice/noTillage/valid.json") as f:
+    with open(f"{fixtures_folder}/noTillage/valid.json") as f:
         data = json.load(f)
     assert validate_no_tillage(data.get('nodes')) is True
 
     # value is not 100
-    with open(f"{fixtures_path}/practice/noTillage/valid-value-not-100.json") as f:
+    with open(f"{fixtures_folder}/noTillage/valid-value-not-100.json") as f:
         data = json.load(f)
     assert validate_no_tillage(data.get('nodes')) is True
 
 
 def test_validate_no_tillage_invalid():
-    with open(f"{fixtures_path}/practice/noTillage/invalid.json") as f:
+    with open(f"{fixtures_folder}/noTillage/invalid.json") as f:
         data = json.load(f)
     assert validate_no_tillage(data.get('nodes')) == {
         'level': 'error',
@@ -146,12 +148,12 @@ def test_validate_tillage_site_type_valid():
     # no practices should be valid
     assert validate_tillage_site_type([], {}) is True
 
-    with open(f"{fixtures_path}/practice/tillage-siteType/valid.json") as f:
+    with open(f"{fixtures_folder}/tillage-siteType/valid.json") as f:
         cycle = json.load(f)
     assert validate_tillage_site_type(cycle.get('practices'), cycle.get('site')) is True
 
     # no practice but skipped termType
-    with open(f"{fixtures_path}/practice/tillage-siteType/warning.json") as f:
+    with open(f"{fixtures_folder}/tillage-siteType/warning.json") as f:
         cycle = json.load(f)
     site = cycle.get('site')
     site['siteType'] = SiteSiteType.SEA_OR_OCEAN.value
@@ -159,7 +161,7 @@ def test_validate_tillage_site_type_valid():
 
 
 def test_validate_tillage_site_type_warning():
-    with open(f"{fixtures_path}/practice/tillage-siteType/warning.json") as f:
+    with open(f"{fixtures_folder}/tillage-siteType/warning.json") as f:
         cycle = json.load(f)
     assert validate_tillage_site_type(cycle.get('practices'), cycle.get('site')) == {
         'level': 'warning',
@@ -172,13 +174,13 @@ def test_validate_tillage_values_valid():
     # no practices should be valid
     assert validate_tillage_values([]) is True
 
-    with open(f"{fixtures_path}/practice/tillage-values/valid.json") as f:
+    with open(f"{fixtures_folder}/tillage-values/valid.json") as f:
         cycle = json.load(f)
     assert validate_tillage_values(cycle.get('practices')) is True
 
 
 def test_validate_tillage_values_invalid():
-    with open(f"{fixtures_path}/practice/tillage-values/invalid-noTillage.json") as f:
+    with open(f"{fixtures_folder}/tillage-values/invalid-noTillage.json") as f:
         cycle = json.load(f)
     assert validate_tillage_values(cycle.get('practices')) == {
         'level': 'error',
@@ -186,7 +188,7 @@ def test_validate_tillage_values_invalid():
         'message': 'cannot use no tillage if depth or number of tillages is not 0'
     }
 
-    with open(f"{fixtures_path}/practice/tillage-values/invalid-fullTillage.json") as f:
+    with open(f"{fixtures_folder}/tillage-values/invalid-fullTillage.json") as f:
         cycle = json.load(f)
     assert validate_tillage_values(cycle.get('practices')) == {
         'level': 'error',
@@ -194,7 +196,7 @@ def test_validate_tillage_values_invalid():
         'message': 'cannot use full tillage if depth or number of tillages is 0'
     }
 
-    with open(f"{fixtures_path}/practice/tillage-values/invalid-minimumTillage.json") as f:
+    with open(f"{fixtures_folder}/tillage-values/invalid-minimumTillage.json") as f:
         cycle = json.load(f)
     assert validate_tillage_values(cycle.get('practices')) == {
         'level': 'error',
@@ -207,13 +209,13 @@ def test_validate_liveAnimal_system_valid():
     # no practices should be valid
     assert validate_liveAnimal_system({}) is True
 
-    with open(f"{fixtures_path}/practice/liveAnimal-system/valid.json") as f:
+    with open(f"{fixtures_folder}/liveAnimal-system/valid.json") as f:
         data = json.load(f)
     assert validate_liveAnimal_system(data) is True
 
 
 def test_validate_liveAnimal_system_invalid():
-    with open(f"{fixtures_path}/practice/liveAnimal-system/invalid.json") as f:
+    with open(f"{fixtures_folder}/liveAnimal-system/invalid.json") as f:
         data = json.load(f)
     assert validate_liveAnimal_system(data) == {
         'level': 'warning',
@@ -226,13 +228,13 @@ def test_validate_pastureGrass_key_termType_valid():
     # no practices should be valid
     assert validate_pastureGrass_key_termType({}) is True
 
-    with open(f"{fixtures_path}/practice/pastureGrass/key-termType/valid.json") as f:
+    with open(f"{fixtures_folder}/pastureGrass/key-termType/valid.json") as f:
         practice = json.load(f)
     assert validate_pastureGrass_key_termType({'practices': [practice]}) is True
 
 
 def test_validate_pastureGrass_key_termType_invalid():
-    with open(f"{fixtures_path}/practice/pastureGrass/key-termType/invalid.json") as f:
+    with open(f"{fixtures_folder}/pastureGrass/key-termType/invalid.json") as f:
         practice = json.load(f)
     assert validate_pastureGrass_key_termType({'practices': [practice]}) == {
         'level': 'error',
@@ -250,13 +252,13 @@ def test_validate_pastureGrass_key_value_valid():
     # no practices should be valid
     assert validate_pastureGrass_key_value({}) is True
 
-    with open(f"{fixtures_path}/practice/pastureGrass/key-value/valid.json") as f:
+    with open(f"{fixtures_folder}/pastureGrass/key-value/valid.json") as f:
         cycle = json.load(f)
     assert validate_pastureGrass_key_value(cycle, 'practices') is True
 
 
 def test_validate_pastureGrass_key_value_invalid():
-    with open(f"{fixtures_path}/practice/pastureGrass/key-value/invalid.json") as f:
+    with open(f"{fixtures_folder}/pastureGrass/key-value/invalid.json") as f:
         cycle = json.load(f)
     assert validate_pastureGrass_key_value(cycle, 'practices') == {
         'level': 'error',
@@ -268,7 +270,7 @@ def test_validate_pastureGrass_key_value_invalid():
         }
     }
 
-    with open(f"{fixtures_path}/practice/pastureGrass/key-value/invalid-numbers.json") as f:
+    with open(f"{fixtures_folder}/pastureGrass/key-value/invalid-numbers.json") as f:
         cycle = json.load(f)
     assert validate_pastureGrass_key_value(cycle, 'practices') == {
         'level': 'error',
@@ -278,13 +280,13 @@ def test_validate_pastureGrass_key_value_invalid():
 
 
 def test_validate_has_pastureGrass_valid():
-    with open(f"{fixtures_path}/practice/pastureGrass/permanent-pasture/valid.json") as f:
+    with open(f"{fixtures_folder}/pastureGrass/permanent-pasture/valid.json") as f:
         data = json.load(f)
     assert validate_has_pastureGrass(data, data.get('site'), 'practices') is True
 
 
 def test_validate_has_pastureGrass_invalid():
-    with open(f"{fixtures_path}/practice/pastureGrass/permanent-pasture/invalid.json") as f:
+    with open(f"{fixtures_folder}/pastureGrass/permanent-pasture/invalid.json") as f:
         data = json.load(f)
     assert validate_has_pastureGrass(data, data.get('site')) == {
         'level': 'warning',
