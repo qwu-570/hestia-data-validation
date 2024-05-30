@@ -14,6 +14,12 @@ ANIMAL_TERM_TYPES = [
 ]
 
 
+def is_number(v): return v is not None and not isinstance(v, bool) and (isinstance(v, float) or isinstance(v, int))
+
+
+def is_boolean(v): return v is not None and isinstance(v, bool)
+
+
 def _next_error(values: list): return next((x for x in values if x is not True), True)
 
 
@@ -43,9 +49,6 @@ def _safe_cast(val, to_type, default=None):
 
 
 def hash_dict(value: dict): return json.dumps(value, sort_keys=True)
-
-
-def _is_number(value): return value is not None and (isinstance(value, float) or isinstance(value, int))
 
 
 def is_same_dict(a: dict, b: dict): return hash_dict(a) == hash_dict(b)

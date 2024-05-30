@@ -3,13 +3,14 @@ from hestia_earth.utils.lookup import column_name, download_lookup, get_table_va
 from hestia_earth.utils.model import find_term_match
 from hestia_earth.utils.tools import flatten, non_empty_list, safe_parse_float
 
+from hestia_earth.validation.utils import is_number, is_boolean
 from .shared import update_error_path, _filter_list_errors, value_difference, _is_value_below
 
 
 PROPERTIES_KEY = 'properties'
 VALUE_TYPE_MATCH = {
-    'number': lambda v: not isinstance(v, bool) and (isinstance(v, int) or isinstance(v, float)),
-    'boolean': lambda v: isinstance(v, bool)
+    'number': is_number,
+    'boolean': is_boolean
 }
 
 

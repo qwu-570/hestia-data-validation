@@ -16,7 +16,7 @@ from hestia_earth.validation.models import (
     is_enabled as models_is_enabled, value_from_model, method_tier_from_model, run_model, run_model_from_node
 )
 from hestia_earth.validation.utils import (
-    update_error_path, _filter_list_errors, _next_error, _value_average, _is_number,
+    update_error_path, _filter_list_errors, _next_error, _value_average, is_number,
     find_linked_node, _is_before_today, _get_dict_key,
     _list_except_item, _dict_without_key, hash_dict, _value_range_error,
     group_blank_nodes
@@ -247,13 +247,13 @@ def validate_list_duplicate_values(node: dict, list_key: str, prop: str, value: 
 
 
 def validate_list_term_percent(node: dict, list_key: str):
-    def soft_validate(index: int, value): return (_is_number(value) and 0 < value and value <= 1) and {
+    def soft_validate(index: int, value): return (is_number(value) and 0 < value and value <= 1) and {
         'level': 'warning',
         'dataPath': f".{list_key}[{index}].value",
         'message': 'may be between 0 and 100'
     }
 
-    def hard_validate(index: int, value): return (_is_number(value) and 0 <= value and value <= 100) or {
+    def hard_validate(index: int, value): return (is_number(value) and 0 <= value and value <= 100) or {
         'level': 'error',
         'dataPath': f".{list_key}[{index}].value",
         'message': 'should be between 0 and 100 (percentage)'
@@ -270,9 +270,10 @@ def validate_list_term_percent(node: dict, list_key: str):
 
 
 def valid_list_sum(blank_nodes: list):
-    values = flatten([p.get('value', []) for p in blank_nodes])
-    values_number = [v for v in values if isinstance(v, int) or isinstance(v, float)]
-    return list_sum(values_number), len(values) == len(values_number)
+    values = [_value_average(p, default=None) for p in blank_nodes]
+    values_number = list(filter(is_number, values))
+    is_valid = len(values) == len(values_number)
+    return list_sum(values_number), is_valid
 
 
 def validate_list_sum_100_percent(node: dict, list_key: str):
