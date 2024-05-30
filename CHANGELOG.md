@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.29.8](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.29.7...v0.29.8) (2024-05-30)
+
+
+### Features
+
+* **animal:** validate input duplicated with Cycle feed input ([eea642b](https://gitlab.com/hestia-earth/hestia-data-validation/commit/eea642b38f0d730bcfd61676a8dab61aa569b236))
+* **management:** valid fallow terms duration between intervals ([e9217a7](https://gitlab.com/hestia-earth/hestia-data-validation/commit/e9217a7261b3ed4418e4129c92d23b08e7d088a1))
+
+
+### Bug Fixes
+
+* handle values as array when validating list sum ([2e6cdc4](https://gitlab.com/hestia-earth/hestia-data-validation/commit/2e6cdc402a80c9abe33f912ad3d5f7f5b818b05d)), closes [#336](https://gitlab.com/hestia-earth/hestia-data-validation/issues/336)
+* **practice:** ignore `%` units check default value ([5fe5782](https://gitlab.com/hestia-earth/hestia-data-validation/commit/5fe5782db94bcbf413e0128d29367f5aae59e3dc))
+
 ### [0.29.7](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.29.6...v0.29.7) (2024-05-09)
 
 
