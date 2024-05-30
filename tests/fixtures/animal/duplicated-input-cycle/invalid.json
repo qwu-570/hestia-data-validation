@@ -1,0 +1,95 @@
+{
+  "id": "3",
+  "type": "Cycle",
+  "name": "Sample",
+  "functionalUnit": "1 ha",
+  "site": {
+    "id": "1",
+    "type": "Site"
+  },
+  "dataPrivate": true,
+  "endDate": "2008-12",
+  "completeness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertiliser": true,
+    "water": true,
+    "cropResidue": true,
+    "animalFeed": true,
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "seed": true,
+    "pesticideVeterinaryDrug": true,
+    "liveAnimalInput": true,
+    "operation": true,
+    "soilAmendment": true,
+    "product": true,
+    "otherChemical": false,
+    "freshForage": false,
+    "ingredient": false,
+    "animalPopulation": false
+  },
+  "defaultMethodClassification": "modelled",
+  "defaultMethodClassificationDescription": "description",
+  "animals": [
+    {
+      "@type": "Animal",
+      "term": {
+        "@type": "Term",
+        "@id": "chicken",
+        "termType": "liveAnimal"
+      },
+      "referencePeriod": "average",
+      "value": 1,
+      "inputs": [
+        {
+          "@type": "Input",
+          "term": {
+            "@type": "Term",
+            "@id": "maizeGrain"
+          }
+        },
+        {
+          "@type": "Input",
+          "term": {
+            "@type": "Term",
+            "@id": "wheatGrain"
+          }
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "@type": "Input",
+      "term": {
+        "@type": "Term",
+        "@id": "wheatGrain"
+      },
+      "isAnimalFeed": true
+    }
+  ],
+  "products": [
+    {
+      "@type": "Product",
+      "term": {
+        "@id": "cattleBeef",
+        "@type": "Term",
+        "name": "Cattle (beef)",
+        "units": "number",
+        "termType": "liveAnimal"
+      },
+      "value": [10]
+    },
+    {
+      "@type": "Product",
+      "term": {
+        "@type": "Term",
+        "@id": "excretaKgN",
+        "termType": "excreta"
+      }
+    }
+  ]
+}

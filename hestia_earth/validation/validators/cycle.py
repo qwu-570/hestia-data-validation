@@ -18,7 +18,9 @@ from .shared import (
     validate_list_sum_100_percent,
     validate_list_percent_requires_value
 )
-from .animal import validate_has_animals
+from .animal import (
+    validate_has_animals, validate_duplicated_feed_inputs
+)
 from .emission import validate_linked_terms, validate_method_not_relevant, validate_methodTier_not_relevant
 from .input import (
     validate_must_include_id, validate_input_country, validate_related_impacts, validate_input_distribution_value,
@@ -396,7 +398,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_functionalUnit_not_1_ha(cycle, site, other_sites) if site else True,
         validate_stocking_density(cycle, site) if site else True,
         validate_animalFeed_requires_isAnimalFeed(cycle, site) if site else True,
-        validate_animal_product_mapping(cycle)
+        validate_animal_product_mapping(cycle),
+        validate_duplicated_feed_inputs(cycle)
     ]) + flatten(
         ([
             validate_list_model(cycle, 'emissions'),
