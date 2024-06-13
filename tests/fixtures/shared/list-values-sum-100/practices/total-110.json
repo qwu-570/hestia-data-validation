@@ -37,7 +37,9 @@
   "practices": [
     {
       "type": "Practice",
-      "value": [20],
+      "value": [
+        20
+      ],
       "term": {
         "@id": "residueIncorporated",
         "@type": "Term",
@@ -46,7 +48,9 @@
     },
     {
       "type": "Practice",
-      "value": [90],
+      "value": [
+        90
+      ],
       "term": {
         "@id": "residueLeftOnField",
         "@type": "Term",

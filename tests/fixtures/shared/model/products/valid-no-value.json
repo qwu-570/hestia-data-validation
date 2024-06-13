@@ -24,7 +24,9 @@
         "definition": "The grain, including outer husk.",
         "termType": "crop"
       },
-      "value": [2231.5],
+      "value": [
+        2231.5
+      ],
       "primary": true,
       "@type": "Product"
     },
@@ -43,7 +45,9 @@
         "name": "Above Ground Crop Residue Burnt",
         "@id": "aboveGroundCropResidueBurnt"
       },
-      "value": [50]
+      "value": [
+        50
+      ]
     },
     {
       "type": "Product",
@@ -52,7 +56,9 @@
         "name": "Above Ground Crop Residue Left On Field",
         "@id": "aboveGroundCropResidueLeftOnField"
       },
-      "value": [50]
+      "value": [
+        50
+      ]
     }
   ],
   "completeness": {

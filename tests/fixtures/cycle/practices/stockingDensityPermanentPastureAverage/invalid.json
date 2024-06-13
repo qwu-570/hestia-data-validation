@@ -41,7 +41,9 @@
         "@type": "Term",
         "termType": "liveAnimal"
       },
-      "value": [100]
+      "value": [
+        100
+      ]
     },
     {
       "@type": "Product",
@@ -51,5 +53,6 @@
         "termType": "excreta"
       }
     }
-  ]
+  ],
+  "startDateDefinition": "one year prior"
 }

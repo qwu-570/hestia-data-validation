@@ -2,7 +2,7 @@
   "id": "3",
   "type": "Cycle",
   "name": "fake cycle",
-  "functionalUnit": "1 ha",
+  "functionalUnit": "relative",
   "description": "cCTSRN0",
   "site": {
     "id": "1",
@@ -43,5 +43,6 @@
     "animalPopulation": false
   },
   "defaultMethodClassification": "modelled",
-  "defaultMethodClassificationDescription": "description"
+  "defaultMethodClassificationDescription": "description",
+  "startDateDefinition": "one year prior"
 }

@@ -41,7 +41,9 @@
         "@type": "Term",
         "@id": "seed"
       },
-      "value": [1]
+      "value": [
+        1
+      ]
     }
   ]
 }

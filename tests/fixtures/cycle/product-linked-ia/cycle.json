@@ -40,7 +40,9 @@
         "@type": "Term",
         "termType": "crop"
       },
-      "value": [10]
+      "value": [
+        10
+      ]
     },
     {
       "@type": "Product",
@@ -50,7 +52,9 @@
         "termType": "crop"
       },
       "fate": "saved for seeds",
-      "value": [20]
+      "value": [
+        20
+      ]
     },
     {
       "@type": "Product",
@@ -59,7 +63,9 @@
         "@type": "Term",
         "termType": "crop"
       },
-      "value": [30]
+      "value": [
+        30
+      ]
     },
     {
       "@type": "Product",
@@ -68,7 +74,9 @@
         "@type": "Term",
         "termType": "landCover"
       },
-      "value": [30]
+      "value": [
+        30
+      ]
     }
   ],
   "defaultMethodClassificationDescription": "description"

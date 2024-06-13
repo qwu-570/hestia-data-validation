@@ -10,5 +10,7 @@
     "@id": "alfalfaPlant",
     "termType": "landCover"
   },
-  "value": [30]
+  "value": [
+    30
+  ]
 }

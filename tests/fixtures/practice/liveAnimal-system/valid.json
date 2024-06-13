@@ -18,7 +18,9 @@
         "@id": "broilerChicken",
         "termType": "liveAnimal"
       },
-      "value": [32.96]
+      "value": [
+        32.96
+      ]
     },
     {
       "type": "Product",

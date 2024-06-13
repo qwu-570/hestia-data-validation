@@ -41,7 +41,9 @@
         "@type": "Term",
         "termType": "liveAnimal"
       },
-      "value": [100]
+      "value": [
+        100
+      ]
     },
     {
       "@type": "Product",
@@ -60,5 +62,6 @@
         "@id": "stockingDensityPermanentPastureAverage"
       }
     }
-  ]
+  ],
+  "startDateDefinition": "one year prior"
 }

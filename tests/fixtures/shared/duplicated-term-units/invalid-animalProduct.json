@@ -41,7 +41,9 @@
         "units": "kg liveweight",
         "termType": "animalProduct"
       },
-      "value": [385]
+      "value": [
+        385
+      ]
     },
     {
       "@type": "Product",
@@ -51,7 +53,9 @@
         "units": "kg cold carcass weight",
         "termType": "animalProduct"
       },
-      "value": [50]
+      "value": [
+        50
+      ]
     }
   ]
 }

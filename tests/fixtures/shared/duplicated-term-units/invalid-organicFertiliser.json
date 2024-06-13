@@ -41,7 +41,9 @@
         "units": "kg",
         "termType": "organicFertiliser"
       },
-      "value": [385]
+      "value": [
+        385
+      ]
     },
     {
       "@type": "Input",
@@ -51,7 +53,9 @@
         "units": "kg N",
         "termType": "organicFertiliser"
       },
-      "value": [50]
+      "value": [
+        50
+      ]
     }
   ]
 }

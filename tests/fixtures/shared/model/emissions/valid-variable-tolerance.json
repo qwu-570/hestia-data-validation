@@ -18,7 +18,9 @@
         "@id": "maizeGrain",
         "units": "kg"
       },
-      "value": [1.5789473684210527],
+      "value": [
+        1.5789473684210527
+      ],
       "isAnimalFeed": true,
       "@type": "Input"
     },
@@ -30,7 +32,9 @@
         "@id": "wheatGrain",
         "units": "kg"
       },
-      "value": [0.7368421052631579],
+      "value": [
+        0.7368421052631579
+      ],
       "isAnimalFeed": true,
       "@type": "Input"
     },
@@ -42,7 +46,9 @@
         "@id": "barleyGrainInHusk",
         "units": "kg"
       },
-      "value": [0.4210526315789474],
+      "value": [
+        0.4210526315789474
+      ],
       "isAnimalFeed": true,
       "@type": "Input"
     },
@@ -54,7 +60,9 @@
         "@id": "soybeanSeedWhole",
         "units": "kg"
       },
-      "value": [0.8421052631578948],
+      "value": [
+        0.8421052631578948
+      ],
       "isAnimalFeed": true,
       "@type": "Input"
     },
@@ -66,7 +74,9 @@
         "@id": "diesel",
         "units": "kg"
       },
-      "value": [0.004315],
+      "value": [
+        0.004315
+      ],
       "@type": "Input"
     },
     {
@@ -77,7 +87,9 @@
         "@id": "electricityGridMarketMix",
         "units": "kWh"
       },
-      "value": [0.25],
+      "value": [
+        0.25
+      ],
       "@type": "Input"
     },
     {
@@ -88,7 +100,9 @@
         "@id": "electricityGridNaturalGas",
         "units": "kWh"
       },
-      "value": [1.55],
+      "value": [
+        1.55
+      ],
       "@type": "Input"
     }
   ],
@@ -101,7 +115,9 @@
         "@id": "broilerChicken",
         "units": "number"
       },
-      "value": [1],
+      "value": [
+        1
+      ],
       "primary": true,
       "properties": [
         {
@@ -143,7 +159,9 @@
         "@id": "ch4ToAirEntericFermentation",
         "@type": "Term"
       },
-      "value": [0.002],
+      "value": [
+        0.002
+      ],
       "methodTier": "tier 2",
       "@type": "Emission",
       "methodModel": {
@@ -175,5 +193,6 @@
     "animalPopulation": false
   },
   "defaultMethodClassification": "modelled",
-  "defaultMethodClassificationDescription": "description"
+  "defaultMethodClassificationDescription": "description",
+  "startDateDefinition": "one year prior"
 }

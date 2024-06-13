@@ -16,7 +16,9 @@
         "@type": "Term",
         "termType": "crop"
       },
-      "value": [2231.5],
+      "value": [
+        2231.5
+      ],
       "properties": [
         {
           "term": {

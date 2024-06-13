@@ -28,7 +28,9 @@
         "definition": "The seed of a crop.",
         "termType": "seed"
       },
-      "value": [120],
+      "value": [
+        120
+      ],
       "@type": "Input"
     },
     {
@@ -37,10 +39,17 @@
         "@type": "Term",
         "name": "Urea (kg N)",
         "units": "kg N",
-        "synonyms": ["CO(NH2)2", "Carbamide"],
+        "synonyms": [
+          "CO(NH2)2",
+          "Carbamide"
+        ],
         "termType": "inorganicFertiliser"
       },
-      "value": [50, 25, 25],
+      "value": [
+        50,
+        25,
+        25
+      ],
       "@type": "Input"
     }
   ],
@@ -60,7 +69,9 @@
         "name": "IPCC (2019)",
         "termType": "model"
       },
-      "value": [157.100021417863],
+      "value": [
+        157.100021417863
+      ],
       "methodTier": "tier 1"
     }
   ],

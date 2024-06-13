@@ -45,6 +45,10 @@
         "units": "kg CO2",
         "termType": "emission"
       },
+      "methodModel": {
+        "@type": "Term",
+        "@id": "ipcc2019"
+      },
       "value": 0.06419170939
     }
   ],

@@ -34,7 +34,8 @@
         "animalPopulation": false
       },
       "defaultMethodClassification": "modelled",
-      "defaultMethodClassificationDescription": "description"
+      "defaultMethodClassificationDescription": "description",
+      "startDateDefinition": "one year prior"
     },
     {
       "id": "2",
@@ -85,7 +86,8 @@
           },
           "impactAssessmentIsProxy": false
         }
-      ]
+      ],
+      "startDateDefinition": "one year prior"
     },
     {
       "id": "1",

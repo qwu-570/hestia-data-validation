@@ -52,5 +52,6 @@
         "termType": "waterRegime"
       }
     }
-  ]
+  ],
+  "startDateDefinition": "one year prior"
 }

@@ -53,7 +53,9 @@
             "units": "kg N",
             "termType": "excreta"
           },
-          "value": [100]
+          "value": [
+            100
+          ]
         }
       ]
     },
@@ -78,7 +80,9 @@
             "units": "kg N",
             "termType": "excreta"
           },
-          "value": [150],
+          "value": [
+            150
+          ],
           "fromCycle": true
         },
         {
@@ -90,7 +94,9 @@
             "units": "kg",
             "termType": "crop"
           },
-          "value": [25],
+          "value": [
+            25
+          ],
           "fromCycle": true
         }
       ],

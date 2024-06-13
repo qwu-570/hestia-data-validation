@@ -70,5 +70,6 @@
     "animalPopulation": false
   },
   "dataPrivate": true,
-  "defaultMethodClassificationDescription": "description"
+  "defaultMethodClassificationDescription": "description",
+  "startDateDefinition": "one year prior"
 }

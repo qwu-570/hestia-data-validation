@@ -7,7 +7,9 @@
         "@type": "Term",
         "termType": "measurement"
       },
-      "value": [80],
+      "value": [
+        80
+      ],
       "depthUpper": 0,
       "depthLower": 30,
       "methodClassification": "unsourced assumption"
@@ -19,7 +21,9 @@
         "@type": "Term",
         "termType": "measurement"
       },
-      "value": [10],
+      "value": [
+        10
+      ],
       "depthUpper": 0,
       "depthLower": 30,
       "methodClassification": "unsourced assumption"
@@ -31,7 +35,9 @@
         "@type": "Term",
         "termType": "measurement"
       },
-      "value": [10],
+      "value": [
+        10
+      ],
       "depthUpper": 0,
       "depthLower": 30,
       "methodClassification": "unsourced assumption"
@@ -54,7 +60,9 @@
         "@type": "Term",
         "termType": "measurement"
       },
-      "value": [60],
+      "value": [
+        60
+      ],
       "depthUpper": 30,
       "depthLower": 50,
       "methodClassification": "unsourced assumption"
@@ -66,7 +74,9 @@
         "@type": "Term",
         "termType": "measurement"
       },
-      "value": [20],
+      "value": [
+        20
+      ],
       "depthUpper": 30,
       "depthLower": 50,
       "methodClassification": "unsourced assumption"
@@ -78,7 +88,9 @@
         "@type": "Term",
         "termType": "measurement"
       },
-      "value": [20],
+      "value": [
+        20
+      ],
       "depthUpper": 30,
       "depthLower": 50,
       "methodClassification": "unsourced assumption"

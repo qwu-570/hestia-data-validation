@@ -44,10 +44,13 @@
         "termType": "crop",
         "@id": "wheatGrain"
       },
-      "value": [1000],
+      "value": [
+        1000
+      ],
       "primary": true,
       "@type": "Product"
     }
   ],
-  "defaultMethodClassificationDescription": "description"
+  "defaultMethodClassificationDescription": "description",
+  "startDateDefinition": "one year prior"
 }

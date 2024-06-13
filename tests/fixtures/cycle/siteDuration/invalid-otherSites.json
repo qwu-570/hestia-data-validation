@@ -2,18 +2,14 @@
   "id": "3",
   "type": "Cycle",
   "name": "fake cycle",
-  "functionalUnit": "1 ha",
-  "defaultSource": {
-    "id": "1",
-    "type": "Source"
-  },
+  "functionalUnit": "relative",
   "description": "cCTSRN0",
   "site": {
     "id": "1",
     "type": "Site",
     "siteType": "cropland"
   },
-  "dataPrivate": false,
+  "dataPrivate": true,
   "endDate": "2008-12",
   "cycleDuration": 100,
   "siteDuration": 100,
@@ -47,5 +43,6 @@
     "animalPopulation": false
   },
   "defaultMethodClassification": "modelled",
-  "defaultMethodClassificationDescription": "description"
+  "defaultMethodClassificationDescription": "description",
+  "startDateDefinition": "one year prior"
 }

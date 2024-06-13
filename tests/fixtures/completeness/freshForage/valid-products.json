@@ -18,7 +18,9 @@
         "@id": "wheatFreshForage",
         "termType": "crop"
       },
-      "value": [10]
+      "value": [
+        10
+      ]
     }
   ],
   "products": [

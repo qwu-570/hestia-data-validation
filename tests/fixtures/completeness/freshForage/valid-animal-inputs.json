@@ -28,9 +28,12 @@
             "@id": "wheatFreshForage",
             "termType": "crop"
           },
-          "value": [10]
+          "value": [
+            10
+          ]
         }
-      ]
+      ],
+      "animalId": "animal-0"
     }
   ],
   "completeness": {

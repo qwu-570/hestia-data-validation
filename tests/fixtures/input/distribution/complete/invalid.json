@@ -44,7 +44,9 @@
         "termType": "crop",
         "@id": "wheatGrain"
       },
-      "value": [7700],
+      "value": [
+        7700
+      ],
       "primary": true,
       "@type": "Product"
     }
@@ -57,7 +59,9 @@
         "termType": "inorganicFertiliser",
         "units": "kg N"
       },
-      "value": [25],
+      "value": [
+        25
+      ],
       "@type": "Input"
     },
     {
@@ -67,7 +71,9 @@
         "termType": "inorganicFertiliser",
         "units": "kg N"
       },
-      "value": [4],
+      "value": [
+        4
+      ],
       "@type": "Input"
     },
     {
@@ -77,7 +83,9 @@
         "termType": "inorganicFertiliser",
         "units": "kg N"
       },
-      "value": [84],
+      "value": [
+        84
+      ],
       "@type": "Input"
     },
     {
@@ -87,7 +95,9 @@
         "termType": "inorganicFertiliser",
         "units": "kg K2O"
       },
-      "value": [217],
+      "value": [
+        217
+      ],
       "@type": "Input"
     },
     {
@@ -97,7 +107,9 @@
         "termType": "inorganicFertiliser",
         "units": "kg P2O5"
       },
-      "value": [183],
+      "value": [
+        183
+      ],
       "@type": "Input"
     },
     {
@@ -107,7 +119,9 @@
         "termType": "pesticideAI",
         "units": "kg active ingredient"
       },
-      "value": [25],
+      "value": [
+        25
+      ],
       "@type": "Input"
     },
     {
@@ -117,7 +131,9 @@
         "termType": "pesticideAI",
         "units": "kg active ingredient"
       },
-      "value": [400],
+      "value": [
+        400
+      ],
       "@type": "Input"
     },
     {
@@ -127,7 +143,9 @@
         "termType": "pesticideBrandName",
         "units": "kg"
       },
-      "value": [183],
+      "value": [
+        183
+      ],
       "@type": "Input"
     },
     {
@@ -137,7 +155,9 @@
         "termType": "water",
         "units": "m3"
       },
-      "value": [2500],
+      "value": [
+        2500
+      ],
       "@type": "Input"
     },
     {
@@ -147,7 +167,9 @@
         "termType": "water",
         "units": "m3"
       },
-      "value": [300],
+      "value": [
+        300
+      ],
       "@type": "Input"
     }
   ],

@@ -51,7 +51,8 @@
             "@id": "wheatGrain"
           }
         }
-      ]
+      ],
+      "animalId": "animal-0"
     }
   ],
   "inputs": [
@@ -74,7 +75,9 @@
         "units": "number",
         "termType": "liveAnimal"
       },
-      "value": [10]
+      "value": [
+        10
+      ]
     },
     {
       "@type": "Product",

@@ -43,7 +43,8 @@
         "termType": "liveAnimal"
       },
       "value": 20,
-      "referencePeriod": "average"
+      "referencePeriod": "average",
+      "animalId": "animal-0"
     }
   ],
   "products": [
@@ -54,7 +55,9 @@
         "@type": "Term",
         "termType": "animalProduct"
       },
-      "value": [100]
+      "value": [
+        100
+      ]
     }
   ]
 }

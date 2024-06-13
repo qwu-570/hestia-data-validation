@@ -45,7 +45,9 @@
         "termType": "inorganicFertiliser",
         "units": "kg N"
       },
-      "value": [24.7],
+      "value": [
+        24.7
+      ],
       "@type": "Input"
     },
     {
@@ -55,7 +57,9 @@
         "termType": "inorganicFertiliser",
         "units": "kg N"
       },
-      "value": [3.9],
+      "value": [
+        3.9
+      ],
       "@type": "Input"
     },
     {
@@ -65,7 +69,9 @@
         "termType": "inorganicFertiliser",
         "units": "kg N"
       },
-      "value": [83.9],
+      "value": [
+        83.9
+      ],
       "@type": "Input"
     },
     {
@@ -75,7 +81,9 @@
         "termType": "pesticideAI",
         "units": "kg active ingredient"
       },
-      "value": [2.5],
+      "value": [
+        2.5
+      ],
       "@type": "Input"
     },
     {
@@ -85,7 +93,9 @@
         "termType": "pesticideAI",
         "units": "kg active ingredient"
       },
-      "value": [0.4],
+      "value": [
+        0.4
+      ],
       "@type": "Input"
     },
     {
@@ -95,7 +105,9 @@
         "termType": "pesticideBrandName",
         "units": "kg"
       },
-      "value": [18.3],
+      "value": [
+        18.3
+      ],
       "@type": "Input"
     },
     {
@@ -105,7 +117,9 @@
         "termType": "water",
         "units": "m3"
       },
-      "value": [250],
+      "value": [
+        250
+      ],
       "@type": "Input"
     },
     {
@@ -115,7 +129,9 @@
         "termType": "water",
         "units": "m3"
       },
-      "value": [300],
+      "value": [
+        300
+      ],
       "@type": "Input"
     }
   ],

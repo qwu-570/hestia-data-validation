@@ -18,7 +18,9 @@
         "@type": "Term",
         "termType": "measurement"
       },
-      "value": [30],
+      "value": [
+        30
+      ],
       "methodClassification": "unsourced assumption"
     },
     {
@@ -28,7 +30,9 @@
         "@type": "Term",
         "termType": "measurement"
       },
-      "value": [30],
+      "value": [
+        30
+      ],
       "methodClassification": "unsourced assumption"
     },
     {
@@ -38,7 +42,9 @@
         "@type": "Term",
         "termType": "measurement"
       },
-      "value": [60],
+      "value": [
+        60
+      ],
       "methodClassification": "unsourced assumption"
     },
     {
@@ -48,7 +54,9 @@
         "@type": "Term",
         "termType": "measurement"
       },
-      "value": [200],
+      "value": [
+        200
+      ],
       "methodClassification": "unsourced assumption"
     }
   ]

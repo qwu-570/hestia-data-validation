@@ -45,7 +45,9 @@
         "termType": "inorganicFertiliser",
         "units": "kg N"
       },
-      "value": [25],
+      "value": [
+        25
+      ],
       "@type": "Input"
     },
     {
@@ -55,7 +57,9 @@
         "termType": "inorganicFertiliser",
         "units": "kg N"
       },
-      "value": [25],
+      "value": [
+        25
+      ],
       "@type": "Input"
     },
     {
@@ -65,7 +69,9 @@
         "termType": "inorganicFertiliser",
         "units": "kg N"
       },
-      "value": [100],
+      "value": [
+        100
+      ],
       "@type": "Input"
     },
     {
@@ -75,7 +81,9 @@
         "termType": "inorganicFertiliser",
         "units": "kg K2O"
       },
-      "value": [80],
+      "value": [
+        80
+      ],
       "@type": "Input"
     },
     {
@@ -85,7 +93,9 @@
         "termType": "inorganicFertiliser",
         "units": "kg P2O5"
       },
-      "value": [40],
+      "value": [
+        40
+      ],
       "@type": "Input"
     },
     {
@@ -95,7 +105,9 @@
         "termType": "pesticideAI",
         "units": "kg active ingredient"
       },
-      "value": [2.5],
+      "value": [
+        2.5
+      ],
       "@type": "Input"
     },
     {
@@ -105,7 +117,9 @@
         "termType": "pesticideAI",
         "units": "kg active ingredient"
       },
-      "value": [0.4],
+      "value": [
+        0.4
+      ],
       "@type": "Input"
     },
     {
@@ -115,7 +129,9 @@
         "termType": "pesticideBrandName",
         "units": "kg"
       },
-      "value": [18.3],
+      "value": [
+        18.3
+      ],
       "@type": "Input"
     },
     {
@@ -125,7 +141,9 @@
         "termType": "water",
         "units": "m3"
       },
-      "value": [250],
+      "value": [
+        250
+      ],
       "@type": "Input"
     },
     {
@@ -135,7 +153,9 @@
         "termType": "water",
         "units": "m3"
       },
-      "value": [300],
+      "value": [
+        300
+      ],
       "@type": "Input"
     }
   ],

@@ -49,13 +49,15 @@
   "emissionsResourceUse": [
     {
       "term": {
-        "@id": "greenWaterUse",
+        "@id": "greenWaterUseDuringCycle",
         "@type": "Term",
-        "name": "Green water use",
-        "units": "L",
         "termType": "resourceUse"
       },
       "value": 0.39,
+      "methodModel": {
+        "@type": "Term",
+        "@id": "aware"
+      },
       "@type": "Indicator"
     }
   ],

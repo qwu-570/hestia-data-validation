@@ -2,7 +2,9 @@
   "nodes": [
     {
       "type": "Practice",
-      "value": [10],
+      "value": [
+        10
+      ],
       "term": {
         "@id": "monocultureSimpleBatchProduction",
         "@type": "Term",

@@ -42,7 +42,9 @@
         "@type": "Term",
         "termType": "tillage"
       },
-      "value": [100]
+      "value": [
+        100
+      ]
     },
     {
       "type": "Practice",
@@ -51,7 +53,9 @@
         "@type": "Term",
         "termType": "landUseManagement"
       },
-      "value": [1]
+      "value": [
+        1
+      ]
     }
   ]
 }

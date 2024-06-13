@@ -18,7 +18,9 @@
         "@id": "wheatFreshForage",
         "termType": "crop"
       },
-      "value": [10]
+      "value": [
+        10
+      ]
     }
   ],
   "animals": [
@@ -30,7 +32,8 @@
         "termType": "liveAnimal"
       },
       "referencePeriod": "average",
-      "value": 1
+      "value": 1,
+      "animalId": "animal-0"
     }
   ],
   "completeness": {

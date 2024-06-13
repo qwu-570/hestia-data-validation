@@ -24,7 +24,9 @@
         "@id": "aboveGroundCropResidueTotal",
         "termType": "cropResidue"
       },
-      "value": [120]
+      "value": [
+        120
+      ]
     }
   ],
   "completeness": {
