@@ -2,6 +2,7 @@ import json
 import re
 from hestia_earth.schema import NodeType, SiteSiteType, TermTermType
 from hestia_earth.utils.tools import flatten, safe_parse_date, non_empty_list
+from hestia_earth.utils.model import find_term_match
 
 from hestia_earth.validation.gee import get_cached_data
 from hestia_earth.validation.utils import find_linked_node, find_related_nodes
@@ -168,6 +169,21 @@ def validate_cycles_linked_ia(cycles: list, node_map: dict = {}):
     }
 
 
+def validate_pond_measurements(site: dict):
+    site_type = SiteSiteType.POND.value
+    measurements = site.get('measurements', [])
+    term_ids = ['salineWater', 'freshWater', 'brackishWater', 'waterSalinity']
+    has_measurement = any([find_term_match(measurements, term_id) for term_id in term_ids])
+    return site.get('siteType') != site_type or has_measurement or {
+        'level': 'error',
+        'dataPath': '.measurements',
+        'message': 'must specify water type for ponds',
+        'params': {
+            'ids': term_ids
+        }
+    }
+
+
 def validate_site(site: dict, node_map: dict = {}):
     """
     Validates a single `Site`.
@@ -202,7 +218,8 @@ def validate_site(site: dict, node_map: dict = {}):
         validate_has_termTypes(site),
         validate_exists(site),
         validate_cycle_dates(cycles) if cycles and _should_validate_cycle_dates(site) else True,
-        validate_cycles_linked_ia(cycles, node_map) if cycles else True
+        validate_cycles_linked_ia(cycles, node_map) if cycles else True,
+        validate_pond_measurements(site)
     ] + flatten(
         ([
             validate_list_dates(site, 'infrastructure'),

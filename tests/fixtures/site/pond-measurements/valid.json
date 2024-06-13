@@ -1,0 +1,22 @@
+{
+  "id": "bbscc9",
+  "type": "Site",
+  "siteType": "pond",
+  "country": {
+    "@id": "GADM-GBR",
+    "@type": "Term",
+    "name": "United Kingdom"
+  },
+  "dataPrivate": true,
+  "measurements": [
+    {
+      "@type": "Measurement",
+      "term": {
+        "@type": "Term",
+        "@id": "salineWater"
+      },
+      "value": [100],
+      "methodClassification": "on-site physical measurement"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "bbscc9",
+  "type": "Site",
+  "siteType": "pond",
+  "country": {
+    "@id": "GADM-GBR",
+    "@type": "Term",
+    "name": "United Kingdom"
+  },
+  "dataPrivate": true
+}
