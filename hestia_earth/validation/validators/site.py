@@ -26,9 +26,6 @@ from .measurement import (
 from .property import (
     validate_all as validate_properties
 )
-from .management import (
-    validate_has_termTypes, validate_exists
-)
 
 
 INLAND_TYPES = [
@@ -215,8 +212,6 @@ def validate_site(site: dict, node_map: dict = {}):
         validate_area(site) if need_validate_area(site) else True,
         validate_boundary_area(site),
         validate_region_size(site) if need_validate_region_size(site) else True,
-        validate_has_termTypes(site),
-        validate_exists(site),
         validate_cycle_dates(cycles) if cycles and _should_validate_cycle_dates(site) else True,
         validate_cycles_linked_ia(cycles, node_map) if cycles else True,
         validate_pond_measurements(site)
