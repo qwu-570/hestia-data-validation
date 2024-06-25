@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.30.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.29.8...v0.30.0) (2024-06-25)
+
+
+### ⚠ BREAKING CHANGES
+
+* **requirements:** Schema version required is `28`.
+
+### Features
+
+* **requirements:** use schema `28` ([74d65e1](https://gitlab.com/hestia-earth/hestia-data-validation/commit/74d65e1c5970e0bd99286d159dec11790bbb82fe))
+* **site:** validate pond has required measurements ([4ca8683](https://gitlab.com/hestia-earth/hestia-data-validation/commit/4ca8683db90607939087448ec5353a5325a87735))
+
+
+### Bug Fixes
+
+* **site:** remove `Management` node validations ([5f7e38f](https://gitlab.com/hestia-earth/hestia-data-validation/commit/5f7e38f55cce39c152fc098f4422407363364993))
+
 ### [0.29.8](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.29.7...v0.29.8) (2024-05-30)
 
 
