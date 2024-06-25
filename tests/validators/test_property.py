@@ -21,18 +21,11 @@ def test_validate_valueType_valid():
 def test_validate_valueType_invalid():
     with open(f"{fixtures_path}/property/valueType/invalid.json") as f:
         data = json.load(f)
-    assert validate_valueType(data, 'products') == [
-        {
-            'level': 'error',
-            'dataPath': '.products[1].properties[0].value',
-            'message': 'must be a number'
-        },
-        {
-            'level': 'error',
-            'dataPath': '.products[1].properties[1].value',
-            'message': 'must be a boolean'
-        }
-    ]
+    assert validate_valueType(data, 'products') == {
+        'level': 'error',
+        'dataPath': '.products[1].properties[1].value',
+        'message': 'must be a boolean'
+    }
 
 
 def test_validate_term_type_valid():

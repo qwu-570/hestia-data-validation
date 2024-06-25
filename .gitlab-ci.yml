@@ -47,9 +47,7 @@ test:
     AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY_RO
   before_script:
     - source envs/.dev.env
-    - pip install -r requirements-ci.txt
-    - pip install -r requirements.txt
-    - pip install pytest-cov pytest-xdist coverage
+    - pip install -r requirements-test.txt
   script:
     - pytest -n 5 --cov-config=.coveragerc --cov-report term --cov-report html --cov-report xml --cov=./ --cov-fail-under=95
   coverage: /Total coverage\s*:\s*([^%]+)/

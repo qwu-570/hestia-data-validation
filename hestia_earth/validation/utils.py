@@ -5,16 +5,13 @@ from datetime import datetime
 from hestia_earth.schema import NodeType, TermTermType, UNIQUENESS_FIELDS
 from hestia_earth.utils.api import download_hestia
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
-from hestia_earth.utils.tools import list_average, safe_parse_date, non_empty_list
+from hestia_earth.utils.tools import list_average, safe_parse_date, non_empty_list, is_number
 from hestia_earth.utils.model import filter_list_term_type
 
 ANIMAL_TERM_TYPES = [
     TermTermType.LIVEANIMAL,
     TermTermType.LIVEAQUATICSPECIES
 ]
-
-
-def is_number(v): return v is not None and not isinstance(v, bool) and (isinstance(v, float) or isinstance(v, int))
 
 
 def is_boolean(v): return v is not None and isinstance(v, bool)
@@ -242,6 +239,11 @@ def get_term_lookup_value(term: dict, column: str):
     return value
 
 
+def _formatDepth(depth: str):
+    # handle float values
+    return str(int(depth)) if is_number(depth) else ''
+
+
 def group_blank_nodes(nodes: list, by_sum: bool = True):
     """
     Group a list of blank nodes using:
@@ -265,8 +267,8 @@ def group_blank_nodes(nodes: list, by_sum: bool = True):
         sum_equal_100_group = get_table_value(lookup, 'termid', term.get('@id'), column_name('sumIs100Group')) \
             if lookup is not None else None
         keys = non_empty_list([
-            str(blank_node.get('depthUpper', '')),
-            str(blank_node.get('depthLower', '')),
+            _formatDepth(blank_node.get('depthUpper', '')),
+            _formatDepth(blank_node.get('depthLower', '')),
             blank_node.get('startDate'),
             blank_node.get('endDate')
         ] + ([

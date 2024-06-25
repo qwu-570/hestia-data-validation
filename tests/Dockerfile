@@ -2,13 +2,11 @@ FROM python:3.9
 
 WORKDIR /app
 
-RUN pip install pytest-cov pytest-xdist
-
-COPY requirements-ci.txt /app/requirements.txt
-RUN pip install -r requirements.txt
-
 COPY requirements.txt /app/requirements.txt
-RUN pip install -r requirements.txt
+COPY requirements-ci.txt /app/requirements-ci.txt
+COPY requirements-test.txt /app/requirements-test.txt
+
+RUN pip install -r requirements-test.txt
 
 COPY . /app
 
