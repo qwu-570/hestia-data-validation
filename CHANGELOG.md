@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.31.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.30.0...v0.31.0) (2024-07-23)
+
+
+### ⚠ BREAKING CHANGES
+
+* **requirements:** Supported schema version is now `29.0.0`.
+
+### Features
+
+* **requirements:** use schema `29.0.0` ([3c443de](https://gitlab.com/hestia-earth/hestia-data-validation/commit/3c443de225c866bc8864787911563b8ae94f78ac))
+
 ## [0.30.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.29.8...v0.30.0) (2024-06-25)
 
 
