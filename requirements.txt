@@ -1,5 +1,5 @@
-hestia_earth.schema==28.*
-hestia_earth.utils>=0.12.6
+hestia_earth.schema==29.*
+hestia_earth.utils>=0.13.0
 hestia_earth.distribution==0.0.15
 requests
 python-dateutil
