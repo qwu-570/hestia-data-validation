@@ -21,7 +21,8 @@ from hestia_earth.validation.validators.cycle import (
     validate_linked_impact_assessment,
     validate_functionalUnit_not_1_ha,
     validate_stocking_density,
-    validate_animal_product_mapping
+    validate_animal_product_mapping,
+    validate_requires_substrate
 )
 
 fixtures_folder = os.path.join(fixtures_path, 'cycle')
@@ -32,7 +33,7 @@ class_path = 'hestia_earth.validation.validators.cycle'
 def test_validate_cycle_valid(*args):
     with open(f"{fixtures_folder}/valid.json") as f:
         node = json.load(f)
-    assert validate_cycle(node) == [True] * 78
+    assert validate_cycle(node) == [True] * 79
 
 
 def test_validate_cycle_dates_valid():
@@ -472,5 +473,34 @@ def test_validate_animal_product_mapping_invalid():
                 'offalDairyCattleEdible',
                 'offalDairyCattleInedible'
             ]
+        }
+    }
+
+
+def test_validate_requires_substrate_valid():
+    # no practices should be valid
+    assert validate_requires_substrate({}, {}) is True
+
+    # different siteType should be valid
+    assert validate_requires_substrate({}, {'siteType': SiteSiteType.CROPLAND.value}) is True
+
+    with open(f"{fixtures_folder}/substrate/required/valid.json") as f:
+        cycle = json.load(f)
+    assert validate_requires_substrate(cycle, cycle.get('site')) is True
+
+
+def test_validate_requires_substrate_invalid():
+    with open(f"{fixtures_folder}/substrate/required/invalid.json") as f:
+        cycle = json.load(f)
+    assert validate_requires_substrate(cycle, cycle.get('site')) == {
+        'level': 'error',
+        'dataPath': '.inputs',
+        'message': 'must add substrate inputs',
+        'params': {
+            'term': {
+                '@type': 'Term',
+                'termType': 'system',
+                '@id': 'protectedCroppingSystemSubstrateBased'
+            }
         }
     }

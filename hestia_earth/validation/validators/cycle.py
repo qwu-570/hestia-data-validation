@@ -363,6 +363,28 @@ def validate_animal_product_mapping(cycle: dict):
     return _filter_list_errors(flatten(map(validate, products))) if allowed_term_ids else True
 
 
+def _is_substrate_practice(practice: dict):
+    term_id = practice.get('term', {}).get('@id')
+    return 'substrate' in term_id.lower()
+
+
+def validate_requires_substrate(cycle: dict, site: dict):
+    site_type = site.get('siteType')
+    substrate_practice = next((p for p in cycle.get('practices', []) if _is_substrate_practice(p)), None)
+    return not site_type == SiteSiteType.GLASS_OR_HIGH_ACCESSIBLE_COVER.value or (
+        not substrate_practice or
+        len(filter_list_term_type(cycle.get('inputs', []), TermTermType.SUBSTRATE)) > 0 or
+        {
+            'level': 'error',
+            'dataPath': '.inputs',
+            'message': 'must add substrate inputs',
+            'params': {
+                'term': substrate_practice.get('term')
+            }
+        }
+    )
+
+
 def validate_cycle(cycle: dict, node_map: dict = {}):
     """
     Validates a single `Cycle`.
@@ -398,6 +420,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_functionalUnit_not_1_ha(cycle, site, other_sites) if site else True,
         validate_stocking_density(cycle, site) if site else True,
         validate_animalFeed_requires_isAnimalFeed(cycle, site) if site else True,
+        validate_requires_substrate(cycle, site) if site else True,
         validate_animal_product_mapping(cycle),
         validate_duplicated_feed_inputs(cycle)
     ]) + flatten(
