@@ -27,7 +27,13 @@ Example:
 
 ## Example
 
-<!-- Please provide an example of data to validate and the validation message below -->
+<!-- 
+
+Please provide an example of data to validate and the validation message below.
+
+Note: you can write the example in a Excel (export to CSV) or directly a CSV file, and use the [Convert Files tool](https://www.hestia.earth/files/tools) on the platform to convert to JSON.
+
+-->
 
 ### Input Data
 
