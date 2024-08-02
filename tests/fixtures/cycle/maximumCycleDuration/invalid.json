@@ -1,0 +1,48 @@
+{
+  "id": "3",
+  "type": "Cycle",
+  "functionalUnit": "1 ha",
+  "site": {
+    "id": "1",
+    "type": "Site"
+  },
+  "dataPrivate": true,
+  "endDate": "2008-12",
+  "startDateDefinition": "one year prior",
+  "cycleDuration": 1000,
+  "completeness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertiliser": true,
+    "water": true,
+    "cropResidue": true,
+    "animalFeed": true,
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "seed": true,
+    "pesticideVeterinaryDrug": true,
+    "liveAnimalInput": true,
+    "operation": true,
+    "soilAmendment": true,
+    "product": true,
+    "otherChemical": false,
+    "freshForage": false,
+    "ingredient": false,
+    "animalPopulation": false
+  },
+  "defaultMethodClassification": "modelled",
+  "defaultMethodClassificationDescription": "description",
+  "products": [
+    {
+      "@type": "Product",
+      "term": {
+        "@id": "wheatGrain",
+        "@type": "Term",
+        "termType": "crop"
+      },
+      "primary": true
+    }
+  ]
+}

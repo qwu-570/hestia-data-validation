@@ -2,7 +2,7 @@ import os
 from hestia_earth.schema import NodeType, SiteSiteType, TermTermType, CycleFunctionalUnit
 from hestia_earth.utils.tools import flatten, list_sum, non_empty_list
 from hestia_earth.utils.date import diff_in_days, is_in_days
-from hestia_earth.utils.model import find_term_match, filter_list_term_type
+from hestia_earth.utils.model import find_term_match, filter_list_term_type, find_primary_product
 from hestia_earth.utils.lookup import get_table_value, download_lookup, column_name
 
 from hestia_earth.validation.utils import (
@@ -385,6 +385,27 @@ def validate_requires_substrate(cycle: dict, site: dict):
     )
 
 
+def validate_maximum_cycleDuration(cycle: dict):
+    cycleDuration = cycle.get('cycleDuration')
+    product = find_primary_product(cycle) or {}
+    product_term_id = product.get('term', {}).get('@id')
+    product_term_type = product.get('term', {}).get('termType')
+    is_crop = product_term_type == TermTermType.CROP.value
+    lookup = download_lookup('crop.csv')
+    max_cycleDuration = get_table_value(lookup, 'termid', product_term_id, column_name('maximumCycleDuration'))
+    return not cycleDuration or not is_crop or not max_cycleDuration or cycleDuration <= int(max_cycleDuration) or {
+        'level': 'error',
+        'dataPath': '.cycleDuration',
+        'message': f"should be <= {max_cycleDuration}",
+        'params': {
+            'comparison': '<=',
+            'limit': max_cycleDuration,
+            'exclusive': False,
+            'current': cycleDuration
+        }
+    }
+
+
 def validate_cycle(cycle: dict, node_map: dict = {}):
     """
     Validates a single `Cycle`.
@@ -422,7 +443,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_animalFeed_requires_isAnimalFeed(cycle, site) if site else True,
         validate_requires_substrate(cycle, site) if site else True,
         validate_animal_product_mapping(cycle),
-        validate_duplicated_feed_inputs(cycle)
+        validate_duplicated_feed_inputs(cycle),
+        validate_maximum_cycleDuration(cycle)
     ]) + flatten(
         ([
             validate_list_model(cycle, 'emissions'),

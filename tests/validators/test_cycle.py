@@ -22,7 +22,8 @@ from hestia_earth.validation.validators.cycle import (
     validate_functionalUnit_not_1_ha,
     validate_stocking_density,
     validate_animal_product_mapping,
-    validate_requires_substrate
+    validate_requires_substrate,
+    validate_maximum_cycleDuration
 )
 
 fixtures_folder = os.path.join(fixtures_path, 'cycle')
@@ -33,7 +34,7 @@ class_path = 'hestia_earth.validation.validators.cycle'
 def test_validate_cycle_valid(*args):
     with open(f"{fixtures_folder}/valid.json") as f:
         node = json.load(f)
-    assert validate_cycle(node) == [True] * 79
+    assert validate_cycle(node) == [True] * 80
 
 
 def test_validate_cycle_dates_valid():
@@ -502,5 +503,30 @@ def test_validate_requires_substrate_invalid():
                 'termType': 'system',
                 '@id': 'protectedCroppingSystemSubstrateBased'
             }
+        }
+    }
+
+
+def test_validate_maximum_cycleDuration_valid():
+    # no cycleDuration should be valid
+    assert validate_maximum_cycleDuration({}) is True
+
+    with open(f"{fixtures_folder}/maximumCycleDuration/valid.json") as f:
+        cycle = json.load(f)
+    assert validate_maximum_cycleDuration(cycle) is True
+
+
+def test_validate_maximum_cycleDuration_invalid():
+    with open(f"{fixtures_folder}/maximumCycleDuration/invalid.json") as f:
+        cycle = json.load(f)
+    assert validate_maximum_cycleDuration(cycle) == {
+        'level': 'error',
+        'dataPath': '.cycleDuration',
+        'message': 'should be <= 730',
+        'params': {
+            'comparison': '<=',
+            'limit': 730,
+            'exclusive': False,
+            'current': 1000
         }
     }
