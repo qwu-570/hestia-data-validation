@@ -2,7 +2,6 @@ import json
 import re
 from hestia_earth.schema import NodeType, SiteSiteType, TermTermType
 from hestia_earth.utils.tools import flatten, safe_parse_date, non_empty_list
-from hestia_earth.utils.model import find_term_match
 
 from hestia_earth.validation.gee import get_cached_data
 from hestia_earth.validation.utils import find_linked_node, find_related_nodes
@@ -21,7 +20,8 @@ from .shared import (
 from .infrastructure import validate_lifespan
 from .measurement import (
     validate_soilTexture, validate_depths, validate_required_depths, validate_term_unique,
-    validate_require_startDate_endDate, validate_with_models, validate_value_length
+    validate_require_startDate_endDate, validate_with_models, validate_value_length,
+    validate_pond_measurements, validate_water_salinity
 )
 from .property import (
     validate_all as validate_properties
@@ -166,21 +166,6 @@ def validate_cycles_linked_ia(cycles: list, node_map: dict = {}):
     }
 
 
-def validate_pond_measurements(site: dict):
-    site_type = SiteSiteType.POND.value
-    measurements = site.get('measurements', [])
-    term_ids = ['salineWater', 'freshWater', 'brackishWater', 'waterSalinity']
-    has_measurement = any([find_term_match(measurements, term_id) for term_id in term_ids])
-    return site.get('siteType') != site_type or has_measurement or {
-        'level': 'error',
-        'dataPath': '.measurements',
-        'message': 'must specify water type for ponds',
-        'params': {
-            'ids': term_ids
-        }
-    }
-
-
 def validate_site(site: dict, node_map: dict = {}):
     """
     Validates a single `Site`.
@@ -213,8 +198,7 @@ def validate_site(site: dict, node_map: dict = {}):
         validate_boundary_area(site),
         validate_region_size(site) if need_validate_region_size(site) else True,
         validate_cycle_dates(cycles) if cycles and _should_validate_cycle_dates(site) else True,
-        validate_cycles_linked_ia(cycles, node_map) if cycles else True,
-        validate_pond_measurements(site)
+        validate_cycles_linked_ia(cycles, node_map) if cycles else True
     ] + flatten(
         ([
             validate_list_dates(site, 'infrastructure'),
@@ -242,6 +226,8 @@ def validate_site(site: dict, node_map: dict = {}):
             validate_properties(site, 'measurements'),
             validate_require_startDate_endDate(site, 'measurements'),
             validate_with_models(site, 'measurements'),
-            validate_value_length(site, 'measurements')
+            validate_value_length(site, 'measurements'),
+            validate_pond_measurements(site, 'measurements'),
+            validate_water_salinity(site, 'measurements'),
         ] if len(site.get('measurements', [])) > 0 else [])
     )

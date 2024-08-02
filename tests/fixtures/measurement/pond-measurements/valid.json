@@ -15,7 +15,7 @@
         "@type": "Term",
         "@id": "salineWater"
       },
-      "value": [100],
+      "value": [true],
       "methodClassification": "on-site physical measurement"
     }
   ]

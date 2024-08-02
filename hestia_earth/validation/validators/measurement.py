@@ -1,6 +1,8 @@
 import importlib
 from functools import reduce
+from hestia_earth.schema import SiteSiteType
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
+from hestia_earth.utils.model import find_term_match
 from hestia_earth.utils.tools import list_sum, non_empty_list, safe_parse_float, flatten
 
 from hestia_earth.validation.utils import group_blank_nodes, _filter_list_errors, _value_average, _node_year
@@ -219,3 +221,55 @@ def validate_value_length(site: dict, list_key: str):
         }
 
     return _filter_list_errors(flatten(map(validate, enumerate(site.get(list_key, [])))))
+
+
+def validate_pond_measurements(site: dict, list_key: str):
+    site_type_valid = site.get('siteType') in [SiteSiteType.POND.value]
+    nodes = site.get(list_key, [])
+    term_ids = ['salineWater', 'freshWater', 'brackishWater', 'waterSalinity']
+    has_node = any([find_term_match(nodes, term_id) for term_id in term_ids])
+    return not site_type_valid or has_node or {
+        'level': 'error',
+        'dataPath': f".{list_key}",
+        'message': 'must specify water type for ponds',
+        'params': {
+            'ids': term_ids
+        }
+    }
+
+
+_ALLOWED_SALINITY = {
+    'brackishWater': lambda value: 18000 <= value >= 500,
+    'freshWater': lambda value: value < 500,
+    'salineWater': lambda value: value > 18000,
+}
+
+
+def validate_water_salinity(site: dict, list_key: str):
+    site_type_valid = site.get('siteType') in [
+        SiteSiteType.POND.value,
+        SiteSiteType.RIVER_OR_STREAM.value,
+        SiteSiteType.LAKE.value,
+        SiteSiteType.SEA_OR_OCEAN.value,
+    ]
+    nodes = site.get(list_key, [])
+    waterSalinity = list_sum(find_term_match(nodes, 'waterSalinity', {}).get('value', []), None)
+    valid_saline_ids = non_empty_list([
+        term_id
+        for term_id in _ALLOWED_SALINITY.keys()
+        if _ALLOWED_SALINITY[term_id](waterSalinity)
+    ]) if waterSalinity is not None else []
+    invalid_saline_nodes = non_empty_list([
+        find_term_match(nodes, term_id)
+        for term_id in _ALLOWED_SALINITY.keys()
+        if not _ALLOWED_SALINITY[term_id](waterSalinity)
+    ]) if waterSalinity is not None else []
+    return not site_type_valid or waterSalinity is None or not invalid_saline_nodes or {
+        'level': 'error',
+        'dataPath': f".{list_key}",
+        'message': 'invalid water salinity',
+        'params': {
+            'current': invalid_saline_nodes[0].get('term', {}).get('@id'),
+            'expected': valid_saline_ids[0]
+        }
+    }

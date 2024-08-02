@@ -11,8 +11,7 @@ from hestia_earth.validation.validators.site import (
     validate_site_coordinates,
     validate_siteType,
     validate_cycle_dates,
-    validate_cycles_linked_ia,
-    validate_pond_measurements
+    validate_cycles_linked_ia
 )
 
 fixtures_folder = os.path.join(fixtures_path, 'site')
@@ -25,7 +24,7 @@ class_path = 'hestia_earth.validation.validators.site'
 def test_validate_site_valid(*args):
     with open(f"{fixtures_folder}/valid.json") as f:
         node = json.load(f)
-    assert validate_site(node) == [True] * 36
+    assert validate_site(node) == [True] * 37
 
 
 def test_validate_site_dates_valid():
@@ -159,28 +158,5 @@ def test_validate_cycles_linked_ia_invalid():
         'message': 'cycles linked together cannot be added to the same site',
         'params': {
             'ids': ['2']
-        }
-    }
-
-
-def test_validate_pond_measurements_valid():
-    # site is not pond => valid
-    node = {'siteType': SiteSiteType.CROPLAND.value}
-    assert validate_pond_measurements(node) is True
-
-    with open(f"{fixtures_folder}/pond-measurements/valid.json") as f:
-        node = json.load(f)
-    assert validate_pond_measurements(node) is True
-
-
-def test_validate_pond_measurements_invalid():
-    with open(f"{fixtures_folder}/pond-measurements/invalid.json") as f:
-        node = json.load(f)
-    assert validate_pond_measurements(node) == {
-        'level': 'error',
-        'dataPath': '.measurements',
-        'message': 'must specify water type for ponds',
-        'params': {
-            'ids': ['salineWater', 'freshWater', 'brackishWater', 'waterSalinity']
         }
     }

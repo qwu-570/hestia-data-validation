@@ -1,0 +1,33 @@
+{
+  "id": "bbscc9",
+  "type": "Site",
+  "siteType": "pond",
+  "country": {
+    "@id": "GADM-GBR",
+    "@type": "Term",
+    "name": "United Kingdom"
+  },
+  "dataPrivate": true,
+  "measurements": [
+    {
+      "@type": "Measurement",
+      "term": {
+        "@id": "waterSalinity",
+        "@type": "Term",
+        "termType": "measurement"
+      },
+      "methodClassification": "on-site physical measurement",
+      "value": [450]
+    },
+    {
+      "@type": "Measurement",
+      "term": {
+        "@id": "brackishWater",
+        "@type": "Term",
+        "termType": "measurement"
+      },
+      "methodClassification": "on-site physical measurement",
+      "value": [true]
+    }
+  ]
+}
