@@ -229,5 +229,8 @@ def validate_site(site: dict, node_map: dict = {}):
             validate_value_length(site, 'measurements'),
             validate_pond_measurements(site, 'measurements'),
             validate_water_salinity(site, 'measurements'),
-        ] if len(site.get('measurements', [])) > 0 else [])
+        ] if len(site.get('measurements', [])) > 0 else []) +
+        ([
+            validate_list_sum_100_percent(site, 'management')
+        ] if len(site.get('management', [])) > 0 else [])
     )
