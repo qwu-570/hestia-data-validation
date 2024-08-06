@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.31.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.31.0...v0.31.1) (2024-08-06)
+
+
+### Features
+
+* **cycle:** validate maximum `cycleDuration` ([0d3aabe](https://gitlab.com/hestia-earth/hestia-data-validation/commit/0d3aabe1545cecea5c36f16990a4810f27f3e3c7))
+* **cycle:** validate substrate sytem requires substrate input ([0334c32](https://gitlab.com/hestia-earth/hestia-data-validation/commit/0334c32896a7c57bc4f2bdd0061427ac60244474))
+* **site:** validate sum 100% on management blank nodes ([8899129](https://gitlab.com/hestia-earth/hestia-data-validation/commit/8899129bfd1c26c26557e8921e272877448e72e0))
+* **site:** validate water salinity ([a64d8d5](https://gitlab.com/hestia-earth/hestia-data-validation/commit/a64d8d5e6d960733e183dc5335329207dbf1b58e))
+
 ## [0.31.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.30.0...v0.31.0) (2024-07-23)
 
 
