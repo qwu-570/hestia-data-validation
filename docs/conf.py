@@ -17,8 +17,8 @@ sys.path.insert(0, os.path.abspath('..'))
 
 # -- Project information -----------------------------------------------------
 
-project = 'Hestia Data Validation'
-copyright = '2020, Hestia Team'
+project = 'HESTIA Data Validation'
+copyright = '2020, HESTIA Team'
 author = 'Guillaume Royer'
 
 # The full version, including alpha/beta/rc tags

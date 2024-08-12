@@ -55,7 +55,7 @@ def _import_model(name: str):
 
 def run_model(model: str, term_id: str, data: dict):
     """
-    Run a Hestia model from the engine models library.
+    Run a HESTIA model from the engine models library.
 
     Parameters
     ----------
@@ -76,7 +76,7 @@ def run_model(model: str, term_id: str, data: dict):
 
 def run_model_from_node(node: dict, data: dict):
     """
-    Run a Hestia model from the engine models library.
+    Run a HESTIA model from the engine models library.
     To use this function, you need to use a Blank Node that contains a `methodModel` and a `term`,
     otherwise you need to use the `run_model` method.
 

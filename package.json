@@ -1,7 +1,7 @@
 {
   "name": "@hestia-earth/data-validation",
   "version": "0.31.1",
-  "description": "Hestia Data Validation library",
+  "description": "HESTIA Data Validation library",
   "main": "index.js",
   "directories": {
     "test": "tests"

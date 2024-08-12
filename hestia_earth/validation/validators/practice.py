@@ -18,7 +18,7 @@ def validate_defaultValue(data: dict, list_key: str = 'practices'):
         return has_value or default_value is None or is_value_required or {
             'level': 'warning',
             'dataPath': f".{list_key}[{index}]",
-            'message': 'should specify a value when Hestia has a default one',
+            'message': 'should specify a value when HESTIA has a default one',
             'params': {
                 'term': term,
                 'expected': default_value

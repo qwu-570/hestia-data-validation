@@ -1,4 +1,4 @@
-# Contributing to Hestia
+# Contributing to HESTIA
 
 ## <a name="local-setup"></a> Local Development
 
@@ -37,7 +37,7 @@ pytest --cov-config=.coveragerc --cov-report term --cov-report html --cov=./ --c
 
 This will run all the tests with coverage report.
 
-**Note**: some unit tests require additional configuration to run some queries against Hestia private Earth Engine API.
+**Note**: some unit tests require additional configuration to run some queries against HESTIA private Earth Engine API.
 If you want access to run the full tests, please contact us at [community@hestia.earth](mailto:community@hestia.earth).
 
 ### Running with Docker
@@ -49,7 +49,7 @@ If you do not have Python 3.7 installed or don't want to work with virtual env, 
 
 # General Contribution Guidelines
 
-We would love for you to contribute to Hestia and help make it even better than it is
+We would love for you to contribute to HESTIA and help make it even better than it is
 today! As a contributor, here are the guidelines we would like you to follow:
 
  - [Issues and Bugs](#issue)
@@ -121,7 +121,7 @@ Before you submit your Merge Request (MR) consider the following guidelines:
 1. In GitLab, send a pull request to the `hestia-data-validation:master` branch.
 * If we suggest changes then:
   * Make the required updates.
-  * Re-run the Hestia test suites to ensure tests are still passing.
+  * Re-run the HESTIA test suites to ensure tests are still passing.
   * Rebase your branch and force push to your GitLab repository (this will update your Merge Request):
 
     ```shell
@@ -171,7 +171,7 @@ To ensure consistency throughout the source code, keep these rules in mind as yo
 
 We have very precise rules over how our git commit messages can be formatted.  This leads to **more
 readable messages** that are easy to follow when looking through the **project history**.  But also,
-we use the git commit messages to **generate the Hestia change log**.
+we use the git commit messages to **generate the HESTIA change log**.
 
 ### Commit Message Format
 Each commit message consists of a **header**, a **body** and a **footer**.  The header has a special

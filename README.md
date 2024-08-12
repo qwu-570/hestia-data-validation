@@ -1,4 +1,4 @@
-# Hestia Data Validation
+# HESTIA Data Validation
 
 [![Pipeline Status](https://gitlab.com/hestia-earth/hestia-data-validation/badges/master/pipeline.svg)](https://gitlab.com/hestia-earth/hestia-data-validation/commits/master)
 [![Coverage Report](https://gitlab.com/hestia-earth/hestia-data-validation/badges/master/coverage.svg)](https://gitlab.com/hestia-earth/hestia-data-validation/commits/master)
@@ -25,7 +25,7 @@ Note 1: if you want to validate existing data (with `@type` and `@id` fields), p
 VALIDATE_EXISTING_NODES=true
 ```
 
-Note 2: to skip searching for terms using the Hestia API, please enable mocking:
+Note 2: to skip searching for terms using the HESTIA API, please enable mocking:
 
 ```
 ENABLE_MOCKING=true

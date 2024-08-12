@@ -14,7 +14,7 @@ __path__ = extend_path(__path__, __name__)
 
 def validate(nodes: List[dict]):
     """
-    Validates a list of Hestia JSON-Nodes against a list of rules.
+    Validates a list of HESTIA JSON-Nodes against a list of rules.
 
     Parameters
     ----------

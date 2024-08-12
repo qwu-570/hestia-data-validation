@@ -37,7 +37,7 @@ def test_validate_defaultValue_invalid():
     assert validate_defaultValue(data, 'nodes') == {
         'level': 'warning',
         'dataPath': '.nodes[0]',
-        'message': 'should specify a value when Hestia has a default one',
+        'message': 'should specify a value when HESTIA has a default one',
         'params': {
             'term': {
                 '@type': 'Term',

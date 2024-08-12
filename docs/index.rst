@@ -1,7 +1,7 @@
-Welcome to Hestia Data Validation's documentation!
+Welcome to HESTIA Data Validation's documentation!
 ========================================
 
-This package contains the Data Validation module developed by Hestia.
+This package contains the Data Validation module developed by HESTIA.
 
 Installation
 ------------
