@@ -77,5 +77,6 @@ The value for the a Product in ha must be above `0` or we can not calculate an i
 
 <!-- Add further notes if necessary -->
 
-/label ~feature
-/label ~"priority::LOW"
+/label ~"Type::feature"
+/label ~"Priority::LOW"
+/label ~"Tracking::Triage"
