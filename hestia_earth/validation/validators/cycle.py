@@ -204,25 +204,10 @@ def validate_siteDuration(cycle: dict):
     cycleDuration = cycle.get('cycleDuration')
     siteDuration = cycle.get('siteDuration')
     has_multiple_sites = len(cycle.get('otherSites', [])) > 0
-    return cycleDuration is None or siteDuration is None or (cycleDuration != siteDuration or {
+    return cycleDuration is None or siteDuration is None or has_multiple_sites or siteDuration <= cycleDuration or {
         'level': 'error',
         'dataPath': '.siteDuration',
-        'message': 'must not be equal to cycleDuration'
-    } if has_multiple_sites else cycleDuration == siteDuration or {
-        'level': 'error',
-        'dataPath': '.siteDuration',
-        'message': 'must be equal to cycleDuration'
-    })
-
-
-def validate_otherSites_cycleDuration(cycle: dict):
-    cycleDuration = cycle.get('cycleDuration', 0)
-    siteDuration = cycle.get('siteDuration')
-    total_duration = list_sum([siteDuration or 0] + cycle.get('otherSitesDuration', [0]))
-    return siteDuration is None or cycleDuration == total_duration or {
-        'level': 'error',
-        'dataPath': '.cycleDuration',
-        'message': 'must be equal to the sum of siteDuration and otherSitesDuration'
+        'message': 'must be less than or equal to cycleDuration'
     }
 
 
@@ -454,7 +439,6 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_completeness(cycle, site, other_sites) if 'completeness' in cycle else True,
         validate_crop_siteDuration(cycle),
         validate_siteDuration(cycle),
-        validate_otherSites_cycleDuration(cycle),
         validate_possibleCoverCrop(cycle),
         validate_products_animals(cycle),
         validate_set_treatment(cycle, source) if source else True,

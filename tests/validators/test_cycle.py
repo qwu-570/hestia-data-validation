@@ -15,7 +15,6 @@ from hestia_earth.validation.validators.cycle import (
     validate_crop_residue_incomplete,
     validate_crop_siteDuration,
     validate_siteDuration,
-    validate_otherSites_cycleDuration,
     validate_possibleCoverCrop,
     validate_set_treatment,
     validate_products_animals,
@@ -35,7 +34,7 @@ class_path = 'hestia_earth.validation.validators.cycle'
 def test_validate_cycle_valid(*args):
     with open(f"{fixtures_folder}/valid.json") as f:
         node = json.load(f)
-    assert validate_cycle(node) == [True] * 81
+    assert validate_cycle(node) == [True] * 80
 
 
 def test_validate_cycle_dates_valid():
@@ -229,35 +228,7 @@ def test_validate_siteDuration_invalid():
     assert validate_siteDuration(data) == {
         'level': 'error',
         'dataPath': '.siteDuration',
-        'message': 'must be equal to cycleDuration'
-    }
-
-    with open(f"{fixtures_folder}/siteDuration/invalid-otherSites.json") as f:
-        data = json.load(f)
-    assert validate_siteDuration(data) == {
-        'level': 'error',
-        'dataPath': '.siteDuration',
-        'message': 'must not be equal to cycleDuration'
-    }
-
-
-def test_validate_otherSites_cycleDuration_valid():
-    with open(f"{fixtures_folder}/otherSites/cycleDuration/valid.json") as f:
-        data = json.load(f)
-    assert validate_otherSites_cycleDuration(data) is True
-
-    with open(f"{fixtures_folder}/otherSites/cycleDuration/valid-no-siteDuration.json") as f:
-        data = json.load(f)
-    assert validate_siteDuration(data) is True
-
-
-def test_validate_otherSites_cycleDuration_invalid():
-    with open(f"{fixtures_folder}/otherSites/cycleDuration/invalid.json") as f:
-        data = json.load(f)
-    assert validate_otherSites_cycleDuration(data) == {
-        'level': 'error',
-        'dataPath': '.cycleDuration',
-        'message': 'must be equal to the sum of siteDuration and otherSitesDuration'
+        'message': 'must be less than or equal to cycleDuration'
     }
 
 

@@ -12,7 +12,7 @@
   "dataPrivate": true,
   "endDate": "2008-12",
   "cycleDuration": 100,
-  "siteDuration": 80,
+  "siteDuration": 120,
   "completeness": {
     "type": "Completeness",
     "electricityFuel": true,
