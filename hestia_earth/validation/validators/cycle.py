@@ -1,5 +1,5 @@
 import os
-from hestia_earth.schema import NodeType, SiteSiteType, TermTermType, CycleFunctionalUnit
+from hestia_earth.schema import NodeType, SiteSiteType, TermTermType, CycleFunctionalUnit, CycleStartDateDefinition
 from hestia_earth.utils.tools import flatten, list_sum, non_empty_list
 from hestia_earth.utils.date import diff_in_days, is_in_days
 from hestia_earth.utils.model import find_term_match, filter_list_term_type, find_primary_product
@@ -179,6 +179,25 @@ def validate_crop_residue_incomplete(cycle: dict, site: dict):
     data_complete = cycle.get('completeness', {}).get(TermTermType.CROPRESIDUE.value, False)
     site_type = site.get('siteType')
     return data_complete or site_type not in SITE_TYPES_CROP_RESIDUE or validate()
+
+
+def validate_crop_siteDuration(cycle: dict):
+    is_crop = (find_primary_product(cycle) or {}).get('term', {}).get('termType') == TermTermType.CROP.value
+    cycleDuration = cycle.get('cycleDuration', 0)
+    siteDuration = cycle.get('siteDuration', 0)
+    startDateDefinition = cycle.get('startDateDefinition')
+    harvest_previous_crop = CycleStartDateDefinition.HARVEST_OF_PREVIOUS_CROP.value
+    is_harvest_previous_crop = startDateDefinition == harvest_previous_crop
+
+    return not is_crop or cycleDuration != siteDuration or is_harvest_previous_crop or {
+        'level': 'error',
+        'dataPath': '.siteDuration',
+        'message': 'should not be equal to cycleDuration for crop',
+        'params': {
+            'current': startDateDefinition,
+            'expected': harvest_previous_crop
+        }
+    }
 
 
 def validate_siteDuration(cycle: dict):
@@ -433,6 +452,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_private_has_source(cycle, 'defaultSource'),
         validate_cycleDuration(cycle) if _should_validate_cycleDuration(cycle) else True,
         validate_completeness(cycle, site, other_sites) if 'completeness' in cycle else True,
+        validate_crop_siteDuration(cycle),
         validate_siteDuration(cycle),
         validate_otherSites_cycleDuration(cycle),
         validate_possibleCoverCrop(cycle),

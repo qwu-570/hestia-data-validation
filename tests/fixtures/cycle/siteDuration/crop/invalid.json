@@ -1,0 +1,53 @@
+{
+  "id": "3",
+  "type": "Cycle",
+  "name": "fake cycle",
+  "functionalUnit": "1 ha",
+  "site": {
+    "id": "1",
+    "type": "Site",
+    "siteType": "cropland"
+  },
+  "dataPrivate": true,
+  "endDate": "2008-12",
+  "completeness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertiliser": true,
+    "water": true,
+    "cropResidue": true,
+    "animalFeed": true,
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "seed": true,
+    "pesticideVeterinaryDrug": true,
+    "liveAnimalInput": true,
+    "operation": true,
+    "soilAmendment": true,
+    "product": true,
+    "otherChemical": false,
+    "freshForage": false,
+    "ingredient": false,
+    "animalPopulation": false
+  },
+  "defaultMethodClassification": "modelled",
+  "defaultMethodClassificationDescription": "description",
+  "startDateDefinition": "one year prior",
+  "cycleDuration": 100,
+  "siteDuration": 100,
+  "products": [
+    {
+      "term": {
+        "@type": "Term",
+        "termType": "crop",
+        "units": "kg",
+        "@id": "wheatGrain"
+      },
+      "primary": true,
+      "value": [4000],
+      "@type": "Product"
+    }
+  ]
+}

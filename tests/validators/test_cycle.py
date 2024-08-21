@@ -13,6 +13,7 @@ from hestia_earth.validation.validators.cycle import (
     validate_sum_aboveGroundCropResidue,
     validate_crop_residue_complete,
     validate_crop_residue_incomplete,
+    validate_crop_siteDuration,
     validate_siteDuration,
     validate_otherSites_cycleDuration,
     validate_possibleCoverCrop,
@@ -34,7 +35,7 @@ class_path = 'hestia_earth.validation.validators.cycle'
 def test_validate_cycle_valid(*args):
     with open(f"{fixtures_folder}/valid.json") as f:
         node = json.load(f)
-    assert validate_cycle(node) == [True] * 80
+    assert validate_cycle(node) == [True] * 81
 
 
 def test_validate_cycle_dates_valid():
@@ -180,6 +181,30 @@ def test_validate_crop_residue_incomplete_invalid(*args):
         'message': 'should specify the fate of cropResidue',
         'params': {
             'siteType': ['cropland', 'glass or high accessible cover']
+        }
+    }
+
+
+def test_validate_crop_siteDuration_valid():
+    with open(f"{fixtures_folder}/siteDuration/crop/valid-same-duration.json") as f:
+        data = json.load(f)
+    assert validate_crop_siteDuration(data) is True
+
+    with open(f"{fixtures_folder}/siteDuration/crop/valid-different-duration.json") as f:
+        data = json.load(f)
+    assert validate_crop_siteDuration(data) is True
+
+
+def test_validate_crop_siteDuration_invalid():
+    with open(f"{fixtures_folder}/siteDuration/crop/invalid.json") as f:
+        data = json.load(f)
+    assert validate_crop_siteDuration(data) == {
+        'level': 'error',
+        'dataPath': '.siteDuration',
+        'message': 'should not be equal to cycleDuration for crop',
+        'params': {
+            'current': 'one year prior',
+            'expected': 'harvest of previous crop'
         }
     }
 
