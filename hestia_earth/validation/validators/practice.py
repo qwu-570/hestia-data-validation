@@ -28,16 +28,16 @@ def validate_defaultValue(data: dict, list_key: str = 'practices'):
     return _filter_list_errors(flatten(map(validate, enumerate(data.get(list_key, [])))))
 
 
-def validate_longFallowPeriod(practices: list):
+def validate_longFallowDuration(practices: list):
     max_nb_years = 5
-    longFallowPeriod = find_term_match(practices, 'longFallowPeriod', None)
-    longFallowPeriod_index = practices.index(longFallowPeriod) if longFallowPeriod else 0
-    value = list_sum(longFallowPeriod.get('value', [0])) if longFallowPeriod else 0
+    longFallowDuration = find_term_match(practices, 'longFallowDuration', None)
+    longFallowDuration_index = practices.index(longFallowDuration) if longFallowDuration else 0
+    value = list_sum(longFallowDuration.get('value', [0])) if longFallowDuration else 0
     rotationDuration = list_sum(find_term_match(practices, 'rotationDuration').get('value', 0))
     return value == 0 or ((rotationDuration - value) / value) < max_nb_years * 365 or {
         'level': 'error',
-        'dataPath': f".practices[{longFallowPeriod_index}].value",
-        'message': f"longFallowPeriod must be lower than {max_nb_years} years"
+        'dataPath': f".practices[{longFallowDuration_index}].value",
+        'message': f"longFallowDuration must be lower than {max_nb_years} years"
     }
 
 

@@ -2,9 +2,7 @@
   "nodes": [
     {
       "type": "Practice",
-      "value": [
-        10000000
-      ],
+      "value": [10],
       "term": {
         "@id": "rotationDuration",
         "@type": "Term"
@@ -12,11 +10,9 @@
     },
     {
       "type": "Practice",
-      "value": [
-        10
-      ],
+      "value": [5],
       "term": {
-        "@id": "longFallowPeriod",
+        "@id": "longFallowDuration",
         "@type": "Term"
       }
     }

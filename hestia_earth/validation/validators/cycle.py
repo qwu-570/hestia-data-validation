@@ -27,7 +27,7 @@ from .input import (
     validate_animalFeed_requires_isAnimalFeed
 )
 from .practice import (
-    validate_longFallowPeriod, validate_excretaManagement, validate_no_tillage,
+    validate_longFallowDuration, validate_excretaManagement, validate_no_tillage,
     validate_tillage_site_type, validate_liveAnimal_system, validate_pastureGrass_key_termType,
     validate_has_pastureGrass, validate_pastureGrass_key_value, validate_defaultValue,
     validate_tillage_values
@@ -526,7 +526,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
                 cycle, 'practices', PRACTICE_SUM_100_TERM_TYPES + PRACTICE_SUM_100_MAX_TERM_TYPES
             ),
             validate_defaultValue(cycle, 'practices'),
-            validate_longFallowPeriod(cycle.get('practices')),
+            validate_longFallowDuration(cycle.get('practices')),
             validate_volatileSolidsContent(cycle, 'practices'),
             validate_list_duplicate_values(cycle, 'practices', 'term.termType', TermTermType.EXCRETAMANAGEMENT.value),
             validate_excretaManagement(cycle, cycle.get('practices')),

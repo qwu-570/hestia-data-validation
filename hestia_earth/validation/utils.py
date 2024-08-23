@@ -5,7 +5,7 @@ from datetime import datetime
 from hestia_earth.schema import NodeType, TermTermType, UNIQUENESS_FIELDS
 from hestia_earth.utils.api import download_hestia
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
-from hestia_earth.utils.tools import list_average, safe_parse_date, non_empty_list, is_number
+from hestia_earth.utils.tools import list_average, safe_parse_date, non_empty_list, is_number, get_dict_key
 from hestia_earth.utils.model import filter_list_term_type
 
 ANIMAL_TERM_TYPES = [
@@ -83,15 +83,6 @@ def _hash_nodes(nodes: List[dict]):
     return reduce(group, nodes, {})
 
 
-def _get_by_key(x, y):
-    return x if x is None else (
-        x.get(y) if isinstance(x, dict) else list(map(lambda v: _get_dict_key(v, y), x))
-    )
-
-
-def _get_dict_key(value: dict, key: str): return reduce(lambda x, y: _get_by_key(x, y), key.split('.'), value)
-
-
 def _value_range_error(value: int, minimum: int, maximum: int):
     return 'minimum' if minimum is not None and value < minimum else \
         'maximum' if maximum is not None and value > maximum else False
@@ -113,7 +104,7 @@ def _compare_values(x, y):
 
 def _same_properties(value: dict, props: List[str]):
     def identical(test: dict):
-        same_values = list(filter(lambda x: _compare_values(_get_dict_key(value, x), _get_dict_key(test, x)), props))
+        same_values = list(filter(lambda x: _compare_values(get_dict_key(value, x), get_dict_key(test, x)), props))
         return test if len(same_values) == len(props) else None
     return identical
 
@@ -191,8 +182,8 @@ def contains_grazing_animals(cycle: dict):
 
 
 def _match_list_el(source: list, dest: list, key: str):
-    src_values = non_empty_list([_get_dict_key(x, key) for x in source])
-    dest_values = non_empty_list([_get_dict_key(x, key) for x in dest])
+    src_values = non_empty_list([get_dict_key(x, key) for x in source])
+    dest_values = non_empty_list([get_dict_key(x, key) for x in dest])
     return sorted(src_values) == sorted(dest_values)
 
 
@@ -200,14 +191,14 @@ def _match_el(source: dict, dest: dict, fields: list):
     def match(key: str):
         keys = key.split('.')
         is_list = len(keys) >= 2 and (
-            isinstance(_get_dict_key(source, keys[0]), list) or
-            isinstance(_get_dict_key(dest, keys[0]), list)
+            isinstance(get_dict_key(source, keys[0]), list) or
+            isinstance(get_dict_key(dest, keys[0]), list)
         )
         return _match_list_el(
-            _get_dict_key(source, keys[0]) or [],
-            _get_dict_key(dest, keys[0]) or [],
+            get_dict_key(source, keys[0]) or [],
+            get_dict_key(dest, keys[0]) or [],
             '.'.join(keys[1:])
-        ) if is_list else _get_dict_key(source, key) == _get_dict_key(dest, key)
+        ) if is_list else get_dict_key(source, key) == get_dict_key(dest, key)
 
     return all(map(match, fields))
 

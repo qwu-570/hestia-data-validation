@@ -6,7 +6,7 @@ import re
 from hestia_earth.schema import TermTermType, SiteSiteType
 from hestia_earth.utils.api import download_hestia
 from hestia_earth.utils.model import filter_list_term_type
-from hestia_earth.utils.tools import flatten, list_sum, safe_parse_float, safe_parse_date
+from hestia_earth.utils.tools import flatten, list_sum, safe_parse_float, safe_parse_date, get_dict_key
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 
 from hestia_earth.validation.gee import (
@@ -17,7 +17,7 @@ from hestia_earth.validation.models import (
 )
 from hestia_earth.validation.utils import (
     update_error_path, _filter_list_errors, _next_error, _value_average, is_number,
-    find_linked_node, _is_before_today, _get_dict_key,
+    find_linked_node, _is_before_today,
     _list_except_item, _dict_without_key, hash_dict, _value_range_error,
     group_blank_nodes
 )
@@ -45,7 +45,7 @@ def validate_properties_same_length(node: dict, list_key: str, prop_key: str, pr
 
 
 def validate_date_lt_today(node: dict, key: str):
-    date = _get_dict_key(node, key)
+    date = get_dict_key(node, key)
     return date is None or _is_before_today(date) or {
         'level': 'error',
         'dataPath': f".{key}",
@@ -238,7 +238,7 @@ def validate_nodes_duplicates(node: dict, node_by_hash: dict):
 
 def validate_list_duplicate_values(node: dict, list_key: str, prop: str, value: str):
     values = node.get(list_key, [])
-    duplicates = list(filter(lambda v: _get_dict_key(v, prop) == value, values))
+    duplicates = list(filter(lambda v: get_dict_key(v, prop) == value, values))
     return len(duplicates) < 2 or {
         'level': 'error',
         'dataPath': f".{list_key}[{values.index(duplicates[1])}].{prop}",

@@ -14,7 +14,7 @@
     {
       "@type": "Management",
       "term": {
-        "@id": "cropRotation",
+        "@id": "croppingDuration",
         "@type": "Term",
         "termType": "landUseManagement"
       },

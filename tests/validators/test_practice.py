@@ -7,7 +7,7 @@ from tests.utils import fixtures_path, fake_get_terms
 from hestia_earth.validation.validators.practice import (
     validate_defaultValue,
     validate_waterRegime_rice_products,
-    validate_longFallowPeriod,
+    validate_longFallowDuration,
     validate_excretaManagement,
     validate_no_tillage,
     validate_tillage_site_type,
@@ -82,22 +82,22 @@ def test_validate_waterRegime_rice_products_invalid(*args):
     }
 
 
-def test_validate_longFallowPeriod_valid():
+def test_validate_longFallowDuration_valid():
     # no practices should be valid
-    assert validate_longFallowPeriod([]) is True
+    assert validate_longFallowDuration([]) is True
 
-    with open(f"{fixtures_folder}/longFallowPeriod/valid.json") as f:
+    with open(f"{fixtures_folder}/longFallowDuration/valid.json") as f:
         data = json.load(f)
-    assert validate_longFallowPeriod(data.get('nodes')) is True
+    assert validate_longFallowDuration(data.get('nodes')) is True
 
 
-def test_validate_longFallowPeriod_invalid():
-    with open(f"{fixtures_folder}/longFallowPeriod/invalid.json") as f:
+def test_validate_longFallowDuration_invalid():
+    with open(f"{fixtures_folder}/longFallowDuration/invalid.json") as f:
         data = json.load(f)
-    assert validate_longFallowPeriod(data.get('nodes')) == {
+    assert validate_longFallowDuration(data.get('nodes')) == {
         'level': 'error',
         'dataPath': '.practices[1].value',
-        'message': 'longFallowPeriod must be lower than 5 years'
+        'message': 'longFallowDuration must be lower than 5 years'
     }
 
 
