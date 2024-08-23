@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.31.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.31.1...v0.31.2) (2024-08-23)
+
+
+### Features
+
+* **cycle:** validate `siteDuration` for crop cycles ([451f0cf](https://gitlab.com/hestia-earth/hestia-data-validation/commit/451f0cfdc655cae84f7ac6e05513fd8014eb34c4))
+* **practice:** use `longFallowDuration` ([fa2f56a](https://gitlab.com/hestia-earth/hestia-data-validation/commit/fa2f56a753e040cb65a03e5809680cafc5a7e303))
+
 ### [0.31.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.31.0...v0.31.1) (2024-08-06)
 
 
