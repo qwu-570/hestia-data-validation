@@ -183,13 +183,16 @@ def validate_crop_residue_incomplete(cycle: dict, site: dict):
 
 def validate_crop_siteDuration(cycle: dict):
     is_crop = (find_primary_product(cycle) or {}).get('term', {}).get('termType') == TermTermType.CROP.value
-    cycleDuration = cycle.get('cycleDuration', 0)
-    siteDuration = cycle.get('siteDuration', 0)
+    cycleDuration = cycle.get('cycleDuration')
+    siteDuration = cycle.get('siteDuration')
     startDateDefinition = cycle.get('startDateDefinition')
     harvest_previous_crop = CycleStartDateDefinition.HARVEST_OF_PREVIOUS_CROP.value
     is_harvest_previous_crop = startDateDefinition == harvest_previous_crop
 
-    return not is_crop or cycleDuration != siteDuration or is_harvest_previous_crop or {
+    return not is_crop or any([
+        cycleDuration is None,
+        siteDuration is None
+    ]) or cycleDuration != siteDuration or is_harvest_previous_crop or {
         'level': 'error',
         'dataPath': '.siteDuration',
         'message': 'should not be equal to cycleDuration for crop',
