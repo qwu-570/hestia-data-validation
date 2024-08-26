@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.31.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.31.2...v0.31.3) (2024-08-26)
+
+
+### Bug Fixes
+
+* **cycle:** handle no `cycleDuration` or `siteDuration` ([51c1323](https://gitlab.com/hestia-earth/hestia-data-validation/commit/51c132318c7c660c14a0925e2d2eea680b012773))
+
 ### [0.31.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.31.1...v0.31.2) (2024-08-23)
 
 
