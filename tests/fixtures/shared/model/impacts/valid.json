@@ -49,7 +49,8 @@
         "@type": "Term",
         "@id": "ipcc2019"
       },
-      "value": 0.06419170939
+      "value": 0.06419170939,
+      "methodTier": "tier 1"
     }
   ],
   "impacts": [
