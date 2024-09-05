@@ -5,6 +5,7 @@ import json
 from tests.utils import fixtures_path, fake_get_terms
 from hestia_earth.validation.validators.impact_assessment import (
     validate_impact_assessment,
+    validate_empty,
     validate_linked_cycle_product,
     validate_linked_cycle_endDate
 )
@@ -16,7 +17,29 @@ fixtures_folder = os.path.join(fixtures_path, 'impactAssessment')
 def test_validate_impact_assessment_valid(*args):
     with open(f"{fixtures_folder}/valid.json") as f:
         node = json.load(f)
-    assert validate_impact_assessment(node) == [True] * 19
+    assert validate_impact_assessment(node) == [True] * 20
+
+
+def test_validate_empty_valid():
+    # with a cycle => valid
+    assert validate_empty({'cycle': {'id': 'test'}}) is True
+    # with emissionsResourceUse => valid
+    assert validate_empty({'emissionsResourceUse': [{}]}) is True
+    # with impacts => valid
+    assert validate_empty({'impacts': [{}]}) is True
+    # with endpoints => valid
+    assert validate_empty({'endpoints': [{}]}) is True
+
+
+def test_validate_empty_invalid():
+    assert validate_empty({}) == {
+        'level': 'error',
+        'dataPath': '',
+        'message': 'should not be empty',
+        'params': {
+            'type': 'ImpactAssessment'
+        }
+    }
 
 
 def test_validate_linked_cycle_product_valid():

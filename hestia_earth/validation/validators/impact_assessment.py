@@ -9,6 +9,22 @@ from .shared import (
 from .indicator import validate_characterisedIndicator_model, validate_landTransformation
 
 
+def validate_empty(impact_assessment: dict):
+    return any([
+        impact_assessment.get('cycle'),
+        impact_assessment.get('emissionsResourceUse', []),
+        len(impact_assessment.get('impacts', [])) > 0,
+        len(impact_assessment.get('endpoints', [])) > 0
+    ]) or {
+        'level': 'error',
+        'dataPath': '',
+        'message': 'should not be empty',
+        'params': {
+            'type': 'ImpactAssessment'
+        }
+    }
+
+
 def validate_linked_cycle_product(impact_assessment: dict, cycle: dict):
     product = impact_assessment.get('product', {})
     cycle_product = find_by_product(cycle, product) or find_by_unique_product(cycle, product)
@@ -53,6 +69,7 @@ def validate_impact_assessment(impact_assessment: dict, node_map: dict = {}):
     """
     cycle = find_linked_node(node_map, impact_assessment.get('cycle', {}))
     return [
+        validate_empty(impact_assessment),
         validate_date_lt_today(impact_assessment, 'startDate'),
         validate_date_lt_today(impact_assessment, 'endDate'),
         validate_linked_source_privacy(impact_assessment, 'source', node_map),
