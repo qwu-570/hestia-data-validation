@@ -147,7 +147,7 @@ def validate_list_dates_length(node: dict, list_key: str):
     return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
 
 
-def _is_value_below(value1, value2):
+def is_value_below(value1, value2):
     compare_lists = isinstance(value1, list) and isinstance(value2, list)
     return any([value1 is None, value2 is None]) or (
         _is_list_value_below(value1, value2) if compare_lists else any([
@@ -159,7 +159,7 @@ def _is_value_below(value1, value2):
 
 
 def _is_list_value_below(list1: list, list2: list):
-    def compare_enum(index: int): return _is_value_below(list1[index], list2[index])
+    def compare_enum(index: int): return is_value_below(list1[index], list2[index])
 
     return len(list1) != len(list2) or \
         next((x for x in list(map(compare_enum, range(len(list1)))) if x is not True), True) is True
@@ -172,7 +172,7 @@ def validate_list_value_between_min_max(node: dict, list_key: str):
         max = blank_node.get('max')
         value = blank_node.get('value')
 
-        return all([_is_value_below(value, max), _is_value_below(min, value)]) or {
+        return all([is_value_below(value, max), is_value_below(min, value)]) or {
             'level': 'error',
             'dataPath': f".{list_key}[{index}].value",
             'message': 'must be between min and max',
@@ -190,7 +190,7 @@ def validate_list_min_below_max(node: dict, list_key: str):
         index, blank_node = values
         min = blank_node.get('min')
         max = blank_node.get('max')
-        return _is_value_below(min, max) or {
+        return is_value_below(min, max) or {
             'level': 'error',
             'dataPath': f".{list_key}[{index}].max",
             'message': 'must be greater than min'

@@ -4,7 +4,7 @@ from hestia_earth.utils.model import find_term_match
 from hestia_earth.utils.tools import flatten, non_empty_list, safe_parse_float
 
 from hestia_earth.validation.utils import is_number, is_boolean
-from .shared import update_error_path, _filter_list_errors, value_difference, _is_value_below
+from .shared import update_error_path, _filter_list_errors, value_difference, is_value_below
 
 
 PROPERTIES_KEY = 'properties'
@@ -157,7 +157,7 @@ def validate_volatileSolidsContent(node: dict, list_key: str):
             value = property.get('value', 0)
             min = VSC_MIN.get(units)
             max = VSC_MAX.get(units)
-            return term_id != VSC_ID or all([_is_value_below(value, max), _is_value_below(min, value)]) or {
+            return term_id != VSC_ID or all([is_value_below(value, max), is_value_below(min, value)]) or {
                 'level': 'error',
                 'dataPath': f".{PROPERTIES_KEY}[{index}].value",
                 'message': _volatileSolidsContent_error(min, max)

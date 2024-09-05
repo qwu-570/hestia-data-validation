@@ -7,6 +7,7 @@ from tests.utils import fixtures_path, fake_get_terms
 from hestia_earth.validation.validators.practice import (
     validate_defaultValue,
     validate_waterRegime_rice_products,
+    validate_croppingDuration_riceGrainInHuskFlooded,
     validate_longFallowDuration,
     validate_excretaManagement,
     validate_no_tillage,
@@ -78,6 +79,29 @@ def test_validate_waterRegime_rice_products_invalid(*args):
                 '@id': 'riceMeal',
                 'termType': 'crop'
             }]
+        }
+    }
+
+
+def test_validate_croppingDuration_riceGrainInHuskFlooded_valid():
+    # no practices should be valid
+    assert validate_croppingDuration_riceGrainInHuskFlooded({}, 'practices') is True
+
+    with open(f"{fixtures_folder}/croppingDuration//riceGrainInHuskFlooded/valid.json") as f:
+        data = json.load(f)
+    assert validate_croppingDuration_riceGrainInHuskFlooded(data) is True
+
+
+def test_validate_croppingDuration_riceGrainInHuskFlooded_invalid():
+    with open(f"{fixtures_folder}/croppingDuration//riceGrainInHuskFlooded/invalid.json") as f:
+        data = json.load(f)
+    assert validate_croppingDuration_riceGrainInHuskFlooded(data) == {
+        'level': 'error',
+        'dataPath': '.practices[0].value',
+        'message': 'croppingDuration must be between min and max',
+        'params': {
+            'min': 78,
+            'max': 150
         }
     }
 

@@ -1,11 +1,11 @@
 from hestia_earth.schema import SiteSiteType, TermTermType
 from hestia_earth.utils.model import filter_list_term_type, find_term_match
-from hestia_earth.utils.tools import flatten, list_sum, non_empty_list
+from hestia_earth.utils.tools import flatten, list_sum, non_empty_list, safe_parse_float
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 
 from hestia_earth.validation.utils import _filter_list_errors, get_term_lookup_value
 from hestia_earth.validation.terms import TERMS_QUERY, get_terms
-from .shared import valid_list_sum
+from .shared import valid_list_sum, is_value_below
 
 
 def validate_defaultValue(data: dict, list_key: str = 'practices'):
@@ -66,6 +66,38 @@ def validate_waterRegime_rice_products(cycle: dict, list_key: str = 'practices')
         }
 
     return _filter_list_errors(flatten(map(validate, enumerate(cycle.get(list_key, [])))))
+
+
+def validate_croppingDuration_riceGrainInHuskFlooded(cycle: dict, list_key: str = 'practices'):
+    has_product = find_term_match(cycle.get('products', []), 'riceGrainInHuskFlooded')
+
+    practice_id = 'croppingDuration'
+    practice_index = next((
+        i for i, p in enumerate(cycle.get(list_key, [])) if p.get('term', {}).get('@id') == practice_id
+    ), -1) if has_product else -1
+
+    lookup = download_lookup('region-ch4ef-IPCC2019.csv')
+    country_id = cycle.get('site', {}).get('country', {}).get('@id')
+    min_value = safe_parse_float(
+        get_table_value(lookup, 'termid', country_id, column_name('Rice_croppingDuration_days_min')),
+        None
+    )
+    max_value = safe_parse_float(
+        get_table_value(lookup, 'termid', country_id, column_name('Rice_croppingDuration_days_max')),
+        None
+    )
+
+    value = list_sum(cycle.get(list_key, [])[practice_index].get('value', [])) if practice_index >= 0 else None
+
+    return practice_index == -1 or all([is_value_below(value, max_value), is_value_below(min_value, value)]) or {
+        'level': 'error',
+        'dataPath': f".{list_key}[{practice_index}].value",
+        'message': f"{practice_id} must be between min and max",
+        'params': {
+            'min': min_value,
+            'max': max_value
+        }
+    }
 
 
 def validate_excretaManagement(node: dict, practices: list):
