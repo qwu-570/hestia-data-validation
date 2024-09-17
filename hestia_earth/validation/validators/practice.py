@@ -47,17 +47,19 @@ def validate_waterRegime_rice_products(cycle: dict, list_key: str = 'practices')
     rice_products = non_empty_list([
         find_term_match(products, term_id, None) for term_id in all_rice_product_ids
     ])
-    lookup = download_lookup('waterRegime.csv')
+    practice_term_type = TermTermType.WATERREGIME.value
+    lookup = download_lookup(f"{practice_term_type}.csv")
 
     def validate(values: tuple):
         index, practice = values
         term = practice.get('term', {})
         term_id = term.get('@id')
+        term_type = term.get('termType')
         allowed_product_ids = (
             get_table_value(lookup, 'termid', term_id, column_name('allowedRiceTermIds')) or ''
         ).split(';')
         not_allowed = list(filter(lambda p: p.get('term').get('@id') not in allowed_product_ids, rice_products))
-        return len(not_allowed) == 0 or {
+        return term_type != practice_term_type or len(not_allowed) == 0 or {
             'level': 'error',
             'dataPath': f".{list_key}[{index}].term",
             'message': 'rice products not allowed for this water regime practice',
