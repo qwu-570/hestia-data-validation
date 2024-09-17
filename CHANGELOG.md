@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.32.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.2...v0.32.3) (2024-09-17)
+
+
+### Bug Fixes
+
+* **practice:** skip non-water regime practices ([c23ec09](https://gitlab.com/hestia-earth/hestia-data-validation/commit/c23ec09abf90b6ebd24b2b218b1862fc5a2bf7a5))
+
 ### [0.32.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.1...v0.32.2) (2024-09-17)
 
 
