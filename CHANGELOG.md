@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.32.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.0...v0.32.1) (2024-09-17)
+
+
+### Features
+
+* **cycle:** validate `croppingDuration` value for `riceGrainInHuskFlooded` ([30a1999](https://gitlab.com/hestia-earth/hestia-data-validation/commit/30a1999b88d940640c25e67474837c04cc1f8456))
+* **impact_assessment:** validate must not be empty ([178621c](https://gitlab.com/hestia-earth/hestia-data-validation/commit/178621c77925e5416949b47dc009d605c8c6eb08))
+
 ## [0.32.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.31.3...v0.32.0) (2024-08-30)
 
 
