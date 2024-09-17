@@ -35,8 +35,8 @@
   "defaultMethodClassification": "modelled",
   "defaultMethodClassificationDescription": "description",
   "startDateDefinition": "one year prior",
-  "cycleDuration": 100,
-  "siteDuration": 100,
+  "cycleDuration": 365,
+  "siteDuration": 365,
   "products": [
     {
       "term": {

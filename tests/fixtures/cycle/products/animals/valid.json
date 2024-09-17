@@ -43,9 +43,7 @@
         "units": "head",
         "termType": "liveAnimal"
       },
-      "value": [
-        100
-      ]
+      "value": [100]
     },
     {
       "@type": "Product",
@@ -56,5 +54,5 @@
       }
     }
   ],
-  "startDateDefinition": "one year prior"
+  "startDateDefinition": "harvest of previous crop"
 }

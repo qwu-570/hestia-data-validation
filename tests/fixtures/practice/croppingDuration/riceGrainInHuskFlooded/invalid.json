@@ -37,7 +37,7 @@
     "animalPopulation": false
   },
   "dataPrivate": true,
-  "startDateDefinition": "one year prior",
+  "startDateDefinition": "harvest of previous crop",
   "products": [
     {
       "@type": "Product",

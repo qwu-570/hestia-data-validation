@@ -35,7 +35,7 @@
       },
       "defaultMethodClassification": "modelled",
       "defaultMethodClassificationDescription": "description",
-      "startDateDefinition": "one year prior"
+      "startDateDefinition": "harvest of previous crop"
     },
     {
       "id": "2",
@@ -87,7 +87,7 @@
           "impactAssessmentIsProxy": false
         }
       ],
-      "startDateDefinition": "one year prior"
+      "startDateDefinition": "harvest of previous crop"
     },
     {
       "id": "1",

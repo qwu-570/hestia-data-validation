@@ -36,7 +36,7 @@
   },
   "defaultMethodClassification": "modelled",
   "defaultMethodClassificationDescription": "description",
-  "startDateDefinition": "one year prior",
+  "startDateDefinition": "harvest of previous crop",
   "practices": [
     {
       "@type": "Practice",

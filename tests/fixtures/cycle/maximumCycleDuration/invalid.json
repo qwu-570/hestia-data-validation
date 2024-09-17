@@ -8,7 +8,7 @@
   },
   "dataPrivate": true,
   "endDate": "2008-12",
-  "startDateDefinition": "one year prior",
+  "startDateDefinition": "harvest of previous crop",
   "cycleDuration": 1000,
   "completeness": {
     "type": "Completeness",

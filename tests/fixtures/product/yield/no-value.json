@@ -71,5 +71,5 @@
   },
   "dataPrivate": true,
   "defaultMethodClassificationDescription": "description",
-  "startDateDefinition": "one year prior"
+  "startDateDefinition": "harvest of previous crop"
 }
