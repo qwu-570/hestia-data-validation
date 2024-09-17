@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.32.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.1...v0.32.2) (2024-09-17)
+
+
+### Bug Fixes
+
+* **practice:** handle `allowedRiceTermIds` not set ([d1cfa89](https://gitlab.com/hestia-earth/hestia-data-validation/commit/d1cfa89805189f273876839138a22aa5ca388cb0))
+
 ### [0.32.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.0...v0.32.1) (2024-09-17)
 
 
