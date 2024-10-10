@@ -40,7 +40,8 @@
         "@id": "riceGrainInHuskUpland",
         "@type": "Term",
         "termType": "crop"
-      }
+      },
+      "primary": true
     }
   ],
   "practices": [

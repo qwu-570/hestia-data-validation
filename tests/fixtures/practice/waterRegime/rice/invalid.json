@@ -40,7 +40,8 @@
         "@id": "riceMeal",
         "@type": "Term",
         "termType": "crop"
-      }
+      },
+      "primary": true
     }
   ],
   "practices": [

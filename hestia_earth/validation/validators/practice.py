@@ -1,6 +1,6 @@
 from hestia_earth.schema import SiteSiteType, TermTermType
-from hestia_earth.utils.model import filter_list_term_type, find_term_match
-from hestia_earth.utils.tools import flatten, list_sum, non_empty_list, safe_parse_float
+from hestia_earth.utils.model import filter_list_term_type, find_term_match, find_primary_product
+from hestia_earth.utils.tools import flatten, list_sum, safe_parse_float
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 
 from hestia_earth.validation.utils import _filter_list_errors, get_term_lookup_value
@@ -43,10 +43,10 @@ def validate_longFallowDuration(practices: list):
 
 def validate_waterRegime_rice_products(cycle: dict, list_key: str = 'practices'):
     all_rice_product_ids = get_terms(TERMS_QUERY.RICE)
-    products = cycle.get('products', [])
-    rice_products = non_empty_list([
-        find_term_match(products, term_id, None) for term_id in all_rice_product_ids
-    ])
+    primary_product = find_primary_product(cycle) or {}
+    primary_product_id = primary_product.get('term', {}).get('@id')
+    is_rice_product = primary_product_id in all_rice_product_ids
+
     practice_term_type = TermTermType.WATERREGIME.value
     lookup = download_lookup(f"{practice_term_type}.csv")
 
@@ -58,18 +58,18 @@ def validate_waterRegime_rice_products(cycle: dict, list_key: str = 'practices')
         allowed_product_ids = (
             get_table_value(lookup, 'termid', term_id, column_name('allowedRiceTermIds')) or ''
         ).split(';')
-        not_allowed = list(filter(lambda p: p.get('term').get('@id') not in allowed_product_ids, rice_products))
-        return term_type != practice_term_type or len(not_allowed) == 0 or {
+        allowed = primary_product_id in allowed_product_ids
+        return term_type != practice_term_type or allowed or {
             'level': 'error',
             'dataPath': f".{list_key}[{index}].term",
             'message': 'rice products not allowed for this water regime practice',
             'params': {
                 'term': term,
-                'products': non_empty_list(map(lambda p: p.get('term'), not_allowed))
+                'products': [primary_product.get('term', {})]
             }
         }
 
-    return _filter_list_errors(flatten(map(validate, enumerate(cycle.get(list_key, [])))))
+    return not is_rice_product or _filter_list_errors(flatten(map(validate, enumerate(cycle.get(list_key, [])))))
 
 
 def validate_croppingDuration_riceGrainInHuskFlooded(cycle: dict, list_key: str = 'practices'):
