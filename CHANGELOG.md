@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.32.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.3...v0.32.4) (2024-10-11)
+
+
+### Bug Fixes
+
+* **practice:** validate rice `waterRegime` on primary product only ([db13361](https://gitlab.com/hestia-earth/hestia-data-validation/commit/db133616ca2f15a36fe86ed3683807105134389d))
+
 ### [0.32.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.2...v0.32.3) (2024-09-17)
 
 
