@@ -178,10 +178,6 @@ def validate_tillage_values(practices: list):
                 nb_tillages_practice and list_sum(nb_tillages_practice.get('value', [1])) == 0
             ])
         ])
-        else 'must use no tillage when number of tillages is 0' if all([
-            tillage_100_term.get('@id') != NO_TILLAGE_ID,
-            nb_tillages_practice and list_sum(nb_tillages_practice.get('value', [1])) == 0
-        ])
         else None
     ) if tillage_100_practice else None
     return {

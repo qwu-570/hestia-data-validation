@@ -220,14 +220,6 @@ def test_validate_tillage_values_invalid():
         'message': 'cannot use full tillage if depth or number of tillages is 0'
     }
 
-    with open(f"{fixtures_folder}/tillage-values/invalid-minimumTillage.json") as f:
-        cycle = json.load(f)
-    assert validate_tillage_values(cycle.get('practices')) == {
-        'level': 'error',
-        'dataPath': '.practices[0]',
-        'message': 'must use no tillage when number of tillages is 0'
-    }
-
 
 def test_validate_liveAnimal_system_valid():
     # no practices should be valid
