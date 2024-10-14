@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.32.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.4...v0.32.5) (2024-10-14)
+
+
+### Bug Fixes
+
+* **practice:** remove validation 0 tillages requires practice ([45c4bcc](https://gitlab.com/hestia-earth/hestia-data-validation/commit/45c4bccfa6a6375ffd56c86a78730ae41cc2eba4))
+
 ### [0.32.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.3...v0.32.4) (2024-10-11)
 
 
