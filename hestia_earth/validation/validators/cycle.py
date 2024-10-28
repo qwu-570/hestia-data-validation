@@ -1,6 +1,6 @@
 import os
 from hestia_earth.schema import NodeType, SiteSiteType, TermTermType, CycleFunctionalUnit, CycleStartDateDefinition
-from hestia_earth.utils.tools import flatten, list_sum, non_empty_list
+from hestia_earth.utils.tools import flatten, list_sum, non_empty_list, safe_parse_float
 from hestia_earth.utils.date import diff_in_days, is_in_days
 from hestia_earth.utils.model import find_term_match, filter_list_term_type, find_primary_product
 from hestia_earth.utils.lookup import get_table_value, download_lookup, column_name
@@ -406,11 +406,39 @@ def validate_maximum_cycleDuration(cycle: dict):
     return not cycleDuration or not is_crop or not max_cycleDuration or cycleDuration <= int(max_cycleDuration) or {
         'level': 'error',
         'dataPath': '.cycleDuration',
-        'message': f"should be <= {max_cycleDuration}",
+        'message': f"should be <= {int(max_cycleDuration)}",
         'params': {
             'comparison': '<=',
-            'limit': max_cycleDuration,
+            'limit': int(max_cycleDuration),
             'exclusive': False,
+            'current': cycleDuration
+        }
+    }
+
+
+def validate_riceGrainInHuskFlooded_minimum_cycleDuration(cycle: dict, site: dict):
+    cycleDuration = cycle.get('cycleDuration')
+    country_id = site.get('country', {}).get('@id')
+    product = find_primary_product(cycle) or {}
+    product_term_id = product.get('term', {}).get('@id')
+    check_value = all([
+        site.get('siteType') == SiteSiteType.CROPLAND.value,
+        product_term_id == 'riceGrainInHuskFlooded'
+    ])
+    min_cycleDuration = safe_parse_float(
+        get_table_value(
+            download_lookup('region-ch4ef-IPCC2019.csv') if product else None,
+            'termid',
+            country_id,
+            column_name('Rice_croppingDuration_days_min')
+        ), default=0
+    ) if check_value else 0
+    return min_cycleDuration == 0 or cycleDuration >= int(min_cycleDuration) or {
+        'level': 'warning',
+        'dataPath': '.cycleDuration',
+        'message': 'should be more than the cropping duration',
+        'params': {
+            'expected': int(min_cycleDuration),
             'current': cycleDuration
         }
     }
@@ -452,6 +480,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_stocking_density(cycle, site) if site else True,
         validate_animalFeed_requires_isAnimalFeed(cycle, site) if site else True,
         validate_requires_substrate(cycle, site) if site else True,
+        validate_riceGrainInHuskFlooded_minimum_cycleDuration(cycle, site) if site else True,
         validate_animal_product_mapping(cycle),
         validate_duplicated_feed_inputs(cycle),
         validate_maximum_cycleDuration(cycle)

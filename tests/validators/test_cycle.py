@@ -23,7 +23,8 @@ from hestia_earth.validation.validators.cycle import (
     validate_stocking_density,
     validate_animal_product_mapping,
     validate_requires_substrate,
-    validate_maximum_cycleDuration
+    validate_maximum_cycleDuration,
+    validate_riceGrainInHuskFlooded_minimum_cycleDuration
 )
 
 fixtures_folder = os.path.join(fixtures_path, 'cycle')
@@ -525,5 +526,28 @@ def test_validate_maximum_cycleDuration_invalid():
             'limit': 730,
             'exclusive': False,
             'current': 1000
+        }
+    }
+
+
+def test_validate_riceGrainInHuskFlooded_minimum_cycleDuration_valid():
+    # no cycleDuration should be valid
+    assert validate_riceGrainInHuskFlooded_minimum_cycleDuration({}, {}) is True
+
+    with open(f"{fixtures_folder}/riceGrainInHuskFlooded-minimumCycleDuration/valid.json") as f:
+        cycle = json.load(f)
+    assert validate_riceGrainInHuskFlooded_minimum_cycleDuration(cycle, cycle.get('site')) is True
+
+
+def test_validate_riceGrainInHuskFlooded_minimum_cycleDuration_invalid():
+    with open(f"{fixtures_folder}/riceGrainInHuskFlooded-minimumCycleDuration/invalid.json") as f:
+        cycle = json.load(f)
+    assert validate_riceGrainInHuskFlooded_minimum_cycleDuration(cycle, cycle.get('site')) == {
+        'level': 'warning',
+        'dataPath': '.cycleDuration',
+        'message': 'should be more than the cropping duration',
+        'params': {
+            'expected': 111,
+            'current': 100
         }
     }
