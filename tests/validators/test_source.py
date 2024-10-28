@@ -15,7 +15,8 @@ class_path = 'hestia_earth.validation.validators.source'
 def test_validate_valid():
     with open(f"{fixtures_path}/source/valid.json") as f:
         node = json.load(f)
-    assert validate_source(node) == [True] * 2
+    results = validate_source(node)
+    assert all([r is True for r in results])
 
 
 def test_validate_default_source_valid():

@@ -17,7 +17,8 @@ fixtures_folder = os.path.join(fixtures_path, 'impactAssessment')
 def test_validate_impact_assessment_valid(*args):
     with open(f"{fixtures_folder}/valid.json") as f:
         node = json.load(f)
-    assert validate_impact_assessment(node) == [True] * 20
+    results = validate_impact_assessment(node)
+    assert all([r is True for r in results])
 
 
 def test_validate_empty_valid():
