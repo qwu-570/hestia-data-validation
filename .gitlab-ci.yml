@@ -31,7 +31,7 @@ lint:
     - tags
 
 validate-jsonld:
-  image: node:14
+  image: node:18
   stage: test
   before_script:
     - npm install
