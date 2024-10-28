@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.32.6](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.5...v0.32.6) (2024-10-28)
+
+
+### Features
+
+* **cycle:** validate min `cycleDuration` for flooded rice ([6fe08f8](https://gitlab.com/hestia-earth/hestia-data-validation/commit/6fe08f87159f1b9525650c6080374ff08bff5c77))
+* **property:** validate `value` is between `min` and `max` ([dbc87b4](https://gitlab.com/hestia-earth/hestia-data-validation/commit/dbc87b4b4be0070bda32d8203a734bb0b31b20a5))
+* **source:** prevent adding public source without link to `defaultSource` ([9dc7105](https://gitlab.com/hestia-earth/hestia-data-validation/commit/9dc7105f6eaecd7f37bd3ed17533a84816f569f5))
+* validate `methodModel=otherModel` should add description ([79e95c0](https://gitlab.com/hestia-earth/hestia-data-validation/commit/79e95c0454cf14087984f20c6118308c50337339))
+
 ### [0.32.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.4...v0.32.5) (2024-10-14)
 
 
