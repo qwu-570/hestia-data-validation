@@ -4,7 +4,13 @@ from hestia_earth.utils.model import find_term_match
 from hestia_earth.utils.tools import flatten, non_empty_list, safe_parse_float
 
 from hestia_earth.validation.utils import is_number, is_boolean
-from .shared import update_error_path, _filter_list_errors, value_difference, is_value_below
+from .shared import (
+    update_error_path,
+    _filter_list_errors,
+    value_difference,
+    is_value_below,
+    validate_list_value_between_min_max
+)
 
 
 PROPERTIES_KEY = 'properties'
@@ -174,9 +180,19 @@ def validate_volatileSolidsContent(node: dict, list_key: str):
     return _filter_list_errors(flatten(map(validate, enumerate(node.get(list_key, [])))))
 
 
+def validate_value_min_max(node: dict, list_key: str):
+    def validate(values: tuple):
+        index, blank_node = values
+        error = validate_list_value_between_min_max(blank_node, PROPERTIES_KEY)
+        return error is True or update_error_path(error, list_key, index)
+
+    return _filter_list_errors(flatten(map(validate, enumerate(node.get(list_key, [])))))
+
+
 def validate_all(node: dict, list_key: str):
     return _filter_list_errors([
         validate_default_value(node, list_key),
         validate_term_type(node, list_key),
-        validate_valueType(node, list_key)
+        validate_valueType(node, list_key),
+        validate_value_min_max(node, list_key)
     ])

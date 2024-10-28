@@ -501,6 +501,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_list_min_below_max(cycle, 'products'),
             validate_list_value_between_min_max(cycle, 'products'),
             validate_list_term_percent(cycle, 'products'),
+            validate_properties(cycle, 'products'),
             validate_economicValueShare(cycle.get('products')),
             validate_sum_aboveGroundCropResidue(cycle.get('products')),
             validate_value_empty(cycle.get('products')),
@@ -530,6 +531,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_list_percent_requires_value(
                 cycle, 'practices', PRACTICE_SUM_100_TERM_TYPES + PRACTICE_SUM_100_MAX_TERM_TYPES
             ),
+            validate_properties(cycle, 'practices'),
             validate_defaultValue(cycle, 'practices'),
             validate_longFallowDuration(cycle.get('practices')),
             validate_volatileSolidsContent(cycle, 'practices'),
@@ -546,7 +548,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_croppingDuration_riceGrainInHuskFlooded(cycle)
         ] if len(cycle.get('practices', [])) > 0 else []) +
         ([
-            validate_volatileSolidsContent(cycle, 'animals')
+            validate_volatileSolidsContent(cycle, 'animals'),
+            validate_properties(cycle, 'animals')
         ] if len(cycle.get('animals', [])) > 0 else []) +
         ([
             validate_list_dates(cycle, 'transformations'),
