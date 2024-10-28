@@ -4,7 +4,8 @@ from hestia_earth.validation.utils import find_linked_node, find_by_product, fin
 from .shared import (
     validate_list_min_below_max, validate_region_in_country, validate_country, validate_is_region,
     validate_list_term_percent, validate_linked_source_privacy, validate_date_lt_today,
-    validate_list_model, validate_private_has_source, validate_list_value_between_min_max, is_date_equal
+    validate_list_model, validate_private_has_source, validate_list_value_between_min_max, is_date_equal,
+    validate_other_model
 )
 from .indicator import validate_characterisedIndicator_model, validate_landTransformation
 
@@ -85,18 +86,21 @@ def validate_impact_assessment(impact_assessment: dict, node_map: dict = {}):
             validate_list_value_between_min_max(impact_assessment, 'emissionsResourceUse'),
             validate_list_term_percent(impact_assessment, 'emissionsResourceUse'),
             validate_characterisedIndicator_model(impact_assessment, 'emissionsResourceUse'),
-            validate_landTransformation(impact_assessment, 'emissionsResourceUse')
+            validate_landTransformation(impact_assessment, 'emissionsResourceUse'),
+            validate_other_model(impact_assessment, 'emissionsResourceUse')
         ] if len(impact_assessment.get('emissionsResourceUse', [])) > 0 else []) +
         ([
             validate_list_min_below_max(impact_assessment, 'impacts'),
             validate_list_value_between_min_max(impact_assessment, 'impacts'),
             validate_list_term_percent(impact_assessment, 'impacts'),
             validate_list_model(impact_assessment, 'impacts'),
-            validate_characterisedIndicator_model(impact_assessment, 'impacts')
+            validate_characterisedIndicator_model(impact_assessment, 'impacts'),
+            validate_other_model(impact_assessment, 'emissionsResourceUse')
         ] if len(impact_assessment.get('impacts', [])) > 0 else []) +
         ([
             validate_list_min_below_max(impact_assessment, 'endpoints'),
             validate_list_value_between_min_max(impact_assessment, 'endpoints'),
-            validate_list_term_percent(impact_assessment, 'endpoints')
+            validate_list_term_percent(impact_assessment, 'endpoints'),
+            validate_other_model(impact_assessment, 'emissionsResourceUse')
         ] if len(impact_assessment.get('endpoints', [])) > 0 else [])
     )

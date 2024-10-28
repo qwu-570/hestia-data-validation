@@ -1,0 +1,70 @@
+{
+  "name": "cycle",
+  "functionalUnit": "1 ha",
+  "defaultSource": {
+    "id": "1",
+    "type": "Source"
+  },
+  "description": "cCTSRN0",
+  "site": {
+    "id": "1",
+    "type": "Site"
+  },
+  "dataPrivate": false,
+  "endDate": "2008-12",
+  "emissions": [
+    {
+      "type": "Emission",
+      "term": {
+        "@type": "Term",
+        "@id": "ch4ToAirExcreta"
+      },
+      "methodModel": {
+        "@type": "Term",
+        "@id": "ipcc2019"
+      },
+      "methodTier": "tier 1",
+      "value": [10]
+    },
+    {
+      "type": "Emission",
+      "term": {
+        "@type": "Term",
+        "@id": "co2ToAirUreaHydrolysis"
+      },
+      "methodModel": {
+        "@type": "Term",
+        "@id": "otherModel"
+      },
+      "methodTier": "tier 1",
+      "methodModelDescription": "model description",
+      "value": [10]
+    }
+  ],
+  "id": "3",
+  "type": "Cycle",
+  "completeness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertiliser": true,
+    "water": true,
+    "cropResidue": true,
+    "animalFeed": true,
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "seed": true,
+    "pesticideVeterinaryDrug": true,
+    "liveAnimalInput": true,
+    "operation": true,
+    "soilAmendment": true,
+    "product": true,
+    "otherChemical": false,
+    "freshForage": false,
+    "ingredient": false,
+    "animalPopulation": false
+  },
+  "defaultMethodClassification": "modelled",
+  "defaultMethodClassificationDescription": "description"
+}

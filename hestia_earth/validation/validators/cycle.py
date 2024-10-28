@@ -16,7 +16,8 @@ from .shared import (
     validate_list_duplicate_values, validate_private_has_source, validate_list_value_between_min_max,
     validate_duplicated_term_units,
     validate_list_sum_100_percent,
-    validate_list_percent_requires_value
+    validate_list_percent_requires_value,
+    validate_other_model
 )
 from .animal import (
     validate_has_animals, validate_duplicated_feed_inputs
@@ -469,7 +470,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_linked_terms(cycle, 'emissions', 'inputs', 'inputs', True),
             validate_linked_terms(cycle, 'emissions', 'transformation', 'transformations', True),
             validate_method_not_relevant(cycle, 'emissions'),
-            validate_methodTier_not_relevant(cycle, 'emissions')
+            validate_methodTier_not_relevant(cycle, 'emissions'),
+            validate_other_model(cycle, 'emissions')
         ] if len(cycle.get('emissions', [])) > 0 else []) +
         ([
             validate_list_dates(cycle, 'inputs'),

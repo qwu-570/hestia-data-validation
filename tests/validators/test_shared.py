@@ -36,7 +36,8 @@ from hestia_earth.validation.validators.shared import (
     validate_list_dates_after,
     validate_duplicated_term_units,
     validate_list_sum_100_percent,
-    validate_list_percent_requires_value
+    validate_list_percent_requires_value,
+    validate_other_model
 )
 from hestia_earth.validation.validators.cycle import PRODUCTS_MODEL_CONFIG
 
@@ -1146,4 +1147,20 @@ def test_validate_list_percent_requires_value_invalid():
             },
             'missingProperty': 'value'
         }
+    }
+
+
+def test_validate_other_model_valid():
+    with open(f"{fixtures_folder}/otherModel/valid.json") as f:
+        cycle = json.load(f)
+    assert validate_other_model(cycle, 'emissions') is True
+
+
+def test_validate_other_model_invalid():
+    with open(f"{fixtures_folder}/otherModel/invalid.json") as f:
+        cycle = json.load(f)
+    assert validate_other_model(cycle, 'emissions') == {
+        'level': 'error',
+        'dataPath': '.emissions[1].methodModel',
+        'message': 'is required when using other model'
     }

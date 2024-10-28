@@ -27,6 +27,7 @@ CROP_SITE_TYPE = [
     SiteSiteType.CROPLAND.value,
     SiteSiteType.GLASS_OR_HIGH_ACCESSIBLE_COVER.value
 ]
+OTHER_MODEL_ID = 'otherModel'
 
 
 def validate_properties_same_length(node: dict, list_key: str, prop_key: str, prop_keys: list):
@@ -721,3 +722,17 @@ def validate_duplicated_term_units(node: dict, list_key: str, term_types: List[T
         }
 
     return _filter_list_errors(map(validate, enumerate(blank_nodes)))
+
+
+def validate_other_model(node: dict, list_key: str):
+    def validate(values: tuple):
+        index, blank_node = values
+        term = blank_node.get('methodModel', {})
+        term_id = term.get('@id')
+        return term_id != OTHER_MODEL_ID or bool(blank_node.get('methodModelDescription')) or {
+            'level': 'error',
+            'dataPath': f".{list_key}[{index}].methodModel",
+            'message': 'is required when using other model'
+        }
+
+    return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
