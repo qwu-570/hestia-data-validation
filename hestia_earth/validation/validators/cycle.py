@@ -433,7 +433,7 @@ def validate_riceGrainInHuskFlooded_minimum_cycleDuration(cycle: dict, site: dic
             column_name('Rice_croppingDuration_days_min')
         ), default=0
     ) if check_value else 0
-    return min_cycleDuration == 0 or cycleDuration >= int(min_cycleDuration) or {
+    return min_cycleDuration == 0 or not cycleDuration or cycleDuration >= int(min_cycleDuration) or {
         'level': 'warning',
         'dataPath': '.cycleDuration',
         'message': 'should be more than the cropping duration',
