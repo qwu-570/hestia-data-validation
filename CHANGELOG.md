@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.32.7](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.6...v0.32.7) (2024-10-29)
+
+
+### Bug Fixes
+
+* **cycle:** handle no `cycleDuration` for rice ([d29aecd](https://gitlab.com/hestia-earth/hestia-data-validation/commit/d29aecd5dbfd1469f9fb503a11778e0d65716590))
+
 ### [0.32.6](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.5...v0.32.6) (2024-10-28)
 
 
