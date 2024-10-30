@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.32.8](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.7...v0.32.8) (2024-10-30)
+
+
+### Bug Fixes
+
+* **completeness:** fix fuel use require any material with positive value ([7b8f254](https://gitlab.com/hestia-earth/hestia-data-validation/commit/7b8f254579a3a7ac48900267959f03b0ca6063ad))
+
 ### [0.32.7](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.6...v0.32.7) (2024-10-29)
 
 
