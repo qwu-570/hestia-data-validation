@@ -45,7 +45,7 @@ def _validate_all_values(data_completeness: dict):
 
 def _has_material_terms(cycle: dict):
     materials = filter_list_term_type(cycle.get('inputs', []), TermTermType.MATERIAL)
-    return len(materials) > 0 and list_sum(materials[0].get('value', [0])) > 0
+    return len(materials) > 0 and any([list_sum(material.get('value', [0])) > 0 for material in materials])
 
 
 def _has_terms(blank_nodes: list, term_ids: list, allow_no_value: bool = True):
