@@ -283,3 +283,14 @@ def group_blank_nodes(nodes: list, by_sum: bool = True):
         return group
 
     return reduce(group_by, nodes, {})
+
+
+def get_lookup_value(lookup_term: dict, column: str):
+    table_name = f"{lookup_term.get('termType')}.csv" if lookup_term else None
+    return get_table_value(
+        download_lookup(table_name), 'termid', lookup_term.get('@id'), column_name(column)
+    ) if table_name else None
+
+
+def is_permanent_crop(term: dict):
+    return get_lookup_value(term, 'cropGroupingFAO') == 'Permanent crops'

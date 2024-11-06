@@ -3,7 +3,7 @@ from hestia_earth.utils.model import filter_list_term_type, find_term_match, fin
 from hestia_earth.utils.tools import flatten, list_sum, safe_parse_float
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 
-from hestia_earth.validation.utils import _filter_list_errors, get_term_lookup_value
+from hestia_earth.validation.utils import _filter_list_errors, get_term_lookup_value, is_permanent_crop
 from hestia_earth.validation.terms import TERMS_QUERY, get_terms
 from .shared import valid_list_sum, is_value_below
 
@@ -248,4 +248,17 @@ def validate_has_pastureGrass(data: dict, site: dict, list_key: str = 'practices
         'level': 'warning',
         'dataPath': f".{list_key}",
         'message': f"should add the term {PASTURE_GRASS_TERM_ID}"
+    }
+
+
+def validate_permanent_crop_productive_phase(cycle: dict, list_key: str = 'practices'):
+    practice_id = 'productivePhasePermanentCrops'
+    primary_product = find_primary_product(cycle) or {}
+    permanent_crop = is_permanent_crop(primary_product.get('term', {}))
+    product_value = list_sum(primary_product.get('value', [-1]), default=-1)
+    has_practice = find_term_match(cycle.get(list_key, []), practice_id, None) is not None
+    return not permanent_crop or product_value != 0 or has_practice or {
+        'level': 'error',
+        'dataPath': f".{list_key}",
+        'message': f"must add the term {practice_id}"
     }

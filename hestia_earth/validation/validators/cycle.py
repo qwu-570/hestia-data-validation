@@ -33,7 +33,8 @@ from .practice import (
     validate_has_pastureGrass, validate_pastureGrass_key_value, validate_defaultValue,
     validate_tillage_values,
     validate_waterRegime_rice_products,
-    validate_croppingDuration_riceGrainInHuskFlooded
+    validate_croppingDuration_riceGrainInHuskFlooded,
+    validate_permanent_crop_productive_phase
 )
 from .product import (
     validate_economicValueShare, validate_value_empty, validate_value_0, validate_excreta,
@@ -262,7 +263,7 @@ def validate_products_animals(cycle: dict):
     }
 
 
-def validate_stocking_density(cycle: dict, site: dict):
+def validate_stocking_density(cycle: dict, site: dict, list_key: str = 'practices'):
     """
     Incite users to add the practice "Stocking density" on relative functionalUnit and permanent pasture.
     """
@@ -274,10 +275,10 @@ def validate_stocking_density(cycle: dict, site: dict):
         len(filter_list_term_type(products, [TermTermType.LIVEANIMAL, TermTermType.ANIMALPRODUCT])) > 0,
         len(cycle.get('animals', [])) > 0
     ])
-    has_practice = find_term_match(cycle.get('practices', []), term_id, None) is not None
+    has_practice = find_term_match(cycle.get(list_key, []), term_id, None) is not None
     return not all([is_relative, is_permanent_pasture, has_animals]) or has_practice or {
         'level': 'warning',
-        'dataPath': '.practices',
+        'dataPath': f".{list_key}",
         'message': f"should add the term {term_id}",
         'params': {
             'expected': term_id
@@ -576,7 +577,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_pastureGrass_key_value(cycle, 'practices'),
             validate_has_pastureGrass(cycle, site, 'practices') if site else True,
             validate_waterRegime_rice_products(cycle),
-            validate_croppingDuration_riceGrainInHuskFlooded(cycle)
+            validate_croppingDuration_riceGrainInHuskFlooded(cycle),
+            validate_permanent_crop_productive_phase(cycle, 'practices')
         ] if len(cycle.get('practices', [])) > 0 else []) +
         ([
             validate_volatileSolidsContent(cycle, 'animals'),

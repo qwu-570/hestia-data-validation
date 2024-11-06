@@ -16,7 +16,8 @@ from hestia_earth.validation.validators.practice import (
     validate_liveAnimal_system,
     validate_pastureGrass_key_termType,
     validate_pastureGrass_key_value,
-    validate_has_pastureGrass
+    validate_has_pastureGrass,
+    validate_permanent_crop_productive_phase
 )
 
 class_path = 'hestia_earth.validation.validators.practice'
@@ -308,4 +309,31 @@ def test_validate_has_pastureGrass_invalid():
         'level': 'warning',
         'dataPath': '.practices',
         'message': 'should add the term pastureGrass'
+    }
+
+
+def test_validate_permanent_crop_productive_phase_valid():
+    # no products is valid
+    assert validate_permanent_crop_productive_phase({}, 'practices') is True
+
+    with open(f"{fixtures_folder}/productivePhasePermanentCrops/valid.json") as f:
+        data = json.load(f)
+    assert validate_permanent_crop_productive_phase(data, 'practices') is True
+
+    with open(f"{fixtures_folder}/productivePhasePermanentCrops/valid-0-value.json") as f:
+        data = json.load(f)
+    assert validate_permanent_crop_productive_phase(data, 'practices') is True
+
+    with open(f"{fixtures_folder}/productivePhasePermanentCrops/valid-no-value.json") as f:
+        data = json.load(f)
+    assert validate_permanent_crop_productive_phase(data, 'practices') is True
+
+
+def test_validate_permanent_crop_productive_phase_invalid():
+    with open(f"{fixtures_folder}/productivePhasePermanentCrops/invalid.json") as f:
+        data = json.load(f)
+    assert validate_permanent_crop_productive_phase(data) == {
+        'level': 'error',
+        'dataPath': '.practices',
+        'message': 'must add the term productivePhasePermanentCrops'
     }
