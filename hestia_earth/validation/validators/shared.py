@@ -691,7 +691,9 @@ def validate_list_model_config(node: dict, list_key: str, conf: dict):
 
 def _unique_term_grouping(term_id: str):
     # TODO: use a lookup instead
-    return re.split(r'(Kg|Liveweight|ColdCarcassWeight|ColdDressedCarcassWeight|ReadyToCookWeight)', term_id)[0]
+    return re.split(
+        r'(Kg|Liveweight|ColdCarcassWeight|ColdDressedCarcassWeight|ReadyToCookWeight)', term_id
+    )[0] if term_id else None
 
 
 def validate_duplicated_term_units(node: dict, list_key: str, term_types: List[TermTermType]):
