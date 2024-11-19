@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.32.9](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.8...v0.32.9) (2024-11-19)
+
+
+### Features
+
+* **practice:** validate requires `productivePhasePermanentCrops` ([2e44ed2](https://gitlab.com/hestia-earth/hestia-data-validation/commit/2e44ed26a548d496b96ec08a006d970666413fc2))
+
+
+### Bug Fixes
+
+* handle no blank node term check duplicated units ([a0f08e2](https://gitlab.com/hestia-earth/hestia-data-validation/commit/a0f08e2a044ca1bc492864871ccd0eed77178f71)), closes [#372](https://gitlab.com/hestia-earth/hestia-data-validation/issues/372)
+
 ### [0.32.8](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.7...v0.32.8) (2024-10-30)
 
 
