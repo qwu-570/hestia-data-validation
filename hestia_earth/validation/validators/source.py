@@ -6,7 +6,7 @@ from .shared import (
 def _validate_default_source(source: dict, node_map: dict = {}):
     # prevent adding a source that is not a `defaultSource` of another Node
     is_new_source = 'id' in source
-    node_types = list(filter(lambda t: t != 'Source', node_map.keys()))
+    node_types = list(filter(lambda t: t != 'Source' and t != 'Actor', node_map.keys()))
     # uploading only sources is valid too
     has_other_nodes = len(node_types) > 0
     has_default_source = any([

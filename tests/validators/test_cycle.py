@@ -520,10 +520,10 @@ def test_validate_maximum_cycleDuration_invalid():
     assert validate_maximum_cycleDuration(cycle) == {
         'level': 'error',
         'dataPath': '.cycleDuration',
-        'message': 'should be <= 730',
+        'message': 'should be <= 731',
         'params': {
             'comparison': '<=',
-            'limit': 730,
+            'limit': 731,
             'exclusive': False,
             'current': 1000
         }
