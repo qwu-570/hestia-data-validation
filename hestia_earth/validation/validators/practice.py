@@ -188,9 +188,11 @@ def validate_tillage_values(practices: list):
 
 
 def validate_liveAnimal_system(data: dict):
-    has_liveAnimal = len(filter_list_term_type(data.get('products', []), TermTermType.LIVEANIMAL)) > 0
+    has_animal = len(filter_list_term_type(data.get('products', []), [
+        TermTermType.ANIMALPRODUCT, TermTermType.LIVEANIMAL
+    ])) > 0
     has_system = len(filter_list_term_type(data.get('practices', []), TermTermType.SYSTEM)) > 0
-    return not has_liveAnimal or has_system or {
+    return not has_animal or has_system or {
         'level': 'warning',
         'dataPath': '.practices',
         'message': 'should add an animal production system'
