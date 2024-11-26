@@ -1,3 +1,4 @@
+from hestia_earth.schema import TermTermType
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 from hestia_earth.utils.tools import flatten
 
@@ -77,5 +78,28 @@ def validate_landTransformation(node: dict, list_key='emissionsResourceUse'):
             not term_id.endswith('InputsProduction') or
             _below_occupation(index, value, land_occupation_blank_nodes, 'InputsProduction')
         ]
+
+    return _filter_list_errors(flatten(map(validate, enumerate(blank_nodes))))
+
+
+def validate_inonising_compounds_waste(node: dict, list_key='emissionsResourceUse'):
+    blank_nodes = node.get(list_key, [])
+
+    def validate(values: tuple):
+        index, blank_node = values
+        term_id = blank_node.get('term', {}).get('@id')
+        nb_inputs = len(blank_node.get('inputs', []))
+        input_term_types = [i.get('termType') for i in blank_node.get('inputs', [])]
+        not_waste_term_types = list(set(filter(lambda t: t != TermTermType.WASTE.value, input_term_types)))
+        valid_inputs = len(not_waste_term_types) == 0 and nb_inputs <= 1
+        return not term_id.startswith('ionisingCompounds') or valid_inputs or {
+            'level': 'error',
+            'dataPath': f".{list_key}[{index}].inputs",
+            'message': 'must have a single inputs of termType waste',
+            'params': {
+                'termTypes': not_waste_term_types,
+                'inputs': nb_inputs
+            }
+        }
 
     return _filter_list_errors(flatten(map(validate, enumerate(blank_nodes))))

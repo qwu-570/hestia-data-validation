@@ -1,0 +1,32 @@
+{
+  "nodes": [
+    {
+      "@type": "Indicator",
+      "term": {
+        "@type": "Term",
+        "@id": "ionisingCompoundsToAirInputsProduction",
+        "termType": "emission"
+      },
+      "value": 1,
+      "methodTier": "tier 2",
+      "methodModel": {
+        "@type": "Term",
+        "@id": "frischknechtEtAl2000"
+      },
+      "inputs": [
+        {
+          "@id": "hydrogen-3",
+          "@type": "Term",
+          "name": "hydrogen-3 (waste)",
+          "termType": "waste"
+        },
+        {
+          "@id": "uranium-3",
+          "@type": "Term",
+          "name": "uranium-3 (waste)",
+          "termType": "waste"
+        }
+      ]
+    }
+  ]
+}
