@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.32.11](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.10...v0.32.11) (2024-11-27)
+
+
+### Features
+
+* **indicator:** validate `inoisingCompounds` must have a single waste input ([d28d4bd](https://gitlab.com/hestia-earth/hestia-data-validation/commit/d28d4bd54ad8a23c199af4750c16cba3048154a4))
+* **practice:** handle animalProduct in system validation ([c71f4a1](https://gitlab.com/hestia-earth/hestia-data-validation/commit/c71f4a1f78f34ecb72ff57d6b37a70e213dd3542))
+* **site:** toggle validate linked cycles via ia with env var ([267f9ed](https://gitlab.com/hestia-earth/hestia-data-validation/commit/267f9ed07a53b9973a2684a74128f000d6e2966c))
+
 ### [0.32.10](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.9...v0.32.10) (2024-11-25)
 
 
