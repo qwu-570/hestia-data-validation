@@ -1,3 +1,4 @@
+import os
 import json
 import re
 from hestia_earth.schema import NodeType, SiteSiteType, TermTermType
@@ -26,6 +27,8 @@ from .measurement import (
 from .property import (
     validate_all as validate_properties
 )
+
+_VALIDATE_SITE_LINKED_NODES = os.getenv('VALIDATE_SITE_LINKED_NODES', 'true') == 'true'
 
 
 INLAND_TYPES = [
@@ -198,7 +201,9 @@ def validate_site(site: dict, node_map: dict = {}):
         validate_boundary_area(site),
         validate_region_size(site) if need_validate_region_size(site) else True,
         validate_cycle_dates(cycles) if cycles and _should_validate_cycle_dates(site) else True,
-        validate_cycles_linked_ia(cycles, node_map) if cycles else True
+        not _VALIDATE_SITE_LINKED_NODES or (
+            validate_cycles_linked_ia(cycles, node_map) if cycles else True
+        )
     ] + flatten(
         ([
             validate_list_dates(site, 'infrastructure'),
