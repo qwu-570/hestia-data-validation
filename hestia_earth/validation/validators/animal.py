@@ -1,5 +1,7 @@
 from hestia_earth.schema import TermTermType
 from hestia_earth.utils.tools import flatten
+from hestia_earth.utils.model import find_term_match
+from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 
 from hestia_earth.validation.utils import (
     _filter_list_errors, update_error_path
@@ -40,6 +42,25 @@ def validate_duplicated_feed_inputs(cycle: dict):
         return _filter_list_errors(
             [update_error_path(error, 'animals', index) for error in errors if error is not True]
         )
+
+    blank_nodes = enumerate(cycle.get('animals', []))
+    return _filter_list_errors(flatten(map(validate_animal, blank_nodes)))
+
+
+def validate_has_pregnancyRateTotal(cycle: dict):
+    term_id = 'pregnancyRateTotal'
+    lookup = download_lookup('property.csv')
+    allowed_term_ids = get_table_value(lookup, 'termid', term_id, column_name('productTermIdsAllowed')).split(';')
+
+    def validate_animal(values: tuple):
+        index, blank_node = values
+        is_allowed_term = blank_node.get('term', {}).get('@id') in allowed_term_ids
+        has_property = find_term_match(blank_node.get('properties', []), term_id, None) is not None
+        return not is_allowed_term or has_property or {
+            'level': 'warning',
+            'dataPath': f".animals[{index}].properties",
+            'message': 'should specify the pregnancy rate'
+        }
 
     blank_nodes = enumerate(cycle.get('animals', []))
     return _filter_list_errors(flatten(map(validate_animal, blank_nodes)))

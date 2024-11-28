@@ -20,7 +20,9 @@ from .shared import (
     validate_other_model
 )
 from .animal import (
-    validate_has_animals, validate_duplicated_feed_inputs
+    validate_has_animals,
+    validate_duplicated_feed_inputs,
+    validate_has_pregnancyRateTotal
 )
 from .emission import validate_linked_terms, validate_method_not_relevant, validate_methodTier_not_relevant
 from .input import (
@@ -587,7 +589,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         ] if len(cycle.get('practices', [])) > 0 else []) +
         ([
             validate_volatileSolidsContent(cycle, 'animals'),
-            validate_properties(cycle, 'animals')
+            validate_properties(cycle, 'animals'),
+            validate_has_pregnancyRateTotal(cycle, 'animals')
         ] if len(cycle.get('animals', [])) > 0 else []) +
         ([
             validate_list_dates(cycle, 'transformations'),

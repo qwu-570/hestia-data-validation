@@ -4,7 +4,8 @@ import json
 from tests.utils import fixtures_path
 from hestia_earth.validation.validators.animal import (
     validate_has_animals,
-    validate_duplicated_feed_inputs
+    validate_duplicated_feed_inputs,
+    validate_has_pregnancyRateTotal
 )
 
 
@@ -53,4 +54,23 @@ def test_validate_duplicated_feed_inputs_invalid():
                 '@id': 'wheatGrain'
             }
         }
+    }
+
+
+def test_validate_has_pregnancyRateTotal_valid():
+    # no animals should be valid
+    assert validate_has_pregnancyRateTotal({}) is True
+
+    with open(f"{fixtures_folder}/pregnancyRateTotal/valid.json") as f:
+        cycle = json.load(f)
+    assert validate_has_pregnancyRateTotal(cycle) is True
+
+
+def test_validate_has_pregnancyRateTotal_invalid():
+    with open(f"{fixtures_folder}/pregnancyRateTotal/invalid.json") as f:
+        cycle = json.load(f)
+    assert validate_has_pregnancyRateTotal(cycle) == {
+        'level': 'warning',
+        'dataPath': '.animals[0].properties',
+        'message': 'should specify the pregnancy rate'
     }
