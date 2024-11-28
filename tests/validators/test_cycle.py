@@ -513,6 +513,10 @@ def test_validate_maximum_cycleDuration_valid():
         cycle = json.load(f)
     assert validate_maximum_cycleDuration(cycle) is True
 
+    with open(f"{fixtures_folder}/maximumCycleDuration/valid-dates.json") as f:
+        cycle = json.load(f)
+    assert validate_maximum_cycleDuration(cycle) is True
+
 
 def test_validate_maximum_cycleDuration_invalid():
     with open(f"{fixtures_folder}/maximumCycleDuration/invalid.json") as f:
@@ -520,12 +524,26 @@ def test_validate_maximum_cycleDuration_invalid():
     assert validate_maximum_cycleDuration(cycle) == {
         'level': 'error',
         'dataPath': '.cycleDuration',
-        'message': 'should be <= 731',
+        'message': 'must be below maximum cycleDuration',
         'params': {
             'comparison': '<=',
             'limit': 731,
             'exclusive': False,
             'current': 1000
+        }
+    }
+
+    with open(f"{fixtures_folder}/maximumCycleDuration/invalid-dates.json") as f:
+        cycle = json.load(f)
+    assert validate_maximum_cycleDuration(cycle) == {
+        'level': 'error',
+        'dataPath': '.startDate',
+        'message': 'must be below maximum cycleDuration',
+        'params': {
+            'comparison': '<=',
+            'limit': 731,
+            'exclusive': False,
+            'current': 3257
         }
     }
 
