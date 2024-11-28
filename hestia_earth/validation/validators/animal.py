@@ -59,7 +59,10 @@ def validate_has_pregnancyRateTotal(cycle: dict):
         return not is_allowed_term or has_property or {
             'level': 'warning',
             'dataPath': f".animals[{index}].properties",
-            'message': 'should specify the pregnancy rate'
+            'message': 'should specify the pregnancy rate',
+            'params': {
+                'expected': term_id
+            }
         }
 
     blank_nodes = enumerate(cycle.get('animals', []))

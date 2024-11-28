@@ -72,5 +72,8 @@ def test_validate_has_pregnancyRateTotal_invalid():
     assert validate_has_pregnancyRateTotal(cycle) == {
         'level': 'warning',
         'dataPath': '.animals[0].properties',
-        'message': 'should specify the pregnancy rate'
+        'message': 'should specify the pregnancy rate',
+        'params': {
+            'expected': 'pregnancyRateTotal'
+        }
     }
