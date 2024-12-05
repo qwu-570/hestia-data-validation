@@ -1,3 +1,4 @@
+from hestia_earth.schema import TermTermType
 from hestia_earth.utils.tools import flatten
 
 from hestia_earth.validation.utils import find_linked_node, find_by_product, find_by_unique_product
@@ -5,10 +6,9 @@ from .shared import (
     validate_list_min_below_max, validate_region_in_country, validate_country, validate_is_region,
     validate_list_term_percent, validate_linked_source_privacy, validate_date_lt_today,
     validate_list_model, validate_private_has_source, validate_list_value_between_min_max, is_date_equal,
-    validate_other_model
+    validate_other_model, validate_model_mapping
 )
 from .indicator import (
-    validate_characterisedIndicator_model,
     validate_landTransformation,
     validate_inonising_compounds_waste
 )
@@ -89,7 +89,7 @@ def validate_impact_assessment(impact_assessment: dict, node_map: dict = {}):
             validate_list_min_below_max(impact_assessment, 'emissionsResourceUse'),
             validate_list_value_between_min_max(impact_assessment, 'emissionsResourceUse'),
             validate_list_term_percent(impact_assessment, 'emissionsResourceUse'),
-            validate_characterisedIndicator_model(impact_assessment, 'emissionsResourceUse'),
+            validate_model_mapping(impact_assessment, 'emissionsResourceUse', TermTermType.RESOURCEUSE),
             validate_landTransformation(impact_assessment, 'emissionsResourceUse'),
             validate_other_model(impact_assessment, 'emissionsResourceUse'),
             validate_inonising_compounds_waste(impact_assessment, 'emissionsResourceUse'),
@@ -99,13 +99,13 @@ def validate_impact_assessment(impact_assessment: dict, node_map: dict = {}):
             validate_list_value_between_min_max(impact_assessment, 'impacts'),
             validate_list_term_percent(impact_assessment, 'impacts'),
             validate_list_model(impact_assessment, 'impacts'),
-            validate_characterisedIndicator_model(impact_assessment, 'impacts'),
-            validate_other_model(impact_assessment, 'emissionsResourceUse')
+            validate_model_mapping(impact_assessment, 'impacts', TermTermType.CHARACTERISEDINDICATOR),
+            validate_other_model(impact_assessment, 'impacts')
         ] if len(impact_assessment.get('impacts', [])) > 0 else []) +
         ([
             validate_list_min_below_max(impact_assessment, 'endpoints'),
             validate_list_value_between_min_max(impact_assessment, 'endpoints'),
             validate_list_term_percent(impact_assessment, 'endpoints'),
-            validate_other_model(impact_assessment, 'emissionsResourceUse')
+            validate_other_model(impact_assessment, 'endpoints')
         ] if len(impact_assessment.get('endpoints', [])) > 0 else [])
     )

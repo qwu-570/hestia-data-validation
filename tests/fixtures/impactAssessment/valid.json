@@ -49,14 +49,14 @@
   "emissionsResourceUse": [
     {
       "term": {
-        "@id": "greenWaterUseDuringCycle",
+        "@id": "landTransformationFromCropland20YearAverageDuringCycle",
         "@type": "Term",
         "termType": "resourceUse"
       },
       "value": 0.39,
       "methodModel": {
         "@type": "Term",
-        "@id": "aware"
+        "@id": "hyde32"
       },
       "@type": "Indicator"
     }

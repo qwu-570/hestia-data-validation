@@ -20,7 +20,8 @@ RICE_TERM_IDS = [
     'riceMeal', 'riceGrainInHuskUpland'
 ]
 MODEL_TERM_IDS = [
-    'ipcc2007'
+    'ipcc2007',
+    'hyde32'
 ]
 
 
