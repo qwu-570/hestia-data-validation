@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.32.12](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.11...v0.32.12) (2024-12-06)
+
+
+### Features
+
+* **animal:** add validation should specify `pregnancyRateTotal` ([f25b8fa](https://gitlab.com/hestia-earth/hestia-data-validation/commit/f25b8fabacd0a919a53818f59928ba3406ade75e))
+* **cycle:** use `endDate` and `startDate` to validate maximum cycle duration ([e62f3e2](https://gitlab.com/hestia-earth/hestia-data-validation/commit/e62f3e23a2127a61e97d50b21848255929ae9d60))
+
+
+### Bug Fixes
+
+* **cycle:** fix error pregnancy rate check ([83c569d](https://gitlab.com/hestia-earth/hestia-data-validation/commit/83c569d0880c4b0a4b4e8f80fbc37a1370455b69))
+
 ### [0.32.11](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.10...v0.32.11) (2024-11-27)
 
 
