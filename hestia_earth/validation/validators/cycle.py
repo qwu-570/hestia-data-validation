@@ -590,7 +590,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         ([
             validate_volatileSolidsContent(cycle, 'animals'),
             validate_properties(cycle, 'animals'),
-            validate_has_pregnancyRateTotal(cycle, 'animals')
+            validate_has_pregnancyRateTotal(cycle)
         ] if len(cycle.get('animals', [])) > 0 else []) +
         ([
             validate_list_dates(cycle, 'transformations'),
