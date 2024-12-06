@@ -11,7 +11,7 @@ with open("requirements.txt", "r") as fh:
 
 
 setup(
-    name='hestia-earth-validation',
+    name='hestia_earth_validation',
     version=VERSION,
     description='HESTIA Data Validation library',
     long_description=long_description,

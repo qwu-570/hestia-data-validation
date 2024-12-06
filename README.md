@@ -7,7 +7,7 @@
 ## Install
 
 ```bash
-pip install hestia_earth.validation
+pip install hestia_earth_validation
 ```
 
 ## Usage
