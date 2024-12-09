@@ -166,7 +166,10 @@ def _run_from_model(site: dict, blank_node: dict):
     term_id = blank_node.get('term', {}).get('@id')
     params = MEASUREMENTS_MODELS.get(term_id, {})
     year = _node_year(blank_node)
-    should_run = need_validate_coordinates(site)
+    should_run = all([
+        need_validate_coordinates(site),
+        not params.get('runByYear', False) or year is not None
+    ])
     model_run = importlib.import_module(
         f"hestia_earth.models.{params.get('model')}.{term_id}"
     )._run if params.get('model') else None
