@@ -2,7 +2,7 @@ from unittest.mock import patch
 import json
 from hestia_earth.schema import TermTermType
 
-from tests.utils import fixtures_path
+from tests.utils import fixtures_path, fake_get_terms
 from hestia_earth.validation.utils import _group_nodes, _hash_nodes
 from hestia_earth.validation.validators.shared import (
     validate_dates,
@@ -37,7 +37,8 @@ from hestia_earth.validation.validators.shared import (
     validate_duplicated_term_units,
     validate_list_sum_100_percent,
     validate_list_percent_requires_value,
-    validate_other_model
+    validate_other_model,
+    validate_model_mapping
 )
 from hestia_earth.validation.validators.cycle import PRODUCTS_MODEL_CONFIG
 
@@ -1163,4 +1164,59 @@ def test_validate_other_model_invalid():
         'level': 'error',
         'dataPath': '.emissions[1].methodModel',
         'message': 'is required when using other model'
+    }
+
+
+@patch(f"{class_path}.get_terms", side_effect=fake_get_terms)
+def test_validate_model_mapping_valid(*args):
+    # no infrastructure should be valid
+    assert validate_model_mapping({}, 'impacts', TermTermType.CHARACTERISEDINDICATOR) is True
+
+    with open(f"{fixtures_folder}/model-mapping/characterisedIndicator-valid.json") as f:
+        data = json.load(f)
+    assert validate_model_mapping(data, 'impacts', TermTermType.CHARACTERISEDINDICATOR) is True
+
+    with open(f"{fixtures_folder}/model-mapping/resourceUse-valid.json") as f:
+        data = json.load(f)
+    assert validate_model_mapping(data, 'emissionsResourceUse', TermTermType.RESOURCEUSE) is True
+
+
+@patch(f"{class_path}.get_terms", side_effect=fake_get_terms)
+def test_validate_model_mapping_invalid(*args):
+    with open(f"{fixtures_folder}/model-mapping/characterisedIndicator-invalid.json") as f:
+        data = json.load(f)
+    assert validate_model_mapping(data, 'impacts', TermTermType.CHARACTERISEDINDICATOR) == {
+        'level': 'error',
+        'dataPath': '.impacts[0].methodModel.@id',
+        'message': 'is not allowed for this characterisedIndicator',
+        'params': {
+            'term': {
+                '@type': 'Term',
+                '@id': 'gwp20'
+            },
+            'model': {
+                '@type': 'Term',
+                '@id': 'ipcc2013'
+            },
+            'allowedValues': ['ipcc2007']
+        }
+    }
+
+    with open(f"{fixtures_folder}/model-mapping/resourceUse-invalid.json") as f:
+        data = json.load(f)
+    assert validate_model_mapping(data, 'emissionsResourceUse', TermTermType.RESOURCEUSE) == {
+        'level': 'error',
+        'dataPath': '.emissionsResourceUse[0].methodModel.@id',
+        'message': 'is not allowed for this resourceUse',
+        'params': {
+            'term': {
+                '@type': 'Term',
+                '@id': 'landTransformationFromCropland20YearAverageDuringCycle'
+            },
+            'model': {
+                '@type': 'Term',
+                '@id': 'ipcc2013'
+            },
+            'allowedValues': ['hyde32']
+        }
     }

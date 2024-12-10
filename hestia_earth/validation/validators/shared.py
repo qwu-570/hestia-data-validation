@@ -21,6 +21,7 @@ from hestia_earth.validation.utils import (
     _list_except_item, _dict_without_key, hash_dict, _value_range_error,
     group_blank_nodes
 )
+from hestia_earth.validation.terms import TERMS_QUERY, get_terms
 
 
 CROP_SITE_TYPE = [
@@ -738,3 +739,47 @@ def validate_other_model(node: dict, list_key: str):
         }
 
     return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
+
+
+IGNORE_MODELS = [
+    'aggregatedModels'  # used only for aggregations, should not be shown as possible values
+]
+
+
+def _is_method_allowed(lookup, term_id: str, model: str):
+    value = get_table_value(lookup, 'termid', term_id, column_name(model))
+    # bug numpy bool not returning `True`
+    return True if value else False
+
+
+def _allowed_models(lookup, models: list, term_id: str):
+    return [m for m in models if all([
+        m != 'termid',
+        _is_method_allowed(lookup, term_id, m),
+        m not in IGNORE_MODELS
+    ])]
+
+
+def validate_model_mapping(node: dict, list_key: str, termType: TermTermType):
+    lookup = download_lookup(f"{termType.value}-model-mapping.csv")
+    models = get_terms(TERMS_QUERY.MODEL)
+
+    def validate(values: tuple):
+        index, value = values
+        term = value.get('term', {})
+        term_id = term.get('@id')
+        model = value.get('methodModel', {})
+        model_id = model.get('@id')
+        should_validate = term_id in list(lookup.termid) and model_id is not None
+        return not should_validate or _is_method_allowed(lookup, term_id, model_id) or {
+            'level': 'error',
+            'dataPath': f".{list_key}[{index}].methodModel.@id",
+            'message': f"is not allowed for this {termType.value}",
+            'params': {
+                'term': term,
+                'model': model,
+                'allowedValues': _allowed_models(lookup, models, term_id)
+            }
+        }
+
+    return _filter_list_errors(list(map(validate, enumerate(node.get(list_key, [])))))
