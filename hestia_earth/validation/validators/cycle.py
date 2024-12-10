@@ -11,9 +11,10 @@ from hestia_earth.validation.utils import (
 from hestia_earth.validation.terms import TERMS_QUERY, get_terms
 from .shared import (
     validate_dates, validate_list_dates, validate_list_dates_after, validate_date_lt_today, validate_list_min_below_max,
-    validate_list_term_percent, validate_linked_source_privacy, validate_list_dates_length, validate_list_date_lt_today,
-    validate_list_model, validate_list_model_config, validate_list_dates_format,
-    validate_list_duplicate_values, validate_private_has_source, validate_list_value_between_min_max,
+    validate_list_min_max_lookup, validate_list_term_percent, validate_linked_source_privacy,
+    validate_list_dates_length, validate_list_date_lt_today, validate_list_model, validate_list_model_config,
+    validate_list_dates_format, validate_list_duplicate_values, validate_private_has_source,
+    validate_list_value_between_min_max,
     validate_duplicated_term_units,
     validate_list_sum_100_percent,
     validate_list_percent_requires_value,
@@ -518,6 +519,9 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_list_date_lt_today(cycle, 'inputs', ['startDate', 'endDate']),
             validate_list_min_below_max(cycle, 'inputs'),
             validate_list_value_between_min_max(cycle, 'inputs'),
+            validate_list_min_max_lookup(cycle, 'inputs', 'value'),
+            validate_list_min_max_lookup(cycle, 'inputs', 'min'),
+            validate_list_min_max_lookup(cycle, 'inputs', 'max'),
             validate_list_term_percent(cycle, 'inputs'),
             validate_properties(cycle, 'inputs'),
             validate_volatileSolidsContent(cycle, 'inputs'),
