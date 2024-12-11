@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.32.15](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.14...v0.32.15) (2024-12-11)
+
+
+### Bug Fixes
+
+* **terms:** fix get terms from cache still running search ([ae401ea](https://gitlab.com/hestia-earth/hestia-data-validation/commit/ae401ea82db7b3acfda6ae719fbc2d8bbf1afd86))
+
 ### [0.32.14](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.13...v0.32.14) (2024-12-09)
 
 ### [0.32.13](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.12...v0.32.13) (2024-12-06)
