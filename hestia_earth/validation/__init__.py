@@ -29,7 +29,9 @@ def validate(nodes: List[dict]):
     now = current_time_ms()
     preload_all_terms()
     nodes = init_gee_by_nodes(nodes)
+    nodes_by_type = _group_nodes(nodes)
+    nodes_by_hash = _hash_nodes(nodes)
     with ThreadPoolExecutor() as executor:
-        results = list(executor.map(validate_node(_group_nodes(nodes), _hash_nodes(nodes)), nodes))
+        results = list(executor.map(validate_node(nodes_by_type, nodes_by_hash), nodes))
     logger.info('time=%s, unit=ms', current_time_ms() - now)
     return results

@@ -85,7 +85,7 @@ def _exec_query(query: dict) -> list[str]:
 
 
 def get_terms(query: TERMS_QUERY):
-    return _CACHE.get(query.value, _exec_query(_terms_query[query]))
+    return _CACHE.get(query.value) or _exec_query(_terms_query[query])
 
 
 def get_all_terms():
