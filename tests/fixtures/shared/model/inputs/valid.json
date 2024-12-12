@@ -1,0 +1,87 @@
+{
+  "id": "3",
+  "type": "Cycle",
+  "name": "Oil palm fruit - Indonesia - 2008",
+  "functionalUnit": "1 ha",
+  "defaultSource": {
+    "id": "1",
+    "type": "Source"
+  },
+  "description": "cCTSRN0",
+  "site": {
+    "id": "1",
+    "type": "Site"
+  },
+  "dataPrivate": false,
+  "endDate": "2008",
+  "cycleDuration": 365,
+  "startDateDefinition": "start of year",
+  "practices": [
+    {
+      "type": "Practice",
+      "term": {
+        "@type": "Term",
+        "@id": "plantationLifespan",
+        "name": "Plantation Lifespan",
+        "termType": "landUseManagement"
+      },
+      "value": [
+        3650
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "type": "Input",
+      "term": {
+        "@type": "Term",
+        "name": "Saplings, depreciated amount per Cycle",
+        "@id": "saplingsDepreciatedAmountPerCycle"
+      },
+      "value": [
+        16.5
+      ]
+    }
+  ],
+  "products": [
+    {
+      "term": {
+        "@id": "oilPalmFruit",
+        "@type": "Term",
+        "name": "Oil palm, fruit",
+        "units": "kg",
+        "definition": "The fruit of the palm oil tree.",
+        "termType": "crop"
+      },
+      "value": [
+        15000
+      ],
+      "primary": true,
+      "@type": "Product"
+    }
+  ],
+  "completeness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertiliser": true,
+    "water": true,
+    "cropResidue": true,
+    "animalFeed": true,
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "seed": true,
+    "pesticideVeterinaryDrug": true,
+    "liveAnimalInput": true,
+    "operation": true,
+    "soilAmendment": true,
+    "product": true,
+    "otherChemical": false,
+    "freshForage": false,
+    "ingredient": false,
+    "animalPopulation": false
+  },
+  "defaultMethodClassification": "modelled",
+  "defaultMethodClassificationDescription": "description"
+}

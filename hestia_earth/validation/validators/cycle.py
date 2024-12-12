@@ -72,6 +72,14 @@ PRODUCTS_MODEL_CONFIG = {
         'resetDataCompleteness': True
     }
 }
+INPUTS_MODEL_CONFIG = {
+    'saplingsDepreciatedAmountPerCycle': {
+        'level': 'warning',
+        'model': 'pooreNemecek2018',
+        'delta': 0.25,
+        'resetDataCompleteness': True
+    }
+}
 DUPLICATED_TERM_UNITS_TERM_TYPES = [
     TermTermType.ANIMALPRODUCT,
     TermTermType.ORGANICFERTILISER
@@ -529,6 +537,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_input_country(cycle, 'inputs'),
             validate_related_impacts(cycle, 'inputs', node_map),
             validate_input_distribution_value(cycle, site, 'inputs') if site else True,
+            validate_list_model_config(cycle, 'inputs', INPUTS_MODEL_CONFIG),
             validate_duplicated_term_units(cycle, 'inputs', DUPLICATED_TERM_UNITS_TERM_TYPES)
         ] if len(cycle.get('inputs', [])) > 0 else []) +
         ([

@@ -39,7 +39,7 @@ from hestia_earth.validation.validators.shared import (
     validate_list_percent_requires_value,
     validate_other_model
 )
-from hestia_earth.validation.validators.cycle import PRODUCTS_MODEL_CONFIG
+from hestia_earth.validation.validators.cycle import PRODUCTS_MODEL_CONFIG, INPUTS_MODEL_CONFIG
 
 class_path = 'hestia_earth.validation.validators.shared'
 fixtures_folder = f"{fixtures_path}/shared"
@@ -769,6 +769,16 @@ def test_validate_list_model_config_valid():
         data = json.load(f)
     assert validate_list_model_config(data, 'products', PRODUCTS_MODEL_CONFIG) is True
 
+    # validating Cycle.inputs
+    with open(f"{fixtures_folder}/model/inputs/valid.json") as f:
+        data = json.load(f)
+    assert validate_list_model_config(data, 'inputs', INPUTS_MODEL_CONFIG) is True
+
+    # missing value should skip validation
+    with open(f"{fixtures_folder}/model/inputs/valid-no-value.json") as f:
+        data = json.load(f)
+    assert validate_list_model_config(data, 'inputs', INPUTS_MODEL_CONFIG) is True
+
 
 def test_validate_list_model_config_invalid():
     # validating Cycle.products
@@ -794,6 +804,32 @@ def test_validate_list_model_config_invalid():
             'expected': 3451.52155,
             'delta': 95.65,
             'threshold': 0.5
+        }
+    }
+
+    # validating Cycle.inputs
+    with open(f"{fixtures_folder}/model/inputs/warning.json") as f:
+        data = json.load(f)
+    assert validate_list_model_config(data, 'inputs', INPUTS_MODEL_CONFIG) == {
+        'level': 'warning',
+        'dataPath': '.inputs[0].value',
+        'message': 'the value provided is not consistent with the model result',
+        'params': {
+            'model': {
+                '@type': 'Term',
+                '@id': 'pooreNemecek2018',
+                'name': 'Poore & Nemecek (2018)',
+                'termType': 'model'
+            },
+            'term': {
+                '@type': 'Term',
+                'name': 'Saplings, depreciated amount per Cycle',
+                '@id': 'saplingsDepreciatedAmountPerCycle'
+            },
+            'current': 8.25,
+            'expected': 16.5,
+            'delta': 50,
+            'threshold': 0.25
         }
     }
 
