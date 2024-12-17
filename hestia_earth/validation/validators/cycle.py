@@ -40,9 +40,9 @@ from .practice import (
     validate_permanent_crop_productive_phase
 )
 from .product import (
-    validate_economicValueShare, validate_value_empty, validate_value_0, validate_excreta,
+    validate_economicValueShare, validate_value_empty, validate_value_0,
     validate_primary as validate_product_primary, validate_product_ha_functional_unit_ha, validate_product_yield,
-    validate_liveAnimal_requires_excreta
+    validate_excreta_product
 )
 from .completeness import validate_completeness
 from .transformation import (
@@ -564,8 +564,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_crop_residue_complete(cycle, site) if site else True,
             validate_crop_residue_incomplete(cycle, site) if site else True,
             validate_list_model_config(cycle, 'products', PRODUCTS_MODEL_CONFIG),
-            validate_liveAnimal_requires_excreta(cycle, 'products'),
-            validate_excreta(cycle, 'products'),
+            validate_excreta_product(cycle, 'products'),
             validate_product_ha_functional_unit_ha(cycle, 'products'),
             validate_product_yield(cycle, site, 'products') if site else True,
             validate_has_animals(cycle),

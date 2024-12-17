@@ -20,6 +20,7 @@
       "term": {
         "@type": "Term",
         "@id": "broilerChicken",
+        "units": "number",
         "termType": "liveAnimal"
       },
       "primary": true

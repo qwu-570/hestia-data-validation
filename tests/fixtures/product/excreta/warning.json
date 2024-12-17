@@ -20,18 +20,10 @@
       "term": {
         "@type": "Term",
         "@id": "broilerChicken",
+        "units": "number",
         "termType": "liveAnimal"
       },
       "primary": true
-    },
-    {
-      "type": "Product",
-      "term": {
-        "@type": "Term",
-        "@id": "excretaKgN",
-        "termType": "excreta",
-        "units": "kg N"
-      }
     }
   ],
   "completeness": {

@@ -4,8 +4,8 @@ import os
 
 from tests.utils import fixtures_path
 from hestia_earth.validation.validators.product import (
-    validate_economicValueShare, validate_value_empty, validate_value_0, validate_excreta, validate_primary,
-    validate_product_ha_functional_unit_ha, validate_product_yield, validate_liveAnimal_requires_excreta
+    validate_economicValueShare, validate_value_empty, validate_value_0, validate_primary,
+    validate_product_ha_functional_unit_ha, validate_product_yield, validate_excreta_product
 )
 
 
@@ -94,65 +94,6 @@ def test_validate_value_0_error():
             }
         }
     ]
-
-
-def test_validate_excreta_valid():
-    # no products should be valid
-    assert validate_excreta({}) is True
-
-    with open(f"{fixtures_folder}/excreta/valid.json") as f:
-        data = json.load(f)
-    assert validate_excreta(data) is True
-
-
-def test_validate_excreta_warning():
-    with open(f"{fixtures_folder}/excreta/warning.json") as f:
-        data = json.load(f)
-    assert validate_excreta(data) == {
-        'level': 'warning',
-        'dataPath': '.products[1].term.@id',
-        'message': 'is too generic',
-        'params': {
-            'product': {
-                '@type': 'Term',
-                '@id': 'broilerChicken',
-                'termType': 'liveAnimal'
-            },
-            'term': {
-                '@type': 'Term',
-                '@id': 'excretaKgN',
-                'termType': 'excreta',
-                'units': 'kg N'
-            },
-            'current': 'excretaKgN',
-            'expected': ['excretaPoultryKgN']
-        }
-    }
-
-
-def test_validate_excreta_error():
-    with open(f"{fixtures_folder}/excreta/error.json") as f:
-        data = json.load(f)
-    assert validate_excreta(data) == {
-        'level': 'error',
-        'dataPath': '.products[1].term.@id',
-        'message': 'is too generic',
-        'params': {
-            'product': {
-                '@type': 'Term',
-                '@id': 'broilerChicken',
-                'termType': 'liveAnimal'
-            },
-            'term': {
-                '@type': 'Term',
-                '@id': 'excretaCamelsKgN',
-                'termType': 'excreta',
-                'units': 'kg N'
-            },
-            'current': 'excretaCamelsKgN',
-            'expected': ['excretaKgN', 'excretaPoultryKgN', 'excretaMixturesKgN']
-        }
-    }
 
 
 def test_validate_primary_valid():
@@ -298,20 +239,37 @@ def test_validate_product_yield_handle_exception(*args):
     assert validate_product_yield(cycle, cycle.get('site')) is True
 
 
-def test_validate_liveAnimal_requires_excreta_valid():
+def test_validate_excreta_product_valid():
     # no products should be valid
-    assert validate_liveAnimal_requires_excreta({}, 'products') is True
+    assert validate_excreta_product({}, 'products') is True
 
-    with open(f"{fixtures_folder}/liveAnimal/excreta/valid.json") as f:
+    with open(f"{fixtures_folder}/excreta/valid.json") as f:
         data = json.load(f)
-    assert validate_liveAnimal_requires_excreta(data) is True
+    assert validate_excreta_product(data) is True
 
 
-def test_validate_liveAnimal_requires_excreta_invalid():
-    with open(f"{fixtures_folder}/liveAnimal/excreta/invalid.json") as f:
+def test_validate_excreta_product_invalid():
+    with open(f"{fixtures_folder}/excreta/invalid.json") as f:
         data = json.load(f)
-    assert validate_liveAnimal_requires_excreta(data) == {
+    assert validate_excreta_product(data) == {
         'level': 'error',
-        'dataPath': '.products',
-        'message': 'must add an excreta product with a liveAnimal product'
+        'dataPath': '.products[1].term.@id',
+        'message': 'is not an allowed excreta product',
+        'params': {
+            'current': 'excretaCamelsKgN',
+            'expected': ['excretaPoultryKgN']
+        }
+    }
+
+
+def test_validate_excreta_product_warning():
+    with open(f"{fixtures_folder}/excreta/warning.json") as f:
+        data = json.load(f)
+    assert validate_excreta_product(data) == {
+        'level': 'warning',
+        'dataPath': '.products[0]',
+        'message': 'should add an excreta product',
+        'params': {
+            'expected': ['excretaPoultryKgMass', 'excretaPoultryKgN', 'excretaPoultryKgVs']
+        }
     }

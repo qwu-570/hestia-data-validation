@@ -1,8 +1,7 @@
 import traceback
 from hestia_earth.schema import TermTermType, CycleFunctionalUnit
-from hestia_earth.utils.model import find_primary_product, filter_list_term_type
-from hestia_earth.utils.lookup import get_table_value, download_lookup, column_name
-from hestia_earth.utils.tools import list_sum, flatten, non_empty_list
+from hestia_earth.utils.lookup import get_table_value, download_lookup, column_name, extract_grouped_data
+from hestia_earth.utils.tools import list_sum, flatten
 from hestia_earth.distribution.posterior_yield import get_post
 from hestia_earth.distribution.prior_yield import get_prior
 
@@ -78,60 +77,6 @@ def validate_primary(products: list):
     }
 
 
-def _get_excreta_term(lookup, product_id: str, column: str):
-    value = get_table_value(lookup, 'termid', product_id, column_name(column))
-    return non_empty_list((value or '').split(';'))
-
-
-UNITS_TO_EXCRETA_LOOKUP = {
-    'kg': ['allowedExcretaKgMassTermIds', 'recommendedExcretaKgMassTermIds'],
-    'kg N': ['allowedExcretaKgNTermIds', 'recommendedExcretaKgNTermIds'],
-    'kg VS': ['allowedExcretaKgVsTermIds', 'recommendedExcretaKgVsTermIds']
-}
-
-
-def validate_excreta(cycle: dict, list_key: str = 'products'):
-    primary_product = find_primary_product(cycle) or {}
-    product_term_id = primary_product.get('term', {}).get('@id')
-    lookup = download_lookup(f"{primary_product.get('term', {}).get('termType')}.csv")
-
-    def validate(values: tuple):
-        index, product = values
-        term_id = product.get('term', {}).get('@id')
-        term_type = product.get('term', {}).get('termType')
-        term_units = product.get('term', {}).get('units')
-        allowed_column, recommended_column = UNITS_TO_EXCRETA_LOOKUP.get(term_units, [None, None])
-        allowed_ids = _get_excreta_term(lookup, product_term_id, allowed_column)
-        recommended_ids = _get_excreta_term(lookup, product_term_id, recommended_column)
-        return term_type != TermTermType.EXCRETA.value or (
-            len(allowed_ids) != 0 and term_id not in allowed_ids and {
-                'level': 'error',
-                'dataPath': f".{list_key}[{index}].term.@id",
-                'message': 'is too generic',
-                'params': {
-                    'product': primary_product.get('term'),
-                    'term': product.get('term', {}),
-                    'current': term_id,
-                    'expected': allowed_ids
-                }
-            }
-        ) or (
-            len(recommended_ids) != 0 and term_id not in recommended_ids and {
-                'level': 'warning',
-                'dataPath': f".{list_key}[{index}].term.@id",
-                'message': 'is too generic',
-                'params': {
-                    'product': primary_product.get('term'),
-                    'term': product.get('term', {}),
-                    'current': term_id,
-                    'expected': recommended_ids
-                }
-            }
-        ) or True
-
-    return _filter_list_errors(map(validate, enumerate(cycle.get(list_key, []))))
-
-
 def validate_product_ha_functional_unit_ha(cycle: dict, list_key: str = 'products'):
     functional_unit = cycle.get('functionalUnit', CycleFunctionalUnit.RELATIVE.value)
 
@@ -198,12 +143,89 @@ def validate_product_yield(
         return True
 
 
-def validate_liveAnimal_requires_excreta(cycle: dict, list_key: str = 'products'):
-    products = cycle.get(list_key, [])
-    has_liveAnimal = len(filter_list_term_type(products, TermTermType.LIVEANIMAL)) > 0
-    has_excreta = len(filter_list_term_type(products, TermTermType.EXCRETA)) > 0
-    return not has_liveAnimal or has_excreta or {
-        'level': 'error',
-        'dataPath': f".{list_key}",
-        'message': 'must add an excreta product with a liveAnimal product'
+def _excreta_term_ids(term: dict, column: str, group_key: str):
+    lookup = download_lookup(f"{term.get('termType')}.csv")
+    value = get_table_value(lookup, 'termid', term.get('@id'), column_name(column))
+    return extract_grouped_data(value, group_key)
+
+
+def _grouped_excreta_term_ids(term: dict, group_key: str = None):
+    grouped_columns = {
+        'kg': 'excretaKgMassTermIds',
+        'kg N': 'excretaKgNTermIds',
+        'kg VS': 'excretaKgVsTermIds',
     }
+    return {
+        units: _excreta_term_ids(term, column, group_key)
+        for units, column in grouped_columns.items()
+    }
+
+
+def validate_excreta_product(cycle: dict, list_key: str = 'products'):
+    animal_products = [
+        (index, product)
+        for index, product in enumerate(cycle.get(list_key, []))
+        if product.get('term', {}).get('termType') in [
+            TermTermType.ANIMALPRODUCT.value,
+            TermTermType.LIVEANIMAL.value,
+            TermTermType.LIVEAQUATICSPECIES.value
+        ]
+    ]
+    excreta_products = [
+        (index, product)
+        for index, product in enumerate(cycle.get(list_key, []))
+        if product.get('term', {}).get('termType') in [
+            TermTermType.EXCRETA.value
+        ]
+    ]
+    # TODO: handle system
+    group_key = 'default'
+    allowed_excreta_per_product = {
+        product.get('term', {}).get('@id'): _grouped_excreta_term_ids(product.get('term', {}), group_key)
+        for _i, product in animal_products
+    }
+
+
+    def validate_animal(values: tuple):
+        """
+        Validate the the animal product has an excreta term
+        """
+        index, blank_node = values
+        term = blank_node.get('term', {})
+        term_id = term.get('@id')
+        allowed_ids = flatten(allowed_excreta_per_product.get(term_id, {}).values())
+        return {
+            'level': 'warning',
+            'dataPath': f".{list_key}[{index}]",
+            'message': 'should add an excreta product',
+            'params': {
+                'expected': allowed_ids
+            }
+        }
+
+
+    def validate_excreta(values: tuple):
+        """
+        Validate that the excreta is allowed.
+        """
+        index, blank_node = values
+        term = blank_node.get('term', {})
+        term_id = term.get('@id')
+        allowed_ids = flatten([
+            v.get(term.get('units'), []) for v in allowed_excreta_per_product.values()
+        ])
+        return term_id in allowed_ids or {
+            'level': 'error',
+            'dataPath': f".{list_key}[{index}].term.@id",
+            'message': 'is not an allowed excreta product',
+            'params': {
+                'current': term_id,
+                'expected': allowed_ids
+            }
+        }
+
+
+    return (
+        _filter_list_errors(map(validate_excreta, excreta_products)) if excreta_products
+        else _filter_list_errors(map(validate_animal, animal_products))
+    ) if animal_products else True
