@@ -247,6 +247,10 @@ def test_validate_excreta_product_valid():
         data = json.load(f)
     assert validate_excreta_product(data) is True
 
+    with open(f"{fixtures_folder}/excreta/with-system/valid.json") as f:
+        data = json.load(f)
+    assert validate_excreta_product(data) is True
+
 
 def test_validate_excreta_product_invalid():
     with open(f"{fixtures_folder}/excreta/invalid.json") as f:
@@ -261,6 +265,18 @@ def test_validate_excreta_product_invalid():
         }
     }
 
+    with open(f"{fixtures_folder}/excreta/with-system/invalid.json") as f:
+        data = json.load(f)
+    assert validate_excreta_product(data) == {
+        'level': 'error',
+        'dataPath': '.products[1].term.@id',
+        'message': 'is not an allowed excreta product',
+        'params': {
+            'current': 'excretaBeefCattleExceptFeedlotFedKgN',
+            'expected': ['excretaBeefCattleFeedlotFedKgN']
+        }
+    }
+
 
 def test_validate_excreta_product_warning():
     with open(f"{fixtures_folder}/excreta/warning.json") as f:
@@ -271,5 +287,20 @@ def test_validate_excreta_product_warning():
         'message': 'should add an excreta product',
         'params': {
             'expected': ['excretaPoultryKgMass', 'excretaPoultryKgN', 'excretaPoultryKgVs']
+        }
+    }
+
+    with open(f"{fixtures_folder}/excreta/with-system/warning.json") as f:
+        data = json.load(f)
+    assert validate_excreta_product(data) == {
+        'level': 'warning',
+        'dataPath': '.products[0]',
+        'message': 'should add an excreta product',
+        'params': {
+            'expected': [
+                'excretaBeefCattleFeedlotFedKgMass',
+                'excretaBeefCattleFeedlotFedKgN',
+                'excretaBeefCattleFeedlotFedKgVs'
+            ]
         }
     }

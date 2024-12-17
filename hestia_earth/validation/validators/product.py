@@ -2,6 +2,7 @@ import traceback
 from hestia_earth.schema import TermTermType, CycleFunctionalUnit
 from hestia_earth.utils.lookup import get_table_value, download_lookup, column_name, extract_grouped_data
 from hestia_earth.utils.tools import list_sum, flatten
+from hestia_earth.utils.model import filter_list_term_type
 from hestia_earth.distribution.posterior_yield import get_post
 from hestia_earth.distribution.prior_yield import get_prior
 
@@ -146,17 +147,27 @@ def validate_product_yield(
 def _excreta_term_ids(term: dict, column: str, group_key: str):
     lookup = download_lookup(f"{term.get('termType')}.csv")
     value = get_table_value(lookup, 'termid', term.get('@id'), column_name(column))
-    return extract_grouped_data(value, group_key)
+    return extract_grouped_data(value, group_key) or []
 
 
-def _grouped_excreta_term_ids(term: dict, group_key: str = None):
+def _grouped_excreta_term_ids(term: dict, group_keys: list):
     grouped_columns = {
         'kg': 'excretaKgMassTermIds',
         'kg N': 'excretaKgNTermIds',
         'kg VS': 'excretaKgVsTermIds',
     }
+    grouped_values = {
+        units: flatten([
+            _excreta_term_ids(term, column, group_key)
+            for group_key in group_keys
+        ])
+        for units, column in grouped_columns.items()
+    }
+    # include `default` key if no values found
     return {
-        units: _excreta_term_ids(term, column, group_key)
+        units: grouped_values.get(units, []) + (
+            [_excreta_term_ids(term, column, 'default')] if not grouped_values.get(units) else []
+        )
         for units, column in grouped_columns.items()
     }
 
@@ -178,13 +189,12 @@ def validate_excreta_product(cycle: dict, list_key: str = 'products'):
             TermTermType.EXCRETA.value
         ]
     ]
-    # TODO: handle system
-    group_key = 'default'
+    systems = filter_list_term_type(cycle.get('practices', []), TermTermType.SYSTEM)
+    group_keys = [s.get('term', {}).get('@id') for s in systems]
     allowed_excreta_per_product = {
-        product.get('term', {}).get('@id'): _grouped_excreta_term_ids(product.get('term', {}), group_key)
+        product.get('term', {}).get('@id'): _grouped_excreta_term_ids(product.get('term', {}), group_keys)
         for _i, product in animal_products
     }
-
 
     def validate_animal(values: tuple):
         """
@@ -202,7 +212,6 @@ def validate_excreta_product(cycle: dict, list_key: str = 'products'):
                 'expected': allowed_ids
             }
         }
-
 
     def validate_excreta(values: tuple):
         """
@@ -223,7 +232,6 @@ def validate_excreta_product(cycle: dict, list_key: str = 'products'):
                 'expected': allowed_ids
             }
         }
-
 
     return (
         _filter_list_errors(map(validate_excreta, excreta_products)) if excreta_products
