@@ -30,3 +30,4 @@ hestia_earth/**/*.txt
 *.log
 credentials.json
 ee-credentials.json
+models-search-results.json

@@ -7,12 +7,12 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
+import os
 import sys
 import json
-from hestia_earth.validation import validate
-
-
 import numpy as np
+from hestia_earth.models.preload_requests import enable_preload
+from hestia_earth.validation import validate
 
 
 # fix error "Object of type int64 is not JSON serializable"
@@ -27,10 +27,18 @@ class NpEncoder(json.JSONEncoder):
         return super(NpEncoder, self).default(obj)
 
 
+def _enable_mock_models():
+    filename = 'models-search-results.json'
+    tmp_filepath = os.path.join('.', filename)
+    enable_preload(tmp_filepath, overwrite_existing=False, use_glossary=True)
+
+
 def main(args):
     filepath = args[0]
     with open(filepath) as f:
         data = json.load(f)
+
+    _enable_mock_models()
 
     print(f"processing {filepath}")
     data = validate(data if isinstance(data, list) else data.get('nodes', [data]))

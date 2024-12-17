@@ -559,7 +559,7 @@ def _get_term_recalculated_max_delta(term: dict):
     term_id = term.get('@id')
     col_name = 'valueToleranceToHestiaRecalculatedValue'
     return safe_parse_float(
-        get_table_value(download_lookup('emission.csv'), 'termid', term_id, column_name(col_name)),
+        get_table_value(download_lookup(f"{term.get('termType')}.csv"), 'termid', term_id, column_name(col_name)),
         5
     ) / 100
 
