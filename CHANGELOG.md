@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.32.16](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.15...v0.32.16) (2024-12-20)
+
+
+### Features
+
+* **cycle:** validate `saplingsDepreciatedAmountPerCycle` inputs value ([74bfd1b](https://gitlab.com/hestia-earth/hestia-data-validation/commit/74bfd1bda395132ebb7eb834a64826cf3584c205))
+* **cycle:** validate range error for `value` `min` and `max` on `inputs` ([d43d96a](https://gitlab.com/hestia-earth/hestia-data-validation/commit/d43d96a2fe9fc63bab52afd6f20a8caaae320c99))
+* **product:** validate excreta using `system` if provided ([37d5c25](https://gitlab.com/hestia-earth/hestia-data-validation/commit/37d5c259c714c44fcda9d847cb5d751696f7aef2))
+
 ### [0.32.15](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.14...v0.32.15) (2024-12-11)
 
 
