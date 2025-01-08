@@ -95,7 +95,7 @@ def id_to_level(id: str): return id.count('.')
 def get_cached_data(site: dict, key: str, year: int = None):
     from hestia_earth.models.geospatialDatabase.utils import _cached_value
     value = _cached_value(site, key)
-    return value.get(str(year)) if year else value
+    return value.get(str(year)) if value and year else value
 
 
 def get_region_id(node: dict):

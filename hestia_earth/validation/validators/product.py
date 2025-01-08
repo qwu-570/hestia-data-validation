@@ -1,7 +1,7 @@
 import traceback
 from hestia_earth.schema import TermTermType, CycleFunctionalUnit
 from hestia_earth.utils.lookup import get_table_value, download_lookup, column_name, extract_grouped_data
-from hestia_earth.utils.tools import list_sum, flatten
+from hestia_earth.utils.tools import list_sum, flatten, non_empty_list
 from hestia_earth.utils.model import filter_list_term_type
 from hestia_earth.distribution.posterior_yield import get_post
 from hestia_earth.distribution.prior_yield import get_prior
@@ -220,9 +220,9 @@ def validate_excreta_product(cycle: dict, list_key: str = 'products'):
         index, blank_node = values
         term = blank_node.get('term', {})
         term_id = term.get('@id')
-        allowed_ids = flatten([
-            v.get(term.get('units'), []) for v in allowed_excreta_per_product.values()
-        ])
+        allowed_ids = non_empty_list(flatten([
+            v.get(term.get('units')) for v in allowed_excreta_per_product.values()
+        ]))
         return term_id in allowed_ids or {
             'level': 'error',
             'dataPath': f".{list_key}[{index}].term.@id",
