@@ -1,13 +1,13 @@
 import os
-from functools import reduce
 from hestia_earth.utils.tools import current_time_ms
 from hestia_earth.schema import NodeType
 
 from .log import logger
 
-ENABLED = os.getenv('VALIDATE_SPATIAL', 'true') == 'true'
-ENABLE_TYPES = [NodeType.SITE.value, NodeType.ORGANISATION.value]
+_ENABLED = os.getenv('VALIDATE_SPATIAL', 'true') == 'true'
+_ENABLE_TYPES = [NodeType.SITE.value, NodeType.ORGANISATION.value]
 MAX_AREA_SIZE = int(os.getenv('MAX_AREA_SIZE', '5000'))
+_CACHE_BATCH_SIZE = int(os.getenv('CACHE_SITES_BATCH_SIZE', '5000'))
 
 _caching = {}
 _RASTERS = [
@@ -40,7 +40,7 @@ def _run_with_cache(func_name: str, args: dict, func):
 
 def _should_cache_node(node: dict):
     return all([
-        node.get('@type', node.get('type')) in ENABLE_TYPES,
+        node.get('@type', node.get('type')) in _ENABLE_TYPES,
         not node.get('aggregated', False),
         'latitude' in node and 'longitude' in node
     ])
@@ -49,19 +49,38 @@ def _should_cache_node(node: dict):
 def _node_key(node: dict): return '/'.join([node.get('type', node.get('@type')), node.get('id', node.get('@id'))])
 
 
+def _pop_items(values: list, nb_items: int):
+    if len(values) < nb_items:
+        removed_items = values[:]  # Get a copy of the entire array
+        values.clear()  # Remove all items from the original array
+    else:
+        removed_items = values[:nb_items]  # Get the first N items
+        del values[:nb_items]  # Remove the first N items from the original array
+
+    return removed_items
+
+
 def _cache_nodes(nodes: list):
     from hestia_earth.models.cache_sites import ParamType, _run_values
 
     now = current_time_ms()
 
-    cached_nodes = _run_values([
-        (n, 0) for n in filter(_should_cache_node, nodes)  # expecting tuple with area_size
-    ], ParamType.COORDINATES, _RASTERS, _VECTORS, years=[])
-    nodes_mapping = reduce(lambda prev, curr: prev | {_node_key(curr): curr}, cached_nodes, {})
+    nodes_mapping = {_node_key(n): n for n in nodes}
+
+    cache_nodes = list(filter(_should_cache_node, nodes))
+    while len(cache_nodes) > 0:
+        batch_values = _pop_items(cache_nodes, _CACHE_BATCH_SIZE)
+        logger.info(f"Caching {len(batch_values)} nodes. {len(cache_nodes)} remaining.")
+        results = _run_values([
+            (n, 0) for n in batch_values  # expecting tuple with area_size
+        ], ParamType.COORDINATES, _RASTERS, _VECTORS, years=[])
+
+        for result in results:
+            nodes_mapping[_node_key(result)] = result
 
     logger.info('Done caching in %sms', current_time_ms() - now)
 
-    return [nodes_mapping.get(_node_key(n), n) for n in nodes]
+    return list(nodes_mapping.values())
 
 
 def init_gee_by_nodes(nodes: list):
@@ -79,7 +98,7 @@ def init_gee_by_nodes(nodes: list):
 
 
 def is_enabled():
-    if ENABLED:
+    if _ENABLED:
         try:
             from hestia_earth.earth_engine.version import VERSION
             return isinstance(VERSION, str)
