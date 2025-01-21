@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.32.18](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.17...v0.32.18) (2025-01-21)
+
+
+### Features
+
+* **gee:** cache data in batches ([da42eb1](https://gitlab.com/hestia-earth/hestia-data-validation/commit/da42eb1b75e5d2fb5bcd79520d627819a86b447a))
+
 ### [0.32.17](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.16...v0.32.17) (2025-01-08)
 
 
