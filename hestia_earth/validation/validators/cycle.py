@@ -18,6 +18,7 @@ from .shared import (
     validate_duplicated_term_units,
     validate_list_sum_100_percent,
     validate_list_percent_requires_value,
+    validate_list_valueType,
     validate_other_model
 )
 from .animal import (
@@ -582,6 +583,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_list_percent_requires_value(
                 cycle, 'practices', PRACTICE_SUM_100_TERM_TYPES + PRACTICE_SUM_100_MAX_TERM_TYPES
             ),
+            validate_list_valueType(cycle, 'practices'),
             validate_properties(cycle, 'practices'),
             validate_defaultValue(cycle, 'practices'),
             validate_longFallowDuration(cycle.get('practices')),
