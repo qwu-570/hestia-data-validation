@@ -37,7 +37,8 @@ from hestia_earth.validation.validators.shared import (
     validate_duplicated_term_units,
     validate_list_sum_100_percent,
     validate_list_percent_requires_value,
-    validate_other_model
+    validate_other_model,
+    validate_list_valueType
 )
 from hestia_earth.validation.validators.cycle import PRODUCTS_MODEL_CONFIG, INPUTS_MODEL_CONFIG
 
@@ -1199,4 +1200,24 @@ def test_validate_other_model_invalid():
         'level': 'error',
         'dataPath': '.emissions[1].methodModel',
         'message': 'is required when using other model'
+    }
+
+
+def test_validate_list_valueType_valid():
+    # blank nodes emtpy should be valid
+    node = {'values': []}
+    assert validate_list_valueType(node, 'values') is True
+
+    with open(f"{fixtures_folder}/list-valueType/valid.json") as f:
+        cycle = json.load(f)
+    assert validate_list_valueType(cycle, 'practices') is True
+
+
+def test_validate_list_valueType_invalid():
+    with open(f"{fixtures_folder}/list-valueType/invalid.json") as f:
+        cycle = json.load(f)
+    assert validate_list_valueType(cycle, 'practices') == {
+        'level': 'error',
+        'dataPath': '.practices[0].value',
+        'message': 'must be a number'
     }

@@ -5,16 +5,13 @@ from datetime import datetime
 from hestia_earth.schema import NodeType, TermTermType, UNIQUENESS_FIELDS
 from hestia_earth.utils.api import download_hestia
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
-from hestia_earth.utils.tools import list_average, safe_parse_date, non_empty_list, is_number, get_dict_key
+from hestia_earth.utils.tools import list_average, safe_parse_date, non_empty_list, is_number, is_boolean, get_dict_key
 from hestia_earth.utils.model import filter_list_term_type
 
 ANIMAL_TERM_TYPES = [
     TermTermType.LIVEANIMAL,
     TermTermType.LIVEAQUATICSPECIES
 ]
-
-
-def is_boolean(v): return v is not None and isinstance(v, bool)
 
 
 def _next_error(values: list): return next((x for x in values if x is not True), True)
@@ -294,3 +291,19 @@ def get_lookup_value(lookup_term: dict, column: str):
 
 def is_permanent_crop(term: dict):
     return get_lookup_value(term, 'cropGroupingFAO') == 'Permanent crops'
+
+
+def term_valueType(term: dict): return get_lookup_value(term, 'valueType')
+
+
+VALUE_TYPE_MATCH = {
+    'number': is_number,
+    'boolean': is_boolean
+}
+
+
+def match_value_type(value_type: str, value):
+    values = non_empty_list(value if isinstance(value, list) else [value])
+    return all([
+        VALUE_TYPE_MATCH.get(value_type, lambda _: True)(v) for v in values
+    ])

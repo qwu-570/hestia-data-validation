@@ -3,7 +3,7 @@ from hestia_earth.utils.lookup import column_name, download_lookup, get_table_va
 from hestia_earth.utils.model import find_term_match
 from hestia_earth.utils.tools import flatten, non_empty_list, safe_parse_float
 
-from hestia_earth.validation.utils import is_number, is_boolean
+from hestia_earth.validation.utils import match_value_type, term_valueType
 from .shared import (
     update_error_path,
     _filter_list_errors,
@@ -14,21 +14,15 @@ from .shared import (
 
 
 PROPERTIES_KEY = 'properties'
-VALUE_TYPE_MATCH = {
-    'number': is_number,
-    'boolean': is_boolean
-}
 
 
 def validate_valueType(node: dict, list_key: str):
-    lookup = download_lookup('property.csv')
-
     def is_valid(values: tuple):
         index, property = values
-        term_id = property.get('term', {}).get('@id')
-        expected_value_type = get_table_value(lookup, 'termid', term_id, column_name('valueType'))
+        term = property.get('term', {})
+        expected_value_type = term_valueType(term)
         value = property.get('value')
-        return value is None or VALUE_TYPE_MATCH.get(expected_value_type, lambda v: True)(value) or {
+        return value is None or match_value_type(expected_value_type, value) or {
             'level': 'error',
             'dataPath': f".{PROPERTIES_KEY}[{index}].value",
             'message': f"must be a {expected_value_type}"

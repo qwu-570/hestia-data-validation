@@ -16,10 +16,10 @@ from hestia_earth.validation.models import (
     is_enabled as models_is_enabled, value_from_model, method_tier_from_model, run_model, run_model_from_node
 )
 from hestia_earth.validation.utils import (
-    update_error_path, _filter_list_errors, _next_error, _value_average, is_number,
+    update_error_path, _filter_list_errors, _next_error, _value_average, is_number, match_value_type,
     find_linked_node, _is_before_today,
     _list_except_item, _dict_without_key, hash_dict, _value_range_error,
-    group_blank_nodes
+    group_blank_nodes, term_valueType
 )
 
 
@@ -325,6 +325,21 @@ def validate_list_percent_requires_value(node: dict, list_key: str, term_types: 
                 'term': term,
                 'missingProperty': 'value'
             }
+        }
+
+    return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
+
+
+def validate_list_valueType(node: dict, list_key: str):
+    def validate(values: tuple):
+        index, blank_node = values
+        term = blank_node.get('term', {})
+        expected_value_type = term_valueType(term)
+        value = blank_node.get('value')
+        return value is None or match_value_type(expected_value_type, value) or {
+            'level': 'error',
+            'dataPath': f".{list_key}[{index}].value",
+            'message': f"must be a {expected_value_type}"
         }
 
     return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
