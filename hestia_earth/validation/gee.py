@@ -60,7 +60,7 @@ def _pop_items(values: list, nb_items: int):
     return removed_items
 
 
-def _cache_nodes(nodes: list):
+def _cache_nodes(nodes: list, batch_size: int):
     from hestia_earth.models.cache_sites import ParamType, _run_values
 
     now = current_time_ms()
@@ -69,7 +69,7 @@ def _cache_nodes(nodes: list):
 
     cache_nodes = list(filter(_should_cache_node, nodes))
     while len(cache_nodes) > 0:
-        batch_values = _pop_items(cache_nodes, _CACHE_BATCH_SIZE)
+        batch_values = _pop_items(cache_nodes, batch_size)
         logger.info(f"Caching {len(batch_values)} nodes. {len(cache_nodes)} remaining.")
         results = _run_values([
             (n, 0) for n in batch_values  # expecting tuple with area_size
@@ -83,18 +83,22 @@ def _cache_nodes(nodes: list):
     return list(nodes_mapping.values())
 
 
+def _init_gee_by_nodes(nodes: list):
+    from hestia_earth.earth_engine import init_gee
+    init_gee()
+    try:
+        return _cache_nodes(nodes, _CACHE_BATCH_SIZE)
+    except Exception as e:
+        logger.error(f"An error occured while caching nodes on EE: {str(e)}")
+        if 'User memory limit exceeded' in str(e):
+            return _cache_nodes(nodes, 100)
+
+
 def init_gee_by_nodes(nodes: list):
     # need to validate for non-aggregated Site or Oganisation with coordinates
     enabled_nodes = list(filter(_should_cache_node, nodes))
     should_init = len(enabled_nodes) > 0
-    if should_init and is_enabled():
-        from hestia_earth.earth_engine import init_gee
-        init_gee()
-        try:
-            return _cache_nodes(nodes)
-        except Exception as e:
-            logger.error(f"An error occured while caching nodes on EE: {str(e)}")
-    return nodes
+    return _init_gee_by_nodes(nodes) if should_init and is_enabled() else nodes
 
 
 def is_enabled():

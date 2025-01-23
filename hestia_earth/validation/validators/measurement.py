@@ -7,7 +7,7 @@ from hestia_earth.utils.tools import list_sum, non_empty_list, safe_parse_float,
 
 from hestia_earth.validation.utils import group_blank_nodes, _filter_list_errors, _value_average, _node_year
 from hestia_earth.validation.models import is_enabled as models_is_enabled, value_from_model
-from .shared import need_validate_coordinates, value_difference
+from .shared import need_validate_coordinates, value_difference, _parse_node_value
 
 
 SOIL_TEXTURE_IDS = ['sandContent', 'siltContent', 'clayContent']
@@ -183,14 +183,13 @@ def validate_with_models(site: dict, list_key: str):
 
     def validate(values: tuple):
         index, blank_node = values
-        value = blank_node.get('value', [0])
-        value = list_sum(value, value)
+        value = _parse_node_value(blank_node)
         expected_node = _run_from_model(site, blank_node) or {}
         expected_method_model = (
             (expected_node[0] or {}) if isinstance(expected_node, list) else expected_node
         ).get('methodModel', {})
-        expected_value = value_from_model(expected_node) if expected_node else value
-        delta = value_difference(value, expected_value) if expected_value else 0
+        expected_value = value_from_model(expected_node) if expected_node else None
+        delta = value_difference(value or 0, expected_value)
         data_path = '' if blank_node.get('value') is None else '.value'
         return delta < threshold or {
             'level': 'warning',

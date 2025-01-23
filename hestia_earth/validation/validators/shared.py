@@ -409,7 +409,7 @@ def validate_area(node: dict):
     threshold = 0.05
     value = round(node.get('area', 0), 1)
     expected_value = round(node.get('boundaryArea', 0), 1)
-    delta = value_difference(value, expected_value) if expected_value else 0
+    delta = value_difference(value, expected_value)
     return delta < threshold or {
         'level': 'warning',
         'dataPath': '.area',
@@ -534,9 +534,13 @@ def value_difference(value: float, expected_value: float):
     bool
         The difference in percentage between the value and the expected value.
     """
-    return 0 if (isinstance(expected_value, list) and len(expected_value) == 0) or expected_value == 0 else (
-        round(abs(value - expected_value) / expected_value, 4)
-    )
+    return 0 if any([
+        isinstance(expected_value, list),
+        expected_value == 0,
+        expected_value is None,
+        isinstance(value, list),
+        value is None
+    ]) else round(abs(value - expected_value) / expected_value, 4)
 
 
 def is_value_different(value: float, expected_value: float, delta: float = 0.05) -> bool:
