@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.32.19](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.18...v0.32.19) (2025-01-23)
+
+
+### Features
+
+* **cycle:** validate practices `valueType` ([fc78517](https://gitlab.com/hestia-earth/hestia-data-validation/commit/fc78517abd66f651a385cdcb2fadab8e62e6d146))
+* **shared:** add validator for blank nodes `valueType` ([193d29d](https://gitlab.com/hestia-earth/hestia-data-validation/commit/193d29d0c487b2db34998330b297cbf202571d2b))
+* **site:** validate measurements and management `valueType` ([e474ce1](https://gitlab.com/hestia-earth/hestia-data-validation/commit/e474ce16e62d250af2768749d1bfa6bf924dcbce))
+
+
+### Bug Fixes
+
+* **measurement:** fix parsing of measurement value as a list ([ba73f45](https://gitlab.com/hestia-earth/hestia-data-validation/commit/ba73f451318794f12376a9e19b5f088a5c1df3bd))
+
 ### [0.32.18](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.17...v0.32.18) (2025-01-21)
 
 
