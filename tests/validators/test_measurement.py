@@ -191,7 +191,7 @@ def test_validate_with_models_warning(*args):
         'dataPath': '.measurements[0]',
         'message': 'the measurement provided might be in error',
         'params': {
-            'current': 0,
+            'current': None,
             'expected': 1000,
             'delta': 100,
             'threshold': 0.25,
