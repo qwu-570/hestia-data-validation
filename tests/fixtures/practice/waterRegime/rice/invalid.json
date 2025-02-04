@@ -51,7 +51,8 @@
         "@type": "Term",
         "@id": "irrigatedTypeUnspecified",
         "termType": "waterRegime"
-      }
+      },
+      "value": [100]
     }
   ],
   "startDateDefinition": "harvest of previous crop"

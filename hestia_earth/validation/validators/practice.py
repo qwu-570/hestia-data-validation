@@ -55,11 +55,12 @@ def validate_waterRegime_rice_products(cycle: dict, list_key: str = 'practices')
         term = practice.get('term', {})
         term_id = term.get('@id')
         term_type = term.get('termType')
+        has_value = list_sum(practice.get('value') or [0], 0) > 0
         allowed_product_ids = (
             get_table_value(lookup, 'termid', term_id, column_name('allowedRiceTermIds')) or ''
         ).split(';')
         allowed = primary_product_id in allowed_product_ids
-        return term_type != practice_term_type or allowed or {
+        return term_type != practice_term_type or not has_value or allowed or {
             'level': 'error',
             'dataPath': f".{list_key}[{index}].term",
             'message': 'rice products not allowed for this water regime practice',
