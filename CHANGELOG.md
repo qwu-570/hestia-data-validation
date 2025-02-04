@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.32.20](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.19...v0.32.20) (2025-02-04)
+
+
+### Bug Fixes
+
+* **practice:** allow `0` values when validating rice terms ([152ac91](https://gitlab.com/hestia-earth/hestia-data-validation/commit/152ac91ef723b287faaaf0c2f451bfbd7307e64b))
+
 ### [0.32.19](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.18...v0.32.19) (2025-01-23)
 
 
