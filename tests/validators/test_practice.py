@@ -60,6 +60,10 @@ def test_validate_waterRegime_rice_products_valid(*args):
         cycle = json.load(f)
     assert validate_waterRegime_rice_products(cycle) is True
 
+    with open(f"{fixtures_folder}/waterRegime/rice/valid-0-value.json") as f:
+        cycle = json.load(f)
+    assert validate_waterRegime_rice_products(cycle) is True
+
 
 @patch(f"{class_path}.get_terms", side_effect=fake_get_terms)
 def test_validate_waterRegime_rice_products_invalid(*args):
