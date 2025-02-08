@@ -80,11 +80,6 @@ def _hash_nodes(nodes: List[dict]):
     return reduce(group, nodes, {})
 
 
-def _value_range_error(value: int, minimum: int, maximum: int):
-    return 'minimum' if minimum is not None and value < minimum else \
-        'maximum' if maximum is not None and value > maximum else False
-
-
 def _list_sum(values: list, prop: str): return sum(map(lambda v: _safe_cast(v.get(prop, 0), float, 0.0), values))
 
 

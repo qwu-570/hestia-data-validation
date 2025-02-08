@@ -18,7 +18,7 @@ from hestia_earth.validation.models import (
 from hestia_earth.validation.utils import (
     update_error_path, _filter_list_errors, _next_error, _value_average, is_number, match_value_type,
     find_linked_node, _is_before_today,
-    _list_except_item, _dict_without_key, hash_dict, _value_range_error,
+    _list_except_item, _dict_without_key, hash_dict,
     group_blank_nodes, term_valueType
 )
 
@@ -198,6 +198,12 @@ def validate_list_min_below_max(node: dict, list_key: str):
         }
 
     return _next_error(list(map(validate, enumerate(node.get(list_key, [])))))
+
+
+def _value_range_error(value: int, minimum: int, maximum: int):
+    return 'minimum' if minimum is not None and not is_value_below(minimum, value) else (
+        'maximum' if maximum is not None and not is_value_below(value, maximum) else False
+    )
 
 
 def validate_list_min_max_lookup(node: dict, list_key: list, list_key_field='value'):
