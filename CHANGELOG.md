@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.32.21](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.20...v0.32.21) (2025-02-08)
+
+
+### Features
+
+* add 1% rouding error when validating value between min and max ([128804d](https://gitlab.com/hestia-earth/hestia-data-validation/commit/128804d2e05d73f32100399263b84eb4c61639a1))
+
 ### [0.32.20](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.19...v0.32.20) (2025-02-04)
 
 
