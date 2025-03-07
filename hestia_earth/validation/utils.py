@@ -230,8 +230,7 @@ def _formatDepth(depth: str):
 def group_blank_nodes(nodes: list, by_sum: bool = True):
     """
     Group a list of blank nodes using:
-    - the `depthUpper` and `depthLower`
-    - the `startDate` and `endDate`
+    - the `depthUpper`, `depthLower`, `startDate`, `endDate`, `dates`
     - the lookup group `sumMax100Group` or `sumIs100Group` if specified
 
     Parameters
@@ -253,7 +252,8 @@ def group_blank_nodes(nodes: list, by_sum: bool = True):
             _formatDepth(blank_node.get('depthUpper', '')),
             _formatDepth(blank_node.get('depthLower', '')),
             blank_node.get('startDate'),
-            blank_node.get('endDate')
+            blank_node.get('endDate'),
+            '-'.join(blank_node.get('dates') or [])
         ] + ([
             sum_below_100_group,
             sum_equal_100_group

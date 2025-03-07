@@ -1,5 +1,4 @@
 import importlib
-from functools import reduce
 from hestia_earth.schema import SiteSiteType
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 from hestia_earth.utils.model import find_term_match
@@ -28,18 +27,6 @@ def _group_measurement_key(measurement: dict):
         measurement.get('endDate')
     ])
     return '-'.join(keys) if len(keys) > 0 else 'default'
-
-
-def _group_measurements_depth(measurements: list):
-    def group_by(group: dict, values: tuple):
-        index, measurement = values
-        key = _group_measurement_key(measurement)
-        if key not in group:
-            group[key] = []
-        group[key].extend([{'index': index, 'measurement': measurement}])
-        return group
-
-    return reduce(group_by, measurements, {})
 
 
 def validate_soilTexture(measurements: list):
