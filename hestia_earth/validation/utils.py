@@ -6,7 +6,7 @@ from hestia_earth.schema import NodeType, TermTermType, UNIQUENESS_FIELDS
 from hestia_earth.utils.api import download_hestia
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 from hestia_earth.utils.tools import list_average, safe_parse_date, non_empty_list, is_number, is_boolean, get_dict_key
-from hestia_earth.utils.model import filter_list_term_type
+from hestia_earth.utils.model import filter_list_term_type, find_primary_product
 
 ANIMAL_TERM_TYPES = [
     TermTermType.LIVEANIMAL,
@@ -284,8 +284,9 @@ def get_lookup_value(lookup_term: dict, column: str):
     ) if table_name else None
 
 
-def is_permanent_crop(term: dict):
-    return get_lookup_value(term, 'cropGroupingFAO') == 'Permanent crops'
+def is_permanent_crop(cycle: dict):
+    product = find_primary_product(cycle) or {}
+    return get_lookup_value(product.get('term', {}), 'cropGroupingFAO') == 'Permanent crops'
 
 
 def term_valueType(term: dict): return get_lookup_value(term, 'valueType')
