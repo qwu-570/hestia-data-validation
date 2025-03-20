@@ -1,4 +1,5 @@
 from unittest.mock import patch
+import pytest
 import os
 import json
 from hestia_earth.schema import SiteSiteType, CycleFunctionalUnit
@@ -9,6 +10,7 @@ from hestia_earth.validation.validators.cycle import (
     validate_cycle,
     validate_cycle_dates,
     validate_cycleDuration,
+    validate_durations,
     validate_economicValueShare,
     validate_sum_aboveGroundCropResidue,
     validate_crop_residue_complete,
@@ -98,6 +100,51 @@ def test_validate_cycleDuration_invalid():
         'dataPath': '.cycleDuration',
         'message': 'must equal to endDate - startDate in days (~365.0)'
     }
+
+
+@pytest.mark.parametrize(
+    'cycle,expected',
+    [
+        (
+            {'functionalUnit': '1 ha'}, True
+        ),
+        (
+            {'functionalUnit': 'relative'},
+            {
+                'level': 'warning',
+                'dataPath': '',
+                'message': 'should add the fields for a relative cycle',
+                'params': {
+                    'expected': ['siteDuration', 'siteArea']
+                }
+            }
+        ),
+        (
+            {'functionalUnit': 'relative', 'otherSites': [{}, {}]},
+            {
+                'level': 'warning',
+                'dataPath': '',
+                'message': 'should add the fields for a relative cycle',
+                'params': {
+                    'expected': ['siteDuration', 'siteArea', 'otherSitesDuration', 'otherSitesArea']
+                }
+            }
+        ),
+        (
+            {'functionalUnit': 'relative', 'otherSites': [{}, {}], 'otherSitesDuration': [10, 20]},
+            {
+                'level': 'warning',
+                'dataPath': '',
+                'message': 'should add the fields for a relative cycle',
+                'params': {
+                    'expected': ['siteDuration', 'siteArea', 'otherSitesArea']
+                }
+            }
+        ),
+    ]
+)
+def test_validate_durations(cycle: dict, expected):
+    assert validate_durations(cycle) == expected
 
 
 def test_validate_economicValueShare_valid():

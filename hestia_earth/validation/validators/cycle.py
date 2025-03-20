@@ -234,6 +234,40 @@ def validate_siteDuration(cycle: dict):
     }
 
 
+def validate_durations(cycle: dict):
+    is_relative = cycle.get('functionalUnit') == CycleFunctionalUnit.RELATIVE.value
+    siteDuration = cycle.get('siteDuration')
+    siteArea = cycle.get('siteArea')
+
+    otherSites = cycle.get('otherSites', [])
+    otherSitesDuration = cycle.get('otherSitesDuration', [])
+    otherSitesArea = cycle.get('otherSitesArea', [])
+
+    missing_fields = [] if not is_relative else (
+        [
+            'siteDuration' if siteDuration is None else None,
+            'siteArea' if siteArea is None else None,
+        ] + non_empty_list([
+            'otherSitesDuration' if any([
+                len(otherSitesDuration) <= index or otherSitesDuration[index] is None
+                for index, value in enumerate(otherSites)
+            ]) else None,
+            'otherSitesArea' if any([
+                len(otherSitesArea) <= index or otherSitesArea[index] is None
+                for index, value in enumerate(otherSites)
+            ]) else None,
+        ] if len(otherSites) > 0 else [])
+    )
+    return not missing_fields or {
+        'level': 'warning',
+        'dataPath': '',
+        'message': 'should add the fields for a relative cycle',
+        'params': {
+            'expected': missing_fields
+        }
+    }
+
+
 def _product_cover_crop(product: dict):
     term_id = product.get('term', {}).get('@id')
     term_type = product.get('term', {}).get('termType')
@@ -495,6 +529,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_completeness(cycle, site, other_sites) if 'completeness' in cycle else True,
         validate_crop_siteDuration(cycle),
         validate_siteDuration(cycle),
+        validate_durations(cycle),
         validate_possibleCoverCrop(cycle),
         validate_products_animals(cycle),
         validate_set_treatment(cycle, source) if source else True,
