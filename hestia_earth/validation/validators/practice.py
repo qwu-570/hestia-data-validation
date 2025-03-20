@@ -256,8 +256,8 @@ def validate_has_pastureGrass(data: dict, site: dict, list_key: str = 'practices
 
 def validate_permanent_crop_productive_phase(cycle: dict, list_key: str = 'practices'):
     practice_id = 'productivePhasePermanentCrops'
+    permanent_crop = is_permanent_crop(cycle)
     primary_product = find_primary_product(cycle) or {}
-    permanent_crop = is_permanent_crop(primary_product.get('term', {}))
     product_value = list_sum(primary_product.get('value', [-1]), default=-1)
     has_practice = find_term_match(cycle.get(list_key, []), practice_id, None) is not None
     return not permanent_crop or product_value != 0 or has_practice or {

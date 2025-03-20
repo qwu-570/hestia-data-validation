@@ -6,7 +6,7 @@ from hestia_earth.utils.model import find_term_match, filter_list_term_type, fin
 from hestia_earth.utils.lookup import get_table_value, download_lookup, column_name
 
 from hestia_earth.validation.utils import (
-    _filter_list_errors, find_linked_node, _value_average, list_sum_terms, is_same_product
+    _filter_list_errors, find_linked_node, _value_average, list_sum_terms, is_same_product, is_permanent_crop
 )
 from hestia_earth.validation.terms import TERMS_QUERY, get_terms
 from .shared import (
@@ -204,11 +204,15 @@ def validate_crop_siteDuration(cycle: dict):
     startDateDefinition = cycle.get('startDateDefinition')
     harvest_previous_crop = CycleStartDateDefinition.HARVEST_OF_PREVIOUS_CROP.value
     is_harvest_previous_crop = startDateDefinition == harvest_previous_crop
+    permanent_crop = is_permanent_crop(cycle)
 
-    return not is_crop or any([
+    return any([
+        not is_crop,
+        permanent_crop,
+        is_harvest_previous_crop,
         cycleDuration is None,
         siteDuration is None
-    ]) or cycleDuration != siteDuration or is_harvest_previous_crop or {
+    ]) or cycleDuration != siteDuration or {
         'level': 'error',
         'dataPath': '.siteDuration',
         'message': 'should not be equal to cycleDuration for crop',
