@@ -5,7 +5,7 @@ from .shared import (
     validate_list_min_below_max, validate_region_in_country, validate_country, validate_is_region,
     validate_list_term_percent, validate_linked_source_privacy, validate_date_lt_today,
     validate_list_model, validate_private_has_source, validate_list_value_between_min_max, is_date_equal,
-    validate_other_model
+    validate_other_model, validate_nested_existing_node
 )
 from .indicator import (
     validate_characterisedIndicator_model,
@@ -83,7 +83,9 @@ def validate_impact_assessment(impact_assessment: dict, node_map: dict = {}):
         validate_is_region(impact_assessment) if 'region' in impact_assessment else True,
         validate_region_in_country(impact_assessment) if 'region' in impact_assessment else True,
         validate_linked_cycle_product(impact_assessment, cycle) if cycle else True,
-        validate_linked_cycle_endDate(impact_assessment, cycle) if cycle else True
+        validate_linked_cycle_endDate(impact_assessment, cycle) if cycle else True,
+        validate_nested_existing_node(impact_assessment, 'cycle'),
+        validate_nested_existing_node(impact_assessment, 'site'),
     ] + flatten(
         ([
             validate_list_min_below_max(impact_assessment, 'emissionsResourceUse'),

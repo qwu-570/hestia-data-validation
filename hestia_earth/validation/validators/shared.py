@@ -763,3 +763,31 @@ def validate_other_model(node: dict, list_key: str):
         }
 
     return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
+
+
+def validate_nested_existing_node(node: dict, key: str):
+    # detect when a non-indexed node references indexed nodes
+    is_indexed = '@id' in node
+    nested_value = node.get(key)
+    return is_indexed or (
+        _filter_list_errors([
+            '@id' not in value or {
+                'level': 'warning',
+                'dataPath': f".{key}[{index}].@id",
+                'message': 'should not link to an existing node',
+                'params': {
+                    'node': value
+                }
+            }
+            for index, value in enumerate(nested_value)
+        ]) if isinstance(nested_value, list) else (
+            '@id' not in (nested_value or {}) or {
+                'level': 'warning',
+                'dataPath': f".{key}.@id",
+                'message': 'should not link to an existing node',
+                'params': {
+                    'node': nested_value
+                }
+            }
+        )
+    )
