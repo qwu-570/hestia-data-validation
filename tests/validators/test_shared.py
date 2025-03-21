@@ -1,4 +1,5 @@
 from unittest.mock import patch
+import pytest
 import json
 from hestia_earth.schema import TermTermType
 
@@ -38,7 +39,8 @@ from hestia_earth.validation.validators.shared import (
     validate_list_sum_100_percent,
     validate_list_percent_requires_value,
     validate_other_model,
-    validate_list_valueType
+    validate_list_valueType,
+    validate_nested_existing_node
 )
 from hestia_earth.validation.validators.cycle import PRODUCTS_MODEL_CONFIG, INPUTS_MODEL_CONFIG
 
@@ -1221,3 +1223,46 @@ def test_validate_list_valueType_invalid():
         'dataPath': '.practices[0].value',
         'message': 'must be a number'
     }
+
+
+@pytest.mark.parametrize(
+    'node,expected',
+    [
+        (
+            {'id': 'id', 'nested': {'id': 'id'}},
+            True
+        ),
+        (
+            {'@id': 'id', 'nested': {'@id': 'id'}},
+            True
+        ),
+        (
+            {'@id': 'id', 'nested': {'id': 'id'}},
+            True
+        ),
+        (
+            {'id': 'id', 'nested': {'@id': 'id'}},
+            {
+                'level': 'warning',
+                'dataPath': '.nested.@id',
+                'message': 'should not link to an existing node',
+                'params': {
+                    'node': {'@id': 'id'}
+                }
+            }
+        ),
+        (
+            {'id': 'id', 'nested': [{'id': 'id'}, {'@id': 'id'}]},
+            {
+                'level': 'warning',
+                'dataPath': '.nested[1].@id',
+                'message': 'should not link to an existing node',
+                'params': {
+                    'node': {'@id': 'id'}
+                }
+            }
+        ),
+    ]
+)
+def test_validate_nested_existing_node(node: dict, expected):
+    assert validate_nested_existing_node(node, 'nested') == expected

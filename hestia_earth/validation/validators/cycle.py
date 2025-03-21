@@ -19,7 +19,8 @@ from .shared import (
     validate_list_sum_100_percent,
     validate_list_percent_requires_value,
     validate_list_valueType,
-    validate_other_model
+    validate_other_model,
+    validate_nested_existing_node
 )
 from .animal import (
     validate_has_animals,
@@ -540,7 +541,9 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_riceGrainInHuskFlooded_minimum_cycleDuration(cycle, site) if site else True,
         validate_animal_product_mapping(cycle),
         validate_duplicated_feed_inputs(cycle),
-        validate_maximum_cycleDuration(cycle)
+        validate_maximum_cycleDuration(cycle),
+        validate_nested_existing_node(cycle, 'site'),
+        validate_nested_existing_node(cycle, 'otherSites')
     ]) + flatten(
         ([
             validate_list_model(cycle, 'emissions'),
