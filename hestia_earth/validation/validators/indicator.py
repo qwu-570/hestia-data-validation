@@ -1,5 +1,5 @@
 from hestia_earth.schema import TermTermType
-from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
+from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name, lookup_term_ids
 from hestia_earth.utils.tools import flatten
 
 from hestia_earth.validation.utils import _filter_list_errors
@@ -34,7 +34,7 @@ def validate_characterisedIndicator_model(node: dict, list_key: str):
         term_id = term.get('@id')
         model = value.get('methodModel', {})
         model_id = model.get('@id')
-        should_validate = term_id in list(lookup.termid) and model_id is not None
+        should_validate = term_id in lookup_term_ids(lookup) and model_id is not None
         return not should_validate or _is_method_allowed(lookup, term_id, model_id) or {
             'level': 'error',
             'dataPath': f".{list_key}[{index}].methodModel.@id",

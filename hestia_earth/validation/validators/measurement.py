@@ -1,6 +1,6 @@
 import importlib
 from hestia_earth.schema import SiteSiteType
-from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
+from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name, lookup_term_ids
 from hestia_earth.utils.model import find_term_match
 from hestia_earth.utils.tools import list_sum, non_empty_list, safe_parse_float, flatten
 
@@ -31,7 +31,7 @@ def _group_measurement_key(measurement: dict):
 
 def validate_soilTexture(measurements: list):
     lookup = download_lookup('soilTexture.csv')
-    soil_texture_ids = list(lookup.termid)
+    soil_texture_ids = lookup_term_ids(lookup)
 
     def validate_single(measurements: list, texture: dict, measurement_id: str):
         term_id = texture['node'].get('term', {}).get('@id')
