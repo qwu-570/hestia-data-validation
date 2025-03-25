@@ -451,7 +451,7 @@ def validate_maximum_cycleDuration(cycle: dict):
     cycleDuration = cycle.get('cycleDuration')
     startDate = cycle.get('startDate')
     endDate = cycle.get('endDate')
-    use_dates = all([not cycleDuration, endDate, startDate, is_in_days(endDate), is_in_days(startDate)])
+    use_dates = all([not cycleDuration, endDate, startDate])
     duration = diff_in_days(startDate, endDate) if use_dates else cycleDuration
 
     product = find_primary_product(cycle) or {}
@@ -460,7 +460,7 @@ def validate_maximum_cycleDuration(cycle: dict):
     is_crop = product_term_type == TermTermType.CROP.value
     lookup = download_lookup('crop.csv')
     max_cycleDuration = get_table_value(lookup, 'termid', product_term_id, column_name('maximumCycleDuration'))
-    return not duration or not is_crop or not max_cycleDuration or duration <= int(max_cycleDuration) or {
+    return not duration or not is_crop or not max_cycleDuration or duration <= int(max_cycleDuration) * 1.05 or {
         'level': 'error',
         'dataPath': '.startDate' if use_dates else '.cycleDuration',
         'message': 'must be below maximum cycleDuration',
