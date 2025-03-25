@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.32.23](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.22...v0.32.23) (2025-03-25)
+
+
+### Features
+
+* add warning when referencing existing nodes from non-existing nodes ([974a2b1](https://gitlab.com/hestia-earth/hestia-data-validation/commit/974a2b1ae29487b0c4e5622bd22a713373c42f1a))
+* **cycle:** add `0.5%` margin on duration validation ([0578140](https://gitlab.com/hestia-earth/hestia-data-validation/commit/0578140c869ed513abaf2d14006ec1bfbf41ddd3))
+* **cycle:** validate missing site area and durations ([9805cb7](https://gitlab.com/hestia-earth/hestia-data-validation/commit/9805cb74674e2849ca1429f278eacc54074444b5))
+* handle group by `dates` ([48c5583](https://gitlab.com/hestia-earth/hestia-data-validation/commit/48c5583f5c3fc3e8613b371cd357b7ff49b661a5))
+
+
+### Bug Fixes
+
+* **cycle:** skip validate `siteDuration` for temporary crop ([c7c0a6e](https://gitlab.com/hestia-earth/hestia-data-validation/commit/c7c0a6e8519adc731db59ed1e180a623a283e967))
+
 ### [0.32.22](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.21...v0.32.22) (2025-03-04)
 
 
