@@ -541,7 +541,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_riceGrainInHuskFlooded_minimum_cycleDuration(cycle, site) if site else True,
         validate_animal_product_mapping(cycle),
         validate_duplicated_feed_inputs(cycle),
-        validate_maximum_cycleDuration(cycle),
+        cycle.get('aggregated', False) or validate_maximum_cycleDuration(cycle),
         validate_nested_existing_node(cycle, 'site'),
         validate_nested_existing_node(cycle, 'otherSites')
     ]) + flatten(
