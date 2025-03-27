@@ -1,5 +1,5 @@
 from typing import List
-from hestia_earth.schema import Completeness, SiteSiteType, TermTermType
+from hestia_earth.schema import Completeness, SiteSiteType, TermTermType, COMPLETENESS_MAPPING
 from hestia_earth.utils.model import filter_list_term_type
 from hestia_earth.utils.tools import list_sum, flatten, non_empty_list
 
@@ -139,3 +139,39 @@ def validate_completeness(cycle: dict, site=None, other_sites=[]):
         _validate_freshForage(cycle, site) if site else True,
         _validate_ingredient(cycle, site, other_sites) if site else True
     ])
+
+
+def _validate_completeness_blank_nodes_key(cycle: dict, list_key: str):
+    blank_nodes = cycle.get(list_key)
+    blank_node_type = blank_nodes[0].get('@type') or blank_nodes[0].get('type')
+    completeness = cycle.get('completeness')
+    completeness_mapping = COMPLETENESS_MAPPING.get(blank_node_type, {})
+
+    def validate(values: tuple):
+        index, blank_node = values
+        term = blank_node.get('term', {})
+        term_type = term.get('termType')
+        completeness_key = completeness_mapping.get(term_type)
+        value = blank_node.get('value')
+        has_value = value is not None and (not isinstance(value, list) or len(value) > 0)
+        return has_value or not completeness_key or not completeness.get(completeness_key) or {
+            'level': 'error',
+            'dataPath': f".{list_key}[{index}].value",
+            'message': 'must not be blank if complete',
+            'params': {
+                'term': term,
+                'expected': completeness_key
+            }
+        }
+
+    return _filter_list_errors(flatten(map(validate, enumerate(blank_nodes))))
+
+
+def validate_completeness_blank_nodes(cycle: dict):
+    # use the completeness mapping to validate the values provided
+    list_keys = ['animals', 'inputs', 'products', 'practices']
+    return _filter_list_errors(flatten([
+        _validate_completeness_blank_nodes_key(cycle, list_key)
+        for list_key in list_keys
+        if cycle.get(list_key)
+    ]))

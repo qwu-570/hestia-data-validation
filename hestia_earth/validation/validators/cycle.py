@@ -46,7 +46,7 @@ from .product import (
     validate_primary as validate_product_primary, validate_product_ha_functional_unit_ha, validate_product_yield,
     validate_excreta_product
 )
-from .completeness import validate_completeness
+from .completeness import validate_completeness, validate_completeness_blank_nodes
 from .transformation import (
     validate_previous_transformation, validate_transformation_excretaManagement, validate_linked_emission
 )
@@ -57,6 +57,7 @@ from .property import (
 
 
 _VALIDATE_LINKED_IA = os.getenv('VALIDATE_LINKED_IA', 'true') == 'true'
+_VALIDATE_COMPLETENESS_AREAS = os.getenv('VALIDATE_COMPLETENESS_AREAS', 'true') == 'true'
 
 SITE_TYPES_CROP_RESIDUE = [
     SiteSiteType.CROPLAND.value,
@@ -520,6 +521,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
     site = find_linked_node(node_map, cycle.get('site', {}))
     source = find_linked_node(node_map, cycle.get('defaultSource', {}))
     other_sites = non_empty_list([find_linked_node(node_map, s) for s in cycle.get('otherSites', [])])
+    is_aggregated = cycle.get('aggregated', False)
     return flatten([
         validate_cycle_dates(cycle),
         validate_date_lt_today(cycle, 'startDate'),
@@ -527,7 +529,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_linked_source_privacy(cycle, 'defaultSource', node_map),
         validate_private_has_source(cycle, 'defaultSource'),
         validate_cycleDuration(cycle) if _should_validate_cycleDuration(cycle) else True,
-        validate_completeness(cycle, site, other_sites) if 'completeness' in cycle else True,
+        validate_completeness(cycle, site, other_sites),
+        is_aggregated or not _VALIDATE_COMPLETENESS_AREAS or validate_completeness_blank_nodes(cycle),
         validate_crop_siteDuration(cycle),
         validate_siteDuration(cycle),
         validate_durations(cycle),
@@ -541,7 +544,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_riceGrainInHuskFlooded_minimum_cycleDuration(cycle, site) if site else True,
         validate_animal_product_mapping(cycle),
         validate_duplicated_feed_inputs(cycle),
-        cycle.get('aggregated', False) or validate_maximum_cycleDuration(cycle),
+        is_aggregated or validate_maximum_cycleDuration(cycle),
         validate_nested_existing_node(cycle, 'site'),
         validate_nested_existing_node(cycle, 'otherSites')
     ]) + flatten(
@@ -585,9 +588,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         ] if len(cycle.get('inputs', [])) > 0 else []) +
         ([
             # skip validation for aggregated Cycle as we only auto-generate IAs
-            cycle.get('aggregated', False) or
-            not _VALIDATE_LINKED_IA
-            or validate_linked_impact_assessment(cycle, node_map),
+            is_aggregated or not _VALIDATE_LINKED_IA or validate_linked_impact_assessment(cycle, node_map),
             validate_list_dates(cycle, 'products'),
             validate_list_dates_after(cycle, 'startDate', 'products', ['startDate', 'endDate', 'dates']),
             validate_list_dates_format(cycle, 'products'),

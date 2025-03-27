@@ -9,7 +9,8 @@ from hestia_earth.validation.validators.completeness import (
     _validate_cropland,
     _validate_material,
     _validate_freshForage,
-    _validate_ingredient
+    _validate_ingredient,
+    validate_completeness_blank_nodes
 )
 
 class_path = 'hestia_earth.validation.validators.completeness'
@@ -185,3 +186,81 @@ def test_validate_ingredient_error(*args):
             'siteType': 'agri-food processor'
         }
     }
+
+
+def test_validate_completeness_blank_nodes_valid():
+    with open(f"{fixtures_path}/completeness/blank-nodes/valid.json") as f:
+        data = json.load(f)
+    assert validate_completeness_blank_nodes(data) is True
+
+
+def test_validate_completeness_blank_nodes_invalid():
+    with open(f"{fixtures_path}/completeness/blank-nodes/invalid.json") as f:
+        data = json.load(f)
+    assert validate_completeness_blank_nodes(data) == [
+        {
+            'dataPath': '.animals[0].value',
+            'level': 'error',
+            'message': 'must not be blank if complete',
+            'params': {
+                'term': {
+                    '@id': 'chicken',
+                    '@type': 'Term',
+                    'termType': 'liveAnimal',
+                },
+                'expected': 'animalPopulation'
+            }
+        },
+        {
+            'dataPath': '.inputs[2].value',
+            'level': 'error',
+            'message': 'must not be blank if complete',
+            'params': {
+                'term': {
+                    '@id': 'diesel',
+                    '@type': 'Term',
+                    'termType': 'fuel',
+                },
+                'expected': 'electricityFuel'
+            }
+        },
+        {
+            'dataPath': '.products[0].value',
+            'level': 'error',
+            'message': 'must not be blank if complete',
+            'params': {
+                'term': {
+                    '@id': 'aboveGroundCropResidueTotal',
+                    '@type': 'Term',
+                    'termType': 'cropResidue',
+                },
+                'expected': 'cropResidue'
+            }
+        },
+        {
+            'dataPath': '.products[1].value',
+            'level': 'error',
+            'message': 'must not be blank if complete',
+            'params': {
+                'term': {
+                    '@id': 'aboveGroundCropResidueBurnt',
+                    '@type': 'Term',
+                    'termType': 'cropResidue',
+                },
+                'expected': 'cropResidue'
+            }
+        },
+        {
+            'dataPath': '.products[2].value',
+            'level': 'error',
+            'message': 'must not be blank if complete',
+            'params': {
+                'term': {
+                    '@id': 'aboveGroundCropResidueLeftOnField',
+                    '@type': 'Term',
+                    'termType': 'cropResidue',
+                },
+                'expected': 'cropResidue'
+            }
+        }
+    ]
