@@ -14,7 +14,8 @@ lint-commit:
   before_script:
     - npm install
   script:
-    - git fetch origin develop
+    # only fetch the last 100 commits on develop to check against
+    - git fetch origin develop --depth=100
     - npx commitlint --from=origin/develop
   except:
     - tags

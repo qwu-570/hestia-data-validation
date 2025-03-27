@@ -1,0 +1,128 @@
+{
+  "id": "3",
+  "type": "Cycle",
+  "name": "Generic Crop, seed - Australia - 1968-2008",
+  "functionalUnit": "1 ha",
+  "defaultSource": {
+    "id": "1",
+    "type": "Source"
+  },
+  "description": "cCTSRN0",
+  "site": {
+    "id": "1",
+    "type": "Site"
+  },
+  "dataPrivate": false,
+  "endDate": "2008-12",
+  "inputs": [
+    {
+      "@type": "Input",
+      "term": {
+        "@type": "Term",
+        "@id": "maizeGrain",
+        "termType": "crop"
+      }
+    },
+    {
+      "@type": "Input",
+      "term": {
+        "@type": "Term",
+        "@id": "wheatGrain",
+        "termType": "crop"
+      }
+    },
+    {
+      "@type": "Input",
+      "term": {
+        "@type": "Term",
+        "@id": "diesel",
+        "termType": "fuel"
+      },
+      "value": [10]
+    }
+  ],
+  "animals": [
+    {
+      "@type": "Animal",
+      "term": {
+        "@type": "Term",
+        "@id": "chicken",
+        "termType": "liveAnimal"
+      },
+      "referencePeriod": "average",
+      "value": 1,
+      "inputs": [
+        {
+          "@type": "Input",
+          "term": {
+            "@type": "Term",
+            "@id": "maizeGrain",
+            "termType": "crop"
+          }
+        },
+        {
+          "@type": "Input",
+          "term": {
+            "@type": "Term",
+            "@id": "wheatGrain",
+            "termType": "crop"
+          }
+        }
+      ],
+      "animalId": "animal-0"
+    }
+  ],
+  "products": [
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "termType": "cropResidue",
+        "@id": "aboveGroundCropResidueTotal"
+      },
+      "value": [120]
+    },
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "termType": "cropResidue",
+        "@id": "aboveGroundCropResidueBurnt"
+      },
+      "value": [50]
+    },
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "termType": "cropResidue",
+        "@id": "aboveGroundCropResidueLeftOnField"
+      },
+      "value": [50]
+    }
+  ],
+  "completeness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertiliser": true,
+    "water": true,
+    "cropResidue": true,
+    "animalFeed": true,
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "seed": true,
+    "pesticideVeterinaryDrug": true,
+    "liveAnimalInput": true,
+    "operation": true,
+    "soilAmendment": true,
+    "product": true,
+    "otherChemical": false,
+    "freshForage": false,
+    "ingredient": false,
+    "animalPopulation": false
+  },
+  "defaultMethodClassification": "modelled",
+  "defaultMethodClassificationDescription": "description"
+}
