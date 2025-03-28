@@ -1,0 +1,91 @@
+{
+  "@id": "site",
+  "@type": "Site",
+  "dataPrivate": true,
+  "siteType": "cropland",
+  "country": {
+    "@type": "Term",
+    "@id": "GADM-USA",
+    "name": "United States",
+    "termType": "region"
+  },
+  "region": {
+    "@type": "Term",
+    "termType": "region",
+    "name": "Napa (County), California, United States",
+    "@id": "GADM-USA.5.28_1"
+  },
+  "latitude": 38.4368549,
+  "longitude": -122.4022007,
+  "defaultMethodClassification": "physical measurement",
+  "defaultMethodClassificationDescription": "field experiment",
+  "management": [
+    {
+      "@type": "Management",
+      "term": {
+        "@type": "Term",
+        "@id": "genericGrassPlant",
+        "name": "Generic grass plant",
+        "termType": "landCover",
+        "units": "% area"
+      },
+      "value": 100,
+      "endDate": "2003-12-14",
+      "startDate": "1972-12-15",
+      "properties": [
+        {
+          "term": {
+            "@type": "Term",
+            "name": "Cover crop",
+            "termType": "property",
+            "@id": "coverCrop",
+            "units": "boolean"
+          },
+          "value": true,
+          "share": 100,
+          "@type": "Property",
+          "added": ["term", "value", "share"],
+          "addedVersion": ["0.67.1", "0.67.1", "0.67.1"]
+        }
+      ],
+      "added": ["term", "value", "endDate", "startDate", "properties"],
+      "addedVersion": ["0.67.1", "0.67.1", "0.67.1", "0.67.1", "0.67.1"]
+    },
+    {
+      "@type": "Management",
+      "term": {
+        "@type": "Term",
+        "@id": "grapesVine",
+        "name": "Grapes vine",
+        "termType": "landCover",
+        "units": "% area"
+      },
+      "value": 100,
+      "endDate": "2003-12-14",
+      "startDate": "1972-12-15",
+      "properties": [
+        {
+          "@type": "Property",
+          "term": {
+            "@type": "Term",
+            "@id": "rootingDepth",
+            "name": "Rooting depth",
+            "termType": "property",
+            "units": "meters"
+          },
+          "methodModel": {
+            "@type": "Term",
+            "@id": "globalCropWaterModel2008",
+            "name": "Global Crop Water Model (2008)",
+            "termType": "model"
+          },
+          "value": 1.8,
+          "added": ["term", "methodModel", "value"],
+          "addedVersion": ["0.67.1", "0.67.1", "0.67.1"]
+        }
+      ],
+      "added": ["term", "value", "endDate", "startDate", "properties"],
+      "addedVersion": ["0.67.1", "0.67.1", "0.67.1", "0.67.1", "0.67.1"]
+    }
+  ]
+}

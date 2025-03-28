@@ -227,11 +227,21 @@ def _formatDepth(depth: str):
     return str(int(depth)) if is_number(depth) else ''
 
 
+def _blank_node_properties_group(blank_node: dict):
+    def property_group(property: dict):
+        lookup = download_lookup(f"{TermTermType.PROPERTY.value}.csv")
+        return get_table_value(lookup, 'termid', property.get('term', {}).get('@id'), column_name('blankNodesGroup'))
+
+    properties = blank_node.get('properties', [])
+    return '-'.join(non_empty_list(map(property_group, properties)))
+
+
 def group_blank_nodes(nodes: list, by_sum: bool = True):
     """
     Group a list of blank nodes using:
     - the `depthUpper`, `depthLower`, `startDate`, `endDate`, `dates`
     - the lookup group `sumMax100Group` or `sumIs100Group` if specified
+    - the lookup group `blankNodesGroup` on properties if any
 
     Parameters
     ----------
@@ -253,7 +263,8 @@ def group_blank_nodes(nodes: list, by_sum: bool = True):
             _formatDepth(blank_node.get('depthLower', '')),
             blank_node.get('startDate'),
             blank_node.get('endDate'),
-            '-'.join(blank_node.get('dates') or [])
+            '-'.join(blank_node.get('dates') or []),
+            _blank_node_properties_group(blank_node)
         ] + ([
             sum_below_100_group,
             sum_equal_100_group

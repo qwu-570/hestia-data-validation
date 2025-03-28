@@ -1056,6 +1056,10 @@ def test_validate_list_sum_100_percent_valid():
         site = json.load(f)
     assert validate_list_sum_100_percent(site, 'measurements') is True
 
+    with open(f"{fixtures_folder}/list-values-sum-100/management/with-properties/valid.json") as f:
+        site = json.load(f)
+    assert validate_list_sum_100_percent(site, 'management') is True
+
 
 def test_validate_list_sum_100_percent_invalid():
     with open(f"{fixtures_folder}/list-values-sum-100/practices/total-110.json") as f:
