@@ -236,6 +236,20 @@ def _blank_node_properties_group(blank_node: dict):
     return '-'.join(non_empty_list(map(property_group, properties)))
 
 
+def _blank_node_sum_groups(blank_node: dict, allow_sum_100: bool = True):
+    term = blank_node.get('term', {})
+    lookup = download_lookup(f"{term.get('termType')}.csv")
+    sum_below_100_group = get_table_value(lookup, 'termid', term.get('@id'), column_name('sumMax100Group')) \
+        if lookup is not None else None
+    sum_equal_100_group = get_table_value(lookup, 'termid', term.get('@id'), column_name('sumIs100Group')) \
+        if lookup is not None else None
+
+    return {
+        'sumMax100Group': sum_below_100_group or (sum_equal_100_group if not allow_sum_100 else None),
+        'sumIs100Group': sum_equal_100_group if allow_sum_100 else None
+    }
+
+
 def group_blank_nodes(nodes: list, by_sum: bool = True):
     """
     Group a list of blank nodes using:
@@ -252,36 +266,27 @@ def group_blank_nodes(nodes: list, by_sum: bool = True):
     """
     def group_by(group: dict, values: tuple):
         index, blank_node = values
-        term = blank_node.get('term', {})
-        lookup = download_lookup(f"{term.get('termType')}.csv")
-        sum_below_100_group = get_table_value(lookup, 'termid', term.get('@id'), column_name('sumMax100Group')) \
-            if lookup is not None else None
-        sum_equal_100_group = get_table_value(lookup, 'termid', term.get('@id'), column_name('sumIs100Group')) \
-            if lookup is not None else None
+        properties_group = _blank_node_properties_group(blank_node)
+        # note: grouping of `properties` disables the grouping == 100
+        sum_groups = _blank_node_sum_groups(blank_node, allow_sum_100=not properties_group)
         keys = non_empty_list([
             _formatDepth(blank_node.get('depthUpper', '')),
             _formatDepth(blank_node.get('depthLower', '')),
             blank_node.get('startDate'),
             blank_node.get('endDate'),
             '-'.join(blank_node.get('dates') or []),
-            _blank_node_properties_group(blank_node)
-        ] + ([
-            sum_below_100_group,
-            sum_equal_100_group
-        ] if by_sum else []))
+            properties_group
+        ] + (list(sum_groups.values()) if by_sum else []))
         key = '-'.join(keys) if len(keys) > 0 else 'default'
 
         if not by_sum or all([
             blank_node.get('value', []),
-            any([sum_below_100_group, sum_equal_100_group])
+            any(list(sum_groups.values()))
         ]):
             group[key] = group.get(key, []) + [{
                 'index': index,
                 'node': blank_node
-            } | ({
-                'sumMax100Group': sum_below_100_group,
-                'sumIs100Group': sum_equal_100_group
-            } if by_sum else {})]
+            } | (sum_groups if by_sum else {})]
 
         return group
 
