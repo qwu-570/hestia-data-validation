@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.32.25](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.24...v0.32.25) (2025-03-28)
+
+
+### Features
+
+* **completeness:** validate completeness areas on Cycle ([e0f233d](https://gitlab.com/hestia-earth/hestia-data-validation/commit/e0f233d479285b5c1fdfa5e507c78af194009885))
+* **cycle:** validate sum of inputs and products must not sum over 100% ([acd5b93](https://gitlab.com/hestia-earth/hestia-data-validation/commit/acd5b938b27cf5a73b45beff3ba0a1a3ba1288a8))
+* **shared:** handle grouping of properties using `blankNodesGroup` ([433e86e](https://gitlab.com/hestia-earth/hestia-data-validation/commit/433e86ee915a3a01316ae79596a7a51f95adb840))
+
 ### [0.32.24](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.23...v0.32.24) (2025-03-26)
 
 
