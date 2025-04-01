@@ -93,6 +93,6 @@ def get_all_terms():
 
 
 def preload_all_terms():
-    global _CACHE
+    global _CACHE  # noqa: F824
     _CACHE = (_load_results() if ENABLE_MOCKING else None) or get_all_terms()
     return _CACHE

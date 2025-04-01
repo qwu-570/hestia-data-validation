@@ -32,7 +32,7 @@ def _caching_key(func_name: str, args: dict):
 
 
 def _run_with_cache(func_name: str, args: dict, func):
-    global _caching
+    global _caching  # noqa: F824
     key = _caching_key(func_name, args)
     _caching[key] = _caching.get(key, func())
     return _caching[key]
