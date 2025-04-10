@@ -23,7 +23,7 @@ from .infrastructure import validate_lifespan
 from .measurement import (
     validate_soilTexture, validate_depths, validate_required_depths, validate_term_unique,
     validate_require_startDate_endDate, validate_with_models, validate_value_length,
-    validate_pond_measurements, validate_water_salinity
+    validate_water_measurements, validate_water_salinity
 )
 from .property import (
     validate_all as validate_properties
@@ -234,7 +234,7 @@ def validate_site(site: dict, node_map: dict = {}):
             validate_require_startDate_endDate(site, 'measurements'),
             validate_with_models(site, 'measurements'),
             validate_value_length(site, 'measurements'),
-            validate_pond_measurements(site, 'measurements'),
+            validate_water_measurements(site, 'measurements'),
             validate_water_salinity(site, 'measurements'),
         ] if len(site.get('measurements', [])) > 0 else []) +
         ([

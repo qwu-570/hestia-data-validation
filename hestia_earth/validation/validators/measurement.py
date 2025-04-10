@@ -10,13 +10,18 @@ from .shared import need_validate_coordinates, value_difference, _parse_node_val
 
 
 SOIL_TEXTURE_IDS = ['sandContent', 'siltContent', 'clayContent']
-
 MEASUREMENTS_MODELS = {
     'precipitationAnnual': {'model': 'geospatialDatabase', 'runByYear': True},
     'precipitationLongTermAnnualMean': {'model': 'geospatialDatabase', 'runByYear': False},
     'temperatureAnnual': {'model': 'geospatialDatabase', 'runByYear': True},
     'temperatureLongTermAnnualMean': {'model': 'geospatialDatabase', 'runByYear': False}
 }
+WATER_SITE_TYPES = [
+    SiteSiteType.POND.value,
+    SiteSiteType.RIVER_OR_STREAM.value,
+    SiteSiteType.LAKE.value,
+    SiteSiteType.SEA_OR_OCEAN.value,
+]
 
 
 def _group_measurement_key(measurement: dict):
@@ -212,8 +217,8 @@ def validate_value_length(site: dict, list_key: str):
     return _filter_list_errors(flatten(map(validate, enumerate(site.get(list_key, [])))))
 
 
-def validate_pond_measurements(site: dict, list_key: str):
-    site_type_valid = site.get('siteType') in [SiteSiteType.POND.value]
+def validate_water_measurements(site: dict, list_key: str):
+    site_type_valid = site.get('siteType') in WATER_SITE_TYPES
     nodes = site.get(list_key, [])
     term_ids = ['salineWater', 'freshWater', 'brackishWater', 'waterSalinity']
     has_node = any([find_term_match(nodes, term_id) for term_id in term_ids])
@@ -235,12 +240,7 @@ _ALLOWED_SALINITY = {
 
 
 def validate_water_salinity(site: dict, list_key: str):
-    site_type_valid = site.get('siteType') in [
-        SiteSiteType.POND.value,
-        SiteSiteType.RIVER_OR_STREAM.value,
-        SiteSiteType.LAKE.value,
-        SiteSiteType.SEA_OR_OCEAN.value,
-    ]
+    site_type_valid = site.get('siteType') in WATER_SITE_TYPES
     nodes = site.get(list_key, [])
     waterSalinity = list_sum(find_term_match(nodes, 'waterSalinity', {}).get('value', []), None)
     valid_saline_ids = non_empty_list([
