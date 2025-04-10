@@ -1,5 +1,5 @@
 from typing import List
-from hestia_earth.schema import Completeness, SiteSiteType, TermTermType, COMPLETENESS_MAPPING
+from hestia_earth.schema import Completeness, SiteSiteType, TermTermType, CompletenessField, COMPLETENESS_MAPPING
 from hestia_earth.utils.model import filter_list_term_type
 from hestia_earth.utils.tools import list_sum, flatten, non_empty_list
 
@@ -14,7 +14,7 @@ def _validate_completeness_fields(fields: List[str]):
 
 def _validate_cropland(data_completeness: dict, site: dict):
     validate_keys = [
-        'animalFeed',
+        CompletenessField.ANIMALFEED.value,
         TermTermType.EXCRETA.value
     ]
     _validate_completeness_fields(validate_keys)
@@ -54,7 +54,7 @@ def _has_terms(blank_nodes: list, term_ids: list, allow_no_value: bool = True):
 
 
 def _validate_material(cycle: dict):
-    completenes_key = TermTermType.MATERIAL.value
+    completenes_key = CompletenessField.MATERIAL.value
     _validate_completeness_fields([completenes_key])
 
     is_complete = cycle.get('completeness', {}).get(completenes_key, False)
@@ -70,7 +70,7 @@ def _validate_material(cycle: dict):
 
 
 def _validate_freshForage(cycle: dict, site: dict):
-    completenes_key = 'freshForage'
+    completenes_key = CompletenessField.FRESHFORAGE.value
     _validate_completeness_fields([completenes_key])
 
     is_complete = cycle.get('completeness', {}).get(completenes_key, False)
@@ -98,7 +98,7 @@ def _validate_freshForage(cycle: dict, site: dict):
 
 
 def _validate_ingredient(cycle: dict, site: dict, other_sites: list = []):
-    completenes_key = 'ingredient'
+    completenes_key = CompletenessField.INGREDIENT.value
     _validate_completeness_fields([completenes_key])
 
     is_complete = cycle.get('completeness', {}).get(completenes_key, False)
@@ -130,11 +130,29 @@ def _validate_ingredient(cycle: dict, site: dict, other_sites: list = []):
     )
 
 
+def _validate_animalPopulation(cycle: dict):
+    completenes_key = CompletenessField.ANIMALPOPULATION.value
+    _validate_completeness_fields([completenes_key])
+
+    is_complete = cycle.get('completeness', {}).get(completenes_key, False)
+
+    animal_products = filter_list_term_type(cycle.get('products', []), [
+        TermTermType.LIVEANIMAL, TermTermType.LIVEAQUATICSPECIES
+    ])
+
+    return not is_complete or not animal_products or bool(cycle.get('animals')) or {
+        'level': 'error',
+        'dataPath': f".completeness.{completenes_key}",
+        'message': 'animal population must not be complete'
+    }
+
+
 def validate_completeness(cycle: dict, site=None, other_sites=[]):
     data_completeness = cycle.get('completeness', {})
     return _filter_list_errors([
         _validate_all_values(data_completeness),
         _validate_material(cycle),
+        _validate_animalPopulation(cycle),
         _validate_cropland(data_completeness, site) if site else True,
         _validate_freshForage(cycle, site) if site else True,
         _validate_ingredient(cycle, site, other_sites) if site else True
