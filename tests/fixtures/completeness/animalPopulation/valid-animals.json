@@ -1,0 +1,71 @@
+{
+  "id": "id",
+  "type": "Cycle",
+  "name": "cycle",
+  "functionalUnit": "1 ha",
+  "site": {
+    "id": "1",
+    "type": "Site",
+    "siteType": "permanent pasture"
+  },
+  "dataPrivate": true,
+  "endDate": "2012",
+  "animals": [
+    {
+      "@type": "Animal",
+      "term": {
+        "@type": "Term",
+        "@id": "buffaloBull",
+        "termType": "liveAnimal"
+      },
+      "referencePeriod": "average",
+      "value": 1,
+      "animalId": "animal-0"
+    }
+  ],
+  "products": [
+    {
+      "@type": "Product",
+      "term": {
+        "@id": "cattleBeef",
+        "@type": "Term",
+        "name": "Cattle (beef)",
+        "units": "number",
+        "termType": "liveAnimal"
+      },
+      "value": [10]
+    },
+    {
+      "@type": "Product",
+      "term": {
+        "@type": "Term",
+        "@id": "excretaKgN",
+        "termType": "excreta"
+      }
+    }
+  ],
+  "completeness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertiliser": true,
+    "water": true,
+    "cropResidue": true,
+    "animalFeed": true,
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "seed": true,
+    "pesticideVeterinaryDrug": true,
+    "liveAnimalInput": true,
+    "operation": true,
+    "soilAmendment": true,
+    "product": true,
+    "otherChemical": false,
+    "freshForage": true,
+    "ingredient": false,
+    "animalPopulation": true
+  },
+  "defaultMethodClassification": "modelled",
+  "defaultMethodClassificationDescription": "description"
+}
