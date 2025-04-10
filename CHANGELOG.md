@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.32.26](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.25...v0.32.26) (2025-04-10)
+
+
+### Features
+
+* **completeness:** validate `animalPopulation` ([5446084](https://gitlab.com/hestia-earth/hestia-data-validation/commit/5446084f94bc516b7746dfa3eed51588cdea0e7e))
+* **cycle:** add validation product used as input ([4e16af1](https://gitlab.com/hestia-earth/hestia-data-validation/commit/4e16af1dbefdec9b1169e5e8a9708863d456d269))
+* **measurement:** extend validation on all water siteType ([af15621](https://gitlab.com/hestia-earth/hestia-data-validation/commit/af156216c1e80f762bcf9d884eb5c1c81d35df20))
+
 ### [0.32.25](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.24...v0.32.25) (2025-03-28)
 
 
