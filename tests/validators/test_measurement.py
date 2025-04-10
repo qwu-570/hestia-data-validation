@@ -7,7 +7,7 @@ from tests.utils import fixtures_path
 from hestia_earth.validation.validators.measurement import (
     validate_soilTexture, validate_depths, validate_term_unique,
     validate_require_startDate_endDate, validate_with_models, validate_value_length, validate_required_depths,
-    validate_pond_measurements, validate_water_salinity
+    validate_water_measurements, validate_water_salinity
 )
 
 fixtures_folder = os.path.join(fixtures_path, 'measurement')
@@ -253,20 +253,20 @@ def test_validate_required_depths_error():
     }
 
 
-def test_validate_pond_measurements_valid():
+def test_validate_water_measurements_valid():
     # site is not pond => valid
     node = {'siteType': SiteSiteType.CROPLAND.value}
-    assert validate_pond_measurements(node, 'measurements') is True
+    assert validate_water_measurements(node, 'measurements') is True
 
     with open(f"{fixtures_folder}/pond-measurements/valid.json") as f:
         node = json.load(f)
-    assert validate_pond_measurements(node, 'measurements') is True
+    assert validate_water_measurements(node, 'measurements') is True
 
 
-def test_validate_pond_measurements_invalid():
+def test_validate_water_measurements_invalid():
     with open(f"{fixtures_folder}/pond-measurements/invalid.json") as f:
         node = json.load(f)
-    assert validate_pond_measurements(node, 'measurements') == {
+    assert validate_water_measurements(node, 'measurements') == {
         'level': 'error',
         'dataPath': '.measurements',
         'message': 'must specify water type for ponds',
