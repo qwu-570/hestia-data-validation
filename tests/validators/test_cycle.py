@@ -26,7 +26,8 @@ from hestia_earth.validation.validators.cycle import (
     validate_animal_product_mapping,
     validate_requires_substrate,
     validate_maximum_cycleDuration,
-    validate_riceGrainInHuskFlooded_minimum_cycleDuration
+    validate_riceGrainInHuskFlooded_minimum_cycleDuration,
+    validate_primary_product_input
 )
 
 fixtures_folder = os.path.join(fixtures_path, 'cycle')
@@ -632,5 +633,27 @@ def test_validate_riceGrainInHuskFlooded_minimum_cycleDuration_invalid():
         'params': {
             'expected': 111,
             'current': 100
+        }
+    }
+
+
+def test_validate_primary_product_input_valid():
+    # no products should be valid
+    assert validate_primary_product_input({}, {}) is True
+
+    with open(f"{fixtures_folder}/primary-product-as-input/valid.json") as f:
+        cycle = json.load(f)
+    assert validate_primary_product_input(cycle, cycle.get('site')) is True
+
+
+def test_validate_primary_product_input_invalid():
+    with open(f"{fixtures_folder}/primary-product-as-input/invalid.json") as f:
+        cycle = json.load(f)
+    assert validate_primary_product_input(cycle, cycle.get('site')) == {
+        'level': 'error',
+        'dataPath': '',
+        'message': 'primary product cannot be an input',
+        'params': {
+            'siteType': 'agri-food processor'
         }
     }

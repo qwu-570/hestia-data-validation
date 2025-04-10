@@ -1,5 +1,5 @@
 -r requirements.txt
 boto3
 botocore
-hestia_earth.models>=0.65.0
-hestia_earth.earth_engine>=0.4.7
+hestia_earth.models>=0.69.0
+hestia_earth.earth_engine>=0.4.8
