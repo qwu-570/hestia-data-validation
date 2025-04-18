@@ -147,7 +147,8 @@ def validate_product_yield(
 def _excreta_term_ids(term: dict, column: str, group_key: str):
     lookup = download_lookup(f"{term.get('termType')}.csv")
     value = get_table_value(lookup, 'termid', term.get('@id'), column_name(column))
-    return extract_grouped_data(value, group_key) or []
+    # handle using `|` to allow multiple values
+    return non_empty_list((extract_grouped_data(value, group_key) or '').split('|'))
 
 
 def _grouped_excreta_term_ids(term: dict, group_keys: list):
@@ -166,7 +167,7 @@ def _grouped_excreta_term_ids(term: dict, group_keys: list):
     # include `default` key if no values found
     return {
         units: grouped_values.get(units, []) + (
-            [_excreta_term_ids(term, column, 'default')] if not grouped_values.get(units) else []
+            _excreta_term_ids(term, column, 'default') if not grouped_values.get(units) else []
         )
         for units, column in grouped_columns.items()
     }

@@ -47,7 +47,6 @@ test:
     AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID_RO
     AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY_RO
   before_script:
-    - source envs/.dev.env
     - pip install -r requirements-test.txt
   script:
     - pytest -n 5 --cov-config=.coveragerc --cov-report term --cov-report html --cov-report xml --cov=./ --cov-fail-under=95
@@ -65,7 +64,6 @@ test:
 build-mocking:
   stage: build
   script:
-    - source envs/.${CI_COMMIT_REF_NAME}.env || source envs/.master.env
     - python build_mocking.py search-results.json
   artifacts:
     paths:
