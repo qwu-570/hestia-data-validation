@@ -173,6 +173,21 @@ def test_validate_no_tillage_invalid():
         'message': 'is not allowed in combination with noTillage'
     }
 
+    with open(f"{fixtures_folder}/noTillage/invalid-operation.json") as f:
+        data = json.load(f)
+    assert validate_no_tillage(data.get('nodes')) == {
+        'level': 'error',
+        'dataPath': '.practices',
+        'message': 'must contain a tillage practice',
+        'params': {
+            'term': {
+                '@type': 'Term',
+                '@id': 'tillingMachineUnspecified',
+                'termType': 'operation'
+            }
+        }
+    }
+
 
 def test_validate_tillage_site_type_valid():
     # no practices should be valid
