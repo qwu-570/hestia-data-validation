@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.32.27](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.26...v0.32.27) (2025-04-22)
+
+
+### Features
+
+* **practice:** validate agri-food processor requires primary processing operation ([ef7bfed](https://gitlab.com/hestia-earth/hestia-data-validation/commit/ef7bfedcbdccd09d72d6fe8d1c04afae5aac1ee9))
+* **practice:** validate tillage operation requires tillage practice ([825c005](https://gitlab.com/hestia-earth/hestia-data-validation/commit/825c005489c76413ce62d93a4a2407a5d03b0370))
+* **product:** handle multiple allowed excreta products ([7872af1](https://gitlab.com/hestia-earth/hestia-data-validation/commit/7872af1e42ebdbe7c111886d2fcab7d3717db549))
+* validate lists `country` and `region` ([e1a5173](https://gitlab.com/hestia-earth/hestia-data-validation/commit/e1a517387fe217abbd8e3e55d256dd270860b60e))
+
 ### [0.32.26](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.25...v0.32.26) (2025-04-10)
 
 
