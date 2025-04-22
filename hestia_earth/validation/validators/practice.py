@@ -48,19 +48,15 @@ def validate_waterRegime_rice_products(cycle: dict, list_key: str = 'practices')
     is_rice_product = primary_product_id in all_rice_product_ids
 
     practice_term_type = TermTermType.WATERREGIME.value
-    lookup = download_lookup(f"{practice_term_type}.csv")
 
     def validate(values: tuple):
         index, practice = values
         term = practice.get('term', {})
-        term_id = term.get('@id')
         term_type = term.get('termType')
         has_value = list_sum(practice.get('value') or [0], 0) > 0
-        allowed_product_ids = (
-            get_table_value(lookup, 'termid', term_id, column_name('allowedRiceTermIds')) or ''
-        ).split(';')
-        allowed = primary_product_id in allowed_product_ids
-        return term_type != practice_term_type or not has_value or allowed or {
+        allowed_product_ids = (get_term_lookup_value(term, 'allowedRiceTermIds') or '').split(';')
+        is_allowed = primary_product_id in allowed_product_ids
+        return term_type != practice_term_type or not has_value or is_allowed or {
             'level': 'error',
             'dataPath': f".{list_key}[{index}].term",
             'message': 'rice products not allowed for this water regime practice',
@@ -122,20 +118,40 @@ NB_TILLAGES_ID = 'numberOfTillages'
 
 
 def _practice_is_tillage(practice: dict):
-    term_id = practice.get('term', {}).get('@id')
+    term = practice.get('term', {})
     term_type = practice.get('term', {}).get('termType')
-    return True if term_type == TermTermType.OPERATION.value and get_table_value(
-        download_lookup('operation.csv'), 'termid', term_id, column_name('isTillage')) else False
+    return True if term_type == TermTermType.OPERATION.value and get_term_lookup_value(term, 'isTillage') else False
 
 
 def validate_no_tillage(practices: list):
-    no_tillage = find_term_match(practices, NO_TILLAGE_ID, None)
+    tillage_practices = filter_list_term_type(practices, TermTermType.TILLAGE)
+    no_tillage = find_term_match(tillage_practices, NO_TILLAGE_ID, None)
     no_value = list_sum(no_tillage.get('value', [100]), 100) if no_tillage else 0
-    return _filter_list_errors([{
-        'level': 'error',
-        'dataPath': f".practices[{index}]",
-        'message': f"is not allowed in combination with {NO_TILLAGE_ID}"
-    } for index, p in enumerate(practices) if _practice_is_tillage(p)] if no_value == 100 else [])
+
+    operation_tillage_practices = [
+        (index, practice)
+        for index, practice in enumerate(practices) if _practice_is_tillage(practice)
+    ]
+
+    return _filter_list_errors([
+        {
+            'level': 'error',
+            'dataPath': f".practices[{index}]",
+            'message': f"is not allowed in combination with {NO_TILLAGE_ID}"
+        } for index, p in operation_tillage_practices
+    ]) if no_value == 100 else (
+        {
+            'level': 'error',
+            'dataPath': '.practices',
+            'message': 'must contain a tillage practice',
+            'params': {
+                'term': operation_tillage_practices[0][1].get('term')
+            }
+        } if all([
+            len(operation_tillage_practices) > 0,
+            len(tillage_practices) == 0,
+        ]) else True
+    )
 
 
 _TILLAGE_SITE_TYPES = [

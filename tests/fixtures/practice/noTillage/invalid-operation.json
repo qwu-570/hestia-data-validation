@@ -1,0 +1,12 @@
+{
+  "nodes": [
+    {
+      "type": "Practice",
+      "term": {
+        "@id": "tillingMachineUnspecified",
+        "@type": "Term",
+        "termType": "operation"
+      }
+    }
+  ]
+}
