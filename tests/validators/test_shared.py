@@ -13,6 +13,7 @@ from hestia_earth.validation.validators.shared import (
     validate_country,
     validate_region_in_country,
     validate_is_region,
+    validate_list_country_region,
     validate_area,
     validate_coordinates,
     need_validate_coordinates,
@@ -390,6 +391,37 @@ def test_validate_is_region_invalid():
         'dataPath': '.region',
         'message': 'must not be a country'
     }
+
+
+def test_validate_list_country_region_valid():
+    with open(f"{fixtures_folder}/list-country-region/valid.json") as f:
+        node = json.load(f)
+    assert validate_list_country_region(node, 'inputs') is True
+
+
+def test_validate_list_country_region_invalid():
+    with open(f"{fixtures_folder}/list-country-region/invalid.json") as f:
+        node = json.load(f)
+    assert validate_list_country_region(node, 'inputs') == [
+        {
+            'level': 'error',
+            'dataPath': '.inputs[0].country',
+            'message': 'must be a country'
+        },
+        {
+            'level': 'error',
+            'dataPath': '.inputs[0].region',
+            'message': 'must not be a country'
+        },
+        {
+            'level': 'error',
+            'dataPath': '.inputs[0].region',
+            'message': 'must be within the country',
+            'params': {
+                'country': None
+            }
+        }
+    ]
 
 
 def test_validate_area_valid():

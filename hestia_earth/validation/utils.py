@@ -32,7 +32,7 @@ def _list_except_item(values: list, item):
 
 def update_error_path(error: dict, key: str, index=None):
     path = f".{key}[{index}]{error.get('dataPath')}" if index is not None else f".{key}{error.get('dataPath')}"
-    return {**error, **{'dataPath': path}}
+    return error | {'dataPath': path}
 
 
 def _safe_cast(val, to_type, default=None):
