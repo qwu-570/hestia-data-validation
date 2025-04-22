@@ -20,7 +20,8 @@ from .shared import (
     validate_list_percent_requires_value,
     validate_list_valueType,
     validate_other_model,
-    validate_nested_existing_node
+    validate_nested_existing_node,
+    validate_list_country_region
 )
 from .animal import (
     validate_has_animals,
@@ -583,6 +584,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_other_model(cycle, 'emissions')
         ] if len(cycle.get('emissions', [])) > 0 else []) +
         ([
+            validate_list_country_region(cycle, 'inputs'),
             validate_list_dates(cycle, 'inputs'),
             validate_list_dates_after(cycle, 'startDate', 'inputs', ['startDate', 'endDate', 'dates']),
             validate_list_dates_format(cycle, 'inputs'),

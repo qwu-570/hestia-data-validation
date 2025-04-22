@@ -39,6 +39,7 @@ def test_validate_cycle_valid(*args):
     with open(f"{fixtures_folder}/valid.json") as f:
         node = json.load(f)
     results = validate_cycle(node)
+    print(results)
     assert all([r is True for r in results])
 
 

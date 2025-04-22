@@ -354,7 +354,7 @@ def validate_list_valueType(node: dict, list_key: str):
 def validate_is_region(node: dict, region_key='region'):
     region_id = node.get(region_key, {}).get('@id', '')
     level = id_to_level(region_id)
-    return level > 0 or {
+    return region_id == '' or level > 0 or {
         'level': 'error',
         'dataPath': f".{region_key}",
         'message': 'must not be a country'
@@ -364,7 +364,7 @@ def validate_is_region(node: dict, region_key='region'):
 def validate_region_in_country(node: dict, region_key='region'):
     country = node.get('country', {})
     region_id = node.get(region_key, {}).get('@id', '')
-    return region_id[0:8] == country.get('@id') or {
+    return region_id == '' or region_id[0:8] == country.get('@id') or {
         'level': 'error',
         'dataPath': f".{region_key}",
         'message': 'must be within the country',
@@ -378,11 +378,34 @@ def validate_country(node: dict):
     country_id = node.get('country', {}).get('@id', '')
     # handle additional regions used as country, like region-world
     is_region = country_id.startswith('region-')
-    return is_region or bool(re.search(r'GADM-[A-Z]{3}$', country_id)) or {
+    return country_id == '' or is_region or bool(re.search(r'GADM-[A-Z]{3}$', country_id)) or {
         'level': 'error',
         'dataPath': '.country',
         'message': 'must be a country'
     }
+
+
+def validate_country_region(node: dict):
+    return _filter_list_errors([
+        validate_country(node),
+        validate_is_region(node),
+        validate_region_in_country(node)
+    ])
+
+
+def validate_list_country_region(node: dict, list_key: str):
+    def validate(values: tuple):
+        index, blank_node = values
+        errors = [
+            validate_country(blank_node),
+            validate_is_region(blank_node),
+            validate_region_in_country(blank_node)
+        ]
+        errors = [update_error_path(error, list_key, index) for error in errors if error is not True]
+        print(errors)
+        return _filter_list_errors(errors)
+
+    return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
 
 
 def need_validate_coordinates(node: dict): return gee_is_enabled() and 'latitude' in node and 'longitude' in node
