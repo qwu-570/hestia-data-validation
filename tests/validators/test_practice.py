@@ -17,7 +17,8 @@ from hestia_earth.validation.validators.practice import (
     validate_pastureGrass_key_termType,
     validate_pastureGrass_key_value,
     validate_has_pastureGrass,
-    validate_permanent_crop_productive_phase
+    validate_permanent_crop_productive_phase,
+    validate_processing_operation
 )
 
 class_path = 'hestia_earth.validation.validators.practice'
@@ -317,7 +318,7 @@ def test_validate_has_pastureGrass_invalid():
 
 
 def test_validate_permanent_crop_productive_phase_valid():
-    # no products is valid
+    # no practices is valid
     assert validate_permanent_crop_productive_phase({}, 'practices') is True
 
     with open(f"{fixtures_folder}/productivePhasePermanentCrops/valid.json") as f:
@@ -340,4 +341,27 @@ def test_validate_permanent_crop_productive_phase_invalid():
         'level': 'error',
         'dataPath': '.practices',
         'message': 'must add the term productivePhasePermanentCrops'
+    }
+
+
+def test_validate_processing_operation_valid():
+    # no practices is valid
+    assert validate_processing_operation({}, {}) is True
+
+    with open(f"{fixtures_folder}/processingOperation/valid.json") as f:
+        data = json.load(f)
+    assert validate_processing_operation(data, data.get('site'), 'practices') is True
+
+    with open(f"{fixtures_folder}/processingOperation/valid-cropland.json") as f:
+        data = json.load(f)
+    assert validate_processing_operation(data, data.get('site'), 'practices') is True
+
+
+def test_validate_processing_operation_invalid():
+    with open(f"{fixtures_folder}/processingOperation/invalid.json") as f:
+        data = json.load(f)
+    assert validate_processing_operation(data, data.get('site'), 'practices') == {
+        'level': 'error',
+        'dataPath': '.practices',
+        'message': 'must have a primary processing operation'
     }

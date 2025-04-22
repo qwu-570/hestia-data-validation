@@ -39,7 +39,8 @@ from .practice import (
     validate_tillage_values,
     validate_waterRegime_rice_products,
     validate_croppingDuration_riceGrainInHuskFlooded,
-    validate_permanent_crop_productive_phase
+    validate_permanent_crop_productive_phase,
+    validate_processing_operation
 )
 from .product import (
     validate_economicValueShare, validate_value_empty, validate_value_0,
@@ -660,7 +661,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_has_pastureGrass(cycle, site, 'practices') if site else True,
             validate_waterRegime_rice_products(cycle),
             validate_croppingDuration_riceGrainInHuskFlooded(cycle),
-            validate_permanent_crop_productive_phase(cycle, 'practices')
+            validate_permanent_crop_productive_phase(cycle, 'practices'),
+            validate_processing_operation(cycle, site, 'practices') if site else True
         ] if len(cycle.get('practices', [])) > 0 else []) +
         ([
             validate_volatileSolidsContent(cycle, 'animals'),

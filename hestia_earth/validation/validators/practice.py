@@ -265,3 +265,18 @@ def validate_permanent_crop_productive_phase(cycle: dict, list_key: str = 'pract
         'dataPath': f".{list_key}",
         'message': f"must add the term {practice_id}"
     }
+
+
+def validate_processing_operation(cycle: dict, site: dict, list_key: str = 'practices'):
+    has_processing_operation = any([
+        not not get_term_lookup_value(p.get('term', {}), 'isProcessingOperation')
+        for p in cycle.get(list_key, []) if all([
+            p.get('primary', False),
+            p.get('term', {}).get('termType') == TermTermType.OPERATION.value
+        ])
+    ])
+    return site.get('siteType') != SiteSiteType.AGRI_FOOD_PROCESSOR.value or has_processing_operation or {
+        'level': 'error',
+        'dataPath': f".{list_key}",
+        'message': 'must have a primary processing operation'
+    }
