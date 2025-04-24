@@ -226,7 +226,7 @@ def test_validate_completeness_blank_nodes_invalid():
         data = json.load(f)
     assert validate_completeness_blank_nodes(data) == [
         {
-            'dataPath': '.animals[0].value',
+            'dataPath': '.animals[0]',
             'level': 'error',
             'message': 'must not be blank if complete',
             'params': {
@@ -239,7 +239,7 @@ def test_validate_completeness_blank_nodes_invalid():
             }
         },
         {
-            'dataPath': '.inputs[2].value',
+            'dataPath': '.inputs[2]',
             'level': 'error',
             'message': 'must not be blank if complete',
             'params': {
@@ -252,7 +252,7 @@ def test_validate_completeness_blank_nodes_invalid():
             }
         },
         {
-            'dataPath': '.products[0].value',
+            'dataPath': '.products[0]',
             'level': 'error',
             'message': 'must not be blank if complete',
             'params': {
@@ -265,7 +265,7 @@ def test_validate_completeness_blank_nodes_invalid():
             }
         },
         {
-            'dataPath': '.products[1].value',
+            'dataPath': '.products[1]',
             'level': 'error',
             'message': 'must not be blank if complete',
             'params': {
@@ -278,7 +278,7 @@ def test_validate_completeness_blank_nodes_invalid():
             }
         },
         {
-            'dataPath': '.products[2].value',
+            'dataPath': '.products[2]',
             'level': 'error',
             'message': 'must not be blank if complete',
             'params': {
