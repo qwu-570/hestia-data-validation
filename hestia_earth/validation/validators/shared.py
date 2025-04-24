@@ -402,7 +402,6 @@ def validate_list_country_region(node: dict, list_key: str):
             validate_region_in_country(blank_node)
         ]
         errors = [update_error_path(error, list_key, index) for error in errors if error is not True]
-        print(errors)
         return _filter_list_errors(errors)
 
     return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
