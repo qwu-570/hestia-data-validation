@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.32.28](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.27...v0.32.28) (2025-04-24)
+
+
+### Bug Fixes
+
+* **completeness:** set blank error on node not value ([a6d3aa1](https://gitlab.com/hestia-earth/hestia-data-validation/commit/a6d3aa11d6f6cd269a99ed01eec7e7c9d4096a94))
+* **site:** remove siteType restriction on preventing overlapping cycles ([83b4ca8](https://gitlab.com/hestia-earth/hestia-data-validation/commit/83b4ca81ec7186f3ea91eda2485dbc582a6aa27b))
+
 ### [0.32.27](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.26...v0.32.27) (2025-04-22)
 
 
