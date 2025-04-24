@@ -174,7 +174,7 @@ def _validate_completeness_blank_nodes_key(cycle: dict, list_key: str):
         has_value = value is not None and (not isinstance(value, list) or len(value) > 0)
         return has_value or not completeness_key or not completeness.get(completeness_key) or {
             'level': 'error',
-            'dataPath': f".{list_key}[{index}].value",
+            'dataPath': f".{list_key}[{index}]",
             'message': 'must not be blank if complete',
             'params': {
                 'term': term,
