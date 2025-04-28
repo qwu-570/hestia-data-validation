@@ -128,30 +128,11 @@ def validate_no_tillage(practices: list):
     no_tillage = find_term_match(tillage_practices, NO_TILLAGE_ID, None)
     no_value = list_sum(no_tillage.get('value', [100]), 100) if no_tillage else 0
 
-    operation_tillage_practices = [
-        (index, practice)
-        for index, practice in enumerate(practices) if _practice_is_tillage(practice)
-    ]
-
-    return _filter_list_errors([
-        {
-            'level': 'error',
-            'dataPath': f".practices[{index}]",
-            'message': f"is not allowed in combination with {NO_TILLAGE_ID}"
-        } for index, p in operation_tillage_practices
-    ]) if no_value == 100 else (
-        {
-            'level': 'error',
-            'dataPath': '.practices',
-            'message': 'must contain a tillage practice',
-            'params': {
-                'term': operation_tillage_practices[0][1].get('term')
-            }
-        } if all([
-            len(operation_tillage_practices) > 0,
-            len(tillage_practices) == 0,
-        ]) else True
-    )
+    return _filter_list_errors([{
+        'level': 'error',
+        'dataPath': f".practices[{index}]",
+        'message': f"is not allowed in combination with {NO_TILLAGE_ID}"
+    } for index, p in enumerate(practices) if _practice_is_tillage(p)] if no_value == 100 else [])
 
 
 _TILLAGE_SITE_TYPES = [
