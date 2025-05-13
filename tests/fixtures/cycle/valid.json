@@ -80,9 +80,7 @@
           "name": "Sand content",
           "@id": "sandContent"
         },
-        "value": [
-          11
-        ],
+        "value": [11],
         "depthUpper": 0,
         "depthLower": 10,
         "methodClassification": "unsourced assumption"
@@ -94,9 +92,7 @@
           "name": "Silt content",
           "@id": "siltContent"
         },
-        "value": [
-          24
-        ],
+        "value": [24],
         "depthUpper": 0,
         "depthLower": 10,
         "methodClassification": "unsourced assumption"
@@ -108,9 +104,7 @@
           "name": "Clay content",
           "@id": "clayContent"
         },
-        "value": [
-          65
-        ],
+        "value": [65],
         "depthUpper": 0,
         "depthLower": 10,
         "methodClassification": "unsourced assumption"
@@ -122,9 +116,7 @@
           "name": "Soil bulk density",
           "@id": "soilBulkDensity"
         },
-        "value": [
-          1
-        ],
+        "value": [1],
         "depthUpper": 0,
         "depthLower": 10,
         "methodClassification": "unsourced assumption"
@@ -136,9 +128,7 @@
           "name": "Soil bulk density",
           "@id": "soilBulkDensity"
         },
-        "value": [
-          1.12
-        ],
+        "value": [1.12],
         "depthUpper": 10,
         "depthLower": 20,
         "methodClassification": "unsourced assumption"
@@ -150,9 +140,7 @@
           "name": "Annual mean temperature (long-term mean)",
           "@id": "temperatureAnnual"
         },
-        "value": [
-          17.1
-        ],
+        "value": [17.1],
         "methodClassification": "unsourced assumption"
       },
       {
@@ -162,9 +150,7 @@
           "name": "Annual areal actual evapotranspiration (long-term mean)",
           "@id": "annualArealActualEvapotranspirationLong-TermMean"
         },
-        "value": [
-          700
-        ],
+        "value": [700],
         "methodClassification": "unsourced assumption"
       },
       {
@@ -174,9 +160,7 @@
           "name": "Annual potential evapotranspiration (long-term mean)",
           "@id": "annualPotentialEvapotranspirationLong-TermMean"
         },
-        "value": [
-          1400
-        ],
+        "value": [1400],
         "methodClassification": "unsourced assumption"
       },
       {
@@ -186,9 +170,7 @@
           "name": "Soil pH",
           "@id": "soilPh"
         },
-        "value": [
-          7.6
-        ],
+        "value": [7.6],
         "methodClassification": "unsourced assumption"
       }
     ],
@@ -205,9 +187,7 @@
         "name": "Generic Seed",
         "@id": "genericSeed"
       },
-      "value": [
-        40
-      ]
+      "value": [40]
     },
     {
       "type": "Input",
@@ -216,9 +196,7 @@
         "name": "Diesel",
         "@id": "diesel"
       },
-      "value": [
-        32.96
-      ]
+      "value": [32.96]
     }
   ],
   "emissions": [
@@ -229,9 +207,7 @@
         "name": "CO2, to air, soil carbon",
         "@id": "co2ToAirSoilCarbon"
       },
-      "value": [
-        258
-      ],
+      "value": [258],
       "methodModelDescription": "Annualised difference between the SOC stocks in 1968 and 2008. Soil organic carbon contents in the fine-ground samples were determined with a LECO CNS-2000 analyser. Corrected for soil bulk density.",
       "methodModel": {
         "@type": "Term",
@@ -246,9 +222,7 @@
         "name": "CH4, to air, soil flux",
         "@id": "ch4ToAirSoilFlux"
       },
-      "value": [
-        0.2
-      ],
+      "value": [0.2],
       "methodModelDescription": "Manual sampling chambers. Samples taken about 2–3 times per week during the high emission periods. Sampling between July 2006 and June 2009.",
       "methodModel": {
         "@type": "Term",
@@ -263,9 +237,7 @@
         "name": "N2O, to air, crop residue decomposition, direct",
         "@id": "n2OToAirCropResidueDecompositionDirect"
       },
-      "value": [
-        0.03691
-      ],
+      "value": [0.03691],
       "methodModelDescription": "Manual and automatic sampling chambers. Samples taken about 2–3 times per week during the high emission periods. Sampling between July 2006 and June 2009.",
       "methodModel": {
         "@type": "Term",
@@ -280,9 +252,7 @@
         "name": "CO2, to air, machinery fuel combustion",
         "@id": "co2ToAirMachineryFuelCombustion"
       },
-      "value": [
-        89
-      ],
+      "value": [89],
       "methodModel": {
         "@type": "Term",
         "@id": "model"
@@ -296,9 +266,7 @@
         "name": "CO2eq, machinery manufacture and transport to farm",
         "@id": "co2EqMachineryManufactureAndTransportToFarm"
       },
-      "value": [
-        34
-      ],
+      "value": [34],
       "methodModel": {
         "@type": "Term",
         "@id": "model"
@@ -312,9 +280,7 @@
         "name": "CO2eq, fuel manufacture and transport to farm",
         "@id": "co2EqFuelManufactureAndTransportToFarm"
       },
-      "value": [
-        13
-      ],
+      "value": [13],
       "methodModel": {
         "@type": "Term",
         "@id": "model"
@@ -328,9 +294,7 @@
         "name": "CO2eq, seed production and transport to farm",
         "@id": "co2EqSeedProductionAndTransportToFarm"
       },
-      "value": [
-        12
-      ],
+      "value": [12],
       "methodModel": {
         "@type": "Term",
         "@id": "model"
@@ -343,90 +307,11 @@
       "type": "Product",
       "term": {
         "@type": "Term",
-        "@id": "wheatPlant",
-        "termType": "landCover"
+        "@id": "wheatGrain",
+        "termType": "crop"
       },
       "primary": true,
-      "value": [
-        100
-      ]
-    }
-  ],
-  "transformations": [
-    {
-      "@type": "Transformation",
-      "transformationId": "tr-1",
-      "term": {
-        "@id": "compostingInVessel",
-        "@type": "Term",
-        "name": "Composting - In Vessel",
-        "termType": "excretaManagement"
-      },
-      "transformationDuration": 300,
-      "inputs": [
-        {
-          "@type": "Input",
-          "term": {
-            "@id": "excretaBeefCattleFeedlotFedKgN",
-            "@type": "Term",
-            "name": "Excreta, beef cattle, feedlot fed (kg N)",
-            "units": "kg N",
-            "termType": "excreta"
-          },
-          "value": [
-            150
-          ],
-          "fromCycle": true
-        },
-        {
-          "@type": "Input",
-          "term": {
-            "@type": "Term",
-            "@id": "wheatPlant"
-          },
-          "value": [
-            25
-          ],
-          "fromCycle": true
-        }
-      ],
-      "emissions": [
-        {
-          "@type": "Emission",
-          "term": {
-            "@id": "ch4ToAirExcretaManagement",
-            "@type": "Term",
-            "name": "CH4, to air, manure management",
-            "units": "kg CH4",
-            "termType": "emission"
-          },
-          "value": [
-            8.7
-          ],
-          "methodModel": {
-            "@id": "emeaEea2019",
-            "@type": "Term",
-            "name": "EMEA-EEA (2019)",
-            "termType": "model"
-          },
-          "methodTier": "tier 2"
-        }
-      ],
-      "products": [
-        {
-          "@type": "Product",
-          "term": {
-            "@id": "excretaMixturesKgN",
-            "@type": "Term",
-            "name": "Excreta mixtures (kg N)",
-            "units": "kg N",
-            "termType": "excreta"
-          },
-          "value": [
-            160
-          ]
-        }
-      ]
+      "value": [100]
     }
   ],
   "id": "3",
