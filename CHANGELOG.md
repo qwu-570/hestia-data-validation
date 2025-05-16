@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.33.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.29...v0.33.0) (2025-05-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* **requirements:** Schema version required is `32`
+
+### Features
+
+* **practice:** validate must match at least one `landCover` product ([e06081b](https://gitlab.com/hestia-earth/hestia-data-validation/commit/e06081b02b22e0e0061a150098fd62dff7a9ca75))
+* **requirements:** update schema to `32.0.0` ([a93fc9b](https://gitlab.com/hestia-earth/hestia-data-validation/commit/a93fc9bb8f2705ab7f9b370bcc20f065e4837036))
+
 ### [0.32.29](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.28...v0.32.29) (2025-04-28)
 
 
