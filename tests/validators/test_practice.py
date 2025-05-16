@@ -18,7 +18,8 @@ from hestia_earth.validation.validators.practice import (
     validate_pastureGrass_key_value,
     validate_has_pastureGrass,
     validate_permanent_crop_productive_phase,
-    validate_processing_operation
+    validate_processing_operation,
+    validate_landCover_match_products
 )
 
 class_path = 'hestia_earth.validation.validators.practice'
@@ -364,4 +365,31 @@ def test_validate_processing_operation_invalid():
         'level': 'error',
         'dataPath': '.practices',
         'message': 'must have a primary processing operation'
+    }
+
+
+def test_validate_landCover_match_products_valid():
+    # no practices is valid
+    assert validate_landCover_match_products({}, {}) is True
+
+    with open(f"{fixtures_folder}/landCover-products/valid.json") as f:
+        data = json.load(f)
+    assert validate_landCover_match_products(data, 'practices') is True
+
+    with open(f"{fixtures_folder}/landCover-products/valid-coverCrop.json") as f:
+        data = json.load(f)
+    assert validate_landCover_match_products(data, 'practices') is True
+
+
+def test_validate_landCover_match_products_invalid():
+    with open(f"{fixtures_folder}/landCover-products/invalid.json") as f:
+        data = json.load(f)
+    assert validate_landCover_match_products(data, 'practices') == {
+        'level': 'error',
+        'dataPath': '.practices',
+        'message': 'at least one landCover practice must match an equivalent product',
+        'params': {
+            'current': ['abacaPlant'],
+            'expected': ['wheatPlant']
+        }
     }

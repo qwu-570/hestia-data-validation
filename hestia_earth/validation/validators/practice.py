@@ -1,9 +1,11 @@
 from hestia_earth.schema import SiteSiteType, TermTermType
 from hestia_earth.utils.model import filter_list_term_type, find_term_match, find_primary_product
-from hestia_earth.utils.tools import flatten, list_sum, safe_parse_float
+from hestia_earth.utils.tools import flatten, list_sum, safe_parse_float, non_empty_list
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 
-from hestia_earth.validation.utils import _filter_list_errors, get_term_lookup_value, is_permanent_crop
+from hestia_earth.validation.utils import (
+    _filter_list_errors, get_term_lookup_value, is_permanent_crop, blank_node_properties_group, get_lookup_value
+)
 from hestia_earth.validation.terms import TERMS_QUERY, get_terms
 from .shared import valid_list_sum, is_value_below
 
@@ -276,4 +278,30 @@ def validate_processing_operation(cycle: dict, site: dict, list_key: str = 'prac
         'level': 'error',
         'dataPath': f".{list_key}",
         'message': 'must have a primary processing operation'
+    }
+
+
+def validate_landCover_match_products(cycle: dict, list_key: str = 'practices'):
+    # validate that at least one `landCover` practice matches an equivalent Product
+    landCover_practice_ids = [
+        p.get('term', {}).get('@id')
+        for p in filter_list_term_type(cycle.get('practices', []), TermTermType.LANDCOVER)
+        # ignore any practices with a `blankNodesGroup=Cover crops`
+        if blank_node_properties_group(p) != 'Cover crops'
+    ]
+    landCover_product_ids = non_empty_list([
+        get_lookup_value(p.get('term', {}), 'landCoverTermId')
+        for p in cycle.get('products', [])
+    ])
+
+    return not landCover_practice_ids or not landCover_product_ids or any([
+        (term_id in landCover_product_ids) for term_id in landCover_practice_ids
+    ]) or {
+        'level': 'error',
+        'dataPath': f".{list_key}",
+        'message': 'at least one landCover practice must match an equivalent product',
+        'params': {
+            'current': landCover_practice_ids,
+            'expected': landCover_product_ids
+        }
     }
