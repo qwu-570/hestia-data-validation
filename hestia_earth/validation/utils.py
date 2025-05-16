@@ -227,7 +227,7 @@ def _formatDepth(depth: str):
     return str(int(depth)) if is_number(depth) else ''
 
 
-def _blank_node_properties_group(blank_node: dict):
+def blank_node_properties_group(blank_node: dict):
     def property_group(property: dict):
         lookup = download_lookup(f"{TermTermType.PROPERTY.value}.csv")
         return get_table_value(lookup, 'termid', property.get('term', {}).get('@id'), column_name('blankNodesGroup'))
@@ -266,7 +266,7 @@ def group_blank_nodes(nodes: list, by_sum: bool = True):
     """
     def group_by(group: dict, values: tuple):
         index, blank_node = values
-        properties_group = _blank_node_properties_group(blank_node)
+        properties_group = blank_node_properties_group(blank_node)
         # note: grouping of `properties` disables the grouping == 100
         sum_groups = _blank_node_sum_groups(blank_node, allow_sum_100=not properties_group)
         keys = non_empty_list([
