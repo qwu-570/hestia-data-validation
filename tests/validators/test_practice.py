@@ -374,17 +374,17 @@ def test_validate_landCover_match_products_valid():
 
     with open(f"{fixtures_folder}/landCover-products/valid.json") as f:
         data = json.load(f)
-    assert validate_landCover_match_products(data, 'practices') is True
+    assert validate_landCover_match_products(data, data.get('site'), 'practices') is True
 
     with open(f"{fixtures_folder}/landCover-products/valid-coverCrop.json") as f:
         data = json.load(f)
-    assert validate_landCover_match_products(data, 'practices') is True
+    assert validate_landCover_match_products(data, data.get('site'), 'practices') is True
 
 
 def test_validate_landCover_match_products_invalid():
     with open(f"{fixtures_folder}/landCover-products/invalid.json") as f:
         data = json.load(f)
-    assert validate_landCover_match_products(data, 'practices') == {
+    assert validate_landCover_match_products(data, data.get('site'), 'practices') == {
         'level': 'error',
         'dataPath': '.practices',
         'message': 'at least one landCover practice must match an equivalent product',

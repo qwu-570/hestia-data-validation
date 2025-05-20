@@ -666,7 +666,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_croppingDuration_riceGrainInHuskFlooded(cycle),
             validate_permanent_crop_productive_phase(cycle, 'practices'),
             validate_processing_operation(cycle, site, 'practices') if site else True,
-            validate_landCover_match_products(cycle, 'practices')
+            validate_landCover_match_products(cycle, site, 'practices') if site else True,
         ] if len(cycle.get('practices', [])) > 0 else []) +
         ([
             validate_volatileSolidsContent(cycle, 'animals'),

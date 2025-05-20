@@ -281,7 +281,7 @@ def validate_processing_operation(cycle: dict, site: dict, list_key: str = 'prac
     }
 
 
-def validate_landCover_match_products(cycle: dict, list_key: str = 'practices'):
+def validate_landCover_match_products(cycle: dict, site: dict, list_key: str = 'practices'):
     # validate that at least one `landCover` practice matches an equivalent Product
     landCover_practice_ids = [
         p.get('term', {}).get('@id')
@@ -293,8 +293,9 @@ def validate_landCover_match_products(cycle: dict, list_key: str = 'practices'):
         get_lookup_value(p.get('term', {}), 'landCoverTermId')
         for p in cycle.get('products', [])
     ])
+    is_cropland = site.get('siteType') == SiteSiteType.CROPLAND.value
 
-    return not landCover_practice_ids or not landCover_product_ids or any([
+    return not is_cropland or not landCover_practice_ids or not landCover_product_ids or any([
         (term_id in landCover_product_ids) for term_id in landCover_practice_ids
     ]) or {
         'level': 'error',

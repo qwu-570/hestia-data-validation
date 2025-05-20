@@ -3,7 +3,8 @@
   "functionalUnit": "1 ha",
   "site": {
     "id": "1",
-    "type": "Site"
+    "type": "Site",
+    "siteType": "cropland"
   },
   "dataPrivate": true,
   "endDate": "2012",
