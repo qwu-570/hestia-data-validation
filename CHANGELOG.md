@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.33.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.33.0...v0.33.1) (2025-05-20)
+
+
+### Bug Fixes
+
+* **practice:** validate landCover matching product on cropland only ([b180dc6](https://gitlab.com/hestia-earth/hestia-data-validation/commit/b180dc6c576bce2c90c84374e50a3c13e8bfeb80))
+* **validators:** ignore `name` and `description` to detect nested nodes ([ae3af4b](https://gitlab.com/hestia-earth/hestia-data-validation/commit/ae3af4bc2383670a962e39c7c2a56065140dbc92))
+
 ## [0.33.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.32.29...v0.33.0) (2025-05-16)
 
 
