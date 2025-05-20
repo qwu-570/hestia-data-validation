@@ -3,9 +3,33 @@ import json
 from hestia_earth.schema import NodeType
 
 from tests.utils import fixtures_path
-from hestia_earth.validation.validators import validate_node
+from hestia_earth.validation.validators import validate_node, _should_run
 
 class_path = 'hestia_earth.validation.validators'
+
+
+def test_should_run():
+    ntype = NodeType.CYCLE.value
+    node = {
+        '@type': ntype,
+        '@id': 'cycle'
+    }
+    assert not _should_run(ntype, node)
+
+    node = {
+        '@type': ntype,
+        '@id': 'cycle',
+        'name': 'Cycle 1'
+    }
+    assert not _should_run(ntype, node)
+
+    node = {
+        '@type': ntype,
+        '@id': 'cycle',
+        'name': 'Cycle 1',
+        'endDate': '2020-01-01'
+    }
+    assert _should_run(ntype, node) is True
 
 
 @patch(f"{class_path}.validate_site")
