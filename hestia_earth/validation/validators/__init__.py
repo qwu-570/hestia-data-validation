@@ -27,17 +27,27 @@ SKIP_VALIDATE_DUPLICATES = [
 ]
 
 
+def _has_keys(node: dict):
+    # ignore some keys that are automatically added to nested objects
+    ignore_keys = ['type', 'id', '@type', '@id', 'name', 'description']
+    node_keys = [k for k in list(node.keys()) if k not in ignore_keys]
+    return len(node_keys) > 0
+
+
+def _should_run(ntype: str, node: dict): return all([ntype in VALIDATE_TYPE, _has_keys(node)])
+
+
 def _validate_node_type(node_by_type: dict, node_by_hash: dict, ntype: str, node: dict):
-    should_run = all([
-        ntype in VALIDATE_TYPE,
-        len(node.keys()) > 2
-    ])
+    should_run = _should_run(ntype, node)
     if should_run:
         logger.debug('Run validation on: type=%s, id=%s', ntype, node.get('id', node.get('@id')))
     validator = VALIDATE_TYPE.get(ntype)
     validations = validator(node, node_by_type) if should_run else []
     return validations + validate_empty_fields(node) + (
-        [] if ntype in SKIP_VALIDATE_DUPLICATES else validate_nodes_duplicates(node, node_by_hash)
+        [] if any([
+            ntype in SKIP_VALIDATE_DUPLICATES,
+            not should_run
+        ]) else validate_nodes_duplicates(node, node_by_hash)
     )
 
 
