@@ -1,5 +1,5 @@
 import traceback
-from hestia_earth.schema import NodeType, TermTermType, SiteSiteType
+from hestia_earth.schema import NodeType, TermTermType, SiteSiteType, CycleFunctionalUnit
 from hestia_earth.utils.model import find_term_match, find_primary_product
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 from hestia_earth.utils.tools import non_empty_list, flatten
@@ -12,8 +12,11 @@ from hestia_earth.distribution.posterior_pest import get_post as get_post_pest
 from hestia_earth.distribution.prior_pest import get_prior as get_prior_pest
 from hestia_earth.distribution.posterior_irrigation import get_post as get_post_irri
 from hestia_earth.distribution.prior_irrigation import get_prior as get_prior_irri
+
 from hestia_earth.validation.log import logger
-from hestia_earth.validation.utils import _filter_list_errors, update_error_path, is_live_animal_cycle
+from hestia_earth.validation.utils import (
+    _filter_list_errors, update_error_path, is_live_animal_cycle, get_lookup_value
+)
 from hestia_earth.validation.distribution import UNIVARIATE_DEFAULT_THRESHOLD, validate as validate_distribution
 from .shared import validate_country, CROP_SITE_TYPE
 
@@ -183,4 +186,37 @@ def validate_animalFeed_requires_isAnimalFeed(cycle: dict, site: dict):
         flatten(list(map(validate, enumerate(cycle.get('inputs', [])))) + [
             list(map(validate_animal, enumerate(cycle.get('animals', []))))
         ])
+    )
+
+
+def validate_saplings(cycle: dict, list_key: str = 'inputs'):
+    functional_unit = cycle.get('functionalUnit')
+    product = (find_primary_product(cycle) or {}).get('term', {})
+    product_term_type = product.get('termType')
+    product_is_plantation = not not get_lookup_value(product, 'isPlantation')
+
+    term_id = 'saplings'
+    inputs = cycle.get(list_key, [])
+    saplings_indexes = [
+        i for i in range(len(inputs)) if inputs[i].get('term', {}).get('@id') == term_id
+    ]
+
+    return (
+        functional_unit != CycleFunctionalUnit._1_HA.value or
+        product_term_type != TermTermType.CROP.value or
+        not product_is_plantation or
+        len(saplings_indexes) == 0 or
+        _filter_list_errors(
+            [
+                {
+                    'level': 'error',
+                    'dataPath': f".inputs[{index}].term",
+                    'message': 'saplings cannot be used as an input here',
+                    'params': {
+                        'current': term_id,
+                        'expected': 'saplingsDepreciatedAmountPerCycle'
+                    }
+                }
+            ] for index in saplings_indexes
+        )
     )

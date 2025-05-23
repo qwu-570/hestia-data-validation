@@ -1,15 +1,11 @@
 {
   "name": "cycle",
   "functionalUnit": "1 ha",
-  "defaultSource": {
-    "id": "1",
-    "type": "Source"
-  },
   "site": {
     "id": "1",
     "type": "Site"
   },
-  "dataPrivate": false,
+  "dataPrivate": true,
   "endDate": "2012",
   "inputs": [
     {
