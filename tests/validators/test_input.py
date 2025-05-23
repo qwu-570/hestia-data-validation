@@ -1,5 +1,6 @@
-from unittest.mock import patch
+import os
 import json
+from unittest.mock import patch
 
 from tests.utils import fixtures_path
 from hestia_earth.validation.utils import _group_nodes
@@ -8,28 +9,29 @@ from hestia_earth.validation.validators.input import (
     validate_input_country,
     validate_related_impacts,
     validate_input_distribution_value,
-    validate_animalFeed_requires_isAnimalFeed
+    validate_animalFeed_requires_isAnimalFeed,
+    validate_saplings
 )
 
-
 class_path = 'hestia_earth.validation.validators.input'
+fixtures_folder = os.path.join(fixtures_path, 'input')
 
 
 def test_validate_must_include_id_valid():
     # no inputs should be valid
     assert validate_must_include_id([]) is True
 
-    with open(f"{fixtures_path}/input/mustIncludeId/valid.json") as f:
+    with open(f"{fixtures_folder}/mustIncludeId/valid.json") as f:
         data = json.load(f)
     assert validate_must_include_id(data.get('nodes')) is True
 
-    with open(f"{fixtures_path}/input/mustIncludeId/valid-multiple-ids.json") as f:
+    with open(f"{fixtures_folder}/mustIncludeId/valid-multiple-ids.json") as f:
         data = json.load(f)
     assert validate_must_include_id(data.get('nodes')) is True
 
 
 def test_validate_must_include_id_invalid():
-    with open(f"{fixtures_path}/input/mustIncludeId/invalid.json") as f:
+    with open(f"{fixtures_folder}/mustIncludeId/invalid.json") as f:
         data = json.load(f)
     assert validate_must_include_id(data.get('nodes')) == {
         'level': 'warning',
@@ -42,13 +44,13 @@ def test_validate_input_country_valid():
     # no inputs should be valid
     assert validate_input_country({}) is True
 
-    with open(f"{fixtures_path}/input/country/valid.json") as f:
+    with open(f"{fixtures_folder}/country/valid.json") as f:
         cycle = json.load(f)
     assert validate_input_country(cycle, 'inputs') is True
 
 
 def test_validate_input_country_invalid():
-    with open(f"{fixtures_path}/input/country/invalid.json") as f:
+    with open(f"{fixtures_folder}/country/invalid.json") as f:
         cycle = json.load(f)
     assert validate_input_country(cycle, 'inputs') == {
         'level': 'error',
@@ -61,13 +63,13 @@ def test_validate_related_impacts_valid():
     # no inputs should be valid
     assert validate_related_impacts({}, 'inputs') is True
 
-    with open(f"{fixtures_path}/input/impactAssessment/valid.json") as f:
+    with open(f"{fixtures_folder}/impactAssessment/valid.json") as f:
         nodes = json.load(f).get('nodes')
     assert validate_related_impacts(nodes[0], 'inputs', _group_nodes(nodes)) is True
 
 
 def test_validate_related_impacts_invalid():
-    with open(f"{fixtures_path}/input/impactAssessment/invalid.json") as f:
+    with open(f"{fixtures_folder}/impactAssessment/invalid.json") as f:
         nodes = json.load(f).get('nodes')
     assert validate_related_impacts(nodes[0], 'inputs', _group_nodes(nodes)) == {
         'level': 'error',
@@ -77,7 +79,7 @@ def test_validate_related_impacts_invalid():
 
 
 def test_validate_input_distribution_value_incomplete_valid():
-    with open(f"{fixtures_path}/input/distribution/incomplete/valid.json") as f:
+    with open(f"{fixtures_folder}/distribution/incomplete/valid.json") as f:
         cycle = json.load(f)
     assert validate_input_distribution_value(cycle, cycle.get('site')) is True
 
@@ -100,7 +102,7 @@ fake_post_irri_value = (400, 120)
 @patch(f"{class_path}.get_post_pest", return_value=fake_post_pest_value)
 @patch(f"{class_path}.get_post_irri", return_value=fake_post_irri_value)
 def test_validate_input_distribution_value_complete_invalid(*args):
-    with open(f"{fixtures_path}/input/distribution/complete/invalid.json") as f:
+    with open(f"{fixtures_folder}/distribution/complete/invalid.json") as f:
         cycle = json.load(f)
     assert validate_input_distribution_value(cycle, cycle.get('site'), 'inputs') == [
         {
@@ -324,7 +326,7 @@ def test_validate_input_distribution_value_complete_invalid(*args):
 @patch(f"{class_path}.get_prior_irri", return_value=fake_post_irri_value)
 @patch(f"{class_path}.get_post_irri", return_value=(None, None))
 def test_validate_input_distribution_value_complete_valid_with_prior_no_posterior(*args):
-    with open(f"{fixtures_path}/input/distribution/complete/valid.json") as f:
+    with open(f"{fixtures_folder}/distribution/complete/valid.json") as f:
         cycle = json.load(f)
     assert validate_input_distribution_value(cycle, cycle.get('site')) is True
 
@@ -336,7 +338,7 @@ def test_validate_input_distribution_value_complete_valid_with_prior_no_posterio
 @patch(f"{class_path}.get_prior_irri", return_value=(None, None))
 @patch(f"{class_path}.get_post_irri", return_value=(None, None))
 def test_validate_input_distribution_value_complete_valid_no_prior_no_posterior(*args):
-    with open(f"{fixtures_path}/input/distribution/complete/valid.json") as f:
+    with open(f"{fixtures_folder}/distribution/complete/valid.json") as f:
         cycle = json.load(f)
     assert validate_input_distribution_value(cycle, cycle.get('site')) is True
 
@@ -345,13 +347,13 @@ def test_validate_input_distribution_value_complete_valid_no_prior_no_posterior(
 @patch(f"{class_path}.get_post_pest", return_value=Exception)
 @patch(f"{class_path}.get_post_irri", return_value=Exception)
 def test_validate_input_distribution_value_handle_exception(*args):
-    with open(f"{fixtures_path}/input/distribution/complete/valid.json") as f:
+    with open(f"{fixtures_folder}/distribution/complete/valid.json") as f:
         cycle = json.load(f)
     assert validate_input_distribution_value(cycle, cycle.get('site')) is True
 
 
 def test_validate_input_distribution_value_non_cropland(*args):
-    with open(f"{fixtures_path}/input/distribution/animalHousing.json") as f:
+    with open(f"{fixtures_folder}/distribution/animalHousing.json") as f:
         cycle = json.load(f)
     assert validate_input_distribution_value(cycle, cycle.get('site')) is True
 
@@ -360,13 +362,13 @@ def test_validate_animalFeed_requires_isAnimalFeed_valid():
     # no inputs should be valid
     assert validate_animalFeed_requires_isAnimalFeed({}, {}) is True
 
-    with open(f"{fixtures_path}/input/animalFeed-fate/valid.json") as f:
+    with open(f"{fixtures_folder}/animalFeed-fate/valid.json") as f:
         cycle = json.load(f)
     assert validate_animalFeed_requires_isAnimalFeed(cycle, cycle.get('site')) is True
 
 
 def test_validate_animalFeed_requires_isAnimalFeed_invalid():
-    with open(f"{fixtures_path}/input/animalFeed-fate/invalid.json") as f:
+    with open(f"{fixtures_folder}/animalFeed-fate/invalid.json") as f:
         cycle = json.load(f)
     assert validate_animalFeed_requires_isAnimalFeed(cycle, cycle.get('site')) == [
         {
@@ -380,3 +382,34 @@ def test_validate_animalFeed_requires_isAnimalFeed_invalid():
             'message': 'must specify is it an animal feed'
         }
     ]
+
+
+def test_validate_saplings_valid():
+    # no inputs should be valid
+    assert validate_saplings({}) is True
+
+    with open(f"{fixtures_folder}/saplings/valid.json") as f:
+        cycle = json.load(f)
+    assert validate_saplings(cycle, 'inputs') is True
+
+    with open(f"{fixtures_folder}/saplings/valid-not-plantation.json") as f:
+        cycle = json.load(f)
+    assert validate_saplings(cycle, 'inputs') is True
+
+    with open(f"{fixtures_folder}/saplings/valid-no-saplings.json") as f:
+        cycle = json.load(f)
+    assert validate_saplings(cycle, 'inputs') is True
+
+
+def test_validate_saplings_invalid():
+    with open(f"{fixtures_folder}/saplings/invalid.json") as f:
+        cycle = json.load(f)
+    assert validate_saplings(cycle, 'inputs') == [{
+        'level': 'error',
+        'dataPath': '.inputs[0].term',
+        'message': 'saplings cannot be used as an input here',
+        'params': {
+            'current': 'saplings',
+            'expected': 'saplingsDepreciatedAmountPerCycle'
+        }
+    }]
