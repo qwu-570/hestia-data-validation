@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.33.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.33.1...v0.33.2) (2025-05-29)
+
+
+### Features
+
+* **input:** validate crop plantation can not use saplings input ([d4ca938](https://gitlab.com/hestia-earth/hestia-data-validation/commit/d4ca93827aed9ae17696f79ca6e0da1c8deea5a0))
+
+
+### Bug Fixes
+
+* **indicator:** group land transformation and occupation for validation ([6021558](https://gitlab.com/hestia-earth/hestia-data-validation/commit/6021558041bead40f10994cbc556cd6974d187a6))
+
 ### [0.33.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.33.0...v0.33.1) (2025-05-20)
 
 
