@@ -1,0 +1,257 @@
+{
+  "product": {
+    "term": {
+      "@type": "Term",
+      "termType": "processedFood",
+      "@id": "soybeanMeal"
+    },
+    "value": [1],
+    "economicValueShare": 100,
+    "type": "Product"
+  },
+  "functionalUnitQuantity": 1,
+  "allocationMethod": "economic",
+  "endDate": "2025",
+  "country": {
+    "@type": "Term",
+    "termType": "region",
+    "@id": "GADM-BRA"
+  },
+  "emissionsResourceUse": [
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Land transformation, 20 year average, during Cycle",
+        "termType": "resourceUse",
+        "@id": "landTransformation20YearAverageDuringCycle",
+        "units": "m2 / year"
+      },
+      "value": 0,
+      "methodModel": {
+        "@type": "Term",
+        "name": "Other model",
+        "termType": "model",
+        "@id": "otherModel"
+      },
+      "methodModelDescription": "ECOALIM",
+      "landCover": {
+        "@type": "Term",
+        "name": "Forest",
+        "termType": "landCover",
+        "@id": "forest",
+        "units": "% area"
+      },
+      "previousLandCover": {
+        "@type": "Term",
+        "name": "Forest",
+        "termType": "landCover",
+        "@id": "forest",
+        "units": "% area"
+      },
+      "type": "Indicator"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Land transformation, 20 year average, inputs production",
+        "termType": "resourceUse",
+        "@id": "landTransformation20YearAverageInputsProduction",
+        "units": "m2 / year"
+      },
+      "value": 0.133097643020732,
+      "methodModel": {
+        "@type": "Term",
+        "name": "Other model",
+        "termType": "model",
+        "@id": "otherModel"
+      },
+      "methodModelDescription": "ECOALIM",
+      "landCover": {
+        "@type": "Term",
+        "termType": "landCover",
+        "name": "Annual cropland",
+        "units": "% area",
+        "@id": "annualCropland"
+      },
+      "previousLandCover": {
+        "@type": "Term",
+        "termType": "landCover",
+        "name": "Annual cropland",
+        "units": "% area",
+        "@id": "annualCropland"
+      },
+      "type": "Indicator"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "termType": "resourceUse",
+        "name": "Land occupation, inputs production",
+        "units": "m2*year",
+        "@id": "landOccupationInputsProduction"
+      },
+      "value": 2.23200430027145,
+      "methodModel": {
+        "@type": "Term",
+        "name": "Other model",
+        "termType": "model",
+        "@id": "otherModel"
+      },
+      "methodModelDescription": "ECOALIM",
+      "landCover": {
+        "@type": "Term",
+        "termType": "landCover",
+        "name": "Annual cropland",
+        "units": "% area",
+        "@id": "annualCropland"
+      },
+      "type": "Indicator"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Land transformation, 20 year average, inputs production",
+        "termType": "resourceUse",
+        "@id": "landTransformation20YearAverageInputsProduction",
+        "units": "m2 / year"
+      },
+      "value": 0.1,
+      "methodModel": {
+        "@type": "Term",
+        "name": "Other model",
+        "termType": "model",
+        "@id": "otherModel"
+      },
+      "methodModelDescription": "ECOALIM",
+      "landCover": {
+        "@type": "Term",
+        "termType": "landCover",
+        "name": "Plantation forest",
+        "units": "% area",
+        "@id": "plantationForest"
+      },
+      "previousLandCover": {
+        "@type": "Term",
+        "termType": "landCover",
+        "name": "Primary forest",
+        "units": "% area",
+        "@id": "primaryForest"
+      },
+      "type": "Indicator"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "termType": "resourceUse",
+        "name": "Land occupation, inputs production",
+        "units": "m2*year",
+        "@id": "landOccupationInputsProduction"
+      },
+      "value": 0.01,
+      "methodModel": {
+        "@type": "Term",
+        "name": "Other model",
+        "termType": "model",
+        "@id": "otherModel"
+      },
+      "methodModelDescription": "ECOALIM",
+      "landCover": {
+        "@type": "Term",
+        "termType": "landCover",
+        "name": "Plantation forest",
+        "units": "% area",
+        "@id": "plantationForest"
+      },
+      "type": "Indicator"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "termType": "resourceUse",
+        "name": "Land occupation, inputs production",
+        "units": "m2*year",
+        "@id": "landOccupationInputsProduction"
+      },
+      "value": 0.000261865996833505,
+      "methodModel": {
+        "@type": "Term",
+        "name": "Other model",
+        "termType": "model",
+        "@id": "otherModel"
+      },
+      "methodModelDescription": "ECOALIM",
+      "landCover": {
+        "@type": "Term",
+        "termType": "landCover",
+        "name": "Primary forest",
+        "units": "% area",
+        "@id": "primaryForest"
+      },
+      "type": "Indicator"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Land transformation, 20 year average, inputs production",
+        "termType": "resourceUse",
+        "@id": "landTransformation20YearAverageInputsProduction",
+        "units": "m2 / year"
+      },
+      "value": 2,
+      "methodModel": {
+        "@type": "Term",
+        "name": "Other model",
+        "termType": "model",
+        "@id": "otherModel"
+      },
+      "methodModelDescription": "ECOALIM",
+      "landCover": {
+        "@type": "Term",
+        "name": "Mineral extraction site",
+        "termType": "landCover",
+        "@id": "mineralExtractionSite",
+        "units": "% area"
+      },
+      "previousLandCover": {
+        "@type": "Term",
+        "name": "Permanent pasture",
+        "termType": "landCover",
+        "@id": "permanentPasture",
+        "units": "% area"
+      },
+      "type": "Indicator"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "termType": "resourceUse",
+        "name": "Land occupation, inputs production",
+        "units": "m2*year",
+        "@id": "landOccupationInputsProduction"
+      },
+      "value": 1,
+      "methodModel": {
+        "@type": "Term",
+        "name": "Other model",
+        "termType": "model",
+        "@id": "otherModel"
+      },
+      "methodModelDescription": "ECOALIM",
+      "landCover": {
+        "@type": "Term",
+        "name": "Mineral extraction site",
+        "termType": "landCover",
+        "@id": "mineralExtractionSite",
+        "units": "% area"
+      },
+      "type": "Indicator"
+    }
+  ],
+  "dataPrivate": true,
+  "organic": false,
+  "irrigated": false,
+  "autoGenerated": false,
+  "type": "ImpactAssessment",
+  "id": "Soybean_meal_crushing_in_Brazil_common_process_meal_and_oil_at_mill_average_BR_U",
+  "schemaVersion": "32.2.0"
+}

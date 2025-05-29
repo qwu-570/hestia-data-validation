@@ -54,6 +54,10 @@ def test_validate_landTransformation_valid(*args):
         data = json.load(f)
     assert validate_landTransformation({'emissionsResourceUse': data['nodes']}, 'emissionsResourceUse') is True
 
+    with open(f"{fixtures_folder}/landTransformation/valid-grouped.json") as f:
+        data = json.load(f)
+    assert validate_landTransformation(data, 'emissionsResourceUse') is True
+
 
 @patch(f"{class_path}.get_terms", side_effect=fake_get_terms)
 def test_validate_landTransformation_invalid(*args):
@@ -64,9 +68,33 @@ def test_validate_landTransformation_invalid(*args):
         'dataPath': '.emissionsResourceUse[1].value',
         'message': 'must be less than or equal to land occupation',
         'params': {
-            'current': 0.2
+            'current': 0.2,
+            'max': 0.1
         }
     }
+
+    with open(f"{fixtures_folder}/landTransformation/invalid-grouped.json") as f:
+        data = json.load(f)
+    assert validate_landTransformation(data, 'emissionsResourceUse') == [
+        {
+            'level': 'error',
+            'dataPath': '.emissionsResourceUse[3].value',
+            'message': 'must be less than or equal to land occupation',
+            'params': {
+                'current': 0.1,
+                'max': 0.01
+            }
+        },
+        {
+            'level': 'error',
+            'dataPath': '.emissionsResourceUse[6].value',
+            'message': 'must be less than or equal to land occupation',
+            'params': {
+                'current': 2,
+                'max': 1
+            }
+        }
+    ]
 
 
 @patch(f"{class_path}.get_terms", side_effect=fake_get_terms)
