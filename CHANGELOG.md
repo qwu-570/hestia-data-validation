@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.33.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.33.2...v0.33.3) (2025-05-30)
+
+
+### Bug Fixes
+
+* **practice:** make sure agri-food processor contains at least one primary operation ([6ae89b6](https://gitlab.com/hestia-earth/hestia-data-validation/commit/6ae89b651c81d105afdf2c23919548152165a0a1))
+
 ### [0.33.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.33.1...v0.33.2) (2025-05-29)
 
 
