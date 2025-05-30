@@ -367,6 +367,14 @@ def test_validate_processing_operation_invalid():
         'message': 'must have a primary processing operation'
     }
 
+    with open(f"{fixtures_folder}/processingOperation/invalid-no-primary.json") as f:
+        data = json.load(f)
+    assert validate_processing_operation(data, data.get('site'), 'practices') == {
+        'level': 'error',
+        'dataPath': '.practices',
+        'message': 'must have a primary processing operation'
+    }
+
 
 def test_validate_landCover_match_products_valid():
     # no practices is valid
