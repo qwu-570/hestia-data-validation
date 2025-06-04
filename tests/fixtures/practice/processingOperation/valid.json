@@ -43,7 +43,7 @@
         "termType": "operation"
       },
       "value": [10],
-      "primary": true
+      "primaryPercent": 100
     }
   ]
 }

@@ -1,0 +1,64 @@
+{
+  "id": "3",
+  "type": "Cycle",
+  "name": "cycle",
+  "functionalUnit": "1 ha",
+  "site": {
+    "id": "1",
+    "type": "Site",
+    "siteType": "agri-food processor"
+  },
+  "dataPrivate": true,
+  "completeness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertiliser": true,
+    "water": true,
+    "cropResidue": true,
+    "animalFeed": true,
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "seed": true,
+    "pesticideVeterinaryDrug": true,
+    "liveAnimalInput": true,
+    "operation": true,
+    "soilAmendment": true,
+    "product": true,
+    "otherChemical": false,
+    "freshForage": false,
+    "ingredient": false,
+    "animalPopulation": false
+  },
+  "defaultMethodClassification": "modelled",
+  "defaultMethodClassificationDescription": "description",
+  "endDate": "2025",
+  "inputs": [
+    {
+      "type": "Input",
+      "term": {
+        "@type": "Term",
+        "@id": "oilPalmFruit",
+        "termType": "crop"
+      },
+      "value": [
+        20
+      ]
+    }
+  ],
+  "products": [
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "@id": "oilPalmOilCrude",
+        "termType": "processedFood"
+      },
+      "value": [
+        10
+      ],
+      "primary": true
+    }
+  ]
+}

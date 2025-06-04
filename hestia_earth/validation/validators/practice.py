@@ -271,7 +271,7 @@ def validate_processing_operation(cycle: dict, site: dict, list_key: str = 'prac
     primary_processing_operations = [
         v for v in operations if all([
             not (not get_term_lookup_value(v.get('term', {}), 'isProcessingOperation')),
-            v.get('primary', False)
+            (v.get('primaryPercent') or 0) > 0
         ])
     ]
     is_valid = any([
