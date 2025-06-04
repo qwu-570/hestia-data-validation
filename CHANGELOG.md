@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.34.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.33.3...v0.34.0) (2025-06-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* **requirements:** Require schema version `33`.
+
+### Features
+
+* **aggregated cycle:** make sure aggregation input are linked to country IA ([6fc29e8](https://gitlab.com/hestia-earth/hestia-data-validation/commit/6fc29e83e5eb38cc3881f566e80fec97ef6bcd08))
+
+
+* **requirements:** require schema version `33` ([cc503e3](https://gitlab.com/hestia-earth/hestia-data-validation/commit/cc503e3e9b1b1df6edcbbed7e8a5e8a5c522d106))
+
 ### [0.33.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.33.2...v0.33.3) (2025-05-30)
 
 
