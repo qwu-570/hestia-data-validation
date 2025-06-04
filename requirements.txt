@@ -1,4 +1,4 @@
-hestia_earth_schema==32.*
+hestia_earth_schema==33.*
 hestia_earth_utils>=0.14.0
 hestia_earth_distribution==0.0.15
 requests
