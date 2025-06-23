@@ -509,21 +509,6 @@ def validate_riceGrainInHuskFlooded_minimum_cycleDuration(cycle: dict, site: dic
     }
 
 
-def validate_primary_product_input(cycle: dict, site: dict):
-    site_type = site.get('siteType')
-    site_type_valid = site.get('siteType') in [SiteSiteType.AGRI_FOOD_PROCESSOR.value]
-    primary_product = find_primary_product(cycle) or {}
-    input_same_product = find_term_match(cycle.get('inputs', []), primary_product.get('term', {}).get('@id'))
-    return not site_type_valid or not primary_product or not input_same_product or {
-        'level': 'error',
-        'dataPath': '',
-        'message': 'primary product cannot be an input',
-        'params': {
-            'siteType': site_type
-        }
-    }
-
-
 def validate_cycle(cycle: dict, node_map: dict = {}):
     """
     Validates a single `Cycle`.
@@ -564,7 +549,6 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_animalFeed_requires_isAnimalFeed(cycle, site) if site else True,
         validate_requires_substrate(cycle, site) if site else True,
         validate_riceGrainInHuskFlooded_minimum_cycleDuration(cycle, site) if site else True,
-        validate_primary_product_input(cycle, site) if site else True,
         validate_animal_product_mapping(cycle),
         validate_duplicated_feed_inputs(cycle),
         is_aggregated or validate_maximum_cycleDuration(cycle),
