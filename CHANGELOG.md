@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.34.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.34.0...v0.34.1) (2025-06-24)
+
+
+### Features
+
+* **shared:** add env variable to disable warning private node must have a source ([51df6d6](https://gitlab.com/hestia-earth/hestia-data-validation/commit/51df6d6e3b2eb0ce15a19d52a43c1ec6adedbd3f))
+
+
+### Bug Fixes
+
+* **cycle:** remove validation on primary product as input processed food ([b6de754](https://gitlab.com/hestia-earth/hestia-data-validation/commit/b6de7542ee7577de19a8943c9ea869489871df33))
+
 ## [0.34.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.33.3...v0.34.0) (2025-06-04)
 
 
