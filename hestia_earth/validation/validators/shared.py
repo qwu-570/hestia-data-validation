@@ -1,3 +1,4 @@
+import os
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from functools import reduce
@@ -22,7 +23,7 @@ from hestia_earth.validation.utils import (
     group_blank_nodes, term_valueType
 )
 
-
+_VALIDATE_PRIVATE_SOURCE = os.getenv('VALIDATE_PRIVATE_SOURCE', 'true') == 'true'
 CROP_SITE_TYPE = [
     SiteSiteType.CROPLAND.value,
     SiteSiteType.GLASS_OR_HIGH_ACCESSIBLE_COVER.value
@@ -536,7 +537,11 @@ def validate_linked_source_privacy(node: dict, key: str, node_map: dict = {}):
 
 def validate_private_has_source(node: dict, key: str):
     node_private = node.get('dataPrivate')
-    return not node_private or node.get(key) is not None or {
+    return any([
+        not _VALIDATE_PRIVATE_SOURCE,
+        not node_private,
+        node.get(key) is not None
+    ]) or {
         'level': 'warning',
         'dataPath': '.dataPrivate',
         'message': 'should add a source',
