@@ -14,6 +14,7 @@ from hestia_earth.validation.validators.input import (
 )
 
 class_path = 'hestia_earth.validation.validators.input'
+distribution_class_path = 'hestia_earth.validation.validators.distribution'
 fixtures_folder = os.path.join(fixtures_path, 'input')
 
 
@@ -98,9 +99,9 @@ fake_post_pest_value = (4, 12)
 fake_post_irri_value = (400, 120)
 
 
-@patch(f"{class_path}.get_post_fert", side_effect=fake_get_post_fert)
-@patch(f"{class_path}.get_post_pest", return_value=fake_post_pest_value)
-@patch(f"{class_path}.get_post_irri", return_value=fake_post_irri_value)
+@patch(f"{distribution_class_path}.get_post_fert", side_effect=fake_get_post_fert)
+@patch(f"{distribution_class_path}.get_post_pest", return_value=fake_post_pest_value)
+@patch(f"{distribution_class_path}.get_post_irri", return_value=fake_post_irri_value)
 def test_validate_input_distribution_value_complete_invalid(*args):
     with open(f"{fixtures_folder}/distribution/complete/invalid.json") as f:
         cycle = json.load(f)
@@ -319,33 +320,33 @@ def test_validate_input_distribution_value_complete_invalid(*args):
     ]
 
 
-@patch(f"{class_path}.get_prior_fert", side_effect=fake_get_post_fert)
-@patch(f"{class_path}.get_post_fert", return_value=(None, None))
-@patch(f"{class_path}.get_prior_pest", return_value=fake_post_pest_value)
-@patch(f"{class_path}.get_post_pest", return_value=(None, None))
-@patch(f"{class_path}.get_prior_irri", return_value=fake_post_irri_value)
-@patch(f"{class_path}.get_post_irri", return_value=(None, None))
+@patch(f"{distribution_class_path}.get_prior_fert", side_effect=fake_get_post_fert)
+@patch(f"{distribution_class_path}.get_post_fert", return_value=(None, None))
+@patch(f"{distribution_class_path}.get_prior_pest", return_value=fake_post_pest_value)
+@patch(f"{distribution_class_path}.get_post_pest", return_value=(None, None))
+@patch(f"{distribution_class_path}.get_prior_irri", return_value=fake_post_irri_value)
+@patch(f"{distribution_class_path}.get_post_irri", return_value=(None, None))
 def test_validate_input_distribution_value_complete_valid_with_prior_no_posterior(*args):
     with open(f"{fixtures_folder}/distribution/complete/valid.json") as f:
         cycle = json.load(f)
     assert validate_input_distribution_value(cycle, cycle.get('site')) is True
 
 
-@patch(f"{class_path}.get_prior_fert", return_value=(None, None))
-@patch(f"{class_path}.get_post_fert", return_value=(None, None))
-@patch(f"{class_path}.get_prior_pest", return_value=(None, None))
-@patch(f"{class_path}.get_post_pest", return_value=(None, None))
-@patch(f"{class_path}.get_prior_irri", return_value=(None, None))
-@patch(f"{class_path}.get_post_irri", return_value=(None, None))
+@patch(f"{distribution_class_path}.get_prior_fert", return_value=(None, None))
+@patch(f"{distribution_class_path}.get_post_fert", return_value=(None, None))
+@patch(f"{distribution_class_path}.get_prior_pest", return_value=(None, None))
+@patch(f"{distribution_class_path}.get_post_pest", return_value=(None, None))
+@patch(f"{distribution_class_path}.get_prior_irri", return_value=(None, None))
+@patch(f"{distribution_class_path}.get_post_irri", return_value=(None, None))
 def test_validate_input_distribution_value_complete_valid_no_prior_no_posterior(*args):
     with open(f"{fixtures_folder}/distribution/complete/valid.json") as f:
         cycle = json.load(f)
     assert validate_input_distribution_value(cycle, cycle.get('site')) is True
 
 
-@patch(f"{class_path}.get_post_fert", return_value=Exception)
-@patch(f"{class_path}.get_post_pest", return_value=Exception)
-@patch(f"{class_path}.get_post_irri", return_value=Exception)
+@patch(f"{distribution_class_path}.get_post_fert", return_value=Exception)
+@patch(f"{distribution_class_path}.get_post_pest", return_value=Exception)
+@patch(f"{distribution_class_path}.get_post_irri", return_value=Exception)
 def test_validate_input_distribution_value_handle_exception(*args):
     with open(f"{fixtures_folder}/distribution/complete/valid.json") as f:
         cycle = json.load(f)

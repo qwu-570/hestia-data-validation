@@ -3,12 +3,9 @@ from hestia_earth.schema import TermTermType, CycleFunctionalUnit
 from hestia_earth.utils.lookup import get_table_value, download_lookup, column_name, extract_grouped_data
 from hestia_earth.utils.tools import list_sum, flatten, non_empty_list
 from hestia_earth.utils.model import filter_list_term_type
-from hestia_earth.distribution.posterior_yield import get_post
-from hestia_earth.distribution.prior_yield import get_prior
 
 from hestia_earth.validation.log import logger
 from hestia_earth.validation.utils import _list_sum, _filter_list_errors
-from hestia_earth.validation.distribution import UNIVARIATE_DEFAULT_THRESHOLD, validate as validate_distribution
 from .shared import CROP_SITE_TYPE
 
 
@@ -99,6 +96,8 @@ def validate_product_ha_functional_unit_ha(cycle: dict, list_key: str = 'product
 
 
 def _validate_product_yield(country: dict, list_key: str, threshold: float):
+    from .distribution import YIELD_COLUMN, get_stats_by_group_key, validate as validate_distribution
+
     country_id = country.get('@id')
 
     def validate(values: tuple):
@@ -108,8 +107,7 @@ def _validate_product_yield(country: dict, list_key: str, threshold: float):
         product_value = product.get('value', [])
 
         def _get_mu_sd():
-            mu, sd = get_post(country_id, product_id)
-            return (mu, sd) if mu is not None else get_prior(country_id, product_id)
+            return get_stats_by_group_key(YIELD_COLUMN, country_id, product_id)
 
         valid, outliers, min, max = validate_distribution(product_value, threshold, get_mu_sd=_get_mu_sd)
         return valid or {
@@ -129,7 +127,7 @@ def _validate_product_yield(country: dict, list_key: str, threshold: float):
 
 
 def validate_product_yield(
-    cycle: dict, site: dict, list_key: str = 'products', threshold: float = UNIVARIATE_DEFAULT_THRESHOLD
+    cycle: dict, site: dict, list_key: str = 'products', threshold: float = 0.95
 ):
     country = site.get('country', {})
     products = cycle.get(list_key, [])

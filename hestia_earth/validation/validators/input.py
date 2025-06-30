@@ -3,23 +3,11 @@ from hestia_earth.schema import NodeType, TermTermType, SiteSiteType, CycleFunct
 from hestia_earth.utils.model import find_term_match, find_primary_product
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 from hestia_earth.utils.tools import non_empty_list, flatten
-# TODO: require only if validation enabled
-from hestia_earth.distribution.utils.cycle import (
-    FERTILISER_COLUMNS, PESTICIDE_COLUMN, IRRIGATION_COLUMN,
-    group_cycle_inputs, get_input_group
-)
-from hestia_earth.distribution.posterior_fert import get_post as get_post_fert
-from hestia_earth.distribution.prior_fert import get_prior as get_prior_fert
-from hestia_earth.distribution.posterior_pest import get_post as get_post_pest
-from hestia_earth.distribution.prior_pest import get_prior as get_prior_pest
-from hestia_earth.distribution.posterior_irrigation import get_post as get_post_irri
-from hestia_earth.distribution.prior_irrigation import get_prior as get_prior_irri
 
 from hestia_earth.validation.log import logger
 from hestia_earth.validation.utils import (
     _filter_list_errors, update_error_path, is_live_animal_cycle, get_lookup_value
 )
-from hestia_earth.validation.distribution import UNIVARIATE_DEFAULT_THRESHOLD, validate as validate_distribution
 from .shared import validate_country, CROP_SITE_TYPE
 
 MUST_INCLUDE_ID_COL = column_name('complementaryTermIds')
@@ -92,27 +80,10 @@ def validate_related_impacts(node: dict, list_key: list, node_map: dict = {}):
     return _filter_list_errors(map(validate, enumerate(node.get(list_key, [])))) if related_impacts else True
 
 
-def _get_stats_by_group_key(key: str, country_id: str, product_id: str, input_id: str):
-    if key in FERTILISER_COLUMNS:
-        mu, sd = get_post_fert(country_id, product_id, input_id)
-        return (mu, sd) if mu is not None else get_prior_fert(country_id, input_id)
-    elif key == PESTICIDE_COLUMN:
-        mu, sd = get_post_pest(country_id, product_id)
-        return (mu, sd) if mu is not None else get_prior_pest(country_id)
-    elif key == IRRIGATION_COLUMN:
-        mu, sd = get_post_irri(country_id, product_id)
-        return (mu, sd) if mu is not None else get_prior_irri(country_id)
-
-
-def _completeness_key(key: str):
-    return 'fertiliser' if key in FERTILISER_COLUMNS else (
-        'pesticideVeterinaryDrug' if key == PESTICIDE_COLUMN
-        else 'water' if key == IRRIGATION_COLUMN
-        else ''
-    )
-
-
 def _validate_input_value(cycle: dict, country: dict, list_key: str, threshold: float):
+    from hestia_earth.distribution.utils.cycle import group_cycle_inputs, get_input_group
+    from .distribution import get_stats_by_group_key, cycle_completeness_key, validate as validate_distribution
+
     groups = group_cycle_inputs(cycle)
     completeness = cycle.get('completeness', {})
     country_id = country.get('@id')
@@ -127,9 +98,9 @@ def _validate_input_value(cycle: dict, country: dict, list_key: str, threshold: 
         input_value = groups.get(group_key)
 
         def _get_mu_sd():
-            return _get_stats_by_group_key(group_key, country_id, product_id, input_id)
+            return get_stats_by_group_key(group_key, country_id, product_id, input_id)
 
-        complete = completeness.get(_completeness_key(group_key), False)
+        complete = completeness.get(cycle_completeness_key(group_key), False)
         valid, outliers, min, max = (validate_distribution([input_value], threshold, get_mu_sd=_get_mu_sd)
                                      if complete else (True, None, None, None))
 
@@ -151,7 +122,7 @@ def _validate_input_value(cycle: dict, country: dict, list_key: str, threshold: 
 
 
 def validate_input_distribution_value(
-    cycle: dict, site: dict, list_key: str = 'inputs', threshold: float = UNIVARIATE_DEFAULT_THRESHOLD
+    cycle: dict, site: dict, list_key: str = 'inputs', threshold: float = 0.95
 ):
     try:
         country = site.get('country', {})

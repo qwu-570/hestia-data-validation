@@ -10,6 +10,7 @@ from hestia_earth.validation.validators.product import (
 
 
 class_path = 'hestia_earth.validation.validators.product'
+distribution_class_path = 'hestia_earth.validation.validators.distribution'
 fixtures_folder = os.path.join(fixtures_path, 'product')
 
 
@@ -145,7 +146,7 @@ MU = 8000
 SD = 1000
 
 
-@patch(f"{class_path}.get_post", return_value=(MU, SD))
+@patch(f"{distribution_class_path}.get_post_yield", return_value=(MU, SD))
 def test_validate_product_yield_valid(*args):
     # no products should be valid
     assert validate_product_yield({'products': []}, {}, 'products') is True
@@ -156,14 +157,14 @@ def test_validate_product_yield_valid(*args):
     assert validate_product_yield(cycle, cycle.get('site')) is True
 
 
-@patch(f"{class_path}.get_post", return_value=(MU, SD))
+@patch(f"{distribution_class_path}.get_post_yield", return_value=(MU, SD))
 def test_validate_product_yield_valid_with_posterior(*args):
     with open(f"{fixtures_folder}/yield/valid.json") as f:
         cycle = json.load(f)
     assert validate_product_yield(cycle, cycle.get('site')) is True
 
 
-@patch(f"{class_path}.get_post", return_value=(MU, SD))
+@patch(f"{distribution_class_path}.get_post_yield", return_value=(MU, SD))
 def test_validate_product_yield_invalid_with_posterior(*args):
     with open(f"{fixtures_folder}/yield/invalid.json") as f:
         cycle = json.load(f)
@@ -189,16 +190,16 @@ def test_validate_product_yield_invalid_with_posterior(*args):
     }
 
 
-@patch(f"{class_path}.get_prior", return_value=(MU, SD))
-@patch(f"{class_path}.get_post", return_value=(None, None))
+@patch(f"{distribution_class_path}.get_prior_yield", return_value=(MU, SD))
+@patch(f"{distribution_class_path}.get_post_yield", return_value=(None, None))
 def test_validate_product_yield_valid_with_prior_no_posterior(*args):
     with open(f"{fixtures_folder}/yield/valid.json") as f:
         cycle = json.load(f)
     assert validate_product_yield(cycle, cycle.get('site')) is True
 
 
-@patch(f"{class_path}.get_prior", return_value=(MU, SD))
-@patch(f"{class_path}.get_post", return_value=(None, None))
+@patch(f"{distribution_class_path}.get_prior_yield", return_value=(MU, SD))
+@patch(f"{distribution_class_path}.get_post_yield", return_value=(None, None))
 def test_validate_product_yield_invalid_with_prior_no_posterior(*args):
     with open(f"{fixtures_folder}/yield/invalid.json") as f:
         cycle = json.load(f)
@@ -224,15 +225,15 @@ def test_validate_product_yield_invalid_with_prior_no_posterior(*args):
     }
 
 
-@patch(f"{class_path}.get_prior", return_value=(None, None))
-@patch(f"{class_path}.get_post", return_value=(None, None))
+@patch(f"{distribution_class_path}.get_prior_yield", return_value=(None, None))
+@patch(f"{distribution_class_path}.get_post_yield", return_value=(None, None))
 def test_validate_product_yield_valid_no_prior_no_posterior(*args):
     with open(f"{fixtures_folder}/yield/valid.json") as f:
         cycle = json.load(f)
     assert validate_product_yield(cycle, cycle.get('site')) is True
 
 
-@patch(f"{class_path}.get_post", return_value=Exception)
+@patch(f"{distribution_class_path}.get_post_yield", return_value=Exception)
 def test_validate_product_yield_handle_exception(*args):
     with open(f"{fixtures_folder}/yield/invalid.json") as f:
         cycle = json.load(f)
