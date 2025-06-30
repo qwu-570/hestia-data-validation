@@ -3,3 +3,4 @@ boto3
 botocore
 hestia-earth-models>=0.72.0
 hestia-earth-earth-engine
+pandas

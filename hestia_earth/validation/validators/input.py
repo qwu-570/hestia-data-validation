@@ -3,8 +3,10 @@ from hestia_earth.schema import NodeType, TermTermType, SiteSiteType, CycleFunct
 from hestia_earth.utils.model import find_term_match, find_primary_product
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 from hestia_earth.utils.tools import non_empty_list, flatten
-from hestia_earth.distribution.cycle import (
-    group_cycle_inputs, get_input_group, FERTILISER_COLUMNS, PESTICIDE_COLUMN, IRRIGATION_COLUMN
+# TODO: require only if validation enabled
+from hestia_earth.distribution.utils.cycle import (
+    FERTILISER_COLUMNS, PESTICIDE_COLUMN, IRRIGATION_COLUMN,
+    group_cycle_inputs, get_input_group
 )
 from hestia_earth.distribution.posterior_fert import get_post as get_post_fert
 from hestia_earth.distribution.prior_fert import get_prior as get_prior_fert

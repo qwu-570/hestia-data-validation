@@ -87,7 +87,7 @@ def _below_occupation(index: int, value: float, blank_nodes: list, suffix: str):
 def validate_landTransformation(node: dict, list_key='emissionsResourceUse'):
     blank_nodes = node.get(list_key, [])
     grouped_land_occupation = _group_indicators([
-        v for v in blank_nodes if v.get('term', {}).get('@id').startswith('landOccupation')
+        v for v in blank_nodes if v.get('term', {}).get('@id', '').startswith('landOccupation')
     ], include_term=False)
 
     def validate(values: tuple):
