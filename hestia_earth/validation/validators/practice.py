@@ -2,6 +2,7 @@ from hestia_earth.schema import SiteSiteType, TermTermType
 from hestia_earth.utils.model import filter_list_term_type, find_term_match, find_primary_product
 from hestia_earth.utils.tools import flatten, list_sum, safe_parse_float, non_empty_list
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
+from hestia_earth.utils.blank_node import get_node_value
 
 from hestia_earth.validation.utils import (
     _filter_list_errors, get_term_lookup_value, is_permanent_crop, blank_node_properties_group, get_lookup_value
@@ -310,3 +311,34 @@ def validate_landCover_match_products(cycle: dict, site: dict, list_key: str = '
             'expected': landCover_product_ids
         }
     }
+
+
+def validate_practices_management(cycle: dict, site: dict, list_key: str = 'practices'):
+    # validate that practices and management nodes, with same term and dates, have the same value
+    management_nodes = site.get('management', [])
+
+    def validate(values: tuple):
+        index, practice = values
+        term_id = practice.get('term', {}).get('@id')
+        value = get_node_value(practice)
+        management_node = [
+            v for v in management_nodes
+            if all([
+                v.get('term', {}).get('@id') == term_id,
+                v.get('startDate') == practice.get('startDate'),
+                v.get('endDate') == practice.get('endDate'),
+            ])
+        ]
+        return len(management_node) == 0 or management_node[0].get('value') == value or {
+            'level': 'error',
+            'dataPath': f".{list_key}[{index}].value",
+            'message': 'should match the site management node value',
+            'params': {
+                'current': value,
+                'expected': management_node[0].get('value')
+            }
+        }
+
+    return _filter_list_errors(
+        flatten(map(validate, enumerate(cycle.get(list_key, []))))
+    ) if management_nodes else True

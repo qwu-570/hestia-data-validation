@@ -46,7 +46,8 @@ from .practice import (
     validate_croppingDuration_riceGrainInHuskFlooded,
     validate_permanent_crop_productive_phase,
     validate_processing_operation,
-    validate_landCover_match_products
+    validate_landCover_match_products,
+    validate_practices_management
 )
 from .product import (
     validate_economicValueShare, validate_value_empty, validate_value_0,
@@ -657,6 +658,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_permanent_crop_productive_phase(cycle, 'practices'),
             validate_processing_operation(cycle, site, 'practices') if site else True,
             validate_landCover_match_products(cycle, site, 'practices') if site else True,
+            validate_practices_management(cycle, site, 'practices') if site else True,
         ] if len(cycle.get('practices', [])) > 0 else []) +
         ([
             validate_volatileSolidsContent(cycle, 'animals'),

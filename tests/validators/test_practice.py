@@ -19,7 +19,8 @@ from hestia_earth.validation.validators.practice import (
     validate_has_pastureGrass,
     validate_permanent_crop_productive_phase,
     validate_processing_operation,
-    validate_landCover_match_products
+    validate_landCover_match_products,
+    validate_practices_management
 )
 
 class_path = 'hestia_earth.validation.validators.practice'
@@ -399,5 +400,28 @@ def test_validate_landCover_match_products_invalid():
         'params': {
             'current': ['abacaPlant'],
             'expected': ['wheatPlant']
+        }
+    }
+
+
+def test_validate_practices_management_valid():
+    # no practices is valid
+    assert validate_practices_management({}, {}) is True
+
+    with open(f"{fixtures_folder}/site-management/valid.json") as f:
+        data = json.load(f)
+    assert validate_practices_management(data, data.get('site'), 'practices') is True
+
+
+def test_validate_practices_management_invalid():
+    with open(f"{fixtures_folder}/site-management/invalid.json") as f:
+        data = json.load(f)
+    assert validate_practices_management(data, data.get('site'), 'practices') == {
+        'level': 'error',
+        'dataPath': '.practices[0].value',
+        'message': 'should match the site management node value',
+        'params': {
+            'current': 50,
+            'expected': 100
         }
     }
