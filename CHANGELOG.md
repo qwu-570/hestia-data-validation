@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.34.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.34.2...v0.34.3) (2025-07-07)
+
+
+### Features
+
+* **practice:** validate practices and management consistency ([9af7e24](https://gitlab.com/hestia-earth/hestia-data-validation/commit/9af7e2494ff20e1552aeca848c1d025ca3667f24))
+
+
+### Bug Fixes
+
+* **gee:** handle `query aborted` errors by caching by batch of 100 instead ([2a823fc](https://gitlab.com/hestia-earth/hestia-data-validation/commit/2a823fcd0426f8deccab39c14a1fd85525c9584d))
+
 ### [0.34.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.34.1...v0.34.2) (2025-06-30)
 
 ### [0.34.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.34.0...v0.34.1) (2025-06-24)
