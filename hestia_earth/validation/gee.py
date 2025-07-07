@@ -90,7 +90,7 @@ def _init_gee_by_nodes(nodes: list):
         return _cache_nodes(nodes, _CACHE_BATCH_SIZE)
     except Exception as e:
         logger.error(f"An error occured while caching nodes on EE: {str(e)}")
-        if 'User memory limit exceeded' in str(e):
+        if 'User memory limit exceeded' in str(e) or 'query aborted' in str(e):
             return _cache_nodes(nodes, 100)
 
 
