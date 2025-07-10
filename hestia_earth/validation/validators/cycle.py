@@ -9,6 +9,7 @@ from hestia_earth.validation.utils import (
     _filter_list_errors, find_linked_node, _value_average, list_sum_terms, is_same_product, is_permanent_crop
 )
 from hestia_earth.validation.terms import TERMS_QUERY, get_terms
+from hestia_earth.validation.models import run_models
 from .shared import (
     validate_dates, validate_list_dates, validate_list_dates_after, validate_date_lt_today, validate_list_min_below_max,
     validate_list_min_max_lookup, validate_list_term_percent, validate_linked_source_privacy,
@@ -91,6 +92,30 @@ INPUTS_MODEL_CONFIG = {
         'resetDataCompleteness': True
     }
 }
+# list of models to run before validating the cycle
+CYCLE_MODELS_PRE_RUN = [
+    {
+        "key": "animals",
+        "model": "cycle",
+        "value": "animal.input.properties",
+        "runStrategy": "always",
+        "mergeStrategy": "list"
+    },
+    {
+        "key": "inputs",
+        "model": "cycle",
+        "value": "input.properties",
+        "runStrategy": "always",
+        "mergeStrategy": "list"
+    },
+    {
+        "key": "products",
+        "model": "cycle",
+        "value": "product.properties",
+        "runStrategy": "always",
+        "mergeStrategy": "list"
+    }
+]
 DUPLICATED_TERM_UNITS_TERM_TYPES = [
     TermTermType.ANIMALPRODUCT,
     TermTermType.ORGANICFERTILISER
@@ -530,6 +555,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
     source = find_linked_node(node_map, cycle.get('defaultSource', {}))
     other_sites = non_empty_list([find_linked_node(node_map, s) for s in cycle.get('otherSites', [])])
     is_aggregated = cycle.get('aggregated', False)
+    cycle = run_models(cycle, CYCLE_MODELS_PRE_RUN)
     return flatten([
         validate_cycle_dates(cycle),
         validate_date_lt_today(cycle, 'startDate'),
