@@ -1,5 +1,6 @@
 import importlib
 import os
+from functools import lru_cache
 from hestia_earth.utils.tools import list_sum
 
 from .log import logger
@@ -7,6 +8,7 @@ from .log import logger
 ENABLED = os.getenv('VALIDATE_MODELS', 'true') == 'true'
 
 
+@lru_cache()
 def is_enabled():
     if ENABLED:
         try:
@@ -95,3 +97,27 @@ def run_model_from_node(node: dict, data: dict):
     methodModel = node.get('methodModel', {}).get('@id')
     term_id = node.get('term', {}).get('@id')
     return run_model(methodModel, term_id, data)
+
+
+def run_models(node: dict, models: list):
+    """
+    Run a list of models, using the orchestrator, and return the updated node.
+
+    Parameters
+    ----------
+    node : dict
+        The Blank Node containing a `methodModel` and a `Term`.
+    models : list
+        List of models as defined in the orchestrator configurations.
+
+    Returns
+    -------
+    Any
+        The recalculated node after running all models
+    """
+    try:
+        from hestia_earth.orchestrator import run
+        return run(node, {'models': models})
+    except Exception as e:
+        logger.error(f"Error running models: {str(e)}")
+        return node
