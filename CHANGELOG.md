@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.35.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.34.3...v0.35.0) (2025-07-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* **requirements:** Min utils version is `0.15.0`
+
+### Features
+
+* **cycle:** run models on properties before validation ([d11283a](https://gitlab.com/hestia-earth/hestia-data-validation/commit/d11283aa2999db2a2bfdbe690f33908315a297f6))
+
+
+* **requirements:** update utils to `0.15.0` ([6a24864](https://gitlab.com/hestia-earth/hestia-data-validation/commit/6a248640b0c7770037b50970736febf84edb3afb))
+
 ### [0.34.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.34.2...v0.34.3) (2025-07-07)
 
 
