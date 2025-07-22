@@ -40,8 +40,8 @@ def validate_soilTexture(measurements: list):
 
     def validate_single(measurements: list, texture: dict, measurement_id: str):
         term_id = texture['node'].get('term', {}).get('@id')
-        min = safe_parse_float(get_table_value(lookup, 'termid', term_id, column_name(f"{measurement_id}min")), 0)
-        max = safe_parse_float(get_table_value(lookup, 'termid', term_id, column_name(f"{measurement_id}max")), 100)
+        min = safe_parse_float(get_table_value(lookup, 'termid', term_id, column_name(f"{measurement_id}Min")), 0)
+        max = safe_parse_float(get_table_value(lookup, 'termid', term_id, column_name(f"{measurement_id}Max")), 100)
         # set default value to min so if no value then passes validation
         measurement = next(
             (v for v in measurements if v['node'].get('term', {}).get('@id') == measurement_id), {})
@@ -115,7 +115,7 @@ def validate_term_unique(measurements: list):
     def validate(values: tuple):
         index, measurement = values
         term_id = measurement.get('term', {}).get('@id')
-        unique = get_table_value(lookup, 'termid', term_id, 'onemeasurementpersite')
+        unique = get_table_value(lookup, 'termid', term_id, column_name('oneMeasurementPerSite'))
         unique = False if unique is None or unique == '-' else bool(unique)
         return not unique or count_same_term(term_id) == 1 or {
             'level': 'error',
