@@ -8,19 +8,16 @@
         "termType": "emission"
       },
       "value": 1,
-      "methodTier": "tier 2",
+      "methodTier": "background",
       "methodModel": {
         "@type": "Term",
         "@id": "frischknechtEtAl2000"
       },
-      "inputs": [
-        {
-          "@id": "hydrogen-3",
-          "@type": "Term",
-          "name": "hydrogen-3 (waste)",
-          "termType": "waste"
-        }
-      ]
+      "key": {
+        "@id": "hydrogen-3",
+        "@type": "Term",
+        "termType": "waste"
+      }
     }
   ]
 }

@@ -108,21 +108,18 @@ def validate_landTransformation(node: dict, list_key='emissionsResourceUse'):
 
 def validate_inonising_compounds_waste(node: dict, list_key='emissionsResourceUse'):
     blank_nodes = node.get(list_key, [])
+    allowed_term_types = [TermTermType.WASTE.value]
 
     def validate(values: tuple):
         index, blank_node = values
         term_id = blank_node.get('term', {}).get('@id')
-        nb_inputs = len(blank_node.get('inputs', []))
-        input_term_types = [i.get('termType') for i in blank_node.get('inputs', [])]
-        not_waste_term_types = list(set(filter(lambda t: t != TermTermType.WASTE.value, input_term_types)))
-        valid_inputs = len(not_waste_term_types) == 0 and nb_inputs <= 1
-        return not term_id.startswith('ionisingCompounds') or valid_inputs or {
+        key_term_type = blank_node.get('key', {}).get('termType')
+        return not term_id.startswith('ionisingCompounds') or key_term_type in allowed_term_types or {
             'level': 'error',
-            'dataPath': f".{list_key}[{index}].inputs",
-            'message': 'must have a single inputs of termType waste',
+            'dataPath': f".{list_key}[{index}].key.termType",
+            'message': 'should be equal to one of the allowed values',
             'params': {
-                'termTypes': not_waste_term_types,
-                'inputs': nb_inputs
+                'allowedValues': allowed_term_types
             }
         }
 

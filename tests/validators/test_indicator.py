@@ -113,10 +113,9 @@ def test_validate_inonising_compounds_waste_invalid(*args):
         data = json.load(f)
     assert validate_inonising_compounds_waste({'emissionsResourceUse': data['nodes']}, 'emissionsResourceUse') == {
         'level': 'error',
-        'dataPath': '.emissionsResourceUse[0].inputs',
-        'message': 'must have a single inputs of termType waste',
+        'dataPath': '.emissionsResourceUse[0].key.termType',
+        'message': 'should be equal to one of the allowed values',
         'params': {
-            'termTypes': [],
-            'inputs': 2
+            'allowedValues': ['waste']
         }
     }
