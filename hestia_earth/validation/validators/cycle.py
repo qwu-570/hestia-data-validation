@@ -67,6 +67,7 @@ from .property import (
 
 _VALIDATE_LINKED_IA = os.getenv('VALIDATE_LINKED_IA', 'true') == 'true'
 _VALIDATE_COMPLETENESS_AREAS = os.getenv('VALIDATE_COMPLETENESS_AREAS', 'true') == 'true'
+_RUN_CYCLE_MODELS = os.getenv('VALIDATE_RUN_CYCLE_MODELS', 'false') == 'true'
 
 SITE_TYPES_CROP_RESIDUE = [
     SiteSiteType.CROPLAND.value,
@@ -555,7 +556,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
     source = find_linked_node(node_map, cycle.get('defaultSource', {}))
     other_sites = non_empty_list([find_linked_node(node_map, s) for s in cycle.get('otherSites', [])])
     is_aggregated = cycle.get('aggregated', False)
-    cycle = run_models(cycle, CYCLE_MODELS_PRE_RUN)
+    cycle = run_models(cycle, CYCLE_MODELS_PRE_RUN) if _RUN_CYCLE_MODELS else cycle
     return flatten([
         validate_cycle_dates(cycle),
         validate_date_lt_today(cycle, 'startDate'),
