@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.35.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.35.1...v0.35.2) (2025-07-24)
+
+
+### Features
+
+* **cycle:** add env variable to enable running Cycle models ([9b6bb70](https://gitlab.com/hestia-earth/hestia-data-validation/commit/9b6bb70d0230f46c6bed76fe8d3e9aaf882d5115))
+
 ### [0.35.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.35.0...v0.35.1) (2025-07-23)
 
 
