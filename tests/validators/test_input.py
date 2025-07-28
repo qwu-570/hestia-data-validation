@@ -10,7 +10,8 @@ from hestia_earth.validation.validators.input import (
     validate_related_impacts,
     validate_input_distribution_value,
     validate_animalFeed_requires_isAnimalFeed,
-    validate_saplings
+    validate_saplings,
+    validate_input_is_product
 )
 
 class_path = 'hestia_earth.validation.validators.input'
@@ -414,3 +415,29 @@ def test_validate_saplings_invalid():
             'expected': 'saplingsDepreciatedAmountPerCycle'
         }
     }]
+
+
+def test_validate_input_is_product_valid():
+    # no inputs should be valid
+    assert validate_input_is_product({}) is True
+
+    with open(f"{fixtures_folder}/input-as-product/valid.json") as f:
+        cycle = json.load(f)
+    assert validate_input_is_product(cycle, 'inputs') is True
+
+
+def test_validate_input_is_product_invalid():
+    with open(f"{fixtures_folder}/input-as-product/invalid.json") as f:
+        cycle = json.load(f)
+    assert validate_input_is_product(cycle, 'inputs') == {
+        'level': 'error',
+        'dataPath': '.inputs[1].term',
+        'message': 'must be a product',
+        'params': {
+            'term': {
+                "@id": "nitrogenUptakeWholeCropWeedsAndVolunteers",
+                "@type": "Term",
+                "termType": "crop"
+            }
+        }
+    }
