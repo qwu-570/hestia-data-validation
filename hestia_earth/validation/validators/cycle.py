@@ -36,7 +36,8 @@ from .emission import validate_linked_terms, validate_method_not_relevant, valid
 from .input import (
     validate_must_include_id, validate_input_country, validate_related_impacts, validate_input_distribution_value,
     validate_animalFeed_requires_isAnimalFeed,
-    validate_saplings
+    validate_saplings,
+    validate_input_is_product
 )
 from .practice import (
     validate_longFallowDuration, validate_excretaManagement, validate_no_tillage,
@@ -623,7 +624,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_input_distribution_value(cycle, site, 'inputs') if site else True,
             validate_list_model_config(cycle, 'inputs', INPUTS_MODEL_CONFIG),
             validate_duplicated_term_units(cycle, 'inputs', DUPLICATED_TERM_UNITS_TERM_TYPES),
-            validate_saplings(cycle, 'inputs')
+            validate_saplings(cycle, 'inputs'),
+            validate_input_is_product(cycle, 'inputs'),
         ] if len(cycle.get('inputs', [])) > 0 else []) +
         ([
             # skip validation for aggregated Cycle as we only auto-generate IAs

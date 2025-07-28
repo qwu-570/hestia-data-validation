@@ -183,7 +183,7 @@ def validate_saplings(cycle: dict, list_key: str = 'inputs'):
             [
                 {
                     'level': 'error',
-                    'dataPath': f".inputs[{index}].term",
+                    'dataPath': f".{list_key}[{index}].term",
                     'message': 'saplings cannot be used as an input here',
                     'params': {
                         'current': term_id,
@@ -193,3 +193,20 @@ def validate_saplings(cycle: dict, list_key: str = 'inputs'):
             ] for index in saplings_indexes
         )
     )
+
+
+def validate_input_is_product(node: dict, list_key: str = 'inputs'):
+    def validate(values: tuple):
+        index, blank_node = values
+        term = blank_node.get('term', {})
+        must_be_product = get_lookup_value(term, 'mustBeProduct')
+        return not must_be_product or {
+            'level': 'error',
+            'dataPath': f".{list_key}[{index}].term",
+            'message': 'must be a product',
+            'params': {
+                'term': term
+            }
+        }
+
+    return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))

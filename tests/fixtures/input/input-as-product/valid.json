@@ -1,0 +1,59 @@
+{
+  "id": "3",
+  "type": "Cycle",
+  "completeness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertiliser": true,
+    "water": true,
+    "cropResidue": true,
+    "animalFeed": true,
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "seed": true,
+    "pesticideVeterinaryDrug": true,
+    "liveAnimalInput": true,
+    "operation": true,
+    "soilAmendment": true,
+    "product": true,
+    "otherChemical": false,
+    "freshForage": false,
+    "ingredient": false,
+    "animalPopulation": false
+  },
+  "name": "cycle",
+  "functionalUnit": "1 ha",
+  "site": {
+    "id": "1",
+    "type": "Site",
+    "siteType": "cropland"
+  },
+  "dataPrivate": true,
+  "endDate": "2012",
+  "defaultMethodClassification": "modelled",
+  "inputs": [
+    {
+      "@type": "Input",
+      "term": {
+        "@id": "maizeGrain",
+        "@type": "Term",
+        "termType": "crop"
+      },
+      "value": [250]
+    }
+  ],
+  "products": [
+    {
+      "@type": "Product",
+      "term": {
+        "@id": "nitrogenUptakeWholeCropWeedsAndVolunteers",
+        "@type": "Term",
+        "termType": "crop"
+      },
+      "value": [250]
+    }
+  ],
+  "defaultMethodClassificationDescription": "description"
+}
