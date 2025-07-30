@@ -34,7 +34,7 @@ def test_should_run():
 
 @patch(f"{class_path}.validate_site")
 def test_validate_node_type_validation(mock_validate_site):
-    node = {'type': NodeType.SITE.value, 'id': 'id', 'siteType': 'cropland'}
+    node = {'type': NodeType.SITE.value, 'id': 'id', 'siteType': 'cropland', 'country': {'@id': 'GADM-GBR'}}
     validate_node()(node)
     mock_validate_site.assert_called_once()
 

@@ -29,7 +29,7 @@ SKIP_VALIDATE_DUPLICATES = [
 
 def _has_keys(node: dict):
     # ignore some keys that are automatically added to nested objects
-    ignore_keys = ['type', 'id', '@type', '@id', 'name', 'description']
+    ignore_keys = ['type', 'id', '@type', '@id', 'name', 'description', 'siteType']
     node_keys = [k for k in list(node.keys()) if k not in ignore_keys]
     return len(node_keys) > 0
 
