@@ -1,6 +1,6 @@
 import json
 from typing import List
-from functools import reduce
+from functools import reduce, lru_cache
 from datetime import datetime
 from hestia_earth.schema import NodeType, TermTermType, UNIQUENESS_FIELDS
 from hestia_earth.utils.api import download_hestia
@@ -12,6 +12,22 @@ ANIMAL_TERM_TYPES = [
     TermTermType.LIVEANIMAL,
     TermTermType.LIVEAQUATICSPECIES
 ]
+
+
+@lru_cache()
+def _download_memory(lookup_name: str):
+    return download_lookup(lookup_name)
+
+
+@lru_cache()
+def _get_term_lookup_value(term_id: str, term_type: str, column: str):
+    lookup = _download_memory(f"{term_type}.csv")
+    return get_table_value(lookup, 'termid', term_id, column_name(column))
+
+
+def get_lookup_value(lookup_term: dict, column: str):
+    value = _get_term_lookup_value(lookup_term.get('@id'), lookup_term.get('termType'), column) if lookup_term else None
+    return value
 
 
 def _next_error(values: list): return next((x for x in values if x is not True), True)
@@ -169,7 +185,7 @@ def contains_grazing_animals(cycle: dict):
     blank_nodes = cycle.get('animals', []) + cycle.get('products', [])
     animals = filter_list_term_type(blank_nodes, ANIMAL_TERM_TYPES)
     return any([
-        v for v in animals if get_term_lookup_value(v.get('term', {}), 'isGrazingAnimal')
+        v for v in animals if get_lookup_value(v.get('term', {}), 'isGrazingAnimal')
     ])
 
 
@@ -214,14 +230,6 @@ def is_same_product(p1: dict, p2: dict):
     return find_by_product({'type': NodeType.CYCLE.value, 'products': [p1]}, p2)
 
 
-def get_term_lookup_value(term: dict, column: str):
-    table_name = f"{term.get('termType')}.csv" if term else None
-    value = get_table_value(
-        download_lookup(table_name), 'termid', term.get('@id'), column_name(column)
-    ) if table_name else None
-    return value
-
-
 def _formatDepth(depth: str):
     # handle float values
     return str(int(depth)) if is_number(depth) else ''
@@ -229,8 +237,7 @@ def _formatDepth(depth: str):
 
 def blank_node_properties_group(blank_node: dict):
     def property_group(property: dict):
-        lookup = download_lookup(f"{TermTermType.PROPERTY.value}.csv")
-        return get_table_value(lookup, 'termid', property.get('term', {}).get('@id'), column_name('blankNodesGroup'))
+        return get_lookup_value(property.get('term', {}), 'blankNodesGroup')
 
     properties = blank_node.get('properties', [])
     return '-'.join(non_empty_list(map(property_group, properties)))
@@ -238,11 +245,8 @@ def blank_node_properties_group(blank_node: dict):
 
 def _blank_node_sum_groups(blank_node: dict, allow_sum_100: bool = True):
     term = blank_node.get('term', {})
-    lookup = download_lookup(f"{term.get('termType')}.csv")
-    sum_below_100_group = get_table_value(lookup, 'termid', term.get('@id'), column_name('sumMax100Group')) \
-        if lookup is not None else None
-    sum_equal_100_group = get_table_value(lookup, 'termid', term.get('@id'), column_name('sumIs100Group')) \
-        if lookup is not None else None
+    sum_below_100_group = get_lookup_value(term, 'sumMax100Group')
+    sum_equal_100_group = get_lookup_value(term, 'sumIs100Group')
 
     return {
         'sumMax100Group': sum_below_100_group or (sum_equal_100_group if not allow_sum_100 else None),
@@ -291,13 +295,6 @@ def group_blank_nodes(nodes: list, by_sum: bool = True):
         return group
 
     return reduce(group_by, nodes, {})
-
-
-def get_lookup_value(lookup_term: dict, column: str):
-    table_name = f"{lookup_term.get('termType')}.csv" if lookup_term else None
-    return get_table_value(
-        download_lookup(table_name), 'termid', lookup_term.get('@id'), column_name(column)
-    ) if table_name else None
 
 
 def is_permanent_crop(cycle: dict):

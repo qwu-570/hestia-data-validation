@@ -20,7 +20,7 @@
       "term": {
         "@id": "precipitationAnnual",
         "@type": "Term",
-        "name": "Rainfall annual"
+        "termType": "measurement"
       },
       "endDate": "2017-12-31",
       "methodClassification": "unsourced assumption"

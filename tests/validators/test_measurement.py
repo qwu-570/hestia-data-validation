@@ -177,7 +177,7 @@ def test_validate_with_models_warning(*args):
             'term': {
                 '@id': 'precipitationAnnual',
                 '@type': 'Term',
-                'name': 'Rainfall annual'
+                'termType': 'measurement'
             },
             'model': {}
         }
@@ -198,7 +198,7 @@ def test_validate_with_models_warning(*args):
             'term': {
                 '@id': 'precipitationAnnual',
                 '@type': 'Term',
-                'name': 'Rainfall annual'
+                'termType': 'measurement'
             },
             'model': {}
         }

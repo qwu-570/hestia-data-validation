@@ -5,7 +5,7 @@ from hestia_earth.utils.lookup import download_lookup, get_table_value, column_n
 from hestia_earth.utils.blank_node import get_node_value
 
 from hestia_earth.validation.utils import (
-    _filter_list_errors, get_term_lookup_value, is_permanent_crop, blank_node_properties_group, get_lookup_value
+    _filter_list_errors, get_lookup_value, is_permanent_crop, blank_node_properties_group
 )
 from hestia_earth.validation.terms import TERMS_QUERY, get_terms
 from .shared import valid_list_sum, is_value_below
@@ -17,7 +17,7 @@ def validate_defaultValue(data: dict, list_key: str = 'practices'):
         term = practice.get('term', {})
         has_value = len(practice.get('value', [])) > 0
         is_value_required = any([term.get('units', '').startswith('%')])
-        default_value = get_term_lookup_value(term, 'defaultValue')
+        default_value = get_lookup_value(term, 'defaultValue')
         return has_value or default_value is None or is_value_required or {
             'level': 'warning',
             'dataPath': f".{list_key}[{index}]",
@@ -57,7 +57,7 @@ def validate_waterRegime_rice_products(cycle: dict, list_key: str = 'practices')
         term = practice.get('term', {})
         term_type = term.get('termType')
         has_value = list_sum(practice.get('value') or [0], 0) > 0
-        allowed_product_ids = (get_term_lookup_value(term, 'allowedRiceTermIds') or '').split(';')
+        allowed_product_ids = (get_lookup_value(term, 'allowedRiceTermIds') or '').split(';')
         is_allowed = primary_product_id in allowed_product_ids
         return term_type != practice_term_type or not has_value or is_allowed or {
             'level': 'error',
@@ -123,7 +123,7 @@ NB_TILLAGES_ID = 'numberOfTillages'
 def _practice_is_tillage(practice: dict):
     term = practice.get('term', {})
     term_type = practice.get('term', {}).get('termType')
-    return True if term_type == TermTermType.OPERATION.value and get_term_lookup_value(term, 'isTillage') else False
+    return True if term_type == TermTermType.OPERATION.value and get_lookup_value(term, 'isTillage') else False
 
 
 def validate_no_tillage(practices: list):
@@ -271,7 +271,7 @@ def validate_processing_operation(cycle: dict, site: dict, list_key: str = 'prac
     operations = filter_list_term_type(cycle.get(list_key, []), TermTermType.OPERATION)
     primary_processing_operations = [
         v for v in operations if all([
-            not (not get_term_lookup_value(v.get('term', {}), 'isProcessingOperation')),
+            not (not get_lookup_value(v.get('term', {}), 'isProcessingOperation')),
             (v.get('primaryPercent') or 0) > 0
         ])
     ]

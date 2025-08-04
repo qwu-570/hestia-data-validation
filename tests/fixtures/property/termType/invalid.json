@@ -23,7 +23,8 @@
         {
           "term": {
             "@type": "Term",
-            "@id": "ageAtFirstDelivery"
+            "@id": "ageAtFirstDelivery",
+            "termType": "property"
           },
           "value": 10,
           "@type": "Property"

@@ -20,7 +20,7 @@
       "term": {
         "@id": "precipitationAnnual",
         "@type": "Term",
-        "name": "Rainfall annual"
+        "termType": "measurement"
       },
       "value": [
         500

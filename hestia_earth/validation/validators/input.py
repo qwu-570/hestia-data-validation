@@ -1,7 +1,6 @@
 import traceback
 from hestia_earth.schema import NodeType, TermTermType, SiteSiteType, CycleFunctionalUnit
 from hestia_earth.utils.model import find_term_match, find_primary_product
-from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 from hestia_earth.utils.tools import non_empty_list, flatten
 
 from hestia_earth.validation.log import logger
@@ -10,7 +9,6 @@ from hestia_earth.validation.utils import (
 )
 from .shared import validate_country, CROP_SITE_TYPE
 
-MUST_INCLUDE_ID_COL = column_name('complementaryTermIds')
 MUST_INCLUDE_ID_TERM_TYPES = [
     TermTermType.INORGANICFERTILISER.value
 ]
@@ -32,9 +30,7 @@ FEED_SITE_TYPE = [
 
 def validate_must_include_id(inputs: list):
     def missingRequiredIds(term: dict):
-        term_id = term.get('@id')
-        lookup = download_lookup(f"{term.get('termType')}.csv")
-        other_term_ids = (get_table_value(lookup, 'termid', term_id, MUST_INCLUDE_ID_COL) or '').split(';')
+        other_term_ids = (get_lookup_value(term, 'complementaryTermIds') or '').split(';')
         return non_empty_list([
             term_id for term_id in other_term_ids if find_term_match(inputs, term_id, None) is None
         ])

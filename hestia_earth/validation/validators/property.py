@@ -1,9 +1,8 @@
 from hestia_earth.utils.api import download_hestia
-from hestia_earth.utils.lookup import column_name, download_lookup, get_table_value
 from hestia_earth.utils.model import find_term_match
 from hestia_earth.utils.tools import flatten, non_empty_list, safe_parse_float
 
-from hestia_earth.validation.utils import match_value_type, term_valueType
+from hestia_earth.validation.utils import match_value_type, term_valueType, get_lookup_value
 from .shared import (
     update_error_path,
     _filter_list_errors,
@@ -39,13 +38,11 @@ def validate_valueType(node: dict, list_key: str):
 
 
 def validate_term_type(node: dict, list_key: str):
-    lookup = download_lookup('property.csv')
-
     def is_valid(blank_node: dict):
         def check(values: tuple):
             index, property = values
-            term_id = property.get('term', {}).get('@id')
-            term_types = get_table_value(lookup, 'termid', term_id, column_name('termTypesAllowed'))
+            term = property.get('term', {})
+            term_types = get_lookup_value(term, 'termTypesAllowed')
             expected_term_types = (term_types or 'all').split(';')
             term_type = blank_node.get('term', {}).get('termType')
             return any([
@@ -80,9 +77,8 @@ def _property_default_value(term_id: str, property_term_id: str):
     return safe_parse_float(find_term_match(term.get('defaultProperties', []), property_term_id).get('value'))
 
 
-def _property_default_allowed_values(term_id: str):
-    lookup = download_lookup('property.csv')
-    allowed = get_table_value(lookup, 'termid', term_id, column_name('validationAllowedExceptions'))
+def _property_default_allowed_values(term: dict):
+    allowed = get_lookup_value(term, 'validationAllowedExceptions')
     try:
         allowed_values = non_empty_list(allowed.split(';')) if allowed else []
         return [safe_parse_float(v) for v in allowed_values]
@@ -101,7 +97,7 @@ def validate_default_value(node: dict, list_key: str):
             prop_term_id = prop.get('term', {}).get('@id')
             default_value = _property_default_value(term_id, prop_term_id)
             delta = value_difference(value, default_value)
-            values_allowed = _property_default_allowed_values(prop_term_id) if prop_term_id else []
+            values_allowed = _property_default_allowed_values(prop.get('term', {})) if prop_term_id else []
             return prop.get('value') is None or delta < threshold or value in values_allowed or {
                 'level': 'warning',
                 'dataPath': f".{PROPERTIES_KEY}[{index}].value",

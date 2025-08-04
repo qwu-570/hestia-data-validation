@@ -1,10 +1,9 @@
 from hestia_earth.schema import TermTermType
 from hestia_earth.utils.tools import flatten
 from hestia_earth.utils.model import find_term_match
-from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 
 from hestia_earth.validation.utils import (
-    _filter_list_errors, update_error_path
+    _filter_list_errors, update_error_path, get_lookup_value
 )
 
 
@@ -49,8 +48,8 @@ def validate_duplicated_feed_inputs(cycle: dict):
 
 def validate_has_pregnancyRateTotal(cycle: dict):
     term_id = 'pregnancyRateTotal'
-    lookup = download_lookup('property.csv')
-    allowed_term_ids = get_table_value(lookup, 'termid', term_id, column_name('productTermIdsAllowed')).split(';')
+    term = {'@id': term_id, 'termType': TermTermType.PROPERTY.value}
+    allowed_term_ids = get_lookup_value(term, 'productTermIdsAllowed').split(';')
 
     def validate_animal(values: tuple):
         index, blank_node = values

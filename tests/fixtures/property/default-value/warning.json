@@ -24,7 +24,8 @@
           "@type": "Property",
           "term": {
             "@type": "Term",
-            "@id": "phosphateContentAsP2O5"
+            "@id": "phosphateContentAsP2O5",
+            "termType": "property"
           },
           "value": 67
         }

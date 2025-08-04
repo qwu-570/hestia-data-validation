@@ -5,7 +5,7 @@
       "term": {
         "@id": "clayContent",
         "@type": "Term",
-        "name": "Clay content"
+        "termType": "measurement"
       },
       "value": [
         30
@@ -17,7 +17,7 @@
       "term": {
         "@id": "sandContent",
         "@type": "Term",
-        "name": "Sand content"
+        "termType": "measurement"
       },
       "value": [
         30
@@ -31,7 +31,7 @@
       "term": {
         "@id": "siltContent",
         "@type": "Term",
-        "name": "Silt content"
+        "termType": "measurement"
       },
       "value": [
         30

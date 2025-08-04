@@ -5,7 +5,7 @@
       "term": {
         "@id": "altitude",
         "@type": "Term",
-        "name": "Altitude"
+        "termType": "measurement"
       },
       "value": [
         10
@@ -17,7 +17,7 @@
       "term": {
         "@id": "altitude",
         "@type": "Term",
-        "name": "Altitude"
+        "termType": "measurement"
       },
       "value": [
         20

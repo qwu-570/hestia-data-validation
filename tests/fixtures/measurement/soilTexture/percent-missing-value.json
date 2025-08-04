@@ -4,7 +4,8 @@
       "@type": "Measurement",
       "term": {
         "@id": "sandContent",
-        "@type": "Term"
+        "@type": "Term",
+        "termType": "measurement"
       },
       "value": [
         90
@@ -17,7 +18,8 @@
       "@type": "Measurement",
       "term": {
         "@id": "siltContent",
-        "@type": "Term"
+        "@type": "Term",
+        "termType": "measurement"
       },
       "value": [
         5
@@ -30,7 +32,8 @@
       "@type": "Measurement",
       "term": {
         "@id": "sandSoilTexture",
-        "@type": "Term"
+        "@type": "Term",
+        "termType": "soilTexture"
       },
       "depthUpper": 0,
       "depthLower": 30,

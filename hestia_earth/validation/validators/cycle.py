@@ -6,7 +6,8 @@ from hestia_earth.utils.model import find_term_match, filter_list_term_type, fin
 from hestia_earth.utils.lookup import get_table_value, download_lookup, column_name
 
 from hestia_earth.validation.utils import (
-    _filter_list_errors, find_linked_node, _value_average, list_sum_terms, is_same_product, is_permanent_crop
+    _filter_list_errors, find_linked_node, _value_average, list_sum_terms, is_same_product, is_permanent_crop,
+    get_lookup_value
 )
 from hestia_earth.validation.terms import TERMS_QUERY, get_terms
 from hestia_earth.validation.models import run_models
@@ -306,10 +307,7 @@ def validate_durations(cycle: dict):
 
 
 def _product_cover_crop(product: dict):
-    term_id = product.get('term', {}).get('@id')
-    term_type = product.get('term', {}).get('termType')
-    lookup = download_lookup(f"{term_type}.csv")
-    is_cover_crop = get_table_value(lookup, 'termid', term_id, column_name('possibleCoverCrop'))
+    is_cover_crop = get_lookup_value(product.get('term', {}), 'possibleCoverCrop')
     return not (not is_cover_crop)  # convert numpy boolean to boolean
 
 
@@ -385,8 +383,7 @@ def _filter_same_cycle(cycle: dict):
 
 def _should_have_linked_impact_assessment(product: dict):
     term = product.get('term', {})
-    lookup = download_lookup(f"{term.get('termType')}.csv")
-    should_generate_ia = get_table_value(lookup, 'termid', term.get('@id'), column_name('generateImpactAssessment'))
+    should_generate_ia = get_lookup_value(term, 'generateImpactAssessment')
     return all([
         list_sum(product.get('value', [])) > 0,
         product.get('economicValueShare', 1) != 0,
@@ -428,8 +425,8 @@ def validate_linked_impact_assessment(cycle: dict, node_map: dict = {}):
     return _filter_list_errors(flatten(map(validate, products)))
 
 
-def _allowed_animal_ids(lookup, term: dict):
-    value = get_table_value(lookup, 'termid', term.get('@id'), column_name('allowedAnimalProductTermIds'))
+def _allowed_animal_ids(term: dict):
+    value = get_lookup_value(term, 'allowedAnimalProductTermIds')
     return (value or '').split(';')
 
 
@@ -438,9 +435,8 @@ def validate_animal_product_mapping(cycle: dict):
     Validate mapping between the `liveAnimal` in the `Animal` blank nodes, and the Cycle `Product` as `animalProduct`.
     """
     live_animals = filter_list_term_type(cycle.get('animals', []), TermTermType.LIVEANIMAL)
-    lookup = download_lookup(f"{TermTermType.LIVEANIMAL.value}.csv") if live_animals else None
     allowed_term_ids = sorted(list(set(
-        non_empty_list(flatten([_allowed_animal_ids(lookup, v.get('term', {})) for v in live_animals]))
+        non_empty_list(flatten([_allowed_animal_ids(v.get('term', {})) for v in live_animals]))
     )))
 
     def validate(values: tuple):
@@ -490,12 +486,9 @@ def validate_maximum_cycleDuration(cycle: dict):
     use_dates = all([not cycleDuration, endDate, startDate])
     duration = diff_in_days(startDate, endDate) if use_dates else cycleDuration
 
-    product = find_primary_product(cycle) or {}
-    product_term_id = product.get('term', {}).get('@id')
-    product_term_type = product.get('term', {}).get('termType')
-    is_crop = product_term_type == TermTermType.CROP.value
-    lookup = download_lookup('crop.csv')
-    max_cycleDuration = get_table_value(lookup, 'termid', product_term_id, column_name('maximumCycleDuration'))
+    product = (find_primary_product(cycle) or {}).get('term', {})
+    is_crop = product.get('termType') == TermTermType.CROP.value
+    max_cycleDuration = get_lookup_value(product, 'maximumCycleDuration')
     return not duration or not is_crop or not max_cycleDuration or duration <= int(max_cycleDuration) * 1.05 or {
         'level': 'error',
         'dataPath': '.startDate' if use_dates else '.cycleDuration',
