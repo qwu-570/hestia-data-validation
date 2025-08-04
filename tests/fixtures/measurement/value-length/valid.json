@@ -19,7 +19,8 @@
       "type": "Measurement",
       "term": {
         "@id": "precipitationAnnual",
-        "@type": "Term"
+        "@type": "Term",
+        "termType": "measurement"
       },
       "value": [
         800
@@ -30,7 +31,8 @@
       "type": "Measurement",
       "term": {
         "@id": "ecoClimateZone",
-        "@type": "Term"
+        "@type": "Term",
+        "termType": "measurement"
       },
       "value": [
         11

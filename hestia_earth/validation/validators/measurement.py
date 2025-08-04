@@ -1,10 +1,12 @@
 import importlib
 from hestia_earth.schema import SiteSiteType
-from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name, lookup_term_ids
+from hestia_earth.utils.lookup import download_lookup, lookup_term_ids
 from hestia_earth.utils.model import find_term_match
 from hestia_earth.utils.tools import list_sum, non_empty_list, safe_parse_float, flatten
 
-from hestia_earth.validation.utils import group_blank_nodes, _filter_list_errors, _value_average, _node_year
+from hestia_earth.validation.utils import (
+    group_blank_nodes, _filter_list_errors, _value_average, _node_year, get_lookup_value
+)
 from hestia_earth.validation.models import is_enabled as models_is_enabled, value_from_model
 from .shared import need_validate_coordinates, value_difference, _parse_node_value
 
@@ -39,9 +41,9 @@ def validate_soilTexture(measurements: list):
     soil_texture_ids = lookup_term_ids(lookup)
 
     def validate_single(measurements: list, texture: dict, measurement_id: str):
-        term_id = texture['node'].get('term', {}).get('@id')
-        min = safe_parse_float(get_table_value(lookup, 'termid', term_id, column_name(f"{measurement_id}Min")), 0)
-        max = safe_parse_float(get_table_value(lookup, 'termid', term_id, column_name(f"{measurement_id}Max")), 100)
+        term = texture['node'].get('term', {})
+        min = safe_parse_float(get_lookup_value(term, f"{measurement_id}Min"), default=0)
+        max = safe_parse_float(get_lookup_value(term, f"{measurement_id}Max"), default=100)
         # set default value to min so if no value then passes validation
         measurement = next(
             (v for v in measurements if v['node'].get('term', {}).get('@id') == measurement_id), {})
@@ -85,11 +87,8 @@ def validate_required_depths(site: dict, list_key: str):
     def validate(values: tuple):
         index, measurement = values
         term = measurement.get('term', {})
-        term_id = term.get('@id')
-        term_type = term.get('termType')
-        lookup = download_lookup(f"{term_type}.csv")
-        depth_error = get_table_value(lookup, 'termid', term_id, column_name('depthSensitive'))
-        depth_warning = get_table_value(lookup, 'termid', term_id, column_name('recommendAddingDepth'))
+        depth_error = get_lookup_value(term, 'depthSensitive')
+        depth_warning = get_lookup_value(term, 'recommendAddingDepth')
         has_depths = measurement.get('depthUpper') is not None and measurement.get('depthLower') is not None
         return has_depths or (
             {
@@ -107,15 +106,14 @@ def validate_required_depths(site: dict, list_key: str):
 
 
 def validate_term_unique(measurements: list):
-    lookup = download_lookup('measurement.csv')
-
     def count_same_term(term_id: str):
         return len(list(filter(lambda x: x.get('term', {}).get('@id') == term_id, measurements)))
 
     def validate(values: tuple):
         index, measurement = values
-        term_id = measurement.get('term', {}).get('@id')
-        unique = get_table_value(lookup, 'termid', term_id, column_name('oneMeasurementPerSite'))
+        term = measurement.get('term', {})
+        term_id = term.get('@id')
+        unique = get_lookup_value(term, 'oneMeasurementPerSite')
         unique = False if unique is None or unique == '-' else bool(unique)
         return not unique or count_same_term(term_id) == 1 or {
             'level': 'error',
@@ -127,16 +125,15 @@ def validate_term_unique(measurements: list):
 
 
 def validate_require_startDate_endDate(site: dict, list_key: str):
-    lookup = download_lookup('measurement.csv')
     site_start_date = site.get('startDate')
     site_end_date = site.get('endDate')
 
     def validate(values: tuple):
         index, measurement = values
-        term_id = measurement.get('term', {}).get('@id')
+        term = measurement.get('term', {})
         start_date = measurement.get('startDate')
         end_date = measurement.get('endDate')
-        required = get_table_value(lookup, 'termid', term_id, column_name('needStartDateEndDate'))
+        required = get_lookup_value(term, 'needStartDateEndDate')
         return any([
             not required,
             start_date is not None and end_date is not None,
@@ -204,9 +201,8 @@ def validate_with_models(site: dict, list_key: str):
 def validate_value_length(site: dict, list_key: str):
     def validate(values: tuple):
         index, blank_node = values
-        term_id = blank_node.get('term', {}).get('@id')
-        lookup = download_lookup('measurement.csv')
-        array_type = get_table_value(lookup, 'termid', term_id, column_name('arrayTreatment'))
+        term = blank_node.get('term', {})
+        array_type = get_lookup_value(term, 'arrayTreatment')
         value_length = len(blank_node.get('value', []))
         return array_type != 'arrayNotAllowed' or value_length <= 1 or {
             'level': 'error',

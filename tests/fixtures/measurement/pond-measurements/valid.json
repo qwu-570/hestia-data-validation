@@ -13,7 +13,8 @@
       "@type": "Measurement",
       "term": {
         "@type": "Term",
-        "@id": "salineWater"
+        "@id": "salineWater",
+        "termType": "measurement"
       },
       "value": [true],
       "methodClassification": "on-site physical measurement"

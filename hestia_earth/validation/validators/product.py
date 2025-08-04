@@ -1,11 +1,11 @@
 import traceback
 from hestia_earth.schema import TermTermType, CycleFunctionalUnit
-from hestia_earth.utils.lookup import get_table_value, download_lookup, column_name, extract_grouped_data
+from hestia_earth.utils.lookup import extract_grouped_data
 from hestia_earth.utils.tools import list_sum, flatten, non_empty_list
 from hestia_earth.utils.model import filter_list_term_type
 
 from hestia_earth.validation.log import logger
-from hestia_earth.validation.utils import _list_sum, _filter_list_errors
+from hestia_earth.validation.utils import _list_sum, _filter_list_errors, get_lookup_value
 from .shared import CROP_SITE_TYPE
 
 
@@ -143,8 +143,7 @@ def validate_product_yield(
 
 
 def _excreta_term_ids(term: dict, column: str, group_key: str):
-    lookup = download_lookup(f"{term.get('termType')}.csv")
-    value = get_table_value(lookup, 'termid', term.get('@id'), column_name(column))
+    value = get_lookup_value(term, column)
     # handle using `|` to allow multiple values
     return non_empty_list((extract_grouped_data(value, group_key) or '').split('|'))
 

@@ -21,7 +21,7 @@
       "term": {
         "@id": "rainfallPeriod",
         "@type": "Term",
-        "name": "Rainfall, period"
+        "termType": "measurement"
       },
       "value": [
         10

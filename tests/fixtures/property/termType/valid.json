@@ -23,7 +23,8 @@
         {
           "term": {
             "@type": "Term",
-            "@id": "dryMatter"
+            "@id": "dryMatter",
+            "termType": "property"
           },
           "value": 10,
           "@type": "Property"

@@ -5,7 +5,7 @@
       "term": {
         "@id": "sandContent",
         "@type": "Term",
-        "name": "Sand content"
+        "termType": "measurement"
       },
       "value": [
         30
@@ -19,7 +19,7 @@
       "term": {
         "@type": "Term",
         "@id": "soilDepth",
-        "name": "Soil depth"
+        "termType": "measurement"
       },
       "depthLower": 0.4,
       "methodClassification": "geospatial dataset"
@@ -29,7 +29,7 @@
       "term": {
         "@type": "Term",
         "@id": "soilDepth",
-        "name": "Soil depth"
+        "termType": "measurement"
       },
       "depthUpper": 0.4,
       "methodClassification": "geospatial dataset"
@@ -39,7 +39,7 @@
       "term": {
         "@id": "siltContent",
         "@type": "Term",
-        "name": "Silt content"
+        "termType": "measurement"
       },
       "value": [
         30

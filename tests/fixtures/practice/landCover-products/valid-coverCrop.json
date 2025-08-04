@@ -32,7 +32,8 @@
           "@type": "Property",
           "term": {
             "@type": "Term",
-            "@id": "coverCrop"
+            "@id": "coverCrop",
+            "termType": "property"
           },
           "value": true
         }
