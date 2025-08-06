@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.35.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.35.4...v0.35.5) (2025-08-06)
+
+
+### Bug Fixes
+
+* **indicator:** handle `key` not set on `ionisingCompounds` emissions ([88b5de4](https://gitlab.com/hestia-earth/hestia-data-validation/commit/88b5de43d8e7bf73cda7e3b5a5bd40aba7dc76cd))
+
 ### [0.35.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.35.3...v0.35.4) (2025-08-04)
 
 ### [0.35.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.35.2...v0.35.3) (2025-07-30)
