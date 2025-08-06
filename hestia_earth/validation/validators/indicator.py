@@ -108,7 +108,7 @@ def validate_landTransformation(node: dict, list_key='emissionsResourceUse'):
 
 def validate_inonising_compounds_waste(node: dict, list_key='emissionsResourceUse'):
     blank_nodes = node.get(list_key, [])
-    allowed_term_types = [TermTermType.WASTE.value]
+    allowed_term_types = [None, TermTermType.WASTE.value]
 
     def validate(values: tuple):
         index, blank_node = values
@@ -119,7 +119,7 @@ def validate_inonising_compounds_waste(node: dict, list_key='emissionsResourceUs
             'dataPath': f".{list_key}[{index}].key.termType",
             'message': 'should be equal to one of the allowed values',
             'params': {
-                'allowedValues': allowed_term_types
+                'allowedValues': non_empty_list(allowed_term_types)
             }
         }
 
