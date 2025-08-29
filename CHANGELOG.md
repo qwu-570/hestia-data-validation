@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.36.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.35.5...v0.36.0) (2025-08-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* **preloading:** Automatic preloading of requests has been removed.
+Please call `from hestia_earth.validation.preload_requests import enable_preload` manually.
+
+* **preloading:** remove automatic preloading ([f3ac08b](https://gitlab.com/hestia-earth/hestia-data-validation/commit/f3ac08b931e519a5f410ebd8f7bf67066510d80f))
+
 ### [0.35.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.35.4...v0.35.5) (2025-08-06)
 
 
