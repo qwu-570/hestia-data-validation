@@ -11,7 +11,8 @@ import os
 import sys
 import json
 import numpy as np
-from hestia_earth.models.preload_requests import enable_preload
+from hestia_earth.models.preload_requests import enable_preload as models_enable_preload
+from hestia_earth.validation.preload_requests import enable_preload
 from hestia_earth.validation import validate
 
 
@@ -28,9 +29,8 @@ class NpEncoder(json.JSONEncoder):
 
 
 def _enable_mock_models():
-    filename = 'models-search-results.json'
-    tmp_filepath = os.path.join('.', filename)
-    enable_preload(tmp_filepath, overwrite_existing=False, use_glossary=True)
+    models_enable_preload(os.path.join('.', 'models-search-results.json'), overwrite_existing=False, use_glossary=True)
+    enable_preload(os.path.join('.', 'validation-search-results.json'), overwrite_existing=False, use_glossary=True)
 
 
 def main(args):

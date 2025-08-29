@@ -13,20 +13,17 @@ pip install hestia_earth_validation
 ## Usage
 
 ```python
+from hestia_earth.validation.preload_requests import enable_preload
 from hestia_earth.validation import validate
 
+# enable request preloading
+enable_preload()
 # for each node, this will return a list containing all the errors/warnings (empty list if no errors/warnings)
 errors = validate(nodes)
 ```
 
-Note 1: if you want to validate existing data (with `@type` and `@id` fields), please set the following environment variable:
+Note: if you want to validate existing data (with `@type` and `@id` fields), please set the following environment variable:
 
 ```
 VALIDATE_EXISTING_NODES=true
-```
-
-Note 2: to skip searching for terms using the HESTIA API, please enable mocking:
-
-```
-ENABLE_MOCKING=true
 ```
