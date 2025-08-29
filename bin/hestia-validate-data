@@ -5,6 +5,7 @@ import sys
 import glob
 import json
 from hestia_earth.utils.tools import flatten
+from hestia_earth.validation.preload_requests import enable_preload
 from hestia_earth.validation import validate
 import numpy as np
 
@@ -63,6 +64,8 @@ def main(args: list):
     folder, = args
     files = list_files(folder)
     exit_code = ''
+
+    enable_preload(use_glossary=True)
 
     for file in files:
         has_errors, errors, warnings = validate_file(file)
