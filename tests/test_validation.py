@@ -4,7 +4,6 @@ from hestia_earth.validation import validate
 
 
 @patch('hestia_earth.validation.init_gee_by_nodes')
-@patch('hestia_earth.validation.preload_all_terms')
 @patch('hestia_earth.validation.validate_node')
 def test_validate_call_validate_node(mock_validate_node, *args):
     node = {'type': 'Site'}

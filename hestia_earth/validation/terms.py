@@ -6,16 +6,13 @@ from hestia_earth.utils.api import search
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 RESULTS_PATH = os.path.join(CURRENT_DIR, 'search-results.json')
-ENABLE_MOCKING = os.getenv('ENABLE_MOCKING', 'false') == 'true'
+
 _CACHE = {}
 
 
-def _load_results():
-    try:
-        with open(RESULTS_PATH) as f:
-            return json.load(f)
-    except Exception:
-        return None
+def _load_results(filepath: str) -> dict:
+    with open(filepath) as f:
+        return json.load(f)
 
 
 class TERMS_QUERY(Enum):
@@ -92,7 +89,7 @@ def get_all_terms():
     return {key.value: _exec_query(value) for key, value in _terms_query.items()}
 
 
-def preload_all_terms():
+def enable_mock(filepath: str):
     global _CACHE  # noqa: F824
-    _CACHE = (_load_results() if ENABLE_MOCKING else None) or get_all_terms()
+    _CACHE = _load_results(filepath)
     return _CACHE

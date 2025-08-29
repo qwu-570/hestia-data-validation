@@ -1,5 +1,3 @@
 hestia-earth-schema==33.*
 hestia-earth-utils>=0.15.1
 hestia-earth-distribution==0.2.0
-requests
-python-dateutil
