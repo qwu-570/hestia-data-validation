@@ -104,7 +104,7 @@
     "fertiliser": true,
     "water": true,
     "cropResidue": true,
-    "animalFeed": true,
+    "animalFeed": false,
     "transport": false,
     "excreta": true,
     "waste": true,

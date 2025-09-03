@@ -559,7 +559,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         validate_private_has_source(cycle, 'defaultSource'),
         validate_cycleDuration(cycle) if _should_validate_cycleDuration(cycle) else True,
         validate_completeness(cycle, site, other_sites),
-        is_aggregated or not _VALIDATE_COMPLETENESS_AREAS or validate_completeness_blank_nodes(cycle),
+        is_aggregated or not _VALIDATE_COMPLETENESS_AREAS or validate_completeness_blank_nodes(cycle, site),
         validate_crop_siteDuration(cycle),
         validate_siteDuration(cycle),
         validate_durations(cycle),

@@ -159,17 +159,23 @@ def validate_completeness(cycle: dict, site=None, other_sites=[]):
     ])
 
 
-def _validate_completeness_blank_nodes_key(cycle: dict, list_key: str):
-    blank_nodes = cycle.get(list_key)
-    blank_node_type = blank_nodes[0].get('@type') or blank_nodes[0].get('type')
-    completeness = cycle.get('completeness')
-    completeness_mapping = COMPLETENESS_MAPPING.get(blank_node_type, {})
+def _blank_node_completeness_key(blank_node: dict, site: dict):
+    blank_node_type = blank_node.get('@type') or blank_node.get('type')
+    term_type = blank_node.get('term', {}).get('termType')
+    site_type = (site or {}).get('siteType')
+    return (
+        COMPLETENESS_MAPPING.get('siteType', {}).get(site_type, {}).get(blank_node_type, {}).get(term_type) or
+        COMPLETENESS_MAPPING.get(blank_node_type, {}).get(term_type)
+    )
+
+
+def _validate_completeness_blank_nodes_key(cycle: dict, site: dict, list_key: str):
+    completeness = cycle.get('completeness', {})
 
     def validate(values: tuple):
         index, blank_node = values
         term = blank_node.get('term', {})
-        term_type = term.get('termType')
-        completeness_key = completeness_mapping.get(term_type)
+        completeness_key = _blank_node_completeness_key(blank_node, site)
         value = blank_node.get('value')
         has_value = value is not None and (not isinstance(value, list) or len(value) > 0)
         return has_value or not completeness_key or not completeness.get(completeness_key) or {
@@ -182,14 +188,14 @@ def _validate_completeness_blank_nodes_key(cycle: dict, list_key: str):
             }
         }
 
-    return _filter_list_errors(flatten(map(validate, enumerate(blank_nodes))))
+    return _filter_list_errors(flatten(map(validate, enumerate(cycle.get(list_key, [])))))
 
 
-def validate_completeness_blank_nodes(cycle: dict):
+def validate_completeness_blank_nodes(cycle: dict, site: dict = {}):
     # use the completeness mapping to validate the values provided
     list_keys = ['animals', 'inputs', 'products', 'practices']
     return _filter_list_errors(flatten([
-        _validate_completeness_blank_nodes_key(cycle, list_key)
+        _validate_completeness_blank_nodes_key(cycle, site, list_key)
         for list_key in list_keys
         if cycle.get(list_key)
     ]))

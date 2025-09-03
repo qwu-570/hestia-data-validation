@@ -108,7 +108,7 @@
     "fertiliser": true,
     "water": true,
     "cropResidue": true,
-    "animalFeed": true,
+    "animalFeed": false,
     "transport": false,
     "excreta": true,
     "waste": true,
@@ -120,7 +120,7 @@
     "product": true,
     "otherChemical": false,
     "freshForage": false,
-    "ingredient": false,
+    "ingredient": true,
     "animalPopulation": false
   },
   "defaultMethodClassification": "modelled",

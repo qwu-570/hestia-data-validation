@@ -291,3 +291,19 @@ def test_validate_completeness_blank_nodes_invalid():
             }
         }
     ]
+
+    with open(f"{fixtures_folder}/blank-nodes/agri-food processor-invalid.json") as f:
+        data = json.load(f)
+    assert validate_completeness_blank_nodes(data, data.get('site')) == {
+        'dataPath': '.inputs[0]',
+        'level': 'error',
+        'message': 'must not be blank if complete',
+        'params': {
+            'term': {
+                '@id': 'maizeGrain',
+                '@type': 'Term',
+                'termType': 'crop',
+            },
+            'expected': 'ingredient'
+        }
+    }
