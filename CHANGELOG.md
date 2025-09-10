@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.36.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.36.3...v0.36.4) (2025-09-10)
+
+
+### Features
+
+* **practices:** validate `primaryPercent` usage per siteType ([d5a6798](https://gitlab.com/hestia-earth/hestia-data-validation/commit/d5a6798f6c0ff6363a1c0656a97a00a549f88c73))
+* **validators:** skip validating child nodes for aggregated ([1af3385](https://gitlab.com/hestia-earth/hestia-data-validation/commit/1af3385a1b6958473060bc358b751dfaa8160f6a))
+
 ### [0.36.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.36.2...v0.36.3) (2025-09-03)
 
 
