@@ -61,3 +61,17 @@ def test_validate_nested(mock_validate_site, mock_validate_impact_assessment, mo
     assert mock_validate_cycle.call_count == 1
     assert mock_validate_impact_assessment.call_count == 1
     assert mock_validate_site.call_count == 2
+
+
+@patch(f"{class_path}.validate_cycle")
+@patch(f"{class_path}.validate_impact_assessment")
+@patch(f"{class_path}.validate_site")
+def test_validate_nested_aggregated(mock_validate_site, mock_validate_impact_assessment, mock_validate_cycle):
+    with open(f"{fixtures_path}/impactAssessment/valid.json") as f:
+        node = json.load(f)
+
+    node['aggregated'] = True
+    assert validate_node()(node) == []
+    assert mock_validate_cycle.call_count == 0
+    assert mock_validate_impact_assessment.call_count == 1
+    assert mock_validate_site.call_count == 0
