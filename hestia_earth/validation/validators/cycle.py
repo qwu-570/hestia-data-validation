@@ -48,6 +48,7 @@ from .practice import (
     validate_waterRegime_rice_products,
     validate_croppingDuration_riceGrainInHuskFlooded,
     validate_permanent_crop_productive_phase,
+    validate_primaryPercent,
     validate_processing_operation,
     validate_landCover_match_products,
     validate_practices_management
@@ -678,6 +679,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_waterRegime_rice_products(cycle),
             validate_croppingDuration_riceGrainInHuskFlooded(cycle),
             validate_permanent_crop_productive_phase(cycle, 'practices'),
+            validate_primaryPercent(cycle, site, 'practices') if site else True,
             validate_processing_operation(cycle, site, 'practices') if site else True,
             validate_landCover_match_products(cycle, site, 'practices') if site else True,
             validate_practices_management(cycle, site, 'practices') if site else True,

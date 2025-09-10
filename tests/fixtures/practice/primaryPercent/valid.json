@@ -1,0 +1,49 @@
+{
+  "id": "3",
+  "type": "Cycle",
+  "name": "cycle",
+  "functionalUnit": "1 ha",
+  "site": {
+    "id": "1",
+    "type": "Site",
+    "siteType": "agri-food processor"
+  },
+  "dataPrivate": true,
+  "endDate": "2012",
+  "completeness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertiliser": true,
+    "water": true,
+    "cropResidue": true,
+    "animalFeed": true,
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "seed": true,
+    "pesticideVeterinaryDrug": true,
+    "liveAnimalInput": true,
+    "operation": true,
+    "soilAmendment": true,
+    "product": true,
+    "otherChemical": false,
+    "freshForage": false,
+    "ingredient": false,
+    "animalPopulation": false
+  },
+  "defaultMethodClassification": "modelled",
+  "defaultMethodClassificationDescription": "description",
+  "practices": [
+    {
+      "type": "Practice",
+      "term": {
+        "@type": "Term",
+        "@id": "coolingFoodMachineUnspecified",
+        "termType": "operation"
+      },
+      "value": [10],
+      "primaryPercent": 100
+    }
+  ]
+}

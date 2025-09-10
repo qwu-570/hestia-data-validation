@@ -267,16 +267,46 @@ def validate_permanent_crop_productive_phase(cycle: dict, list_key: str = 'pract
     }
 
 
+_PROCESSING_SITE_TYPES = [
+    SiteSiteType.AGRI_FOOD_PROCESSOR.value
+]
+
+
+def _is_processing_operation(practice: dict):
+    return not (not get_lookup_value(practice.get('term', {}), 'isProcessingOperation'))
+
+
+def validate_primaryPercent(cycle: dict, site: dict, list_key: str = 'practices'):
+    site_type = site.get('siteType')
+
+    def validate(values: tuple):
+        index, practice = values
+        return 'primaryPercent' not in practice or {
+            'level': 'error',
+            'dataPath': f".{list_key}[{index}]",
+            'message': 'primaryPercent not allowed on this siteType',
+            'params': {
+                'current': site_type,
+                'expected': _PROCESSING_SITE_TYPES
+            }
+        }
+
+    return site_type in _PROCESSING_SITE_TYPES or (
+        _filter_list_errors(map(validate, enumerate(cycle.get(list_key, []))))
+    )
+
+
 def validate_processing_operation(cycle: dict, site: dict, list_key: str = 'practices'):
     operations = filter_list_term_type(cycle.get(list_key, []), TermTermType.OPERATION)
     primary_processing_operations = [
         v for v in operations if all([
-            not (not get_lookup_value(v.get('term', {}), 'isProcessingOperation')),
+            _is_processing_operation(v),
             (v.get('primaryPercent') or 0) > 0
         ])
     ]
+    site_type = site.get('siteType')
     is_valid = any([
-        site.get('siteType') != SiteSiteType.AGRI_FOOD_PROCESSOR.value,
+        site_type not in _PROCESSING_SITE_TYPES,
         len(primary_processing_operations) > 0
     ])
     return is_valid or {

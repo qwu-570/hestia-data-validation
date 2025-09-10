@@ -18,6 +18,7 @@ from hestia_earth.validation.validators.practice import (
     validate_pastureGrass_key_value,
     validate_has_pastureGrass,
     validate_permanent_crop_productive_phase,
+    validate_primaryPercent,
     validate_processing_operation,
     validate_landCover_match_products,
     validate_practices_management
@@ -343,6 +344,37 @@ def test_validate_permanent_crop_productive_phase_invalid():
         'level': 'error',
         'dataPath': '.practices',
         'message': 'must add the term productivePhasePermanentCrops'
+    }
+
+
+def test_validate_primaryPercent_valid():
+    # no practices is valid
+    assert validate_primaryPercent({}, {}) is True
+
+    with open(f"{fixtures_folder}/processingOperation/valid.json") as f:
+        data = json.load(f)
+    assert validate_primaryPercent(data, data.get('site'), 'practices') is True
+
+    with open(f"{fixtures_folder}/processingOperation/valid-cropland.json") as f:
+        data = json.load(f)
+    assert validate_primaryPercent(data, data.get('site'), 'practices') is True
+
+    with open(f"{fixtures_folder}/primaryPercent/valid.json") as f:
+        data = json.load(f)
+    assert validate_primaryPercent(data, data.get('site'), 'practices') is True
+
+
+def test_validate_primaryPercent_invalid():
+    with open(f"{fixtures_folder}/primaryPercent/invalid.json") as f:
+        data = json.load(f)
+    assert validate_primaryPercent(data, data.get('site'), 'practices') == {
+        'level': 'error',
+        'dataPath': '.practices[0]',
+        'message': 'primaryPercent not allowed on this siteType',
+        'params': {
+            'current': 'cropland',
+            'expected': ['agri-food processor']
+        }
     }
 
 
