@@ -580,7 +580,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         not is_aggregated or validate_linked_impactAssessment(cycle, 'inputs')
     ]) + flatten(
         ([
-            validate_list_model(cycle, 'emissions'),
+            is_aggregated or validate_list_model(cycle, 'emissions'),
             validate_list_dates(cycle, 'emissions'),
             validate_list_dates_after(cycle, 'startDate', 'emissions', ['startDate', 'endDate']),
             validate_list_dates_format(cycle, 'emissions'),
