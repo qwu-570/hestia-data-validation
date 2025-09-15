@@ -28,6 +28,9 @@ from .shared import (
 from .aggregated_cycle import (
     validate_linked_impactAssessment
 )
+from .aggregated_shared import (
+    validate_id
+)
 from .animal import (
     validate_has_animals,
     validate_duplicated_feed_inputs,
@@ -577,7 +580,8 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
         is_aggregated or validate_maximum_cycleDuration(cycle),
         validate_nested_existing_node(cycle, 'site'),
         validate_nested_existing_node(cycle, 'otherSites'),
-        not is_aggregated or validate_linked_impactAssessment(cycle, 'inputs')
+        not is_aggregated or validate_linked_impactAssessment(cycle, 'inputs'),
+        not is_aggregated or validate_id(cycle)
     ]) + flatten(
         ([
             is_aggregated or validate_list_model(cycle, 'emissions'),
