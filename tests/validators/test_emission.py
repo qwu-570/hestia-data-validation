@@ -4,7 +4,8 @@ from tests.utils import fixtures_path
 from hestia_earth.validation.validators.emission import (
     validate_linked_terms,
     validate_method_not_relevant,
-    validate_methodTier_not_relevant
+    validate_methodTier_not_relevant,
+    validate_methodTier_background
 )
 
 
@@ -141,5 +142,27 @@ def test_validate_methodTier_not_relevant_invalid():
                 '@id': 'ch4ToAirEntericFermentation',
                 'termType': 'emission'
             }
+        }
+    }
+
+
+def test_validate_methodTier_background_valid():
+    # no emissions should be valid
+    assert validate_methodTier_background({}, 'emissions') is True
+
+    with open(f"{fixtures_path}/emission/methodTier-background/valid.json") as f:
+        data = json.load(f)
+    assert validate_methodTier_background(data, 'emissions') is True
+
+
+def test_validate_methodTier_background_invalid():
+    with open(f"{fixtures_path}/emission/methodTier-background/invalid.json") as f:
+        data = json.load(f)
+    assert validate_methodTier_background(data, 'emissions') == {
+        'level': 'error',
+        'dataPath': '.emissions[0].methodTier',
+        'message': 'should be equal to one of the allowed values',
+        'params': {
+            'allowedValues': ['measured', 'tier 1', 'tier 2', 'tier 3']
         }
     }

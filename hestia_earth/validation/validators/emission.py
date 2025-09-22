@@ -1,8 +1,13 @@
 from hestia_earth.schema import EmissionMethodTier
 from hestia_earth.utils.tools import flatten
 from hestia_earth.utils.model import find_term_match
+from hestia_earth.utils.blank_node import get_lookup_value
 
 from hestia_earth.validation.utils import _filter_list_errors
+
+
+def is_inputs_production(emission: dict):
+    return get_lookup_value(emission, 'inputProductionGroupId') == emission.get('term', {}).get('@id')
 
 
 def validate_linked_terms(cycle: dict, list_key: str, linked_key: str, linked_list_key: str, soft_check=False):
@@ -62,3 +67,27 @@ def validate_methodTier_not_relevant(cycle: dict, list_key: str):
         }
 
     return _filter_list_errors(flatten(map(validate, enumerate(cycle.get(list_key, [])))))
+
+
+def validate_methodTier_background(node: dict, list_key: str):
+    allowed_values = [
+        e.value for e in EmissionMethodTier
+        if e not in [
+            EmissionMethodTier.BACKGROUND,
+            EmissionMethodTier.NOT_RELEVANT
+        ]
+    ]
+
+    def validate(values: tuple):
+        index, emission = values
+        methodTier = emission.get('methodTier')
+        return methodTier != EmissionMethodTier.BACKGROUND.value or is_inputs_production(emission) or {
+            'level': 'error',
+            'dataPath': f".{list_key}[{index}].methodTier",
+            'message': 'should be equal to one of the allowed values',
+            'params': {
+                'allowedValues': allowed_values
+            }
+        }
+
+    return _filter_list_errors(flatten(map(validate, enumerate(node.get(list_key, [])))))

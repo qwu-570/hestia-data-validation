@@ -36,7 +36,12 @@ from .animal import (
     validate_duplicated_feed_inputs,
     validate_has_pregnancyRateTotal
 )
-from .emission import validate_linked_terms, validate_method_not_relevant, validate_methodTier_not_relevant
+from .emission import (
+    validate_linked_terms,
+    validate_method_not_relevant,
+    validate_methodTier_not_relevant,
+    validate_methodTier_background
+)
 from .input import (
     validate_must_include_id, validate_input_country, validate_related_impacts, validate_input_distribution_value,
     validate_animalFeed_requires_isAnimalFeed,
@@ -598,6 +603,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_linked_terms(cycle, 'emissions', 'transformation', 'transformations', True),
             validate_method_not_relevant(cycle, 'emissions'),
             validate_methodTier_not_relevant(cycle, 'emissions'),
+            validate_methodTier_background(cycle, 'emissions'),
             validate_other_model(cycle, 'emissions')
         ] if len(cycle.get('emissions', [])) > 0 else []) +
         ([

@@ -8,6 +8,9 @@ from .shared import (
     validate_list_model, validate_private_has_source, validate_list_value_between_min_max, is_date_equal,
     validate_other_model, validate_nested_existing_node
 )
+from .emission import (
+    validate_methodTier_background
+)
 from .indicator import (
     validate_characterisedIndicator_model,
     validate_landTransformation,
@@ -93,6 +96,7 @@ def validate_impact_assessment(impact_assessment: dict, node_map: dict = {}):
             validate_list_term_percent(impact_assessment, 'emissionsResourceUse'),
             validate_characterisedIndicator_model(impact_assessment, 'emissionsResourceUse'),
             validate_landTransformation(impact_assessment, 'emissionsResourceUse'),
+            validate_methodTier_background(impact_assessment, 'emissionsResourceUse'),
             validate_other_model(impact_assessment, 'emissionsResourceUse'),
             validate_inonising_compounds_waste(impact_assessment, 'emissionsResourceUse'),
         ] if len(impact_assessment.get('emissionsResourceUse', [])) > 0 else []) +
