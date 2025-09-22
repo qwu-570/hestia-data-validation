@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.36.6](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.36.5...v0.36.6) (2025-09-22)
+
+
+### Features
+
+* **cycle:** validate id format ([9f29146](https://gitlab.com/hestia-earth/hestia-data-validation/commit/9f2914609077670e4a368e1a767c0dcd8093eb5a))
+* **emission:** validate `methodTier=background` ([6419ffd](https://gitlab.com/hestia-earth/hestia-data-validation/commit/6419ffd79e49ca5889123da14e3fb16c5c1198c8))
+
 ### [0.36.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.36.4...v0.36.5) (2025-09-12)
 
 
