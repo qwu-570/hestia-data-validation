@@ -2,13 +2,15 @@ from hestia_earth.utils.api import download_hestia
 from hestia_earth.utils.model import find_term_match
 from hestia_earth.utils.tools import flatten, non_empty_list, safe_parse_float
 
-from hestia_earth.validation.utils import match_value_type, term_valueType, get_lookup_value
+from hestia_earth.validation.utils import (
+    match_value_type, term_valueType, get_lookup_value,
+    update_error_path, _filter_list_errors, _flatten_errors
+)
 from .shared import (
-    update_error_path,
-    _filter_list_errors,
     value_difference,
     is_value_below,
-    validate_list_value_between_min_max
+    validate_list_value_between_min_max,
+    validate_list_min_max_lookup
 )
 
 
@@ -173,8 +175,13 @@ def validate_volatileSolidsContent(node: dict, list_key: str):
 def validate_value_min_max(node: dict, list_key: str):
     def validate(values: tuple):
         index, blank_node = values
-        error = validate_list_value_between_min_max(blank_node, PROPERTIES_KEY)
-        return error is True or update_error_path(error, list_key, index)
+        errors = _flatten_errors([
+            validate_list_value_between_min_max(blank_node, PROPERTIES_KEY),
+            validate_list_min_max_lookup(blank_node, PROPERTIES_KEY)
+        ])
+        return _filter_list_errors(
+            [update_error_path(error, list_key, index) for error in errors if error is not True]
+        )
 
     return _filter_list_errors(flatten(map(validate, enumerate(node.get(list_key, [])))))
 

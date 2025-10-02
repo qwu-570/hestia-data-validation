@@ -5,7 +5,9 @@ from datetime import datetime
 from hestia_earth.schema import NodeType, TermTermType, UNIQUENESS_FIELDS
 from hestia_earth.utils.api import download_hestia
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
-from hestia_earth.utils.tools import list_average, safe_parse_date, non_empty_list, is_number, is_boolean, get_dict_key
+from hestia_earth.utils.tools import (
+    list_average, safe_parse_date, non_empty_list, is_number, is_boolean, get_dict_key, flatten
+)
 from hestia_earth.utils.model import filter_list_term_type, find_primary_product
 
 ANIMAL_TERM_TYPES = [
@@ -36,6 +38,14 @@ def _next_error(values: list): return next((x for x in values if x is not True),
 def _filter_list_errors(values: list, return_single=True):
     values = list(filter(lambda x: x is not True, values))
     return True if return_single and len(values) == 0 else (values[0] if return_single and len(values) == 1 else values)
+
+
+def _flatten_errors(errors):
+    errors_list = [
+        [] if isinstance(v, bool) else v if isinstance(v, list) else [v]
+        for v in errors
+    ]
+    return flatten(errors_list)
 
 
 def _list_except_item(values: list, item):

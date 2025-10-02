@@ -7,7 +7,7 @@ import re
 from hestia_earth.schema import TermTermType, SiteSiteType
 from hestia_earth.utils.api import download_hestia
 from hestia_earth.utils.model import filter_list_term_type
-from hestia_earth.utils.tools import flatten, list_sum, safe_parse_float, safe_parse_date, get_dict_key
+from hestia_earth.utils.tools import flatten, list_sum, safe_parse_float, safe_parse_date, get_dict_key, to_precision
 
 from hestia_earth.validation.gee import (
     MAX_AREA_SIZE, is_enabled as gee_is_enabled, id_to_level, get_region_id, get_region_distance
@@ -632,7 +632,7 @@ def _validate_list_model(node: dict, list_key: str):
                     'term': term,
                     'current': value,
                     'expected': expected_value,
-                    'delta': delta * 100,
+                    'delta': to_precision(delta * 100, 4),
                     'threshold': max_delta
                 }
             }
@@ -691,7 +691,7 @@ def _validate_list_model_config(node: dict, list_key: str, conf: dict):
                 'term': term,
                 'current': value,
                 'expected': expected_value,
-                'delta': delta * 100,
+                'delta': to_precision(delta * 100, 4),
                 'threshold': model_conf['delta']
             }
         }

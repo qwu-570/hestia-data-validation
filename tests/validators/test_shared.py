@@ -758,8 +758,8 @@ def test_validate_list_model_invalid(*args):
                 'termType': 'emission'
             },
             'current': 200,
-            'expected': 157.1,
-            'delta': 27.310000000000002,
+            'expected': 157,
+            'delta': 27.39,
             'threshold': 0.05
         }
     }
@@ -786,8 +786,8 @@ def test_validate_list_model_invalid(*args):
                 "termType": "characterisedIndicator"
             },
             "current": 5,
-            "expected": 0.06419170939,
-            "delta": 7689.17,
+            "expected": 0.0642,
+            "delta": 7688,
             'threshold': 0.05
         }
     }
@@ -836,7 +836,7 @@ def test_validate_list_model_config_invalid():
                 '@id': 'aboveGroundCropResidueTotal'
             },
             'current': 150,
-            'expected': 3451.52155,
+            'expected': 3450,
             'delta': 95.65,
             'threshold': 0.5
         }

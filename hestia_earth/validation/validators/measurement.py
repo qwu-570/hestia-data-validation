@@ -2,7 +2,7 @@ import importlib
 from hestia_earth.schema import SiteSiteType
 from hestia_earth.utils.lookup import download_lookup, lookup_term_ids
 from hestia_earth.utils.model import find_term_match
-from hestia_earth.utils.tools import list_sum, non_empty_list, safe_parse_float, flatten
+from hestia_earth.utils.tools import list_sum, non_empty_list, safe_parse_float, flatten, to_precision
 
 from hestia_earth.validation.utils import (
     group_blank_nodes, _filter_list_errors, _value_average, _node_year, get_lookup_value
@@ -189,7 +189,7 @@ def validate_with_models(site: dict, list_key: str):
                 'model': expected_method_model,
                 'current': value,
                 'expected': expected_value,
-                'delta': delta * 100,
+                'delta': to_precision(delta * 100, 4),
                 'threshold': threshold
             }
         }
