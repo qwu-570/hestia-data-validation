@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.36.7](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.36.6...v0.36.7) (2025-10-02)
+
+
+### Features
+
+* **property:** validate value between min/max from lookups ([804b50e](https://gitlab.com/hestia-earth/hestia-data-validation/commit/804b50eb380e6ef6538bbd5fcdc03a6661b8a053))
+
+
+### Bug Fixes
+
+* **aggregated:** handle no `id` in aggregation ([d68c5ba](https://gitlab.com/hestia-earth/hestia-data-validation/commit/d68c5ba81ac4233736b57fe971d01fce3712f3c2))
+
 ### [0.36.6](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.36.5...v0.36.6) (2025-09-22)
 
 
