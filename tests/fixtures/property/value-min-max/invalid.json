@@ -21,11 +21,31 @@
           "@type": "Property",
           "term": {
             "@type": "Term",
-            "@id": "phosphateContentAsP2O5"
+            "@id": "phosphateContentAsP2O5",
+            "termType": "property"
           },
           "value": 90,
           "min": 20,
           "max": 80
+        }
+      ]
+    },
+    {
+      "type": "Input",
+      "term": {
+        "@type": "Term",
+        "@id": "inorganicNitrogenFertiliserUnspecifiedKgN",
+        "termType": "inorganicFertiliser"
+      },
+      "properties": [
+        {
+          "@type": "Property",
+          "term": {
+            "@type": "Term",
+            "@id": "dryMatter",
+            "termType": "property"
+          },
+          "value": 120
         }
       ]
     }

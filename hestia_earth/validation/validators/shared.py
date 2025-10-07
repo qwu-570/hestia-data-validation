@@ -207,12 +207,13 @@ def _value_range_error(value: int, minimum: int, maximum: int):
     )
 
 
-def validate_list_min_max_lookup(node: dict, list_key: list, list_key_field='value'):
+def validate_list_min_max_lookup(node: dict, list_key: list, list_key_field='value', skip_max_ids: List[str] = []):
     def validate(values: tuple):
         index, blank_node = values
         term = blank_node.get('term', {})
+        term_id = term.get('@id')
         mininum = safe_parse_float(get_lookup_value(term, 'minimum'), None)
-        maximum = safe_parse_float(get_lookup_value(term, 'maximum'), None)
+        maximum = None if term_id in skip_max_ids else safe_parse_float(get_lookup_value(term, 'maximum'), None)
         value = _value_average(blank_node, None, list_key_field)
         error = _value_range_error(value, mininum, maximum) if value is not None else False
         return error is False or ({

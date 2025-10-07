@@ -175,9 +175,13 @@ def validate_volatileSolidsContent(node: dict, list_key: str):
 def validate_value_min_max(node: dict, list_key: str):
     def validate(values: tuple):
         index, blank_node = values
+        # handle skip maximum validation for some properties
+        skip_maximum_properties = (
+            get_lookup_value(blank_node.get('term'), 'skipValidateTermIdsMaximum') or ''
+        ).split(';')
         errors = _flatten_errors([
             validate_list_value_between_min_max(blank_node, PROPERTIES_KEY),
-            validate_list_min_max_lookup(blank_node, PROPERTIES_KEY)
+            validate_list_min_max_lookup(blank_node, PROPERTIES_KEY, skip_max_ids=skip_maximum_properties)
         ])
         return _filter_list_errors(
             [update_error_path(error, list_key, index) for error in errors if error is not True]

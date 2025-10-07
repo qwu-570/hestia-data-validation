@@ -17,13 +17,8 @@ ANIMAL_TERM_TYPES = [
 
 
 @lru_cache()
-def _download_memory(lookup_name: str):
-    return download_lookup(lookup_name)
-
-
-@lru_cache()
 def _get_term_lookup_value(term_id: str, term_type: str, column: str):
-    lookup = _download_memory(f"{term_type}.csv")
+    lookup = download_lookup(f"{term_type}.csv", keep_in_memory=True)
     return get_table_value(lookup, 'termid', term_id, column_name(column))
 
 

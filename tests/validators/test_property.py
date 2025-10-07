@@ -121,16 +121,27 @@ def test_validate_value_min_max_valid():
         node = json.load(f)
     assert validate_value_min_max(node, 'inputs') is True
 
+    with open(f"{fixtures_folder}/value-min-max/valid-skip-maximum.json") as f:
+        node = json.load(f)
+    assert validate_value_min_max(node, 'inputs') is True
+
 
 def test_validate_value_min_max_invalid():
     with open(f"{fixtures_folder}/value-min-max/invalid.json") as f:
         node = json.load(f)
-    assert validate_value_min_max(node, 'inputs') == {
-        'level': 'error',
-        'dataPath': '.inputs[0].properties[0].value',
-        'message': 'must be between min and max',
-        'params': {
-            'min': 20,
-            'max': 80
+    assert validate_value_min_max(node, 'inputs') == [
+        {
+            'level': 'error',
+            'dataPath': '.inputs[0].properties[0].value',
+            'message': 'must be between min and max',
+            'params': {
+                'min': 20,
+                'max': 80
+            }
+        },
+        {
+            'level': 'error',
+            'dataPath': '.inputs[1].properties[0].value',
+            'message': 'should be below 100.0'
         }
-    }
+    ]
