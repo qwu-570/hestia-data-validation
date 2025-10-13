@@ -1,0 +1,39 @@
+[
+  {
+    "type": "Cycle",
+    "id": "cycle",
+    "site": {
+      "id": "site",
+      "type": "Site"
+    },
+    "functionalUnit": "1 ha",
+    "startDate": "2020-03-12",
+    "endDate": "2020-11-27",
+    "dataPrivate": true,
+    "completeness": {
+      "type": "Completeness",
+      "electricityFuel": true,
+      "material": true,
+      "fertiliser": true,
+      "water": true,
+      "cropResidue": true,
+      "animalFeed": true,
+      "transport": false,
+      "excreta": true,
+      "waste": true,
+      "seed": true,
+      "pesticideVeterinaryDrug": true,
+      "liveAnimalInput": true,
+      "operation": true,
+      "soilAmendment": true,
+      "product": true,
+      "otherChemical": false,
+      "freshForage": false,
+      "ingredient": false,
+      "animalPopulation": false
+    },
+    "defaultMethodClassification": "modelled",
+    "defaultMethodClassificationDescription": "description",
+    "startDateDefinition": "harvest of previous crop"
+  }
+]

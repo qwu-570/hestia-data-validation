@@ -1,0 +1,26 @@
+{
+  "type": "Site",
+  "id": "site",
+  "siteType": "cropland",
+  "country": {
+    "termType": "region",
+    "@type": "Term",
+    "@id": "GADM-GBR"
+  },
+  "dataPrivate": true,
+  "defaultMethodClassification": "modelled",
+  "defaultMethodClassificationDescription": "description",
+  "management": [
+    {
+      "term": {
+        "termType": "landCover",
+        "@type": "Term",
+        "@id": "annualCropland"
+      },
+      "value": 100,
+      "startDate": "2009-05-24",
+      "endDate": "2010-09-22",
+      "@type": "Management"
+    }
+  ]
+}

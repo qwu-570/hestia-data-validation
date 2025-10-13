@@ -28,6 +28,10 @@ from .measurement import (
 from .property import (
     validate_all as validate_properties
 )
+from .management import (
+    validate_fallow_dates,
+    validate_cycles_overlap
+)
 
 _VALIDATE_SITE_LINKED_NODES = os.getenv('VALIDATE_SITE_LINKED_NODES', 'true') == 'true'
 
@@ -229,5 +233,7 @@ def validate_site(site: dict, node_map: dict = {}):
             validate_list_sum_100_percent(site, 'management'),
             validate_list_valueType(site, 'management'),
             validate_properties(site, 'management'),
+            validate_fallow_dates(site, 'management'),
+            validate_cycles_overlap(site, cycles, 'management') if cycles else True,
         ] if len(site.get('management', [])) > 0 else [])
     )

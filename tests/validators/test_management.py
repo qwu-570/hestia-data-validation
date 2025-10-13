@@ -7,7 +7,8 @@ from hestia_earth.validation.validators.management import (
     validate_has_termType,
     validate_has_termTypes,
     validate_exists,
-    validate_fallow_dates
+    validate_fallow_dates,
+    validate_cycles_overlap
 )
 
 fixtures_folder = os.path.join(fixtures_path, 'management')
@@ -137,7 +138,7 @@ def test_validate_exists_invalid():
 
 
 def test_validate_defaultValue_valid():
-    # no practices should be valid
+    # no management should be valid
     assert validate_fallow_dates({}) is True
 
     with open(f"{fixtures_folder}/fallow-dates/valid.json") as f:
@@ -160,4 +161,31 @@ def test_validate_defaultValue_invalid():
             'current': 730,
             'expected': 'less-than-1-year'
         }
+    }
+
+
+def test_validate_cycles_overlap_valid():
+    # no management should be valid
+    assert validate_cycles_overlap({}, []) is True
+
+    with open(f"{fixtures_folder}/cycle-overlap/cycles.json") as f:
+        cycles = json.load(f)
+
+    with open(f"{fixtures_folder}/cycle-overlap/valid.json") as f:
+        data = json.load(f)
+    # no cycles should be valid
+    assert validate_cycles_overlap(data, cycles=[]) is True
+    assert validate_cycles_overlap(data, cycles, 'management') is True
+
+
+def test_validate_cycles_overlap_invalid():
+    with open(f"{fixtures_folder}/cycle-overlap/cycles.json") as f:
+        cycles = json.load(f)
+
+    with open(f"{fixtures_folder}/cycle-overlap/invalid.json") as f:
+        data = json.load(f)
+    assert validate_cycles_overlap(data, cycles, 'management') == {
+        'level': 'error',
+        'dataPath': '.management[0].endDate',
+        'message': 'must be before 2020-03-12'
     }

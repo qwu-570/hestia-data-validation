@@ -1,9 +1,9 @@
 from hestia_earth.schema import TermTermType, SiteSiteType
 from hestia_earth.utils.model import filter_list_term_type
-from hestia_earth.utils.tools import flatten
+from hestia_earth.utils.tools import flatten, safe_parse_date
 from hestia_earth.utils.date import diff_in_days
 
-from hestia_earth.validation.utils import _filter_list_errors
+from hestia_earth.validation.utils import _filter_list_errors, cycle_start_date
 
 _SITE_TYPE_TO_TERM_TYPES = {
     SiteSiteType.CROPLAND.value: [
@@ -87,3 +87,23 @@ def validate_fallow_dates(data: dict, list_key: str = 'management'):
         }
 
     return _filter_list_errors(flatten(map(validate, enumerate(data.get(list_key, [])))))
+
+
+def validate_cycles_overlap(data: dict, cycles: list, list_key: str = 'management'):
+    """
+    Prevent overlap between management dates and cycle dates.
+    """
+    first_cycle = sorted(cycles, key=lambda v: v.get('endDate'))[0] if cycles else None
+    earliest_start_date = cycle_start_date(first_cycle) if first_cycle else None
+    earliest_start_date_str = earliest_start_date.strftime('%Y-%m-%d') if earliest_start_date else None
+
+    def validate(values: tuple):
+        index, blank_node = values
+        end_date = blank_node.get('endDate')
+        return not end_date or safe_parse_date(end_date) < earliest_start_date or {
+            'level': 'error',
+            'dataPath': f".{list_key}[{index}].endDate",
+            'message': f"must be before {earliest_start_date_str}"
+        }
+
+    return not earliest_start_date or _filter_list_errors(flatten(map(validate, enumerate(data.get(list_key, [])))))

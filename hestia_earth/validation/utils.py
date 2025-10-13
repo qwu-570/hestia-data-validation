@@ -1,7 +1,7 @@
 import json
 from typing import List
 from functools import reduce, lru_cache
-from datetime import datetime
+from datetime import datetime, timedelta
 from hestia_earth.schema import NodeType, TermTermType, UNIQUENESS_FIELDS
 from hestia_earth.utils.api import download_hestia
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
@@ -321,3 +321,11 @@ def match_value_type(value_type: str, value):
     return all([
         VALUE_TYPE_MATCH.get(value_type, lambda _: True)(v) for v in values
     ])
+
+
+def cycle_start_date(cycle: dict) -> datetime:
+    product = find_primary_product(cycle)
+    max_cycleDuration = get_lookup_value(product['term'], 'maximumCycleDuration') if product else 0
+    return safe_parse_date(cycle.get('startDate')) if cycle.get('startDate') else (
+        safe_parse_date(cycle.get('endDate')) - timedelta(days=max_cycleDuration)
+    )
