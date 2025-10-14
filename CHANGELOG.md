@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.36.9](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.36.8...v0.36.9) (2025-10-14)
+
+
+### Bug Fixes
+
+* **site:** disable cycles overlap validation on aggregation ([7765a0d](https://gitlab.com/hestia-earth/hestia-data-validation/commit/7765a0d79b6421f1468a3a30e9aa1b3372c7cf17))
+
 ### [0.36.8](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.36.7...v0.36.8) (2025-10-14)
 
 
