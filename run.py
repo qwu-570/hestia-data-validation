@@ -8,24 +8,21 @@ load_dotenv()
 
 
 import os
-import sys
 import json
-import numpy as np
+import argparse
+from hestia_earth.utils.pipeline import to_string
+from hestia_earth.utils.api import api_url, _safe_get_request
 from hestia_earth.models.preload_requests import enable_preload as models_enable_preload
 from hestia_earth.validation.preload_requests import enable_preload
 from hestia_earth.validation import validate
 
 
-# fix error "Object of type int64 is not JSON serializable"
-class NpEncoder(json.JSONEncoder):
-    def default(self, obj):
-        if isinstance(obj, np.integer):
-            return int(obj)
-        if isinstance(obj, np.floating):
-            return float(obj)
-        if isinstance(obj, np.ndarray):
-            return obj.tolist()
-        return super(NpEncoder, self).default(obj)
+parser = argparse.ArgumentParser(description='Run validation on nodes.')
+parser.add_argument('--file-id', type=str,
+                    help='The ID of the file on HESTIA.')
+parser.add_argument('--filepath', type=str,
+                    help='The path of the file containing the nodes.')
+args = parser.parse_args()
 
 
 def _enable_mock_models():
@@ -33,19 +30,28 @@ def _enable_mock_models():
     enable_preload(os.path.join('.', 'validation-search-results.json'), overwrite_existing=False, use_glossary=True)
 
 
-def main(args):
-    filepath = args[0]
-    with open(filepath) as f:
-        data = json.load(f)
+def main():
+    if args.filepath:
+        print(f"processing {args.filepath}")
+        filename = args.filepath.split('.')[0]
+        with open(args.filepath) as f:
+            data = json.load(f)
+    elif args.file_id:
+        file_data = _safe_get_request(f"{api_url()}/files/{args.file_id}")
+        filename = args.file_id
+        data = _safe_get_request(file_data['hestiaPath'])
+        with open(f"samples/{args.file_id}.json", 'w') as f:
+            f.write(to_string(data, indent=2))
 
     _enable_mock_models()
 
-    print(f"processing {filepath}")
     data = validate(data if isinstance(data, list) else data.get('nodes', [data]))
 
-    with open(f"{filepath.split('.')[0]}-validated.json", 'w') as f:
-        f.write(json.dumps(data, indent=2, ensure_ascii=False, cls=NpEncoder))
+    dest_filepath = f"samples/{filename}-validated.json"
+    print('Storing results in', dest_filepath)
+    with open(dest_filepath, 'w') as f:
+        f.write(to_string(data, indent=2))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    main()
