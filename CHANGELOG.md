@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.36.8](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.36.7...v0.36.8) (2025-10-14)
+
+
+### Features
+
+* **management:** validate date overlap with first Cycle ([be9060e](https://gitlab.com/hestia-earth/hestia-data-validation/commit/be9060effd51f338aa1923d344b585d5e9df5f02))
+* **property:** handle `skipValidateTermIdsMaximum` on blank node ([86c3eb6](https://gitlab.com/hestia-earth/hestia-data-validation/commit/86c3eb6f26a5e101b3795bb7497065d529fa63d8))
+
 ### [0.36.7](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.36.6...v0.36.7) (2025-10-02)
 
 
