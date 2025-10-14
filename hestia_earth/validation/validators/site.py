@@ -180,6 +180,7 @@ def validate_site(site: dict, node_map: dict = {}):
     List
         The list of errors for the `Site`, which can be empty if no errors detected.
     """
+    is_aggregated = site.get('aggregated', False)
     cycles = find_related_nodes(node_map, site, related_key='site', related_type=NodeType.CYCLE)
     return [
         validate_site_dates(site),
@@ -234,6 +235,6 @@ def validate_site(site: dict, node_map: dict = {}):
             validate_list_valueType(site, 'management'),
             validate_properties(site, 'management'),
             validate_fallow_dates(site, 'management'),
-            validate_cycles_overlap(site, cycles, 'management') if cycles else True,
+            validate_cycles_overlap(site, cycles, 'management') if cycles and not is_aggregated else True,
         ] if len(site.get('management', [])) > 0 else [])
     )
