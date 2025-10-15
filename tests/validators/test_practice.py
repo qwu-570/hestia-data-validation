@@ -5,6 +5,7 @@ from hestia_earth.schema import SiteSiteType
 
 from tests.utils import fixtures_path, fake_get_terms
 from hestia_earth.validation.validators.practice import (
+    _is_irrigated,
     validate_defaultValue,
     validate_waterRegime_rice_products,
     validate_croppingDuration_riceGrainInHuskFlooded,
@@ -21,11 +22,20 @@ from hestia_earth.validation.validators.practice import (
     validate_primaryPercent,
     validate_processing_operation,
     validate_landCover_match_products,
-    validate_practices_management
+    validate_practices_management,
+    validate_irrigated_complete_has_inputs,
 )
 
 class_path = 'hestia_earth.validation.validators.practice'
 fixtures_folder = os.path.join(fixtures_path, 'practice')
+
+
+def test_is_irrigated():
+    term = {'@id': 'irrigatedTypeUnspecified', 'termType': 'waterRegime'}
+    assert _is_irrigated(term) is True
+
+    term = {'@id': 'irrigating', 'termType': 'operation'}
+    assert _is_irrigated(term) is True
 
 
 def test_validate_defaultValue_valid():
@@ -456,4 +466,27 @@ def test_validate_practices_management_invalid():
             'current': 50,
             'expected': 100
         }
+    }
+
+
+def test_validate_irrigated_complete_has_inputs_valid():
+    # no practices is valid
+    assert validate_irrigated_complete_has_inputs({}) is True
+
+    with open(f"{fixtures_folder}/irrigated-complete/valid.json") as f:
+        data = json.load(f)
+    assert validate_irrigated_complete_has_inputs(data) is True
+
+    with open(f"{fixtures_folder}/irrigated-complete/valid-incomplete.json") as f:
+        data = json.load(f)
+    assert validate_irrigated_complete_has_inputs(data) is True
+
+
+def test_validate_irrigated_complete_has_inputs_invalid():
+    with open(f"{fixtures_folder}/irrigated-complete/invalid.json") as f:
+        data = json.load(f)
+    assert validate_irrigated_complete_has_inputs(data) == {
+        'level': 'error',
+        'dataPath': '.inputs',
+        'message': 'must contain water inputs'
     }

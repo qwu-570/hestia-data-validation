@@ -59,7 +59,8 @@ from .practice import (
     validate_primaryPercent,
     validate_processing_operation,
     validate_landCover_match_products,
-    validate_practices_management
+    validate_practices_management,
+    validate_irrigated_complete_has_inputs
 )
 from .product import (
     validate_economicValueShare, validate_value_empty, validate_value_0,
@@ -693,6 +694,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             validate_processing_operation(cycle, site, 'practices') if site else True,
             validate_landCover_match_products(cycle, site, 'practices') if site else True,
             validate_practices_management(cycle, site, 'practices') if site else True,
+            validate_irrigated_complete_has_inputs(cycle),
         ]) +
         ([
             validate_volatileSolidsContent(cycle, 'animals'),

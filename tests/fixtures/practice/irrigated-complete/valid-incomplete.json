@@ -1,0 +1,47 @@
+{
+  "@id": "test",
+  "@type": "Cycle",
+  "dataPrivate": true,
+  "site": {
+    "@id": "test",
+    "@type": "Site"
+  },
+  "defaultMethodClassification": "verified survey data",
+  "defaultMethodClassificationDescription": "Telephone survey with in-person follow up.",
+  "endDate": "1989-12-31",
+  "cycleDuration": 213,
+  "functionalUnit": "1 ha",
+  "completeness": {
+    "@type": "Completeness",
+    "electricityFuel": false,
+    "material": true,
+    "transport": true,
+    "fertiliser": true,
+    "water": false,
+    "animalFeed": true,
+    "cropResidue": false,
+    "excreta": true,
+    "waste": false,
+    "seed": false,
+    "pesticideVeterinaryDrug": true,
+    "liveAnimalInput": true,
+    "operation": false,
+    "soilAmendment": true,
+    "product": true,
+    "otherChemical": false,
+    "freshForage": false,
+    "ingredient": false,
+    "animalPopulation": false
+  },
+  "startDateDefinition": "harvest of previous crop",
+  "practices": [
+    {
+      "@type": "Practice",
+      "term": {
+        "@type": "Term",
+        "@id": "irrigatedTypeUnspecified",
+        "termType": "waterRegime"
+      }
+    }
+  ]
+}

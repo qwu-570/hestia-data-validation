@@ -11,6 +11,14 @@ from hestia_earth.validation.terms import TERMS_QUERY, get_terms
 from .shared import valid_list_sum, is_value_below
 
 
+def _is_irrigated(term: dict):
+    def fallback():
+        term_id = get_lookup_value(term, 'correspondingWaterRegimeTermId')
+        return _is_irrigated({'@id': term_id, 'termType': TermTermType.WATERREGIME.value}) if term_id else False
+
+    return not not get_lookup_value(term, 'irrigated') or fallback()
+
+
 def validate_defaultValue(data: dict, list_key: str = 'practices'):
     def validate(values: tuple):
         index, practice = values
@@ -372,3 +380,23 @@ def validate_practices_management(cycle: dict, site: dict, list_key: str = 'prac
     return _filter_list_errors(
         flatten(map(validate, enumerate(cycle.get(list_key, []))))
     ) if management_nodes else True
+
+
+def validate_irrigated_complete_has_inputs(cycle: dict):
+    is_complete = cycle.get('completeness', {}).get(TermTermType.WATER.value)
+    has_irrigated_practice = any([
+        _is_irrigated(v.get('term', {})) for v in cycle.get('practices', [])
+    ]) if is_complete else False
+    has_water_inputs = list_sum(
+        list(map(get_node_value, filter_list_term_type(cycle.get('inputs', []), TermTermType.WATER))), default=0
+    ) > 0 if is_complete else False
+
+    return any([
+        not is_complete,
+        not has_irrigated_practice,
+        has_water_inputs
+    ]) or {
+        'level': 'error',
+        'dataPath': '.inputs',
+        'message': 'must contain water inputs'
+    }
