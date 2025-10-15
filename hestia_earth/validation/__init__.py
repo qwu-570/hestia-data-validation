@@ -1,4 +1,3 @@
-from pkgutil import extend_path
 from typing import List
 from concurrent.futures import ThreadPoolExecutor
 from hestia_earth.utils.tools import current_time_ms
@@ -7,8 +6,6 @@ from .log import logger
 from .validators import validate_node
 from .utils import _group_nodes, _hash_nodes
 from .gee import init_gee_by_nodes
-
-__path__ = extend_path(__path__, __name__)
 
 
 def validate(nodes: List[dict]):

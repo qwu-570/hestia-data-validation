@@ -6,6 +6,7 @@ from hestia_earth.utils.model import filter_list_term_type
 
 from hestia_earth.validation.log import logger
 from hestia_earth.validation.utils import _list_sum, _filter_list_errors, get_lookup_value
+from hestia_earth.validation.distribution import is_enabled as distribution_is_enabled
 from .shared import CROP_SITE_TYPE
 
 
@@ -135,7 +136,7 @@ def validate_product_yield(
     try:
         return site.get('siteType') not in CROP_SITE_TYPE or (
             _filter_list_errors(map(_validate_product_yield(country, list_key, threshold), enumerate(products)))
-        )
+        ) if distribution_is_enabled() else True
     except Exception:
         stack = traceback.format_exc()
         logger.error(f"Error validating using distribution: '{stack}'")

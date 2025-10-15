@@ -16,7 +16,7 @@ def is_enabled():
             logger.debug("Using models version %s", VERSION)
             return True
         except ImportError:
-            logger.error("Run `pip install hestia_earth.models` to use models validation")
+            logger.error("Run `pip install hestia-earth-validation[models]` to use models validation")
 
     return False
 

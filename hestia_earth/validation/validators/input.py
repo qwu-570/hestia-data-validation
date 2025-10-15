@@ -7,6 +7,7 @@ from hestia_earth.validation.log import logger
 from hestia_earth.validation.utils import (
     _filter_list_errors, update_error_path, is_live_animal_cycle, get_lookup_value
 )
+from hestia_earth.validation.distribution import is_enabled as distribution_is_enabled
 from .shared import validate_country, CROP_SITE_TYPE
 
 MUST_INCLUDE_ID_TERM_TYPES = [
@@ -124,7 +125,10 @@ def validate_input_distribution_value(
         country = site.get('country', {})
         inputs = cycle.get(list_key, [])
         validate_input = _validate_input_value(cycle, country, list_key, threshold)
-        return site.get('siteType') not in CROP_SITE_TYPE or _filter_list_errors(map(validate_input, enumerate(inputs)))
+        return (
+            site.get('siteType') not in CROP_SITE_TYPE or
+            _filter_list_errors(map(validate_input, enumerate(inputs)))
+        ) if distribution_is_enabled() else True
     except Exception:
         stack = traceback.format_exc()
         logger.error(f"Error validating using distribution: '{stack}'")

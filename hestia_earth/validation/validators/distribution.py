@@ -1,4 +1,3 @@
-import os
 import math
 from hestia_earth.distribution.utils.cycle import FERTILISER_COLUMNS, PESTICIDE_COLUMN, IRRIGATION_COLUMN, YIELD_COLUMN
 from hestia_earth.distribution.posterior_fert import get_post as get_post_fert
@@ -9,8 +8,6 @@ from hestia_earth.distribution.posterior_irrigation import get_post as get_post_
 from hestia_earth.distribution.prior_irrigation import get_prior as get_prior_irri
 from hestia_earth.distribution.posterior_yield import get_post as get_post_yield
 from hestia_earth.distribution.prior_yield import get_prior as get_prior_yield
-
-ENABLED = os.getenv('VALIDATE_DISTRIBUTION', 'true') == 'true'
 
 UNIVARIATE_DEFAULT_THRESHOLD = 0.95
 UNIVARIATE_DEFAULT_ZSCORE = 1.96
@@ -71,4 +68,4 @@ def validate(values: list, threshold: float, get_mu_sd):
         passes = [_min <= y <= _max if all([mu is not None, not math.isnan(y)]) else True for y in values]
         outliers = [y for y in values if not _min <= y <= _max] if mu is not None else []
         return all(passes), outliers, max(_min or 0, 0), _max
-    return exec() if ENABLED else (True, [], None, None)
+    return exec()
