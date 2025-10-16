@@ -1,0 +1,40 @@
+{
+  "id": "site",
+  "type": "Site",
+  "dataPrivate": true,
+  "siteType": "pond",
+  "country": {
+    "@type": "Term",
+    "@id": "GADM-BGD",
+    "name": "Bangladesh",
+    "termType": "region"
+  },
+  "measurements": [
+    {
+      "@type": "Measurement",
+      "term": {
+        "@type": "Term",
+        "name": "Brackish water",
+        "termType": "measurement",
+        "@id": "brackishWater",
+        "units": "boolean"
+      },
+      "value": [true],
+      "methodClassification": "unsourced assumption"
+    },
+    {
+      "@type": "Measurement",
+      "term": {
+        "@type": "Term",
+        "@id": "waterSalinity",
+        "name": "Water salinity",
+        "termType": "measurement",
+        "units": "ppm"
+      },
+      "value": [5000],
+      "methodClassification": "unsourced assumption"
+    }
+  ],
+  "defaultMethodClassificationDescription": "Data calculated by merging real land use histories and modelled land use histories for each Site.",
+  "defaultMethodClassification": "modelled"
+}

@@ -285,6 +285,10 @@ def test_validate_water_salinity_valid():
         node = json.load(f)
     assert validate_water_salinity(node, 'measurements') is True
 
+    with open(f"{fixtures_folder}/water-salinity/valid-brakish.json") as f:
+        node = json.load(f)
+    assert validate_water_salinity(node, 'measurements') is True
+
 
 def test_validate_water_salinity_invalid():
     with open(f"{fixtures_folder}/water-salinity/invalid.json") as f:
