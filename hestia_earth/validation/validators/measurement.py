@@ -2,7 +2,8 @@ import importlib
 from hestia_earth.schema import SiteSiteType
 from hestia_earth.utils.lookup import download_lookup, lookup_term_ids
 from hestia_earth.utils.model import find_term_match
-from hestia_earth.utils.tools import list_sum, non_empty_list, safe_parse_float, flatten, to_precision
+from hestia_earth.utils.tools import non_empty_list, safe_parse_float, flatten, to_precision
+from hestia_earth.utils.blank_node import get_node_value
 
 from hestia_earth.validation.utils import (
     group_blank_nodes, _filter_list_errors, _value_average, _node_year, get_lookup_value
@@ -229,7 +230,7 @@ def validate_water_measurements(site: dict, list_key: str):
 
 
 _ALLOWED_SALINITY = {
-    'brackishWater': lambda value: 18000 <= value >= 500,
+    'brackishWater': lambda value: 500 <= value <= 18000,
     'freshWater': lambda value: value < 500,
     'salineWater': lambda value: value > 18000,
 }
@@ -238,16 +239,16 @@ _ALLOWED_SALINITY = {
 def validate_water_salinity(site: dict, list_key: str):
     site_type_valid = site.get('siteType') in WATER_SITE_TYPES
     nodes = site.get(list_key, [])
-    waterSalinity = list_sum(find_term_match(nodes, 'waterSalinity', {}).get('value', []), None)
+    waterSalinity = get_node_value(find_term_match(nodes, 'waterSalinity', {}), default=None)
     valid_saline_ids = non_empty_list([
         term_id
-        for term_id in _ALLOWED_SALINITY.keys()
-        if _ALLOWED_SALINITY[term_id](waterSalinity)
+        for term_id, validator in _ALLOWED_SALINITY.items()
+        if validator(waterSalinity)
     ]) if waterSalinity is not None else []
     invalid_saline_nodes = non_empty_list([
         find_term_match(nodes, term_id)
-        for term_id in _ALLOWED_SALINITY.keys()
-        if not _ALLOWED_SALINITY[term_id](waterSalinity)
+        for term_id, validator in _ALLOWED_SALINITY.items()
+        if not validator(waterSalinity)
     ]) if waterSalinity is not None else []
     return not site_type_valid or waterSalinity is None or not invalid_saline_nodes or {
         'level': 'error',
@@ -255,6 +256,6 @@ def validate_water_salinity(site: dict, list_key: str):
         'message': 'invalid water salinity',
         'params': {
             'current': invalid_saline_nodes[0].get('term', {}).get('@id'),
-            'expected': valid_saline_ids[0]
+            'expected': valid_saline_ids[0] if valid_saline_ids else None
         }
     }
