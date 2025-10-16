@@ -89,8 +89,8 @@ deploy:
   stage: deploy
   script:
     - cp search-results.json hestia_earth/validation/.
-    - python setup.py sdist bdist_wheel
     - pip install twine setuptools wheel
+    - python setup.py sdist bdist_wheel
     - twine upload -u $PYPI_USERNAME -p $PYPI_TOKEN --skip-existing dist/*
   only:
     - tags
