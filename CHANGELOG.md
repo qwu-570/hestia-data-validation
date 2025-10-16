@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.37.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.36.9...v0.37.0) (2025-10-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* Minimum Python version supported is `3.12`.
+
+### Features
+
+* **practice:** validate complete irrigation practices requires water inputs ([fffa8cf](https://gitlab.com/hestia-earth/hestia-data-validation/commit/fffa8cf799438143788dd62473f1f1b9f68c3b06))
+
+
+* use python 3.12 ([d383388](https://gitlab.com/hestia-earth/hestia-data-validation/commit/d38338831c2d8e97386c055185f47ccab0d6f2e4))
+
 ### [0.36.9](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.36.8...v0.36.9) (2025-10-14)
 
 
