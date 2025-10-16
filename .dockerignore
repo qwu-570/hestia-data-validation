@@ -15,3 +15,5 @@ envs/
 *.yml
 .git
 .gitlab
+layer/python/
+*.zip

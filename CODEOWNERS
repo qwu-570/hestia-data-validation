@@ -2,7 +2,8 @@
 CODEOWNERS @mebibou
 /envs/ @mebibou
 .gitlab-ci.yml @mebibou
-setup.py @mebibou
+setup.py @mebibouu
+layer/* @hestia-earth @mebibou
 
 # hestia
 CONTRIBUTING.md @hestia-earth

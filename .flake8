@@ -1,4 +1,4 @@
 [flake8]
-exclude = run.py
+exclude = layer, scripts, run.py
 max-line-length = 120
 max-complexity = 4
