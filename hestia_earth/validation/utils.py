@@ -6,7 +6,7 @@ from hestia_earth.schema import NodeType, TermTermType, UNIQUENESS_FIELDS
 from hestia_earth.utils.api import download_hestia
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 from hestia_earth.utils.tools import (
-    list_average, safe_parse_date, non_empty_list, is_number, is_boolean, get_dict_key, flatten
+    list_average, safe_parse_date, safe_parse_float, non_empty_list, is_number, is_boolean, get_dict_key, flatten
 )
 from hestia_earth.utils.model import filter_list_term_type, find_primary_product
 
@@ -325,7 +325,10 @@ def match_value_type(value_type: str, value):
 
 def cycle_start_date(cycle: dict) -> datetime:
     product = find_primary_product(cycle)
-    max_cycleDuration = get_lookup_value(product['term'], 'maximumCycleDuration') if product else 0
+    max_cycleDuration = safe_parse_float(
+        value=get_lookup_value(product['term'], 'maximumCycleDuration'),
+        default=0
+    ) if product else 0
     return safe_parse_date(cycle.get('startDate')) if cycle.get('startDate') else (
-        safe_parse_date(cycle.get('endDate')) - timedelta(days=max_cycleDuration)
+        safe_parse_date(cycle.get('endDate')) - (timedelta(days=max_cycleDuration))
     )
