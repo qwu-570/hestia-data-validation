@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.36.10](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.36.9...v0.36.10) (2025-10-17)
+
+
+### Features
+
+* **practice:** validate complete irrigation practices requires water inputs ([fffa8cf](https://gitlab.com/hestia-earth/hestia-data-validation/commit/fffa8cf799438143788dd62473f1f1b9f68c3b06))
+
+
+### Bug Fixes
+
+* handle `maximumCycleDuration` as float ([7e40481](https://gitlab.com/hestia-earth/hestia-data-validation/commit/7e4048182537f5b473bd202dd2166d73a6b0c4ac))
+* **measurement:** fix error validating brakish water ([53f748e](https://gitlab.com/hestia-earth/hestia-data-validation/commit/53f748ea2806b2421a211a40df73d966823da65e))
+
 ### [0.36.9](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.36.8...v0.36.9) (2025-10-14)
 
 
