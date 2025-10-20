@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.37.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.1...v0.37.2) (2025-10-20)
+
+
+### Features
+
+* **management:** improve error message dates overlap with Cycle ([5ca7af5](https://gitlab.com/hestia-earth/hestia-data-validation/commit/5ca7af5c87f91c3708d12f6cfe8ed02cb2e490a1))
+
+
+### Bug Fixes
+
+* handle `maximumCycleDuration` as float ([00edc56](https://gitlab.com/hestia-earth/hestia-data-validation/commit/00edc5686725b8478ac5638bc1bd7378b906f587))
+* **measurement:** fix error validating brakish water ([633e23f](https://gitlab.com/hestia-earth/hestia-data-validation/commit/633e23f0dad71b66546aa290a89fd9ceec38c6d9))
+
 ### [0.37.1](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.0...v0.37.1) (2025-10-16)
 
 ## [0.37.0](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.36.9...v0.37.0) (2025-10-16)
