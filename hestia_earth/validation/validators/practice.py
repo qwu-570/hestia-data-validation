@@ -1,7 +1,7 @@
 from hestia_earth.schema import SiteSiteType, TermTermType
 from hestia_earth.utils.model import filter_list_term_type, find_term_match, find_primary_product
 from hestia_earth.utils.tools import flatten, list_sum, safe_parse_float, non_empty_list
-from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
+from hestia_earth.utils.lookup import download_lookup, get_table_value
 from hestia_earth.utils.blank_node import get_node_value
 
 from hestia_earth.validation.utils import (
@@ -91,11 +91,11 @@ def validate_croppingDuration_riceGrainInHuskFlooded(cycle: dict, list_key: str 
     lookup = download_lookup('region-ch4ef-IPCC2019.csv')
     country_id = cycle.get('site', {}).get('country', {}).get('@id')
     min_value = safe_parse_float(
-        get_table_value(lookup, 'termid', country_id, column_name('Rice_croppingDuration_days_min')),
+        get_table_value(lookup, 'term.id', country_id, 'Rice_croppingDuration_days_min'),
         None
     )
     max_value = safe_parse_float(
-        get_table_value(lookup, 'termid', country_id, column_name('Rice_croppingDuration_days_max')),
+        get_table_value(lookup, 'term.id', country_id, 'Rice_croppingDuration_days_max'),
         None
     )
 

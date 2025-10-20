@@ -1,7 +1,7 @@
 -r requirements.txt
 boto3
 botocore
-hestia-earth-models>=0.75.0
+hestia-earth-models>=0.75.1
 hestia-earth-earth-engine>=0.6.0
 hestia-earth-distribution>=0.3.0
 pandas

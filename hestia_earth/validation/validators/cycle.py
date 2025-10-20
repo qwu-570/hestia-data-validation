@@ -3,7 +3,7 @@ from hestia_earth.schema import NodeType, SiteSiteType, TermTermType, CycleFunct
 from hestia_earth.utils.tools import flatten, list_sum, non_empty_list, safe_parse_float
 from hestia_earth.utils.date import diff_in_days, is_in_days
 from hestia_earth.utils.model import find_term_match, filter_list_term_type, find_primary_product
-from hestia_earth.utils.lookup import get_table_value, download_lookup, column_name
+from hestia_earth.utils.lookup import get_table_value, download_lookup
 
 from hestia_earth.validation.utils import (
     _filter_list_errors, find_linked_node, _value_average, list_sum_terms, is_same_product, is_permanent_crop,
@@ -524,9 +524,9 @@ def validate_riceGrainInHuskFlooded_minimum_cycleDuration(cycle: dict, site: dic
     min_cycleDuration = safe_parse_float(
         get_table_value(
             download_lookup('region-ch4ef-IPCC2019.csv') if product else None,
-            'termid',
+            'term.id',
             country_id,
-            column_name('Rice_croppingDuration_days_min')
+            'Rice_croppingDuration_days_min'
         ), default=0
     ) if check_value else 0
     return min_cycleDuration == 0 or not cycleDuration or cycleDuration >= int(min_cycleDuration) or {

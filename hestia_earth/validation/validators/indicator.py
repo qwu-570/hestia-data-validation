@@ -1,6 +1,6 @@
 from functools import reduce
 from hestia_earth.schema import TermTermType
-from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name, lookup_term_ids
+from hestia_earth.utils.lookup import download_lookup, get_table_value, lookup_term_ids
 from hestia_earth.utils.tools import flatten, non_empty_list
 
 from hestia_earth.validation.utils import _filter_list_errors
@@ -31,14 +31,14 @@ def _group_indicators(indicators: list, include_term: bool = True):
 
 def _allowed_characterisedIndicator_model(lookup, models: list, term_id: str):
     return [
-        m for m in models if m != 'termid' and
-        get_table_value(lookup, 'termid', term_id, column_name(m)) and
+        m for m in models if m != 'term.id' and
+        get_table_value(lookup, 'term.id', term_id, m) and
         m not in IGNORE_MODELS
     ]
 
 
 def _is_method_allowed(lookup, term_id: str, model: str):
-    value = get_table_value(lookup, 'termid', term_id, column_name(model))
+    value = get_table_value(lookup, 'term.id', term_id, model)
     # bug numpy bool not returning `True`
     return True if value else False
 

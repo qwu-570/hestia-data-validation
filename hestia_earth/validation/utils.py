@@ -4,7 +4,7 @@ from functools import reduce, lru_cache
 from datetime import datetime, timedelta
 from hestia_earth.schema import NodeType, TermTermType, UNIQUENESS_FIELDS
 from hestia_earth.utils.api import download_hestia
-from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
+from hestia_earth.utils.lookup import download_lookup, get_table_value
 from hestia_earth.utils.tools import (
     list_average, safe_parse_date, safe_parse_float, non_empty_list, is_number, is_boolean, get_dict_key, flatten
 )
@@ -19,7 +19,7 @@ ANIMAL_TERM_TYPES = [
 @lru_cache()
 def _get_term_lookup_value(term_id: str, term_type: str, column: str):
     lookup = download_lookup(f"{term_type}.csv", keep_in_memory=True)
-    return get_table_value(lookup, 'termid', term_id, column_name(column))
+    return get_table_value(lookup, 'term.id', term_id, column)
 
 
 def get_lookup_value(lookup_term: dict, column: str):
@@ -325,7 +325,7 @@ def match_value_type(value_type: str, value):
 
 def cycle_start_date(cycle: dict) -> datetime:
     product = find_primary_product(cycle)
-    max_cycleDuration = safe_parse_float(
+    max_cycleDuration = cycle.get('cycleDuration') or safe_parse_float(
         value=get_lookup_value(product['term'], 'maximumCycleDuration'),
         default=0
     ) if product else 0
