@@ -187,5 +187,9 @@ def test_validate_cycles_overlap_invalid():
     assert validate_cycles_overlap(data, cycles, 'management') == {
         'level': 'error',
         'dataPath': '.management[0].endDate',
-        'message': 'must be before 2020-03-12'
+        'message': 'management date must be before cycle start date',
+        'params': {
+            'current': '2020-09-22',
+            'expected': '2020-03-12'
+        }
     }

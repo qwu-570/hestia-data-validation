@@ -103,7 +103,11 @@ def validate_cycles_overlap(data: dict, cycles: list, list_key: str = 'managemen
         return not end_date or safe_parse_date(end_date) < earliest_start_date or {
             'level': 'error',
             'dataPath': f".{list_key}[{index}].endDate",
-            'message': f"must be before {earliest_start_date_str}"
+            'message': 'management date must be before cycle start date',
+            'params': {
+                'current': end_date,
+                'expected': earliest_start_date_str,
+            }
         }
 
     return not earliest_start_date or _filter_list_errors(flatten(map(validate, enumerate(data.get(list_key, [])))))
