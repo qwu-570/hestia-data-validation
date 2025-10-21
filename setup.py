@@ -28,8 +28,8 @@ setup(
     install_requires=REQUIRES,
     scripts=['bin/hestia-validate-data'],
     extras_require={
-        "models": ["hestia-earth-models>=0.75.0"],
+        "models": ["hestia-earth-models>=0.75.1"],
         "spatial": ["hestia-earth-earth-engine>=0.6.0"],
-        "distribution": ["hestia-earth-distribution>=0.3.0"]
+        "distribution": ["hestia-earth-distribution>=0.3.1"]
     }
 )
