@@ -76,29 +76,56 @@ def _dict_without_key(a: dict, key: str):
     return no_key
 
 
-def _group_nodes(nodes: List[dict]):
+_GROUP_NODE_TYPES = [
+    NodeType.CYCLE.value,
+    NodeType.IMPACTASSESSMENT.value,
+    NodeType.SITE.value,
+    NodeType.SOURCE.value
+]
+
+
+def _is_node(value):
+    return (
+        isinstance(value, dict) and
+        (value.get('type') or value.get('@type')) in _GROUP_NODE_TYPES and
+        (value.get('id') or value.get('@id'))
+    )
+
+
+def _nodes_grouper(nodes: List[dict], grouping_func):
     def group(groups: dict, node: dict):
-        type = node.get('type')
-        id = node.get('id')
-        if type and id:
-            groups[type] = groups.get(type, {})
-            groups[type][id] = node
+        if _is_node(node):
+            id = node.get('id') or node.get('@id')
+            type = node.get('type') or node.get('@type')
+            grouping_func(groups, node, type, id)
         return groups
 
-    return reduce(group, nodes, {})
+    # check for nested nodes
+    nested_nodes = flatten([
+        v
+        for node in nodes
+        for v in node.values()
+        if _is_node(v) or (isinstance(v, list) and _is_node(v[0]))
+    ])
+    data = reduce(group, nested_nodes, {})
+    return reduce(group, nodes, data)
+
+
+def _group_nodes(nodes: List[dict]):
+    def group_by(groups: dict, node: dict, type: str, id: str):
+        groups[type] = groups.get(type, {})
+        groups[type][id] = node
+
+    return _nodes_grouper(nodes, group_by)
 
 
 def _hash_nodes(nodes: List[dict]):
-    def group(groups: dict, node: dict):
-        type = node.get('type')
-        id = node.get('id')
-        if type and id:
-            # store the hash of the node without the `id` for uniqueness check
-            key = hash_dict(_dict_without_key(node, 'id'))
-            groups[key] = groups.get(key, []) + [node]
-        return groups
+    def group_by(groups: dict, node: dict, type: str, id: str):
+        # store the hash of the node without the `id` for uniqueness check
+        key = hash_dict(_dict_without_key(node, 'id'))
+        groups[key] = groups.get(key, []) + [node]
 
-    return reduce(group, nodes, {})
+    return _nodes_grouper(nodes, group_by)
 
 
 def _list_sum(values: list, prop: str): return sum(map(lambda v: _safe_cast(v.get(prop, 0), float, 0.0), values))
@@ -142,7 +169,7 @@ def find_linked_node(node_map: dict, node: dict):
     """
     Find the Node by type and id in the list of nodes.
     """
-    return node_map.get(node.get('type'), {}).get(node.get('id')) or _download_linked_node(node)
+    return node_map.get(node.get('type'), {}).get(node.get('id') or node.get('@id')) or _download_linked_node(node)
 
 
 def find_related_nodes(node_map: dict, node: dict, related_key: str, related_type: NodeType):

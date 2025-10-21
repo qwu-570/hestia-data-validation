@@ -62,20 +62,20 @@ def main():
             data = json.load(f)
     elif args.file_id:
         file_data = _safe_get_request(f"{api_url()}/files/{args.file_id}")
-        filename = args.file_id
+        filename = f"samples/{args.file_id}"
         data = _safe_get_request(file_data['hestiaPath'])
-        with open(f"samples/{args.file_id}.json", 'w') as f:
+        with open(f"{filename}.json", 'w') as f:
             f.write(to_string(data, indent=2))
     elif args.node_type and args.node_id:
         data = [_download_node({'@type': args.node_type, '@id': args.node_id})]
-        filename = '-'.join([args.node_type, args.node_id])
+        filename = f"samples/{'-'.join([args.node_type, args.node_id])}"
         os.environ['VALIDATE_EXISTING_NODES'] = 'true'
 
     _enable_mock_models()
 
     data = validate(data if isinstance(data, list) else data.get('nodes', [data]))
 
-    dest_filepath = f"samples/{filename}-validated.json"
+    dest_filepath = f"{filename}-validated.json"
     print('Storing results in', dest_filepath)
     with open(dest_filepath, 'w') as f:
         f.write(to_string(data, indent=2))
