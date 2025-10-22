@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.37.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.2...v0.37.3) (2025-10-22)
+
+
+### Bug Fixes
+
+* handle validation of related nested nodes ([6240282](https://gitlab.com/hestia-earth/hestia-data-validation/commit/624028298fcf2d2e8084a3a817c098a90b189965))
+
 ### [0.37.2](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.1...v0.37.2) (2025-10-20)
 
 
