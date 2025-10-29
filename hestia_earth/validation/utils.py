@@ -105,7 +105,7 @@ def _nodes_grouper(nodes: List[dict], grouping_func):
         v
         for node in nodes
         for v in node.values()
-        if _is_node(v) or (isinstance(v, list) and _is_node(v[0]))
+        if _is_node(v) or (isinstance(v, list) and len(v) > 0 and _is_node(v[0]))
     ])
     data = reduce(group, nested_nodes, {})
     return reduce(group, nodes, data)
