@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.37.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.3...v0.37.4) (2025-10-29)
+
+
+### Features
+
+* **cycle:** validate `startDate` has same format as `endDate` ([2982a51](https://gitlab.com/hestia-earth/hestia-data-validation/commit/2982a512ec3e6cbde1b20940d4d46555a8b366da))
+
 ### [0.37.3](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.2...v0.37.3) (2025-10-22)
 
 
