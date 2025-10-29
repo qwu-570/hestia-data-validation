@@ -12,7 +12,8 @@ from hestia_earth.validation.utils import (
 from hestia_earth.validation.terms import TERMS_QUERY, get_terms
 from hestia_earth.validation.models import run_models
 from .shared import (
-    validate_dates, validate_list_dates, validate_list_dates_after, validate_date_lt_today, validate_list_min_below_max,
+    validate_dates, validate_dates_format, validate_list_dates, validate_list_dates_after, validate_date_lt_today,
+    validate_list_min_below_max,
     validate_list_min_max_lookup, validate_list_term_percent, validate_linked_source_privacy,
     validate_list_dates_length, validate_list_date_lt_today, validate_list_model, validate_list_model_config,
     validate_list_dates_format, validate_list_duplicate_values, validate_private_has_source,
@@ -162,11 +163,18 @@ def validate_functionalUnit_not_1_ha(cycle: dict, site: dict, other_sites: list 
 
 
 def validate_cycle_dates(cycle: dict):
-    return validate_dates(cycle) or {
-        'level': 'error',
-        'dataPath': '.endDate',
-        'message': 'must be greater than startDate'
-    }
+    return _filter_list_errors([
+        validate_dates(cycle) or {
+            'level': 'error',
+            'dataPath': '.endDate',
+            'message': 'must be greater than startDate'
+        },
+        validate_dates_format(cycle) or {
+            'level': 'error',
+            'dataPath': '.startDate',
+            'message': 'must be in the same format as endDate'
+        }
+    ])
 
 
 def _should_validate_cycleDuration(cycle: dict):

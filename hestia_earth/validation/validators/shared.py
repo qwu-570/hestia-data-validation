@@ -115,6 +115,14 @@ def validate_list_dates_after(node: dict, node_key: str, list_key: str, list_key
 def validate_dates(node: dict): return is_date_after(node.get('startDate'), node.get('endDate'))
 
 
+def validate_dates_format(node: dict):
+    return any([
+        not node.get('startDate'),
+        not node.get('endDate'),
+        len(node.get('startDate', '')) == len(node.get('endDate', ''))
+    ])
+
+
 def validate_list_dates(node: dict, list_key: str):
     def validate(values: tuple):
         index, value = values

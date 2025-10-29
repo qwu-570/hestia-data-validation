@@ -70,6 +70,8 @@ def test_validate_cycle_dates_invalid():
         'dataPath': '.endDate',
         'message': 'must be greater than startDate'
     }
+
+    # same day
     cycle = {
         'startDate': '2020-01-01',
         'endDate': '2020-01-01'
@@ -78,6 +80,17 @@ def test_validate_cycle_dates_invalid():
         'level': 'error',
         'dataPath': '.endDate',
         'message': 'must be greater than startDate'
+    }
+
+    # different formats
+    cycle = {
+        'startDate': '2020',
+        'endDate': '2021-01-01'
+    }
+    assert validate_cycle_dates(cycle) == {
+        'level': 'error',
+        'dataPath': '.startDate',
+        'message': 'must be in the same format as endDate'
     }
 
 
