@@ -124,7 +124,9 @@ def validate_input_distribution_value(
     try:
         country = site.get('country', {})
         inputs = cycle.get(list_key, [])
-        validate_input = _validate_input_value(cycle, country, list_key, threshold)
+        validate_input = (
+            _validate_input_value(cycle, country, list_key, threshold) if distribution_is_enabled() else None
+        )
         return (
             site.get('siteType') not in CROP_SITE_TYPE or
             _filter_list_errors(map(validate_input, enumerate(inputs)))
