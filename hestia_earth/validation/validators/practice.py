@@ -461,7 +461,7 @@ def validate_processing_operation(cycle: dict, site: dict, list_key: str = "prac
     )
     return is_valid or {
         "level": "error",
-        "dataPath": f".{list_key}",
+        "dataPath": f".{list_key}" if operations else "",
         "message": "must have a primary processing operation",
     }
 
