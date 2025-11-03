@@ -2,12 +2,10 @@ import os
 import json
 
 from tests.utils import fixtures_path
-from hestia_earth.validation.validators.source import (
-    validate_source
-)
+from hestia_earth.validation.validators.source import validate_source
 
-fixtures_folder = os.path.join(fixtures_path, 'source')
-class_path = 'hestia_earth.validation.validators.source'
+fixtures_folder = os.path.join(fixtures_path, "source")
+class_path = "hestia_earth.validation.validators.source"
 
 
 def test_validate_valid():

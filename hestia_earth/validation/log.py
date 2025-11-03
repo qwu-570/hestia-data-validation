@@ -2,13 +2,15 @@ import os
 import logging
 
 
-def _add_handler(logger: logging.Logger, formatter: logging.Formatter, handler: logging.Handler):
+def _add_handler(
+    logger: logging.Logger, formatter: logging.Formatter, handler: logging.Handler
+):
     handler.setFormatter(formatter)
     logger.addHandler(handler)
 
 
-LOG_LEVEL = os.getenv('LOG_LEVEL', 'INFO')
-logger = logging.getLogger('hestia_earth.validation')
+LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
+logger = logging.getLogger("hestia_earth.validation")
 logger.setLevel(logging.getLevelName(LOG_LEVEL))
 
 
@@ -25,15 +27,18 @@ def log_to_file(filepath: str):
     formatter = logging.Formatter(
         '{"timestamp": "%(asctime)s", "level": "%(levelname)s", "logger": "%(name)s", '
         '"filename": "%(filename)s", "message": "%(message)s"}',
-        '%Y-%m-%dT%H:%M:%S%z')
-    handler = logging.FileHandler(filepath, encoding='utf-8')
+        "%Y-%m-%dT%H:%M:%S%z",
+    )
+    handler = logging.FileHandler(filepath, encoding="utf-8")
     handler.setLevel(logging.getLevelName(LOG_LEVEL))
     _add_handler(logger, formatter, handler)
 
 
-_formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(filename)s - %(message)s')
+_formatter = logging.Formatter(
+    "%(asctime)s - %(name)s - %(levelname)s - %(filename)s - %(message)s"
+)
 _add_handler(logger, _formatter, logging.StreamHandler())
 
-LOG_FILENAME = os.getenv('LOG_FILENAME')
+LOG_FILENAME = os.getenv("LOG_FILENAME")
 if LOG_FILENAME is not None:
     log_to_file(LOG_FILENAME)

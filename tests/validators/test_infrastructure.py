@@ -10,14 +10,14 @@ def test_validate_lifespan_valid():
 
     with open(f"{fixtures_path}/infrastructure/lifespan/valid.json") as f:
         data = json.load(f)
-    assert validate_lifespan(data.get('nodes')) is True
+    assert validate_lifespan(data.get("nodes")) is True
 
 
 def test_validate_lifespan_invalid():
     with open(f"{fixtures_path}/infrastructure/lifespan/invalid.json") as f:
         data = json.load(f)
-    assert validate_lifespan(data.get('nodes')) == {
-        'level': 'error',
-        'dataPath': '.infrastructure[1].defaultLifespan',
-        'message': 'must equal to endDate - startDate in decimal years (~2.6)'
+    assert validate_lifespan(data.get("nodes")) == {
+        "level": "error",
+        "dataPath": ".infrastructure[1].defaultLifespan",
+        "message": "must equal to endDate - startDate in decimal years (~2.6)",
     }

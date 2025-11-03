@@ -8,10 +8,10 @@ from hestia_earth.validation.validators.management import (
     validate_has_termTypes,
     validate_exists,
     validate_fallow_dates,
-    validate_cycles_overlap
+    validate_cycles_overlap,
 )
 
-fixtures_folder = os.path.join(fixtures_path, 'management')
+fixtures_folder = os.path.join(fixtures_path, "management")
 
 
 def test_validate_has_termType_valid():
@@ -31,24 +31,20 @@ def test_validate_has_termType_invalid():
         site = json.load(f)
 
     assert validate_has_termType(site, TermTermType.LANDUSEMANAGEMENT) == {
-        'level': 'warning',
-        'dataPath': '.management',
-        'message': 'should contain at least one management node',
-        'params': {
-            'termType': 'landUseManagement'
-        }
+        "level": "warning",
+        "dataPath": ".management",
+        "message": "should contain at least one management node",
+        "params": {"termType": "landUseManagement"},
     }
 
     with open(f"{fixtures_folder}/termType/invalid-permanent-pasture.json") as f:
         site = json.load(f)
 
     assert validate_has_termType(site, TermTermType.WATERREGIME) == {
-        'level': 'warning',
-        'dataPath': '.management',
-        'message': 'should contain at least one management node',
-        'params': {
-            'termType': 'waterRegime'
-        }
+        "level": "warning",
+        "dataPath": ".management",
+        "message": "should contain at least one management node",
+        "params": {"termType": "waterRegime"},
     }
 
 
@@ -79,21 +75,17 @@ def test_validate_has_termTypes_invalid():
 
     assert validate_has_termTypes(site) == [
         {
-            'level': 'warning',
-            'dataPath': '.management',
-            'message': 'should contain at least one management node',
-            'params': {
-                'termType': 'landUseManagement'
-            }
+            "level": "warning",
+            "dataPath": ".management",
+            "message": "should contain at least one management node",
+            "params": {"termType": "landUseManagement"},
         },
         {
-            'level': 'warning',
-            'dataPath': '.management',
-            'message': 'should contain at least one management node',
-            'params': {
-                'termType': 'waterRegime'
-            }
-        }
+            "level": "warning",
+            "dataPath": ".management",
+            "message": "should contain at least one management node",
+            "params": {"termType": "waterRegime"},
+        },
     ]
 
     with open(f"{fixtures_folder}/termType/invalid-permanent-pasture.json") as f:
@@ -101,21 +93,17 @@ def test_validate_has_termTypes_invalid():
 
     assert validate_has_termTypes(site) == [
         {
-            'level': 'warning',
-            'dataPath': '.management',
-            'message': 'should contain at least one management node',
-            'params': {
-                'termType': 'landUseManagement'
-            }
+            "level": "warning",
+            "dataPath": ".management",
+            "message": "should contain at least one management node",
+            "params": {"termType": "landUseManagement"},
         },
         {
-            'level': 'warning',
-            'dataPath': '.management',
-            'message': 'should contain at least one management node',
-            'params': {
-                'termType': 'waterRegime'
-            }
-        }
+            "level": "warning",
+            "dataPath": ".management",
+            "message": "should contain at least one management node",
+            "params": {"termType": "waterRegime"},
+        },
     ]
 
 
@@ -131,9 +119,9 @@ def test_validate_exists_invalid():
         site = json.load(f)
 
     assert validate_exists(site) == {
-        'level': 'warning',
-        'dataPath': '.management',
-        'message': 'should contain at least one management node'
+        "level": "warning",
+        "dataPath": ".management",
+        "message": "should contain at least one management node",
     }
 
 
@@ -143,24 +131,21 @@ def test_validate_defaultValue_valid():
 
     with open(f"{fixtures_folder}/fallow-dates/valid.json") as f:
         data = json.load(f)
-    assert validate_fallow_dates(data, 'management') is True
+    assert validate_fallow_dates(data, "management") is True
 
 
 def test_validate_defaultValue_invalid():
     with open(f"{fixtures_folder}/fallow-dates/invalid.json") as f:
         data = json.load(f)
-    assert validate_fallow_dates(data, 'management') == {
-        'level': 'error',
-        'dataPath': '.management[0]',
-        'message': 'duration must be in specified interval',
-        'params': {
-            'term': {
-                '@type': 'Term',
-                '@id': 'shortFallow'
-            },
-            'current': 730,
-            'expected': 'less-than-1-year'
-        }
+    assert validate_fallow_dates(data, "management") == {
+        "level": "error",
+        "dataPath": ".management[0]",
+        "message": "duration must be in specified interval",
+        "params": {
+            "term": {"@type": "Term", "@id": "shortFallow"},
+            "current": 730,
+            "expected": "less-than-1-year",
+        },
     }
 
 
@@ -175,7 +160,7 @@ def test_validate_cycles_overlap_valid():
         data = json.load(f)
     # no cycles should be valid
     assert validate_cycles_overlap(data, cycles=[]) is True
-    assert validate_cycles_overlap(data, cycles, 'management') is True
+    assert validate_cycles_overlap(data, cycles, "management") is True
 
 
 def test_validate_cycles_overlap_invalid():
@@ -184,12 +169,9 @@ def test_validate_cycles_overlap_invalid():
 
     with open(f"{fixtures_folder}/cycle-overlap/invalid.json") as f:
         data = json.load(f)
-    assert validate_cycles_overlap(data, cycles, 'management') == {
-        'level': 'error',
-        'dataPath': '.management[0].endDate',
-        'message': 'management date must be before cycle start date',
-        'params': {
-            'current': '2020-09-22',
-            'expected': '2020-03-12'
-        }
+    assert validate_cycles_overlap(data, cycles, "management") == {
+        "level": "error",
+        "dataPath": ".management[0].endDate",
+        "message": "management date must be before cycle start date",
+        "params": {"current": "2020-09-22", "expected": "2020-03-12"},
     }

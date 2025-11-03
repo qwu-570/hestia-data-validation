@@ -1,6 +1,7 @@
 """
 Preload all search requests to avoid making the same searches many times while running models.
 """
+
 import json
 import os
 from hestia_earth.utils.storage import _load_from_storage
@@ -10,13 +11,18 @@ from .terms import RESULTS_PATH, get_all_terms, enable_mock
 
 
 def _write_results(filepath: str, data: dict):
-    with open(filepath, 'w') as f:
+    with open(filepath, "w") as f:
         f.write(json.dumps(data, ensure_ascii=False))
 
 
 def _load_data_from_glossary():
     try:
-        return json.loads(_load_from_storage(os.path.join('glossary', 'validation-search-results.json'), glossary=True))
+        return json.loads(
+            _load_from_storage(
+                os.path.join("glossary", "validation-search-results.json"),
+                glossary=True,
+            )
+        )
     except Exception:
         return None
 
@@ -24,7 +30,7 @@ def _load_data_from_glossary():
 def enable_preload(
     filepath: str = RESULTS_PATH,
     overwrite_existing: bool = True,
-    use_glossary: bool = False
+    use_glossary: bool = False,
 ):
     """
     Prefetch calls to HESTIA API in a local file.
@@ -43,7 +49,7 @@ def enable_preload(
     should_generate = overwrite_existing or not os.path.exists(filepath)
 
     if should_generate:
-        logger.debug('Preloading search results and storing in %s', filepath)
+        logger.debug("Preloading search results and storing in %s", filepath)
 
         # build the search results
         data = (_load_data_from_glossary() if use_glossary else None) or get_all_terms()

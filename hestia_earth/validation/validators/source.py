@@ -1,6 +1,4 @@
-from .shared import (
-    validate_date_lt_today
-)
+from .shared import validate_date_lt_today
 
 
 def validate_source(source: dict, node_map: dict = {}):
@@ -19,6 +17,4 @@ def validate_source(source: dict, node_map: dict = {}):
     List
         The list of errors for the `Source`, which can be empty if no errors detected.
     """
-    return [
-        validate_date_lt_today(source, 'bibliography.year')
-    ]
+    return [validate_date_lt_today(source, "bibliography.year")]
