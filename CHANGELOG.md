@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.37.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.4...v0.37.5) (2025-11-03)
+
+
+### Bug Fixes
+
+* **utils:** fix find related without key ([7602d68](https://gitlab.com/hestia-earth/hestia-data-validation/commit/7602d68329f4e45176e3a40b1d5559364e97e61f))
+
 ### [0.37.4](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.3...v0.37.4) (2025-10-29)
 
 
