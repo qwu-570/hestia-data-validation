@@ -250,7 +250,10 @@ def find_related_nodes(
     return [
         n
         for n in nodes
-        if n.get(related_key).get("@id", n.get(related_key).get("id")) == node_id
+        if (
+            n.get(related_key)
+            and n.get(related_key).get("@id", n.get(related_key).get("id")) == node_id
+        )
     ]
 
 
