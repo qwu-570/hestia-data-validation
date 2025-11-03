@@ -237,6 +237,8 @@ def validate_site(site: dict, node_map: dict = {}):
     is_aggregated = site.get("aggregated", False)
     cycles = find_related_nodes(
         node_map, site, related_key="site", related_type=NodeType.CYCLE
+    ) + find_related_nodes(
+        node_map, site, related_key="otherSites", related_type=NodeType.CYCLE
     )
     return [
         validate_site_dates(site),
@@ -250,7 +252,7 @@ def validate_site(site: dict, node_map: dict = {}):
         validate_area(site) if need_validate_area(site) else True,
         validate_boundary_area(site),
         validate_region_size(site) if need_validate_region_size(site) else True,
-        validate_cycle_dates(cycles) if cycles else True,
+        validate_cycle_dates(cycles) if cycles and not is_aggregated else True,
         not _VALIDATE_SITE_LINKED_NODES
         or (validate_cycles_linked_ia(cycles, node_map) if cycles else True),
     ] + flatten(

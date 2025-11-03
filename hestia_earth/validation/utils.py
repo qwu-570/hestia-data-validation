@@ -222,6 +222,11 @@ def find_linked_node(node_map: dict, node: dict):
     ) or _download_linked_node(node)
 
 
+def _value_as_array(data: dict, key: str):
+    value = data.get(key)
+    return value if isinstance(value, list) else non_empty_list([value])
+
+
 def find_related_nodes(
     node_map: dict, node: dict, related_key: str, related_type: NodeType
 ):
@@ -247,14 +252,14 @@ def find_related_nodes(
     """
     node_id = node.get("@id", node.get("id"))
     nodes = node_map.get(related_type.value, {}).values()
-    return [
-        n
-        for n in nodes
-        if (
-            n.get(related_key)
-            and n.get(related_key).get("@id", n.get(related_key).get("id")) == node_id
-        )
-    ]
+    return list(
+        {
+            n.get("@id", n.get("id")): n
+            for n in nodes
+            for related_node in _value_as_array(n, related_key)
+            if (related_node.get("@id", related_node.get("id")) == node_id)
+        }.values()
+    )
 
 
 def _is_before_today(date: str):
