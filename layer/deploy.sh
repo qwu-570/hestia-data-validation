@@ -12,7 +12,7 @@ zip -r layer.zip python
 
 aws lambda publish-layer-version \
     --region $AWS_REGION \
-    --layer-name "hestia-$STAGE-python312-aggregation-engine" \
+    --layer-name "hestia-$STAGE-python312-data-validation" \
     --description "Data Validation running on python 3.12" \
     --zip-file "fileb://layer.zip" \
     --compatible-runtimes python3.12
