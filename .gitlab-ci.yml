@@ -7,6 +7,7 @@ stages:
   - test
   - build
   - deploy
+  - post-deploy
   # needs to happen after deploy version
   - build-layer
   - deploy-layer
@@ -138,5 +139,54 @@ deploy-layer:
   script:
     - ./layer/deploy.sh $STAGE
   only:
+    - develop
+    - master
+
+deploy-guide:
+  stage: deploy
+  trigger:
+    project: hestia-earth/hestia-guide
+    branch: ${CI_COMMIT_REF_NAME}
+  only:
+    - develop
+    - master
+
+.delete-guide-dev:
+  before_script:
+    - BRANCH_NAME=$(echo "hestia-data-validation${CI_COMMIT_BRANCH}" | sed 's/\//-/g')
+    - curl --request DELETE --header "PRIVATE-TOKEN:${GITLAB_TOKEN_GUIDE}" "https://gitlab.com/api/v4/projects/63035642/repository/branches/${BRANCH_NAME}"
+
+deploy-guide-dev:
+  stage: deploy
+  environment:
+    name: $CI_COMMIT_BRANCH
+    url: https://www-dev.hestia.earth/guide?branch=hestia-data-validation${CI_COMMIT_BRANCH}
+    on_stop: remove-guide-dev
+  extends:
+   - .delete-guide-dev
+  script:
+    - apt-get update && apt-get install -y jq
+    - ./scripts/guide-create-branch.sh "${BRANCH_NAME}" "${GITLAB_TOKEN_GUIDE}"
+  only:
+    - branches
+  except:
+    - develop
+    - master
+
+remove-guide-dev:
+  stage: post-deploy
+  when: manual
+  variables:
+    GIT_STRATEGY: none
+  environment:
+    name: $CI_COMMIT_BRANCH
+    action: stop
+  extends:
+   - .delete-guide-dev
+  script:
+    - echo "Done"
+  only:
+    - branches
+  except:
     - develop
     - master
