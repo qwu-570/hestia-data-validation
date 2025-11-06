@@ -1,3 +1,9 @@
+"""
+Impact Assessment validation
+
+Here is the list of validations running on a [Impact Assessment](https://hestia.earth/schema/ImpactAssessment).
+"""
+
 from hestia_earth.utils.tools import flatten
 
 from hestia_earth.validation.utils import (
@@ -69,21 +75,6 @@ def validate_linked_cycle_endDate(impact_assessment: dict, cycle: dict):
 
 
 def validate_impact_assessment(impact_assessment: dict, node_map: dict = {}):
-    """
-    Validates a single `ImpactAssessment`.
-
-    Parameters
-    ----------
-    impact_assessment : dict
-        The `ImpactAssessment` to validate.
-    node_map : dict
-        The list of all nodes to do cross-validation, grouped by `type` and `id`.
-
-    Returns
-    -------
-    List
-        The list of errors for the `ImpactAssessment`, which can be empty if no errors detected.
-    """
     cycle = find_linked_node(node_map, impact_assessment.get("cycle", {}))
     return [
         validate_empty(impact_assessment),
