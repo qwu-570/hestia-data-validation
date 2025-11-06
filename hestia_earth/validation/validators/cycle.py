@@ -1,3 +1,9 @@
+"""
+Cycle validation
+
+Here is the list of validations running on a [Cycle](https://hestia.earth/schema/Cycle).
+"""
+
 import os
 from hestia_earth.schema import (
     NodeType,
@@ -183,6 +189,13 @@ PRACTICE_SUM_100_MAX_TERM_TYPES = [
 
 
 def validate_functionalUnit_not_1_ha(cycle: dict, site: dict, other_sites: list = []):
+    """
+    Validate `functionalUnit`
+
+    This validation prevents using `1 ha` as a `functionalUnit` when the `siteType` is:
+    - `agri-food processor`;
+    - `retailer`.
+    """
     all_sites = non_empty_list([site] + (other_sites or []))
     site_types = non_empty_list([s.get("siteType") for s in all_sites])
     value = cycle.get("functionalUnit")
@@ -204,6 +217,13 @@ def validate_functionalUnit_not_1_ha(cycle: dict, site: dict, other_sites: list 
 
 
 def validate_cycle_dates(cycle: dict):
+    """
+    Validate Cycle Dates
+
+    This validation ensures two things:
+    1. The `endDate` must be later than `startDate`;
+    2. The date format of `endDate` must be the same as `startDate`.
+    """
     return _filter_list_errors(
         [
             validate_dates(cycle)
@@ -231,6 +251,12 @@ def _should_validate_cycleDuration(cycle: dict):
 
 
 def validate_cycleDuration(cycle: dict):
+    """
+    Validate `cycleDuration`
+
+    When the `startDate` and `endDate` of the Cycle are provided, the `cycleDuration` must be equal to the difference
+    in days.
+    """
     duration = diff_in_days(cycle.get("startDate"), cycle.get("endDate"))
     return duration == round(cycle.get("cycleDuration"), 1) or {
         "level": "error",
@@ -240,6 +266,17 @@ def validate_cycleDuration(cycle: dict):
 
 
 def validate_sum_aboveGroundCropResidue(products: list):
+    """
+    Validate total of above ground crop residue
+
+    If the Cycle contains `aboveGroundCropResidueTotal` and any of:
+    - `aboveGroundCropResidueBurnt`
+    - `aboveGroundCropResidueIncorporated`
+    - `aboveGroundCropResidueLeftOnField`
+    - `aboveGroundCropResidueRemoved`
+
+    Then the total must be euqal to the sun of the other terms.
+    """
     prefix = "aboveGroundCropResidue"
     total_residue_index = next(
         (
@@ -294,6 +331,17 @@ def _crop_residue_fate(cycle: dict):
 
 
 def validate_crop_residue_complete(cycle: dict, site: dict):
+    """
+    Validate crop residue when it is marked as complete
+
+    When `cropResidue` is marked as complete, this validation will make sure that these terms are specified:
+    - at least one `cropResidueManagement` practice;
+    - the sum of "above ground crop residue" products is > 0;
+    - and the "below ground crop residue" is specified.
+
+    If any of these conditions fail, then the `cropResidue` should not be set as complete.
+    """
+
     def validate():
         practices, sum_above_ground, sum_below_ground = _crop_residue_fate(cycle)
         return all(
@@ -313,6 +361,17 @@ def validate_crop_residue_complete(cycle: dict, site: dict):
 
 
 def validate_crop_residue_incomplete(cycle: dict, site: dict):
+    """
+    Validate crop residue when it is marked as incomplete
+
+    When `cropResidue` is marked as complete, this validation will check if these terms are specified:
+    - at least one `cropResidueManagement` practice;
+    - the sum of "above ground crop residue" products is > 0;
+    - and the "below ground crop residue" is specified.
+
+    If any of these conditions apply, then the `cropResidue` should be set as complete, and a warning will be given.
+    """
+
     def validate():
         practices, sum_above_ground, sum_below_ground = _crop_residue_fate(cycle)
         return any(
@@ -603,6 +662,9 @@ def _allowed_animal_ids(term: dict):
 def validate_animal_product_mapping(cycle: dict):
     """
     Validate mapping between the `liveAnimal` in the `Animal` blank nodes, and the Cycle `Product` as `animalProduct`.
+
+    This validation makes sure that the `liveAnimal` added as `Animal` have a corresponding `animalProduct` in
+    the Cycle `products`.
     """
     live_animals = filter_list_term_type(
         cycle.get("animals", []), TermTermType.LIVEANIMAL
@@ -667,6 +729,12 @@ def validate_requires_substrate(cycle: dict, site: dict):
 
 
 def validate_maximum_cycleDuration(cycle: dict):
+    """
+    Validate the cycleDuration
+
+    This validation verifies the `cycleDuration` provided in the Cycle is not greater than our `maximumCycleDuration`
+    lookup.
+    """
     cycleDuration = cycle.get("cycleDuration")
     startDate = cycle.get("startDate")
     endDate = cycle.get("endDate")
@@ -733,21 +801,6 @@ def validate_riceGrainInHuskFlooded_minimum_cycleDuration(cycle: dict, site: dic
 
 
 def validate_cycle(cycle: dict, node_map: dict = {}):
-    """
-    Validates a single `Cycle`.
-
-    Parameters
-    ----------
-    cycle : dict
-        The `Cycle` to validate.
-    node_map : dict
-        The list of all nodes to do cross-validation, grouped by `type` and `id`.
-
-    Returns
-    -------
-    List
-        The list of errors for the `Cycle`, which can be empty if no errors detected.
-    """
     site = find_linked_node(node_map, cycle.get("site", {}))
     source = find_linked_node(node_map, cycle.get("defaultSource", {}))
     other_sites = non_empty_list(

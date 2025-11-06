@@ -680,21 +680,6 @@ def validate_private_has_source(node: dict, key: str):
 
 
 def value_difference(value: float, expected_value: float):
-    """
-    Get the difference in percentage between a value and the expected value.
-
-    Parameters
-    ----------
-    value : float
-        The value to check.
-    expected_value : float
-        The expected value.
-
-    Returns
-    -------
-    bool
-        The difference in percentage between the value and the expected value.
-    """
     return (
         0
         if any(
@@ -713,23 +698,6 @@ def value_difference(value: float, expected_value: float):
 def is_value_different(
     value: float, expected_value: float, delta: float = 0.05
 ) -> bool:
-    """
-    Check the difference in percentage between a value and the expected value.
-
-    Parameters
-    ----------
-    value : float
-        The value to check.
-    expected_value : float
-        The value it should be close to.
-    delta : float
-        The accepted difference between the value and the expected one. Defaults to `5%`.
-
-    Returns
-    -------
-    bool
-        `True` if the value is within the percentage of the expected value, `False` otherwise.
-    """
     return value_difference(value, expected_value) > delta
 
 
@@ -789,24 +757,6 @@ def _validate_list_model(node: dict, list_key: str):
 
 
 def validate_list_model(node: dict, list_key: str) -> list:
-    """
-    Validates a list using the engine models.
-    This method will go through every element of the list and run the model that matches the
-    `methodModel` and `term.@id` on the element.
-    Note: if the `methodTier` returned is different than the reported one, the result will be ignored.
-
-    Parameters
-    ----------
-    node : dict
-        The node containing the list to run.
-    list_key : str
-        The property of the node containing the list to run.
-
-    Returns
-    -------
-    list
-        List of errors from the models or `True` if no errors.
-    """
     nodes = node.get(list_key, []) if models_is_enabled() else []
     with ThreadPoolExecutor() as executor:
         errors = list(
