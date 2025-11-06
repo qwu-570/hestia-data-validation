@@ -1,3 +1,9 @@
+"""
+Site validation
+
+Here is the list of validations running on a [Site](https://hestia.earth/schema/Site).
+"""
+
 import os
 import json
 import re
@@ -219,21 +225,6 @@ def validate_cycles_linked_ia(cycles: list, node_map: dict = {}):
 
 
 def validate_site(site: dict, node_map: dict = {}):
-    """
-    Validates a single `Site`.
-
-    Parameters
-    ----------
-    site : dict
-        The `Site` to validate.
-    node_map : dict
-        The list of all nodes to do cross-validation, grouped by `type` and `id`.
-
-    Returns
-    -------
-    List
-        The list of errors for the `Site`, which can be empty if no errors detected.
-    """
     is_aggregated = site.get("aggregated", False)
     cycles = find_related_nodes(
         node_map, site, related_key="site", related_type=NodeType.CYCLE

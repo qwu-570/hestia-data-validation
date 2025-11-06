@@ -1,3 +1,9 @@
+"""
+Cycle validation
+
+Here is the list of validations running on a [Cycle](https://hestia.earth/schema/Cycle).
+"""
+
 import os
 from hestia_earth.schema import (
     NodeType,
@@ -183,6 +189,13 @@ PRACTICE_SUM_100_MAX_TERM_TYPES = [
 
 
 def validate_functionalUnit_not_1_ha(cycle: dict, site: dict, other_sites: list = []):
+    """
+    Validate `functionalUnit`
+
+    This validation prevents using `1 ha` as a `functionalUnit` when the `siteType` is:
+    - `agri-food processor`;
+    - `retailer`.
+    """
     all_sites = non_empty_list([site] + (other_sites or []))
     site_types = non_empty_list([s.get("siteType") for s in all_sites])
     value = cycle.get("functionalUnit")
@@ -204,6 +217,13 @@ def validate_functionalUnit_not_1_ha(cycle: dict, site: dict, other_sites: list 
 
 
 def validate_cycle_dates(cycle: dict):
+    """
+    Validate Cycle Dates
+
+    This validation ensures two things:
+    1. The `endDate` must be later than `startDate`;
+    2. The date format of `endDate` must be the same as `startDate`.
+    """
     return _filter_list_errors(
         [
             validate_dates(cycle)
@@ -231,6 +251,12 @@ def _should_validate_cycleDuration(cycle: dict):
 
 
 def validate_cycleDuration(cycle: dict):
+    """
+    Validate `cycleDuration`
+
+    When the `startDate` and `endDate` of the Cycle are provided, the `cycleDuration` must be equal to the difference
+    in days.
+    """
     duration = diff_in_days(cycle.get("startDate"), cycle.get("endDate"))
     return duration == round(cycle.get("cycleDuration"), 1) or {
         "level": "error",
@@ -733,21 +759,6 @@ def validate_riceGrainInHuskFlooded_minimum_cycleDuration(cycle: dict, site: dic
 
 
 def validate_cycle(cycle: dict, node_map: dict = {}):
-    """
-    Validates a single `Cycle`.
-
-    Parameters
-    ----------
-    cycle : dict
-        The `Cycle` to validate.
-    node_map : dict
-        The list of all nodes to do cross-validation, grouped by `type` and `id`.
-
-    Returns
-    -------
-    List
-        The list of errors for the `Cycle`, which can be empty if no errors detected.
-    """
     site = find_linked_node(node_map, cycle.get("site", {}))
     source = find_linked_node(node_map, cycle.get("defaultSource", {}))
     other_sites = non_empty_list(

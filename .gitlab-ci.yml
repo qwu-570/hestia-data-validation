@@ -154,7 +154,7 @@ deploy-guide:
 .delete-guide-dev:
   before_script:
     - BRANCH_NAME=$(echo "hestia-data-validation${CI_COMMIT_BRANCH}" | sed 's/\//-/g')
-    - curl --request DELETE --header "PRIVATE-TOKEN:${GITLAB_TOKEN_GUIDE}" "https://gitlab.com/api/v4/projects/63035642/repository/branches/${BRANCH_NAME}"
+    - curl --request DELETE --header "PRIVATE-TOKEN:${GITLAB_TOKEN_GUIDE}" "https://gitlab.com/api/v4/projects/${GITLAB_GUIDE_PROJECT_ID}/repository/branches/${BRANCH_NAME}"
 
 deploy-guide-dev:
   stage: deploy
