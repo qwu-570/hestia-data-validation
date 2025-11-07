@@ -34,3 +34,4 @@ hestia_earth/**/*.txt
 credentials.json
 ee-credentials.json
 *-search-results.json
+validation.json

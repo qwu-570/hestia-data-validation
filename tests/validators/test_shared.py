@@ -1104,7 +1104,8 @@ def test_validate_list_valueType_invalid():
     assert validate_list_valueType(cycle, "practices") == {
         "level": "error",
         "dataPath": ".practices[0].value",
-        "message": "must be a number",
+        "message": "the node value type is incorrect",
+        "params": {"expected": "number"},
     }
 
 

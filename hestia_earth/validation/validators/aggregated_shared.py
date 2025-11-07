@@ -11,7 +11,7 @@ def validate_quality_score_min(node: dict, max_diff: int = 2):
     return value >= min_value or {
         "level": level,
         "dataPath": f".{key}",
-        "message": f"must be at least equal to {min_value}",
+        "message": "must be at least equal to the minimum value",
         "params": {
             "expected": min_value,
             "current": value,

@@ -31,7 +31,7 @@ def test_validate_quality_score_min_error():
     assert validate_quality_score_min(node) == {
         "level": "error",
         "dataPath": ".aggregatedQualityScore",
-        "message": "must be at least equal to 3",
+        "message": "must be at least equal to the minimum value",
         "params": {"expected": 3, "current": 2, "min": 3, "max": 5},
     }
 
@@ -45,7 +45,7 @@ def test_validate_quality_score_min_warning():
     assert validate_quality_score_min(node) == {
         "level": "warning",
         "dataPath": ".aggregatedQualityScore",
-        "message": "must be at least equal to 3",
+        "message": "must be at least equal to the minimum value",
         "params": {"expected": 3, "current": 2, "min": 3, "max": 5},
     }
 

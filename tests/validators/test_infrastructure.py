@@ -19,5 +19,8 @@ def test_validate_lifespan_invalid():
     assert validate_lifespan(data.get("nodes")) == {
         "level": "error",
         "dataPath": ".infrastructure[1].defaultLifespan",
-        "message": "must equal to endDate - startDate in decimal years (~2.6)",
+        "message": "must equal to endDate - startDate in decimal years",
+        "params": {
+            "expected": 2.6,
+        },
     }

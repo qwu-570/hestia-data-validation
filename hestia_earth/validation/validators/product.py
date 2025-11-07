@@ -72,7 +72,7 @@ def validate_primary(products: list):
     return len(primary) <= MAX_PRIMARY_PRODUCTS or {
         "level": "error",
         "dataPath": ".products",
-        "message": f"only {MAX_PRIMARY_PRODUCTS} primary product allowed",
+        "message": "only 1 primary product allowed",
     }
 
 

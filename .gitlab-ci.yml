@@ -77,6 +77,17 @@ build-mocking:
     - develop
     - tags
 
+build-validation-json:
+  stage: build
+  script:
+    - python scripts/build_validation_list.py --input-folder hestia_earth/validation/validators --output-file validation.json
+  artifacts:
+    paths:
+      - validation.json
+  only:
+    - develop
+    - tags
+
 deploy-dev:
   stage: deploy
   script:
@@ -190,3 +201,16 @@ remove-guide-dev:
   except:
     - develop
     - master
+
+publish-js:
+  image: node:22
+  stage: deploy
+  before_script:
+    - npm install
+  script:
+    - npm run build:module
+    - npm config set //registry.npmjs.org/:_authToken=${NPM_TOKEN}
+    - rm *.md
+    - npm publish --access public --verbose
+  only:
+    - tags

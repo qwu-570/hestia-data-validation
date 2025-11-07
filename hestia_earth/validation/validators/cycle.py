@@ -210,7 +210,7 @@ def validate_functionalUnit_not_1_ha(cycle: dict, site: dict, other_sites: list 
         or {
             "level": "error",
             "dataPath": ".functionalUnit",
-            "message": f"must not be equal to {forbidden}",
+            "message": "must not be equal to 1 ha",
             "params": {"siteType": invalid_site_type},
         }
     )
@@ -261,7 +261,8 @@ def validate_cycleDuration(cycle: dict):
     return duration == round(cycle.get("cycleDuration"), 1) or {
         "level": "error",
         "dataPath": ".cycleDuration",
-        "message": f"must equal to endDate - startDate in days (~{duration})",
+        "message": "must equal to endDate - startDate in days",
+        "params": {"expected": duration},
     }
 
 
@@ -310,7 +311,8 @@ def validate_sum_aboveGroundCropResidue(products: list):
         or {
             "level": "error",
             "dataPath": f".products[{total_residue_index}].value",
-            "message": f"must be more than or equal to ({' + '.join(other_residues_ids)})",
+            "message": "must be more than or equal to other crop residues",
+            "params": {"expected": other_residues_ids},
         }
     )
 
@@ -569,7 +571,7 @@ def validate_set_treatment(cycle: dict, source: dict):
         or {
             "level": "warning",
             "dataPath": f".{key}",
-            "message": f"should specify a {key} when experimentDesign is specified",
+            "message": "should specify a treatment when experimentDesign is specified",
         }
     )
 
@@ -623,7 +625,7 @@ def validate_stocking_density(cycle: dict, site: dict, list_key: str = "practice
         or {
             "level": "warning",
             "dataPath": f".{list_key}",
-            "message": f"should add the term {term_id}",
+            "message": "should add the term stockingDensityPermanentPastureAverage",
             "params": {"expected": term_id},
         }
     )
@@ -679,20 +681,27 @@ def validate_linked_impact_assessment(cycle: dict, node_map: dict = {}):
             for v in related_impact_assessments
             if is_same_product(product, v.get("product", {}))
         ]
-        message = (
-            "multiple ImpactAssessment are associated with this Product"
+        return len(same_products) == 1 or (
+            {
+                "level": "error",
+                "dataPath": f".products[{index}].term",
+                "message": "multiple ImpactAssessment are associated with this Product",
+                "params": {
+                    "product": product.get("term", {}),
+                    "node": {"type": "Cycle", "id": cycle.get("id", cycle.get("@id"))},
+                },
+            }
             if len(same_products) > 1
-            else "no ImpactAssessment are associated with this Product"
+            else {
+                "level": "error",
+                "dataPath": f".products[{index}].term",
+                "message": "no ImpactAssessment are associated with this Product",
+                "params": {
+                    "product": product.get("term", {}),
+                    "node": {"type": "Cycle", "id": cycle.get("id", cycle.get("@id"))},
+                },
+            }
         )
-        return len(same_products) == 1 or {
-            "level": "error",
-            "dataPath": f".products[{index}].term",
-            "message": message,
-            "params": {
-                "product": product.get("term", {}),
-                "node": {"type": "Cycle", "id": cycle.get("id", cycle.get("@id"))},
-            },
-        }
 
     products = enumerate(cycle.get("products", []))
     products = [

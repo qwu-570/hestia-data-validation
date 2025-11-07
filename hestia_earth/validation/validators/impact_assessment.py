@@ -70,7 +70,7 @@ def validate_linked_cycle_endDate(impact_assessment: dict, cycle: dict):
     return is_date_equal(impact_assessment.get(key), cycle.get(key), True) or {
         "level": "error",
         "dataPath": f".{key}",
-        "message": f"must be equal to the Cycle {key}",
+        "message": "must be equal to the Cycle endDate",
     }
 
 

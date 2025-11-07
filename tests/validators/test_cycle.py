@@ -89,7 +89,8 @@ def test_validate_cycleDuration_invalid():
     assert validate_cycleDuration(cycle) == {
         "level": "error",
         "dataPath": ".cycleDuration",
-        "message": "must equal to endDate - startDate in days (~365.0)",
+        "message": "must equal to endDate - startDate in days",
+        "params": {"expected": 365.0},
     }
 
 
@@ -172,8 +173,13 @@ def test_validate_sum_aboveGroundCropResidue_invalid():
     assert validate_sum_aboveGroundCropResidue(data.get("products")) == {
         "level": "error",
         "dataPath": ".products[0].value",
-        "message": "must be more than or equal to "
-        "(aboveGroundCropResidueBurnt + aboveGroundCropResidueLeftOnField)",
+        "message": "must be more than or equal to other crop residues",
+        "params": {
+            "expected": [
+                "aboveGroundCropResidueBurnt",
+                "aboveGroundCropResidueLeftOnField",
+            ],
+        },
     }
 
 

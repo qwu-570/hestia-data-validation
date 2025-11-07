@@ -17,7 +17,8 @@ def validate_lifespan(infrastructure: list):
             or {
                 "level": "error",
                 "dataPath": f".infrastructure[{index}].defaultLifespan",
-                "message": f"must equal to endDate - startDate in decimal years (~{diff})",
+                "message": "must equal to endDate - startDate in decimal years",
+                "params": {"expected": diff},
             }
         )
 

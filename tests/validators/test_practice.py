@@ -272,7 +272,7 @@ def test_validate_pastureGrass_key_termType_invalid():
     assert validate_pastureGrass_key_termType({"practices": [practice]}) == {
         "level": "error",
         "dataPath": ".practices[0].key",
-        "message": "pastureGrass key termType must be 'landCover'",
+        "message": "pastureGrass key termType must be landCover",
         "params": {
             "expected": "landCover",
             "term": {

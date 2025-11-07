@@ -70,7 +70,7 @@ def validate_longFallowDuration(practices: list):
         or {
             "level": "error",
             "dataPath": f".practices[{longFallowDuration_index}].value",
-            "message": f"longFallowDuration must be lower than {max_nb_years} years",
+            "message": "longFallowDuration must be lower than 5 years",
         }
     )
 
@@ -171,7 +171,7 @@ def validate_croppingDuration_riceGrainInHuskFlooded(
         or {
             "level": "error",
             "dataPath": f".{list_key}[{practice_index}].value",
-            "message": f"{practice_id} must be between min and max",
+            "message": "croppingDuration must be between min and max",
             "params": {"min": min_value, "max": max_value},
         }
     )
@@ -222,7 +222,7 @@ def validate_no_tillage(practices: list):
             {
                 "level": "error",
                 "dataPath": f".practices[{index}]",
-                "message": f"is not allowed in combination with {NO_TILLAGE_ID}",
+                "message": "is not allowed in combination with noTillage",
             }
             for index, p in enumerate(practices)
             if _practice_is_tillage(p)
@@ -362,7 +362,7 @@ def validate_pastureGrass_key_termType(data: dict, list_key: str = "practices"):
             or {
                 "level": "error",
                 "dataPath": f".{list_key}[{index}].key",
-                "message": f"{PASTURE_GRASS_TERM_ID} key termType must be '{validate_key_termType}'",
+                "message": "pastureGrass key termType must be landCover",
                 "params": {
                     "value": key_termType,
                     "expected": validate_key_termType,
@@ -395,7 +395,7 @@ def validate_pastureGrass_key_value(data: dict, list_key: str = "practices"):
         or {
             "level": "error",
             "dataPath": f".{list_key}",
-            "message": f"the sum of all {PASTURE_GRASS_TERM_ID} values must be 100",
+            "message": "the sum of all pastureGrass values must be 100",
             "params": {"expected": 100, "current": total_value},
         }
     )
@@ -412,7 +412,7 @@ def validate_has_pastureGrass(data: dict, site: dict, list_key: str = "practices
         or {
             "level": "warning",
             "dataPath": f".{list_key}",
-            "message": f"should add the term {PASTURE_GRASS_TERM_ID}",
+            "message": "should add the term pastureGrass",
         }
     )
 
@@ -432,7 +432,7 @@ def validate_permanent_crop_productive_phase(cycle: dict, list_key: str = "pract
         or {
             "level": "error",
             "dataPath": f".{list_key}",
-            "message": f"must add the term {practice_id}",
+            "message": "must add the term productivePhasePermanentCrops",
         }
     )
 
