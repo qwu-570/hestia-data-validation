@@ -242,30 +242,6 @@ def validate_cycle_dates(cycle: dict):
     )
 
 
-def _should_validate_cycleDuration(cycle: dict):
-    return (
-        "cycleDuration" in cycle
-        and is_in_days(cycle.get("startDate"))
-        and is_in_days(cycle.get("endDate"))
-    )
-
-
-def validate_cycleDuration(cycle: dict):
-    """
-    Validate `cycleDuration`
-
-    When the `startDate` and `endDate` of the Cycle are provided, the `cycleDuration` must be equal to the difference
-    in days.
-    """
-    duration = diff_in_days(cycle.get("startDate"), cycle.get("endDate"))
-    return duration == round(cycle.get("cycleDuration"), 1) or {
-        "level": "error",
-        "dataPath": ".cycleDuration",
-        "message": "must equal to endDate - startDate in days",
-        "params": {"expected": duration},
-    }
-
-
 def validate_sum_aboveGroundCropResidue(products: list):
     """
     Validate total of above ground crop residue
@@ -390,6 +366,110 @@ def validate_crop_residue_incomplete(cycle: dict, site: dict):
     )
     site_type = site.get("siteType")
     return data_complete or site_type not in SITE_TYPES_CROP_RESIDUE or validate()
+
+
+def _should_validate_cycleDuration(cycle: dict):
+    return (
+        "cycleDuration" in cycle
+        and is_in_days(cycle.get("startDate"))
+        and is_in_days(cycle.get("endDate"))
+    )
+
+
+def validate_cycleDuration(cycle: dict):
+    """
+    Validate `cycleDuration`
+
+    When the `startDate` and `endDate` of the Cycle are provided, the `cycleDuration` must be equal to the difference
+    in days.
+    """
+    duration = diff_in_days(cycle.get("startDate"), cycle.get("endDate"))
+    return duration == round(cycle.get("cycleDuration"), 1) or {
+        "level": "error",
+        "dataPath": ".cycleDuration",
+        "message": "must equal to endDate - startDate in days",
+        "params": {"expected": duration},
+    }
+
+
+def validate_maximum_cycleDuration(cycle: dict):
+    """
+    Validate the cycleDuration
+
+    This validation verifies the `cycleDuration` provided in the Cycle is not greater than our `maximumCycleDuration`
+    lookup.
+    """
+    cycleDuration = cycle.get("cycleDuration")
+    startDate = cycle.get("startDate")
+    endDate = cycle.get("endDate")
+    use_dates = all([not cycleDuration, endDate, startDate])
+    duration = diff_in_days(startDate, endDate) if use_dates else cycleDuration
+
+    product = (find_primary_product(cycle) or {}).get("term", {})
+    is_crop = product.get("termType") == TermTermType.CROP.value
+    max_cycleDuration = get_lookup_value(product, "maximumCycleDuration")
+    return (
+        not duration
+        or not is_crop
+        or not max_cycleDuration
+        or duration <= int(max_cycleDuration) * 1.05
+        or {
+            "level": "error",
+            "dataPath": ".startDate" if use_dates else ".cycleDuration",
+            "message": "must be below maximum cycleDuration",
+            "params": {
+                "comparison": "<=",
+                "limit": int(max_cycleDuration),
+                "exclusive": False,
+                "current": duration,
+            },
+        }
+    )
+
+
+def validate_riceGrainInHuskFlooded_minimum_cycleDuration(cycle: dict, site: dict):
+    """
+    Validate "Rice, grain (in husk), flooded" has a plausible `cycleDuration`
+
+    Using the lookup `Rice_croppingDuration_days_min`, this validation will make sure that the `cycleDuration` specified
+    in the Cycle is not below this minimum duration.
+
+    Note: the minimum duration depends on the `country` specified on the Site.
+    """
+    cycleDuration = cycle.get("cycleDuration")
+    country_id = site.get("country", {}).get("@id")
+    product = find_primary_product(cycle) or {}
+    product_term_id = product.get("term", {}).get("@id")
+    check_value = all(
+        [
+            site.get("siteType") == SiteSiteType.CROPLAND.value,
+            product_term_id == "riceGrainInHuskFlooded",
+        ]
+    )
+    min_cycleDuration = (
+        safe_parse_float(
+            get_table_value(
+                download_lookup("region-ch4ef-IPCC2019.csv") if product else None,
+                "term.id",
+                country_id,
+                "Rice_croppingDuration_days_min",
+            ),
+            default=0,
+        )
+        if check_value
+        else 0
+    )
+    return (
+        min_cycleDuration == 0
+        or not cycleDuration
+        or cycleDuration >= int(min_cycleDuration)
+        or {
+            "level": "warning",
+            "dataPath": ".cycleDuration",
+            "message": "should be more than the cropping duration",
+            "params": {"expected": int(min_cycleDuration), "current": cycleDuration},
+        }
+    )
 
 
 def validate_crop_siteDuration(cycle: dict):
@@ -788,86 +868,6 @@ def validate_requires_substrate(cycle: dict, site: dict):
             "dataPath": ".inputs",
             "message": "must add substrate inputs",
             "params": {"term": substrate_practice.get("term")},
-        }
-    )
-
-
-def validate_maximum_cycleDuration(cycle: dict):
-    """
-    Validate the cycleDuration
-
-    This validation verifies the `cycleDuration` provided in the Cycle is not greater than our `maximumCycleDuration`
-    lookup.
-    """
-    cycleDuration = cycle.get("cycleDuration")
-    startDate = cycle.get("startDate")
-    endDate = cycle.get("endDate")
-    use_dates = all([not cycleDuration, endDate, startDate])
-    duration = diff_in_days(startDate, endDate) if use_dates else cycleDuration
-
-    product = (find_primary_product(cycle) or {}).get("term", {})
-    is_crop = product.get("termType") == TermTermType.CROP.value
-    max_cycleDuration = get_lookup_value(product, "maximumCycleDuration")
-    return (
-        not duration
-        or not is_crop
-        or not max_cycleDuration
-        or duration <= int(max_cycleDuration) * 1.05
-        or {
-            "level": "error",
-            "dataPath": ".startDate" if use_dates else ".cycleDuration",
-            "message": "must be below maximum cycleDuration",
-            "params": {
-                "comparison": "<=",
-                "limit": int(max_cycleDuration),
-                "exclusive": False,
-                "current": duration,
-            },
-        }
-    )
-
-
-def validate_riceGrainInHuskFlooded_minimum_cycleDuration(cycle: dict, site: dict):
-    """
-    Validate "Rice, grain (in husk), flooded" has a plausible `cycleDuration`
-
-    Using the lookup `Rice_croppingDuration_days_min`, this validation will make sure that the `cycleDuration` specified
-    in the Cycle is not below this minimum duration.
-
-    Note: the minimum duration depends on the `country` specified on the Site.
-    """
-    cycleDuration = cycle.get("cycleDuration")
-    country_id = site.get("country", {}).get("@id")
-    product = find_primary_product(cycle) or {}
-    product_term_id = product.get("term", {}).get("@id")
-    check_value = all(
-        [
-            site.get("siteType") == SiteSiteType.CROPLAND.value,
-            product_term_id == "riceGrainInHuskFlooded",
-        ]
-    )
-    min_cycleDuration = (
-        safe_parse_float(
-            get_table_value(
-                download_lookup("region-ch4ef-IPCC2019.csv") if product else None,
-                "term.id",
-                country_id,
-                "Rice_croppingDuration_days_min",
-            ),
-            default=0,
-        )
-        if check_value
-        else 0
-    )
-    return (
-        min_cycleDuration == 0
-        or not cycleDuration
-        or cycleDuration >= int(min_cycleDuration)
-        or {
-            "level": "warning",
-            "dataPath": ".cycleDuration",
-            "message": "should be more than the cropping duration",
-            "params": {"expected": int(min_cycleDuration), "current": cycleDuration},
         }
     )
 

@@ -375,6 +375,12 @@ def validate_list_duplicate_values(node: dict, list_key: str, prop: str, value: 
 
 
 def validate_list_term_percent(node: dict, list_key: str):
+    """
+    Validates the percentage of blank nodes
+
+    For all Terms that are in percentages, the value must be between `0` and `100`.
+    """
+
     def soft_validate(index: int, value):
         return (is_number(value) and 0 < value and value <= 1) and {
             "level": "warning",
@@ -411,6 +417,13 @@ def valid_list_sum(blank_nodes: list):
 
 
 def validate_list_sum_100_percent(node: dict, list_key: str):
+    """
+    Validate a group of blank nodes must sum to 100%
+
+    Some Terms are part of a group from the lookup `sumIs100Group`, meaning when summed up, their total value must be
+    exactly `100%` (with a 5% tolerance).
+    """
+
     def validate(values: list):
         term_ids = [v["node"].get("term", {}).get("@id") for v in values]
         total_value, valid_sum = valid_list_sum([v["node"] for v in values])
@@ -439,6 +452,11 @@ def validate_list_sum_100_percent(node: dict, list_key: str):
 def validate_list_percent_requires_value(
     node: dict, list_key: str, term_types: List[TermTermType] = []
 ):
+    """
+    Validate the value of some blank nodes when the units is a percentage
+
+    For all Terms that are set as percentages, the `value` must be provided.
+    """
     term_types_str = [t.value for t in term_types]
 
     def validate(values: tuple):
@@ -466,6 +484,13 @@ def validate_list_percent_requires_value(
 
 
 def validate_list_valueType(node: dict, list_key: str):
+    """
+    Validate the type of the value of blank nodes
+
+    Using the lookup "valueType", this validation will make sure the provided value is of the correct type.
+    Example: a Term that should be either True or False will only accept True/False value.
+    """
+
     def validate(values: tuple):
         index, blank_node = values
         term = blank_node.get("term", {})
@@ -644,6 +669,11 @@ N_A_VALUES = ["#n/a", "#na", "n/a", "na", "n.a", "nodata", "no data"]
 
 
 def validate_empty_fields(node: dict):
+    """
+    Validates empty fields
+
+    This validation returns warning when fields are added without a value (or using 'no data' for example).
+    """
     keys = list(filter(lambda key: isinstance(node.get(key), str), node.keys()))
 
     def validate(key: str):
@@ -657,6 +687,16 @@ def validate_empty_fields(node: dict):
 
 
 def validate_linked_source_privacy(node: dict, key: str, node_map: dict = {}):
+    """
+    Validate the privacy of 2 linked Nodes
+
+    When adding a Source to a Cycle or an ImpactAssessment, this validation ensures that the same level of privacy
+    is used on both.
+
+    Example:
+    - if the Cycle is set as `dataPrivate`=`true`, the Source it is linked to must also be `dataPrivate`=`true`;
+    - if the Cycle is set as `dataPrivate`=`false`, the Source it is linked to must also be `dataPrivate`=`false`.
+    """
     related_source = find_linked_node(node_map, node.get(key, {}))
     node_privacy = node.get("dataPrivate")
     related_source_privacy = (
@@ -873,6 +913,13 @@ def _unique_term_grouping(term_id: str):
 def validate_duplicated_term_units(
     node: dict, list_key: str, term_types: List[TermTermType]
 ):
+    """
+    Validate multiple terms used with different units
+
+    Some of the terms in the Glossary have been added with different units, e.g., `kg` / `kg N` / `kg VS`.
+    This validation returns a warning when those terms have been used together in the same Node.
+    """
+
     def term_ids_mapper(prev: dict, curr: dict):
         term = curr.get("term", {})
         term_id = term.get("@id")
@@ -902,6 +949,13 @@ def validate_duplicated_term_units(
 
 
 def validate_other_model(node: dict, list_key: str):
+    """
+    Validate usage of "Other model"
+
+    The "Other model" Term has been added in the eventuality that HESTIA has not added the required model yet.
+    However, to use this Term, the `methodModelDescription` must be set.
+    """
+
     def validate(values: tuple):
         index, blank_node = values
         term = blank_node.get("methodModel", {})
@@ -920,7 +974,14 @@ def validate_other_model(node: dict, list_key: str):
 
 
 def validate_nested_existing_node(node: dict, key: str):
-    # detect when a non-indexed node references indexed nodes
+    """
+    Validate when a non-indexed node references indexed nodes
+
+    When uploading Cycle, Site, etc., the referenced nodes must also be uploaded.
+    Example:
+    - if the uploaded Cycle references an existing Site, a warning will be given;
+    - if the uploaded Cycle references an uploaded Site, no warning is given.
+    """
     is_indexed = "@id" in node
     nested_value = node.get(key)
     return is_indexed or (
