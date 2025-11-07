@@ -1,7 +1,7 @@
 """
 Impact Assessment validation
 
-Here is the list of validations running on a [Impact Assessment](https://hestia.earth/schema/ImpactAssessment).
+Here is the list of validations running on a [Impact Assessment](/schema/ImpactAssessment).
 """
 
 from hestia_earth.utils.tools import flatten

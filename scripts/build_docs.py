@@ -7,8 +7,12 @@ and compile them into a single Markdown file.
 
 import ast
 import argparse
+import re
 from pathlib import Path
 from typing import List, Set, Optional
+
+# Regex to detect common markdown list items
+LIST_MARKER_REGEX = re.compile(r"^\s*(-|\*|\+|\d+\.)\s")
 
 
 def format_docstring(docstring: str, is_module: bool = False) -> str:
@@ -54,7 +58,40 @@ def format_docstring(docstring: str, is_module: bool = False) -> str:
         if not skipping_section:
             body_lines.append(line)
 
-    body = "\n".join(body_lines).strip()
+    # New logic to reflow/unwrap paragraphs
+    reflowed_body = []
+    current_line = ""
+
+    for line in body_lines:
+        if not line:  # Line is empty
+            if current_line:
+                reflowed_body.append(current_line)
+                current_line = ""
+            reflowed_body.append("")  # Keep the empty line
+
+        elif LIST_MARKER_REGEX.match(line):  # Line is a list item
+            if current_line:
+                reflowed_body.append(current_line)
+                current_line = ""
+            reflowed_body.append(line)  # Add list item as is
+
+        elif line.startswith((" ", "\t")):  # Line is indented (code block, etc.)
+            if current_line:
+                reflowed_body.append(current_line)
+                current_line = ""
+            reflowed_body.append(line)  # Add indented line as is
+
+        else:  # Normal text line
+            if not current_line:
+                current_line = line
+            else:
+                current_line += " " + line
+
+    # Add any trailing paragraph
+    if current_line:
+        reflowed_body.append(current_line)
+
+    body = "\n".join(reflowed_body).strip()
 
     if body:
         return f"{header}\n\n{body}\n\n"

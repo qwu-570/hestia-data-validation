@@ -1,7 +1,7 @@
 """
 Cycle validation
 
-Here is the list of validations running on a [Cycle](https://hestia.earth/schema/Cycle).
+Here is the list of validations running on a [Cycle](/schema/Cycle).
 """
 
 import os
@@ -391,6 +391,12 @@ def validate_crop_residue_incomplete(cycle: dict, site: dict):
 
 
 def validate_crop_siteDuration(cycle: dict):
+    """
+    Validate `siteDuration` for `crop` only
+
+    This validations ensures that for crop production cycles, if the user sets `siteDuration`,
+    it is only equal to `cycleDuration` when `startDateDefinition = harvest of previous crop`.
+    """
     is_crop = (find_primary_product(cycle) or {}).get("term", {}).get(
         "termType"
     ) == TermTermType.CROP.value
@@ -425,6 +431,15 @@ def validate_crop_siteDuration(cycle: dict):
 
 
 def validate_siteDuration(cycle: dict):
+    """
+    Validate `siteDuration` with `otherSites`
+
+    Run multiple validation when `otherSites` is specified:
+    - If there is a single site, then `siteDuration` == `cycleDuration`.
+    - If there is more than one site, then `siteDuration` != `cycleDuration`.
+    - If there is more than one site, then `sum(siteDuration, otherSitesDuration)` == `cycleDuration`.
+    - There must be as many `otherSites` as `otherSitesDuration`.
+    """
     cycleDuration = cycle.get("cycleDuration")
     siteDuration = cycle.get("siteDuration")
     has_multiple_sites = len(cycle.get("otherSites", [])) > 0
@@ -553,7 +568,12 @@ def validate_products_animals(cycle: dict):
 
 def validate_stocking_density(cycle: dict, site: dict, list_key: str = "practices"):
     """
-    Incite users to add the practice "Stocking density" on relative functionalUnit and permanent pasture.
+    Validate `Stocking density`
+
+    Incite users to add the practice "Stocking density" when:
+    - the `functionalUnit` is `relative`;
+    - the Cycle occurs on `permanent pasture`;
+    - the Cycle contains a list of `animals` as `liveAnimal` or `animalProduct`.
     """
     term_id = "stockingDensityPermanentPastureAverage"
     is_relative = cycle.get("functionalUnit") == CycleFunctionalUnit.RELATIVE.value

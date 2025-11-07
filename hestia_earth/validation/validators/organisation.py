@@ -1,7 +1,7 @@
 """
 Organisation validation
 
-Here is the list of validations running on a [Organisation](https://hestia.earth/schema/Organisation).
+Here is the list of validations running on a [Organisation](/schema/Organisation).
 """
 
 from .shared import (
