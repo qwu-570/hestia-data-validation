@@ -204,7 +204,11 @@ def test_validate_list_min_max_lookup_invalid():
     assert validate_list_min_max_lookup(data, "measurements") == {
         "level": "error",
         "dataPath": ".measurements[0].value",
-        "message": "should be below 25000.0",
+        "message": "must be below the maximum",
+        "params": {
+            "max": 25000.0,
+            "min": 0.0,
+        },
     }
 
     with open(f"{fixtures_folder}/min-max/value-below.json") as f:
@@ -212,7 +216,11 @@ def test_validate_list_min_max_lookup_invalid():
     assert validate_list_min_max_lookup(data, "measurements") == {
         "level": "error",
         "dataPath": ".measurements[0].value",
-        "message": "should be above 0.0",
+        "message": "must be above the minimum",
+        "params": {
+            "max": 25000.0,
+            "min": 0.0,
+        },
     }
 
 

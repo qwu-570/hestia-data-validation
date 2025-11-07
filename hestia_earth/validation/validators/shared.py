@@ -301,11 +301,18 @@ def _value_range_error(value: int, minimum: int, maximum: int):
 def validate_list_min_max_lookup(
     node: dict, list_key: list, list_key_field="value", skip_max_ids: List[str] = []
 ):
+    """
+    Validate the minimum and maximum value of a list of blank nodes, based on lookup values
+
+    For some Terms, HESTIA has defined some minimum and maximum value.
+    If the specified `value` does not fall within these, an error is raised.
+    """
+
     def validate(values: tuple):
         index, blank_node = values
         term = blank_node.get("term", {})
         term_id = term.get("@id")
-        mininum = safe_parse_float(get_lookup_value(term, "minimum"), None)
+        minimum = safe_parse_float(get_lookup_value(term, "minimum"), None)
         maximum = (
             None
             if term_id in skip_max_ids
@@ -313,19 +320,21 @@ def validate_list_min_max_lookup(
         )
         value = _value_average(blank_node, None, list_key_field)
         error = (
-            _value_range_error(value, mininum, maximum) if value is not None else False
+            _value_range_error(value, minimum, maximum) if value is not None else False
         )
         return error is False or (
             {
                 "level": "error",
                 "dataPath": f".{list_key}[{index}].{list_key_field}",
-                "message": f"should be above {mininum}",
+                "message": "must be above the minimum",
+                "params": {"min": minimum, "max": maximum},
             }
             if error == "minimum"
             else {
                 "level": "error",
                 "dataPath": f".{list_key}[{index}].{list_key_field}",
-                "message": f"should be below {maximum}",
+                "message": "must be below the maximum",
+                "params": {"min": minimum, "max": maximum},
             }
         )
 

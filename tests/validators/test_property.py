@@ -138,6 +138,7 @@ def test_validate_value_min_max_invalid():
         {
             "level": "error",
             "dataPath": ".inputs[1].properties[0].value",
-            "message": "should be below 100.0",
+            "message": "must be below the maximum",
+            "params": {"min": 0, "max": 100},
         },
     ]
