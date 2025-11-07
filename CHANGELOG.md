@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.37.7](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.6...v0.37.7) (2025-11-07)
+
+
+### Features
+
+* build and publish package to map validation messages to functions ([1159d32](https://gitlab.com/hestia-earth/hestia-data-validation/commit/1159d3207f50d05589bf77847fc969c36be01515))
+* **site:** use related Cycles via `.otherSites` ([59e6892](https://gitlab.com/hestia-earth/hestia-data-validation/commit/59e6892a63608fa4e5ea87c618ca56e9596a5da8))
+
+
+### Bug Fixes
+
+* **practice:** fix path of primary operation error when no operations ([9504d20](https://gitlab.com/hestia-earth/hestia-data-validation/commit/9504d20abd5e91f3148ea687c7643fb3a7166f40))
+
 ### [0.37.6](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.5...v0.37.6) (2025-11-03)
 
 ### [0.37.5](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.4...v0.37.5) (2025-11-03)
