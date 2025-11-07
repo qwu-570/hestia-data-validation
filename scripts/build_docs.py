@@ -15,7 +15,9 @@ from typing import List, Set, Optional
 LIST_MARKER_REGEX = re.compile(r"^\s*(-|\*|\+|\d+\.)\s")
 
 
-def format_docstring(docstring: str, is_module: bool = False) -> str:
+def format_docstring(
+    docstring: str, is_module: bool = False, node_name: Optional[str] = None
+) -> str:
     """
     Formats a single docstring into Markdown.
 
@@ -33,7 +35,14 @@ def format_docstring(docstring: str, is_module: bool = False) -> str:
 
     header_level = "#" if is_module else "##"
     # Remove backticks from the header line
-    header = f"{header_level} {lines[0].strip().replace('`', '')}"
+    title = lines[0].strip().replace("`", "")
+
+    if not is_module and node_name:
+        # For functions/classes, add the anchor link
+        header = f"{header_level} [{title}](#{node_name})"
+    else:
+        # For modules, just the title
+        header = f"{header_level} {title}"
 
     body_lines = []
     # Stop keywords for sections we want to skip
@@ -146,7 +155,9 @@ def extract_documentation(
 
                 if docstring:
                     # Found a real docstring, format and add it
-                    formatted_doc = format_docstring(docstring, is_module=False)
+                    formatted_doc = format_docstring(
+                        docstring, is_module=False, node_name=node_name
+                    )
                     all_markdown.append(formatted_doc)
 
                 elif include_empty and not node_name.startswith("_"):
@@ -156,8 +167,8 @@ def extract_documentation(
                     # 1. Generate title from function name
                     title = node_name.replace("_", " ").capitalize()
 
-                    # 2. Format as H2
-                    header = f"## {title}"
+                    # 2. Format as H2 with anchor
+                    header = f"## [{title}](#{node_name})"
 
                     # 3. Add "Coming soon..." body
                     body = "Coming soon..."

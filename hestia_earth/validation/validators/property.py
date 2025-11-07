@@ -21,7 +21,7 @@ from .shared import (
 PROPERTIES_KEY = "properties"
 
 
-def validate_valueType(node: dict, list_key: str):
+def validate_property_valueType(node: dict, list_key: str):
     def is_valid(values: tuple):
         index, property = values
         term = property.get("term", {})
@@ -33,7 +33,8 @@ def validate_valueType(node: dict, list_key: str):
             or {
                 "level": "error",
                 "dataPath": f".{PROPERTIES_KEY}[{index}].value",
-                "message": f"must be a {expected_value_type}",
+                "message": "the property value type is incorrect",
+                "params": {"expected": expected_value_type},
             }
         )
 
@@ -259,7 +260,7 @@ def validate_all(node: dict, list_key: str):
         [
             validate_default_value(node, list_key),
             validate_term_type(node, list_key),
-            validate_valueType(node, list_key),
+            validate_property_valueType(node, list_key),
             validate_value_min_max(node, list_key),
         ]
     )

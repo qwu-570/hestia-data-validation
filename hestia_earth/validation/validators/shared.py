@@ -468,7 +468,8 @@ def validate_list_valueType(node: dict, list_key: str):
             or {
                 "level": "error",
                 "dataPath": f".{list_key}[{index}].value",
-                "message": f"must be a {expected_value_type}",
+                "message": "the node value type is incorrect",
+                "params": {"expected": expected_value_type},
             }
         )
 

@@ -1,0 +1,1 @@
+export const DATA_VALIDATION_VERSION = '0.75.3';

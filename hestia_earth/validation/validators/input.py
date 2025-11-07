@@ -53,10 +53,12 @@ def validate_must_include_id(inputs: list):
         term = input.get("term", {})
         should_validate = term.get("termType") in MUST_INCLUDE_ID_TERM_TYPES
         missing_ids = missingRequiredIds(term) if should_validate else []
+        # added gap-filling which makes it non-required anymore
         return len(missing_ids) == 0 or {
-            "level": "warning",  # added gap-filling which makes it non-required anymore
+            "level": "warning",
             "dataPath": f".inputs[{index}]",
-            "message": f"should add missing inputs: {', '.join(missing_ids)}",
+            "message": "should add missing inputs",
+            "params": {"expected": missing_ids},
         }
 
     return _filter_list_errors(map(validate, enumerate(inputs)))
@@ -88,7 +90,8 @@ def validate_related_impacts(node: dict, list_key: list, node_map: dict = {}):
             or {
                 "level": "error",
                 "dataPath": f".inputs[{index}].impactAssessment",
-                "message": f"can not be linked to the same {node.get('type')}",
+                "message": "can not be linked to the same type",
+                "params": {"current": node.get("type")},
             }
         )
 

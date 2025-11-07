@@ -38,7 +38,12 @@ def test_validate_must_include_id_invalid():
     assert validate_must_include_id(data.get("nodes")) == {
         "level": "warning",
         "dataPath": ".inputs[0]",
-        "message": "should add missing inputs: potassiumNitrateKgK2O",
+        "message": "should add missing inputs",
+        "params": {
+            "expected": [
+                "potassiumNitrateKgK2O",
+            ],
+        },
     }
 
 
@@ -76,7 +81,10 @@ def test_validate_related_impacts_invalid():
     assert validate_related_impacts(nodes[0], "inputs", _group_nodes(nodes)) == {
         "level": "error",
         "dataPath": ".inputs[1].impactAssessment",
-        "message": "can not be linked to the same Cycle",
+        "message": "can not be linked to the same type",
+        "params": {
+            "current": "Cycle",
+        },
     }
 
 

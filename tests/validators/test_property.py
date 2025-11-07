@@ -3,7 +3,7 @@ import json
 
 from tests.utils import fixtures_path
 from hestia_earth.validation.validators.property import (
-    validate_valueType,
+    validate_property_valueType,
     validate_term_type,
     validate_default_value,
     validate_volatileSolidsContent,
@@ -13,28 +13,30 @@ from hestia_earth.validation.validators.property import (
 fixtures_folder = os.path.join(fixtures_path, "property")
 
 
-def test_validate_valueType_valid():
+def test_validate_property_valueType_valid():
     # no properties should be valid
-    assert validate_valueType({}, "products") is True
+    assert validate_property_valueType({}, "products") is True
 
     with open(f"{fixtures_folder}/valueType/valid.json") as f:
         data = json.load(f)
-    assert validate_valueType(data, "products") is True
+    assert validate_property_valueType(data, "products") is True
 
 
-def test_validate_valueType_invalid():
+def test_validate_property_valueType_invalid():
     with open(f"{fixtures_folder}/valueType/invalid.json") as f:
         data = json.load(f)
-    assert validate_valueType(data, "products") == [
+    assert validate_property_valueType(data, "products") == [
         {
             "level": "error",
             "dataPath": ".products[1].properties[0].value",
-            "message": "must be a number",
+            "message": "the property value type is incorrect",
+            "params": {"expected": "number"},
         },
         {
             "level": "error",
             "dataPath": ".products[1].properties[1].value",
-            "message": "must be a boolean",
+            "message": "the property value type is incorrect",
+            "params": {"expected": "boolean"},
         },
     ]
 
