@@ -39,7 +39,7 @@ def format_docstring(
 
     if not is_module and node_name:
         # For functions/classes, add the anchor link
-        header = f'{header_level} <a href="#{node_name}">{title}</a>'
+        header = f'{header_level} <a href="./#{node_name}">{title}</a>'
     else:
         # For modules, just the title
         header = f"{header_level} {title}"
@@ -168,7 +168,7 @@ def extract_documentation(
                     title = node_name.replace("_", " ").capitalize()
 
                     # 2. Format as H2 with anchor
-                    header = f'## <a href="#{node_name}">{title}</a>'
+                    header = f'## <a href="./#{node_name}">{title}</a>'
 
                     # 3. Add "Coming soon..." body
                     body = "Coming soon..."
