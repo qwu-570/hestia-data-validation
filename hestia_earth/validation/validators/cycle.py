@@ -457,6 +457,15 @@ def validate_siteDuration(cycle: dict):
 
 
 def validate_durations(cycle: dict):
+    """
+    Validate `otherSitesDuration` and `otherSitesArea`
+
+    This validation will encourage the user to add the following fields, for a `relative` `functionalUnit` Cycle:
+    - `siteDuration`
+    - `siteArea`
+    - `otherSitesDuration` (when `otherSites` is set)
+    - `otherSitesArea` (when `otherSites` is set)
+    """
     is_relative = cycle.get("functionalUnit") == CycleFunctionalUnit.RELATIVE.value
     siteDuration = cycle.get("siteDuration")
     siteArea = cycle.get("siteArea")
@@ -517,11 +526,18 @@ def _product_cover_crop(product: dict):
 
 
 def validate_possibleCoverCrop(cycle: dict):
+    """
+    Validate using crop as a cover crop
+
+    This validation prevents using a `crop` Product, set as a "cover crop" (Practice), that can not be a crover crop.
+    To fix this error, the Product or the Practice needs to be adjusted.
+    This uses the lookup `possibleCoverCrop` on the Product to check if the Product can be a cover crop.
+    """
     cover_crop = find_term_match(cycle.get("practices", []), "coverCrop", None)
     cover_crop_value = cover_crop.get("value", []) if cover_crop else None
     has_cover_crop = cover_crop_value is not None and (
         len(cover_crop_value) == 0
-        or (cover_crop_value[0] != 0 and cover_crop_value[0] != "false")
+        or (cover_crop_value[0] != 0 and str(cover_crop_value[0]).lower() != "false")
     )
     invalid_product = next(
         (p for p in cycle.get("products", []) if not _product_cover_crop(p)), None
@@ -539,6 +555,11 @@ def validate_possibleCoverCrop(cycle: dict):
 
 
 def validate_set_treatment(cycle: dict, source: dict):
+    """
+    Validate using `treatment` with `experimentDesign`
+
+    When `experimentDesign` is used, this will encourage the user to set `treatment` as well.
+    """
     key = "treatment"
     has_experimentDesign = "experimentDesign" in source
     has_treatment = key in cycle
@@ -554,6 +575,11 @@ def validate_set_treatment(cycle: dict, source: dict):
 
 
 def validate_products_animals(cycle: dict):
+    """
+    Validate using both `liveAnimal` and `animalProduct` products
+
+    This validation will show a warning when both `liveAnimal` and `animalProduct` are added to the Cycle.
+    """
     products = cycle.get("products", [])
     has_liveAnimal = len(filter_list_term_type(products, TermTermType.LIVEANIMAL)) > 0
     has_animalProduct = (
@@ -633,8 +659,11 @@ def _should_have_linked_impact_assessment(product: dict):
 def validate_linked_impact_assessment(cycle: dict, node_map: dict = {}):
     """
     Validate that every product that should have an ImpactAssessment, actually has one.
+
     In some cases, the same product could be added multiple times with different unique properties, in which case
     an ImpactAssessment should exist for each.
+
+    Note: on HESTIA, Impact Assessments are automatically generated during upload.
     """
     uploaded_impact_assessments = node_map.get(
         NodeType.IMPACTASSESSMENT.value, {}
@@ -731,6 +760,12 @@ def _is_substrate_practice(practice: dict):
 
 
 def validate_requires_substrate(cycle: dict, site: dict):
+    """
+    Validate substrate inputs
+
+    This validation ensures that the `substrate` Inputs are added to the Cycle
+    when the `siteType` = `glass or high accessible cover`, and a "substrate" practice has been set.
+    """
     site_type = site.get("siteType")
     substrate_practice = next(
         (p for p in cycle.get("practices", []) if _is_substrate_practice(p)), None
@@ -784,6 +819,14 @@ def validate_maximum_cycleDuration(cycle: dict):
 
 
 def validate_riceGrainInHuskFlooded_minimum_cycleDuration(cycle: dict, site: dict):
+    """
+    Validate "Rice, grain (in husk), flooded" has a plausible `cycleDuration`
+
+    Using the lookup `Rice_croppingDuration_days_min`, this validation will make sure that the `cycleDuration` specified
+    in the Cycle is not below this minimum duration.
+
+    Note: the minimum duration depends on the `country` specified on the Site.
+    """
     cycleDuration = cycle.get("cycleDuration")
     country_id = site.get("country", {}).get("@id")
     product = find_primary_product(cycle) or {}

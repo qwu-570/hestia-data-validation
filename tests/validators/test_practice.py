@@ -94,6 +94,7 @@ def test_validate_waterRegime_rice_products_invalid(*args):
                 "termType": "waterRegime",
             },
             "products": [{"@type": "Term", "@id": "riceMeal", "termType": "crop"}],
+            "expected": ["riceGrainInHuskFlooded", "riceGrainInHuskUpland"],
         },
     }
 

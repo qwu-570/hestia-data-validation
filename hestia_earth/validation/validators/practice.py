@@ -76,6 +76,11 @@ def validate_longFallowDuration(practices: list):
 
 
 def validate_waterRegime_rice_products(cycle: dict, list_key: str = "practices"):
+    """
+    Validate corresponding `waterRegime` practices with Rice products
+
+    This validation ensures that the correct `waterRegime` practice can be used with the specified Rice product.
+    """
     all_rice_product_ids = get_terms(TERMS_QUERY.RICE)
     primary_product = find_primary_product(cycle) or {}
     primary_product_id = primary_product.get("term", {}).get("@id")
@@ -100,7 +105,11 @@ def validate_waterRegime_rice_products(cycle: dict, list_key: str = "practices")
                 "level": "error",
                 "dataPath": f".{list_key}[{index}].term",
                 "message": "rice products not allowed for this water regime practice",
-                "params": {"term": term, "products": [primary_product.get("term", {})]},
+                "params": {
+                    "term": term,
+                    "products": [primary_product.get("term", {})],
+                    "expected": allowed_product_ids,
+                },
             }
         )
 
@@ -112,6 +121,13 @@ def validate_waterRegime_rice_products(cycle: dict, list_key: str = "practices")
 def validate_croppingDuration_riceGrainInHuskFlooded(
     cycle: dict, list_key: str = "practices"
 ):
+    """
+    Validate "Rice, grain (in husk), flooded" cropping duration
+
+    When "Rice, grain (in husk), flooded" is used as a product, this validation will check the practice
+    `croppingDuration`, and make sure the value is between
+    `Rice_croppingDuration_days_min` and `Rice_croppingDuration_days_max` lookup values.
+    """
     has_product = find_term_match(cycle.get("products", []), "riceGrainInHuskFlooded")
 
     practice_id = "croppingDuration"
