@@ -23,6 +23,9 @@ def extract_validations_from_code(source_code: str) -> list:
     """
     Parses Python source code and extracts validation dicts
     containing 'level' and 'message' keys.
+
+    Attributes all found dicts to the top-level function they are
+    defined within.
     """
     validations = []
 
@@ -34,36 +37,56 @@ def extract_validations_from_code(source_code: str) -> list:
         print(f"Warning: Skipping file due to SyntaxError: {e}", file=sys.stderr)
         return []
 
-    # Walk through all nodes in the tree
-    for node in ast.walk(tree):
-        # We are only interested in nodes that are function definitions
-        if isinstance(node, ast.FunctionDef):
-            function_name = node.name
+    # --- MODIFIED LOGIC ---
 
-            # Now, walk through all nodes *within* this function
-            for child_node in ast.walk(node):
-                # Check if the node is a dictionary literal
-                if isinstance(child_node, ast.Dict):
-                    details = {}
-                    # Iterate over the (key, value) pairs in the dict
-                    for key_node, value_node in zip(child_node.keys, child_node.values):
-                        key_str = get_str_value(key_node)
-                        value_str = get_str_value(value_node)
+    # Iterate through only the top-level nodes in the file's body
+    # This will find top-level functions and classes.
+    for top_node in tree.body:
+        top_level_name = None
 
-                        # We only care about 'level' and 'message' keys
-                        # with simple string values
-                        if key_str in ["level", "message"] and value_str is not None:
-                            details[key_str] = value_str
+        # Check if the node is a top-level function
+        if isinstance(top_node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            top_level_name = top_node.name
 
-                    # If we found both keys, add it to our list
-                    if "level" in details and "message" in details:
-                        validations.append(
-                            {
-                                "function": function_name,
-                                "level": details["level"],
-                                "message": details["message"],
-                            }
-                        )
+        # You could add logic for classes here if needed, e.g.:
+        # elif isinstance(top_node, ast.ClassDef):
+        #     # Logic to handle methods within classes
+        #     pass
+
+        # If we didn't find a top-level function, skip this node
+        if not top_level_name:
+            continue
+
+        # Now, walk through ALL nodes *within* this top-level function
+        for child_node in ast.walk(top_node):
+
+            # We are only looking for dictionaries. We don't care
+            # if we are inside a nested function or not.
+            if isinstance(child_node, ast.Dict):
+                details = {}
+
+                # Iterate over the (key, value) pairs in the dict
+                for key_node, value_node in zip(child_node.keys, child_node.values):
+                    key_str = get_str_value(key_node)
+                    value_str = get_str_value(value_node)
+
+                    # We only care about 'level' and 'message' keys
+                    # with simple string values
+                    if key_str in ["level", "message"] and value_str is not None:
+                        details[key_str] = value_str
+
+                # If we found both keys, add it to our list
+                # using the TOP-LEVEL function name.
+                if "level" in details and "message" in details:
+                    validations.append(
+                        {
+                            "function": top_level_name,  # <-- Uses the top-level name
+                            "level": details["level"],
+                            "message": details["message"],
+                        }
+                    )
+
+    # --- END MODIFIED LOGIC ---
 
     return validations
 
