@@ -28,6 +28,11 @@ def validate_has_animals(cycle: dict):
 
 
 def validate_duplicated_feed_inputs(cycle: dict):
+    """
+    Validate feed inputs are not duplicated
+
+    This validation ensures that the same Input marked with `isAnimalFeed` are not added in both `inputs` and `animals`.
+    """
     feed_input_ids = [
         i.get("term", {}).get("@id")
         for i in cycle.get("inputs", [])
@@ -63,6 +68,12 @@ def validate_duplicated_feed_inputs(cycle: dict):
 
 
 def validate_has_pregnancyRateTotal(cycle: dict):
+    """
+    Validate specifying the pregnancy rate
+
+    Using the lookup `productTermIdsAllowed` on the Term `pregnancyRateTotal`, this validation will recommend the user
+    to add the property `pregnancyRateTotal` on the Animal blank node.
+    """
     term_id = "pregnancyRateTotal"
     term = {"@id": term_id, "termType": TermTermType.PROPERTY.value}
     allowed_term_ids = get_lookup_value(term, "productTermIdsAllowed").split(";")

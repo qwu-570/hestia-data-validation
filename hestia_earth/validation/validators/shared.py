@@ -672,7 +672,7 @@ def validate_empty_fields(node: dict):
     """
     Validates empty fields
 
-    This validation returns warning when fields are added without a value (or using 'no data' for example).
+    This validation returns warnings when fields are added without a value (or using 'no data' for example).
     """
     keys = list(filter(lambda key: isinstance(node.get(key), str), node.keys()))
 

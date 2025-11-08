@@ -485,7 +485,13 @@ def validate_processing_operation(cycle: dict, site: dict, list_key: str = "prac
 def validate_landCover_match_products(
     cycle: dict, site: dict, list_key: str = "practices"
 ):
-    # validate that at least one `landCover` practice matches an equivalent Product
+    """
+    Validate that at least one `landCover` practice matches an equivalent Product
+
+    When adding a `landCover` Practice to a Cycle, the Practice must match a Product.
+    We use the lookup `landCoverTermId` on existing Products to match the 2 together.
+    If no correspondance is found, an error is shown.
+    """
     landCover_practice_ids = [
         p.get("term", {}).get("@id")
         for p in filter_list_term_type(
@@ -522,6 +528,13 @@ def validate_landCover_match_products(
 
 
 def validate_practices_management(cycle: dict, site: dict, list_key: str = "practices"):
+    """
+    Validate Cycle Practices and Site Management
+
+    This validation is to ensure that the same Management and Practices added on the Site and related Cycles, with the
+    same `term` and `startDate` + `endDate`, have the same `value`.
+    Since HESTIA will automatically gap-fill the Management node from the Cycle, removing them will fix this error.
+    """
     # validate that practices and management nodes, with same term and dates, have the same value
     management_nodes = site.get("management", [])
 
@@ -562,6 +575,12 @@ def validate_practices_management(cycle: dict, site: dict, list_key: str = "prac
 
 
 def validate_irrigated_complete_has_inputs(cycle: dict):
+    """
+    Validate irrigated Cycles with complete `water` have `water` inputs
+
+    When the Cycle `water` completeness is set to `True`, and "irrigation" practices are used, there must be at least
+    1 Input of `termType`=`water`. Otherwise, the completeness should be marked as `False`.
+    """
     is_complete = cycle.get("completeness", {}).get(TermTermType.WATER.value)
     has_irrigated_practice = (
         any([_is_irrigated(v.get("term", {})) for v in cycle.get("practices", [])])

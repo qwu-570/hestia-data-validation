@@ -101,7 +101,17 @@ def validate_fallow_dates(data: dict, list_key: str = "management"):
 
 def validate_cycles_overlap(data: dict, cycles: list, list_key: str = "management"):
     """
-    Prevent overlap between management dates and cycle dates.
+    Prevent overlap between management dates and cycle dates
+
+    HESTIA will gap-fill `Management` data from the related Cycles of a Site.
+    Adding data on the same dates of those Cycles could lead to double-counting.
+    We will use the first Cycle `startDate`, or `endDate` - `cycleDuration`,
+    or `endDate` - `maximumCycleDuration` lookup to determine the earliest start date of the gap-filling, and prevent
+    using Management dates that are later than this date.
+    You can make sure this error is not triggered by:
+    - removing any Management node that describes the Cycles;
+    - using day precision for the Management nodes and the Cycle `startDate` / `endDate` (e.g., `2000-01-01`);
+    - making sure the `startDate` or `cycleDuration` of the first Cycle is set (so we don't use `maximumCycleDuration`).
     """
     first_cycle = sorted(cycles, key=lambda v: v.get("endDate"))[0] if cycles else None
     earliest_start_date = cycle_start_date(first_cycle) if first_cycle else None

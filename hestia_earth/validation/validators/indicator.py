@@ -52,6 +52,13 @@ def _is_method_allowed(lookup, term_id: str, model: str):
 
 
 def validate_characterisedIndicator_model(node: dict, list_key: str):
+    """
+    Validate `methodModel` used by the Indicator
+
+    Some `characterisedIndicator` Terms can only be used with specific `model`. This validation uses the lookup
+    [characterisedIndicator-model-mapping.csv](/glossary/lookups/characterisedIndicator-model-mapping.csv) to verify
+    if it is valid.
+    """
     lookup = download_lookup(
         "characterisedIndicator-model-mapping.csv", keep_in_memory=False
     )

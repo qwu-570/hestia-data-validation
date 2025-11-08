@@ -49,6 +49,13 @@ _NOT_RELEVANT_ID = "emissionNotRelevant"
 
 
 def validate_method_not_relevant(cycle: dict, list_key: str):
+    """
+    Validate using the `emissionNotRelevant` model
+
+    The model `emissionNotRelevant` is reserved for the model `emissionNotRelevant`.
+    This validation will therefore raise a warning when it is being used, and the `methodModel` should be replaced.
+    """
+
     def validate(values: tuple):
         index, emission = values
         term_id = emission.get("methodModel", {}).get("@id")
@@ -68,6 +75,13 @@ def validate_method_not_relevant(cycle: dict, list_key: str):
 
 
 def validate_methodTier_not_relevant(cycle: dict, list_key: str):
+    """
+    Validate using the `not relevant` methodTier
+
+    The methodTier `not relevant` is reserved for the model `emissionNotRelevant`.
+    This validation will therefore raise a warning when it is being used, and the `methodTier` should be replaced.
+    """
+
     def validate(values: tuple):
         index, emission = values
         methodTier = emission.get("methodTier")
@@ -84,6 +98,13 @@ def validate_methodTier_not_relevant(cycle: dict, list_key: str):
 
 
 def validate_methodTier_background(node: dict, list_key: str):
+    """
+    Validate `methodTier` for background emissions
+
+    Only specific emissions can use the `methodTier`=`background`. For all emissions that are not allowed to use it,
+    this validation will throw an error, and another `methodTier` must be used instead.
+    Example of emission that can use it: `CO2, to air, inputs production`.
+    """
     allowed_values = [
         e.value
         for e in EmissionMethodTier
