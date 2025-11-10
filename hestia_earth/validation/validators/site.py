@@ -130,6 +130,15 @@ def _parse_cycle_date(date: str, is_end_date: bool = False):
 
 
 def validate_cycle_dates(cycles: list):
+    """
+    Validate multiple Cycles with identical dates related to the same Site
+
+    This validation prevents connecting multiple Cycles to the same Site, during the same period.
+    If multiple products are being produced on the same Site, they should be added together in the same Cycle.
+    Otherwise, different Site must be used.
+
+    Note: this applies to the Cycles linked with `.site` and `.otherSites`.
+    """
     # compute list of all days existing between start and end date of the cycles
     values = [
         (
