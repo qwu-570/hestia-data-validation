@@ -34,6 +34,12 @@ from .indicator import (
 
 
 def validate_empty(impact_assessment: dict):
+    """
+    Validate the Impact Assesment is not empty
+
+    Adding an Impact Assessment without a Cycle, and no `emissionsResourceUse` or `impacts` or `endpoints`,
+    is not allowed. You must set at least one of these fields, as otherwise the Impact Assessment will remain empty.
+    """
     return any(
         [
             impact_assessment.get("cycle"),
@@ -50,6 +56,12 @@ def validate_empty(impact_assessment: dict):
 
 
 def validate_linked_cycle_product(impact_assessment: dict, cycle: dict):
+    """
+    Validate the product exist in the linked Cycle
+
+    When linking an Impact Assessment with a Cycle, the `product` must refer to a `Product` of the Cycle.
+    Plase make sure to set the exact same field on both the Impact Assessment and Cycle product.
+    """
     product = impact_assessment.get("product", {})
     cycle_product = find_by_product(cycle, product) or find_by_unique_product(
         cycle, product
@@ -66,6 +78,11 @@ def validate_linked_cycle_product(impact_assessment: dict, cycle: dict):
 
 
 def validate_linked_cycle_endDate(impact_assessment: dict, cycle: dict):
+    """
+    Validate `endDate`
+
+    This validation will ensure the Impact Assessment `endDate` is the same as the linked Cycle, when provided.
+    """
     key = "endDate"
     return is_date_equal(impact_assessment.get(key), cycle.get(key), True) or {
         "level": "error",

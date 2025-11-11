@@ -125,7 +125,7 @@ docs-python:
     - tags
 
 build-layer:
-  image: docker:stable
+  image: docker:dind
   stage: build-layer
   services:
     - docker:dind

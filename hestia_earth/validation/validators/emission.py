@@ -32,12 +32,27 @@ def validate_linked_terms(
                     )
                 ]
             )
-            or {
-                "level": "warning" if soft_check else "error",
-                "dataPath": f".{list_key}[{index}]",
-                "message": f"{'should' if soft_check else 'must'} add the linked {linked_list_key} to the cycle",
-                "params": {"term": emission.get("term", {}), "expected": linked_items},
-            }
+            or (
+                {
+                    "level": "warning",
+                    "dataPath": f".{list_key}[{index}]",
+                    "message": f"should add the linked {linked_list_key} to the cycle",
+                    "params": {
+                        "term": emission.get("term", {}),
+                        "expected": linked_items,
+                    },
+                }
+                if soft_check
+                else {
+                    "level": "error",
+                    "dataPath": f".{list_key}[{index}]",
+                    "message": f"must add the linked {linked_list_key} to the cycle",
+                    "params": {
+                        "term": emission.get("term", {}),
+                        "expected": linked_items,
+                    },
+                }
+            )
         )
 
     return _filter_list_errors(

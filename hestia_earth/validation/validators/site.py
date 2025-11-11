@@ -79,6 +79,11 @@ MEASUREMENT_REQUIRES_VALUE_TERM_TYPES = [
 
 
 def validate_site_dates(site: dict):
+    """
+    Validate Site Dates
+
+    This validation ensures that the `endDate` must be later than `startDate`.
+    """
     return validate_dates(site) or {
         "level": "error",
         "dataPath": ".endDate",
@@ -87,6 +92,11 @@ def validate_site_dates(site: dict):
 
 
 def validate_site_coordinates(site: dict):
+    """
+    Validate coordinates of inland Site
+
+    When using coordinates, the Site must be inland.
+    """
     return need_validate_coordinates(site) and site.get("siteType") in INLAND_TYPES
 
 
@@ -212,6 +222,17 @@ def _extract_linked_data(cycle: dict, node_map: dict = {}):
 
 
 def validate_cycles_linked_ia(cycles: list, node_map: dict = {}):
+    """
+    Validate Cycles linked via Impact Assessment
+
+    When linking 2 Cycles together with an Impact Assessment, they can not be linked to the same Site.
+    Example of incorrect link:
+    - `Cycle1` and `Cycle2` are linked to `Site1`;
+    - one Input of `Cycle1` has `.impactAssessment=Impact1`;
+    - the `.cycle` of `Impact1` points to `Cycle2`.
+    This is not allowed, as it will create a circular dependency while calculating `Site1`.
+    Instead, `Cycle1` and `Cycle2` should be linked to 2 different Sites.
+    """
     linked_data = [_extract_linked_data(cycle, node_map) for cycle in cycles]
 
     cycle_ids = set([n.get("@id", n.get("id")) for n in cycles])
