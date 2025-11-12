@@ -115,6 +115,6 @@ def test_validate_inonising_compounds_waste_invalid(*args):
     ) == {
         "level": "error",
         "dataPath": ".emissionsResourceUse[0].key.termType",
-        "message": "should be equal to one of the allowed values",
+        "message": "must be linked to waste input",
         "params": {"allowedValues": ["waste"]},
     }

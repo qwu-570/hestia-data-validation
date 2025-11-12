@@ -7,7 +7,6 @@ from tests.utils import fixtures_path
 from hestia_earth.validation.utils import _group_nodes
 from hestia_earth.validation.validators.site import (
     validate_site,
-    validate_site_dates,
     validate_site_coordinates,
     validate_siteType,
     validate_cycle_dates,
@@ -26,20 +25,6 @@ def test_validate_site_valid(*args):
         node = json.load(f)
     results = validate_site(node)
     assert all([r is True for r in results])
-
-
-def test_validate_site_dates_valid():
-    site = {"startDate": "2020-01-01", "endDate": "2020-01-02"}
-    assert validate_site_dates(site) is True
-
-
-def test_validate_site_dates_invalid():
-    site = {"startDate": "2020-01-02", "endDate": "2020-01-01"}
-    assert validate_site_dates(site) == {
-        "level": "error",
-        "dataPath": ".endDate",
-        "message": "must be greater than startDate",
-    }
 
 
 @patch(f"{class_path}.need_validate_coordinates", return_value=True)

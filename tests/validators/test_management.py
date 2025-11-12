@@ -6,7 +6,6 @@ from tests.utils import fixtures_path
 from hestia_earth.validation.validators.management import (
     validate_has_termType,
     validate_has_termTypes,
-    validate_exists,
     validate_fallow_dates,
     validate_cycles_overlap,
 )
@@ -105,24 +104,6 @@ def test_validate_has_termTypes_invalid():
             "params": {"termType": "waterRegime"},
         },
     ]
-
-
-def test_validate_exists_valid():
-    with open(f"{fixtures_folder}/exists/valid.json") as f:
-        site = json.load(f)
-
-    assert validate_exists(site) is True
-
-
-def test_validate_exists_invalid():
-    with open(f"{fixtures_folder}/exists/invalid.json") as f:
-        site = json.load(f)
-
-    assert validate_exists(site) == {
-        "level": "warning",
-        "dataPath": ".management",
-        "message": "should contain at least one management node",
-    }
 
 
 def test_validate_defaultValue_valid():

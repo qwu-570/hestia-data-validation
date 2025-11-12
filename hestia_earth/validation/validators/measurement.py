@@ -45,19 +45,14 @@ WATER_SITE_TYPES = [
 ]
 
 
-def _group_measurement_key(measurement: dict):
-    keys = non_empty_list(
-        [
-            str(measurement.get("depthUpper", "")),
-            str(measurement.get("depthLower", "")),
-            measurement.get("startDate"),
-            measurement.get("endDate"),
-        ]
-    )
-    return "-".join(keys) if len(keys) > 0 else "default"
-
-
 def validate_soilTexture(measurements: list):
+    """
+    Validate soil texture measurements
+
+    Given a certain `soilTexture`, this validation will make sure the values for `sandContent`, `siltContent`, and
+    `clayContent` are within accepted ranges.
+    To fix this error, please use the correct values for those measurements, or change the `soilTexture`.
+    """
     lookup = download_lookup("soilTexture.csv")
     soil_texture_ids = lookup_term_ids(lookup)
 
@@ -113,6 +108,12 @@ def validate_soilTexture(measurements: list):
 
 
 def validate_depths(measurements: list):
+    """
+    Validate `depthUpper` and `depthLower` values
+
+    Validate `depthLower` >= `depthUpper`.
+    """
+
     def validate(values: tuple):
         index, measurement = values
         depthUpper = measurement.get("depthUpper")
@@ -131,6 +132,13 @@ def validate_depths(measurements: list):
 
 
 def validate_required_depths(site: dict, list_key: str):
+    """
+    Validate using depths on measurements
+
+    Some measurements need to have the `depthUpper` and `depthLower` to be used in the calculations. This validation
+    will give an error for some measurements that have been flagged as requiring depths (see `depthSensitive` lookup).
+    """
+
     def validate(values: tuple):
         index, measurement = values
         term = measurement.get("term", {})
@@ -162,6 +170,13 @@ def validate_required_depths(site: dict, list_key: str):
 
 
 def validate_term_unique(measurements: list):
+    """
+    Validate adding measurement only once
+
+    Some measurements can only be added once per Site. Using the lookup `oneMeasurementPerSite`, this validation
+    will give an error when a Term is being used more than once.
+    """
+
     def count_same_term(term_id: str):
         return len(
             list(
@@ -189,6 +204,13 @@ def validate_term_unique(measurements: list):
 
 
 def validate_require_startDate_endDate(site: dict, list_key: str):
+    """
+    Validate using dates on measurements
+
+    Some measurements need to have the `startDate` and `endDate` to be used in the calculations. This validation
+    will give an error for some measurements that have been flagged as requiring dates
+    (see `needStartDateEndDate` lookup).
+    """
     site_start_date = site.get("startDate")
     site_end_date = site.get("endDate")
 
@@ -247,6 +269,12 @@ def _run_from_model(site: dict, blank_node: dict):
 
 
 def validate_with_models(site: dict, list_key: str):
+    """
+    Validate value using HESTIA models
+
+    For some measurements, we will run our HESTIA models against the value, to make sure it is correct.
+    As our models can differ from real-life measurements, only a warning is given.
+    """
     threshold = 0.25
 
     def validate(values: tuple):
@@ -280,6 +308,12 @@ def validate_with_models(site: dict, list_key: str):
 
 
 def validate_value_length(site: dict, list_key: str):
+    """
+    Validate measurement value can not be an array
+
+    Some measurements can not be added as an array of `value`. This is validated using the lookup `arrayTreatment`.
+    """
+
     def validate(values: tuple):
         index, blank_node = values
         term = blank_node.get("term", {})
@@ -301,6 +335,16 @@ def validate_value_length(site: dict, list_key: str):
 
 
 def validate_water_measurements(site: dict, list_key: str):
+    """
+    Validate ponds require setting the water type
+
+    This validation gives an error when:
+    - the `siteType` is in the water;
+    - none of the "water type" measurements have been provided.
+
+    To fix this error, please add one of the following measuremnets: `salineWater`, `freshWater`, `brackishWater`, or
+    `waterSalinity`.
+    """
     site_type_valid = site.get("siteType") in WATER_SITE_TYPES
     nodes = site.get(list_key, [])
     term_ids = ["salineWater", "freshWater", "brackishWater", "waterSalinity"]
@@ -325,6 +369,16 @@ _ALLOWED_SALINITY = {
 
 
 def validate_water_salinity(site: dict, list_key: str):
+    """
+    Validate water salinity value
+
+    This validation will verify the water type and salinity value provided. For example:
+    - if `waterSalinity` is set with `value`=`1000`;
+    - and `freshWater` is also set
+    - an error will be given, as the correct type should be `brackishWater`.
+
+    To fix this error, either change the `waterSalinity` value, or set the correct water type.
+    """
     site_type_valid = site.get("siteType") in WATER_SITE_TYPES
     nodes = site.get(list_key, [])
     waterSalinity = get_node_value(

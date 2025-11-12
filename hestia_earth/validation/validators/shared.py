@@ -176,11 +176,7 @@ def validate_list_dates_after(
     return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
 
 
-def validate_dates(node: dict):
-    return is_date_after(node.get("startDate"), node.get("endDate"))
-
-
-def validate_dates_format(node: dict):
+def _validate_dates_format(node: dict):
     return any(
         [
             not node.get("startDate"),
@@ -190,10 +186,36 @@ def validate_dates_format(node: dict):
     )
 
 
+def validate_node_dates(node: dict):
+    """
+    Validate Dates
+
+    This validation ensures two things:
+    1. The `endDate` must be later than `startDate`;
+    2. The date format of `endDate` must be the same as `startDate`.
+    """
+    return _filter_list_errors(
+        [
+            is_date_after(node.get("startDate"), node.get("endDate"))
+            or {
+                "level": "error",
+                "dataPath": ".endDate",
+                "message": "must be greater than startDate",
+            },
+            _validate_dates_format(node)
+            or {
+                "level": "error",
+                "dataPath": ".startDate",
+                "message": "must be in the same format as endDate",
+            },
+        ]
+    )
+
+
 def validate_list_dates(node: dict, list_key: str):
     def validate(values: tuple):
         index, value = values
-        return validate_dates(value) or {
+        return is_date_after(value.get("startDate"), value.get("endDate")) or {
             "level": "error",
             "dataPath": f".{list_key}[{index}].endDate",
             "message": "must be greater than startDate",
@@ -207,6 +229,12 @@ def validate_list_dates_format(node: dict, list_key: str):
 
 
 def validate_list_dates_length(node: dict, list_key: str):
+    """
+    Validate dates and value items
+
+    This validation ensures that the number of items in `value` and `dates` are identical.
+    """
+
     def validate(values: tuple):
         index, blank_node = values
         value = blank_node.get("value")
@@ -631,7 +659,7 @@ def validate_boundary_area(node: dict):
     return area < MAX_AREA_SIZE or {
         "level": "warning",
         "dataPath": ".boundaryArea",
-        "message": "should be lower than max size",
+        "message": "boundaryArea should be lower than max size",
         "params": {"current": area, "expected": MAX_AREA_SIZE},
     }
 

@@ -165,6 +165,6 @@ def test_validate_methodTier_background_invalid():
     assert validate_methodTier_background(data, "emissions") == {
         "level": "error",
         "dataPath": ".emissions[0].methodTier",
-        "message": "should be equal to one of the allowed values",
+        "message": "must not have background methodTier",
         "params": {"allowedValues": ["measured", "tier 1", "tier 2", "tier 3"]},
     }

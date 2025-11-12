@@ -33,8 +33,7 @@ from hestia_earth.validation.utils import (
 from hestia_earth.validation.terms import TERMS_QUERY, get_terms
 from hestia_earth.validation.models import run_models
 from .shared import (
-    validate_dates,
-    validate_dates_format,
+    validate_node_dates,
     validate_list_dates,
     validate_list_dates_after,
     validate_date_lt_today,
@@ -213,32 +212,6 @@ def validate_functionalUnit_not_1_ha(cycle: dict, site: dict, other_sites: list 
             "message": "must not be equal to 1 ha",
             "params": {"siteType": invalid_site_type},
         }
-    )
-
-
-def validate_cycle_dates(cycle: dict):
-    """
-    Validate Cycle Dates
-
-    This validation ensures two things:
-    1. The `endDate` must be later than `startDate`;
-    2. The date format of `endDate` must be the same as `startDate`.
-    """
-    return _filter_list_errors(
-        [
-            validate_dates(cycle)
-            or {
-                "level": "error",
-                "dataPath": ".endDate",
-                "message": "must be greater than startDate",
-            },
-            validate_dates_format(cycle)
-            or {
-                "level": "error",
-                "dataPath": ".startDate",
-                "message": "must be in the same format as endDate",
-            },
-        ]
     )
 
 
@@ -882,7 +855,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
     cycle = run_models(cycle, CYCLE_MODELS_PRE_RUN) if _RUN_CYCLE_MODELS else cycle
     return flatten(
         [
-            validate_cycle_dates(cycle),
+            validate_node_dates(cycle),
             validate_date_lt_today(cycle, "startDate"),
             validate_date_lt_today(cycle, "endDate"),
             validate_linked_source_privacy(cycle, "defaultSource", node_map),

@@ -8,7 +8,6 @@ from tests.utils import fixtures_path, fake_get_terms
 from hestia_earth.validation.utils import _group_nodes
 from hestia_earth.validation.validators.cycle import (
     validate_cycle,
-    validate_cycle_dates,
     validate_cycleDuration,
     validate_durations,
     validate_economicValueShare,
@@ -43,40 +42,6 @@ def test_validate_cycle_valid(*args):
     results = validate_cycle(node)
     print(results)
     assert all([r is True for r in results])
-
-
-def test_validate_cycle_dates_valid():
-    cycle = {"startDate": "2020-01-01", "endDate": "2020-01-02"}
-    assert validate_cycle_dates(cycle) is True
-    cycle = {"startDate": "2020-01", "endDate": "2020-01"}
-    assert validate_cycle_dates(cycle) is True
-    cycle = {"startDate": "2020", "endDate": "2020"}
-    assert validate_cycle_dates(cycle) is True
-
-
-def test_validate_cycle_dates_invalid():
-    cycle = {"startDate": "2020-01-02", "endDate": "2020-01-01"}
-    assert validate_cycle_dates(cycle) == {
-        "level": "error",
-        "dataPath": ".endDate",
-        "message": "must be greater than startDate",
-    }
-
-    # same day
-    cycle = {"startDate": "2020-01-01", "endDate": "2020-01-01"}
-    assert validate_cycle_dates(cycle) == {
-        "level": "error",
-        "dataPath": ".endDate",
-        "message": "must be greater than startDate",
-    }
-
-    # different formats
-    cycle = {"startDate": "2020", "endDate": "2021-01-01"}
-    assert validate_cycle_dates(cycle) == {
-        "level": "error",
-        "dataPath": ".startDate",
-        "message": "must be in the same format as endDate",
-    }
 
 
 def test_validate_cycleDuration_valid():

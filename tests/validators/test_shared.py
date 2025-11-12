@@ -6,7 +6,7 @@ from hestia_earth.schema import TermTermType
 from tests.utils import fixtures_path
 from hestia_earth.validation.utils import _group_nodes, _hash_nodes
 from hestia_earth.validation.validators.shared import (
-    validate_dates,
+    validate_node_dates,
     validate_list_dates,
     validate_list_min_below_max,
     validate_list_min_max_lookup,
@@ -52,14 +52,38 @@ class_path = "hestia_earth.validation.validators.shared"
 fixtures_folder = f"{fixtures_path}/shared"
 
 
-def test_validate_dates():
-    assert validate_dates({"startDate": "2020-01-01"}) is True
+def test_validate_node_dates_valid():
+    cycle = {"startDate": "2020-01-01", "endDate": "2020-01-02"}
+    assert validate_node_dates(cycle) is True
+    cycle = {"startDate": "2020-01", "endDate": "2020-01"}
+    assert validate_node_dates(cycle) is True
+    cycle = {"startDate": "2020", "endDate": "2020"}
+    assert validate_node_dates(cycle) is True
 
-    assert validate_dates({"endDate": "2020-01-02"}) is True
 
-    assert validate_dates({"startDate": "2020-01-01", "endDate": "2020-01-02"}) is True
+def test_validate_node_dates_invalid():
+    cycle = {"startDate": "2020-01-02", "endDate": "2020-01-01"}
+    assert validate_node_dates(cycle) == {
+        "level": "error",
+        "dataPath": ".endDate",
+        "message": "must be greater than startDate",
+    }
 
-    assert not validate_dates({"startDate": "2020-01-02", "endDate": "2020-01-01"})
+    # same day
+    cycle = {"startDate": "2020-01-01", "endDate": "2020-01-01"}
+    assert validate_node_dates(cycle) == {
+        "level": "error",
+        "dataPath": ".endDate",
+        "message": "must be greater than startDate",
+    }
+
+    # different formats
+    cycle = {"startDate": "2020", "endDate": "2021-01-01"}
+    assert validate_node_dates(cycle) == {
+        "level": "error",
+        "dataPath": ".startDate",
+        "message": "must be in the same format as endDate",
+    }
 
 
 def test_validate_list_dates_length_valid():
@@ -763,7 +787,7 @@ def test_validate_boundary_area_warning():
     assert validate_boundary_area({"boundaryArea": area}) == {
         "level": "warning",
         "dataPath": ".boundaryArea",
-        "message": "should be lower than max size",
+        "message": "boundaryArea should be lower than max size",
         "params": {"current": 5200, "expected": 5000},
     }
 

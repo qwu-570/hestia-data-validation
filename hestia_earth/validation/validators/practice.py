@@ -55,6 +55,11 @@ def validate_defaultValue(data: dict, list_key: str = "practices"):
 
 
 def validate_longFallowDuration(practices: list):
+    """
+    Validate `longFallowDuration` value
+
+    This validation ensures the `longFallowDuration` value is not longer than 5 years.
+    """
     max_nb_years = 5
     longFallowDuration = find_term_match(practices, "longFallowDuration", None)
     longFallowDuration_index = (
@@ -178,6 +183,11 @@ def validate_croppingDuration_riceGrainInHuskFlooded(
 
 
 def validate_excretaManagement(node: dict, practices: list):
+    """
+    Validate excreta management and input
+
+    If there is a Practice of termType = excretaManagement, there must be an Input of termType = excreta.
+    """
     has_input = (
         len(filter_list_term_type(node.get("inputs", []), TermTermType.EXCRETA)) > 0
     )
@@ -213,6 +223,11 @@ def _practice_is_tillage(practice: dict):
 
 
 def validate_no_tillage(practices: list):
+    """
+    Validate using `noTillage`
+
+    Some practices require tillage, and adding the practice `noTillage` is not allowed.
+    """
     tillage_practices = filter_list_term_type(practices, TermTermType.TILLAGE)
     no_tillage = find_term_match(tillage_practices, NO_TILLAGE_ID, None)
     no_value = list_sum(no_tillage.get("value", [100]), 100) if no_tillage else 0

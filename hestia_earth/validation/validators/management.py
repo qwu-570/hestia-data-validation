@@ -20,6 +20,11 @@ _SITE_TYPE_TO_TERM_TYPES = {
 
 
 def validate_has_termType(site: dict, term_type: TermTermType):
+    """
+    Validate management blank nodes are specified
+
+    This validation gives a warning when no Management blank node has been added on certain `siteType`.
+    """
     blank_nodes = filter_list_term_type(site.get("management", []), term_type)
     return len(blank_nodes) > 0 or {
         "level": "warning",
@@ -41,20 +46,6 @@ def validate_has_termTypes(site: dict):
     )
 
 
-def validate_exists(site: dict):
-    blank_nodes = site.get("management", [])
-    term_types = _SITE_TYPE_TO_TERM_TYPES.get(site.get("siteType"), [])
-    return (
-        len(term_types) == 0
-        or len(blank_nodes) > 0
-        or {
-            "level": "warning",
-            "dataPath": ".management",
-            "message": "should contain at least one management node",
-        }
-    )
-
-
 _FALLOW_DATE_VALID_FUNC = {
     "less-than-1-year": lambda days: days <= 365,
     "between-1-and-5-years": lambda days: 365 < days <= 365.25 * 5,
@@ -73,6 +64,14 @@ _FALLOW_DATE_VALID_TERM_TO_KEY = {
 
 
 def validate_fallow_dates(data: dict, list_key: str = "management"):
+    """
+    Validate usage of fallow management
+
+    This validation ensures that the duration of the Management "fallow" terms matching the specific duration.
+    For example, `shortFallow` should be less than 1 year in duration.
+    To fix this error, use the correct "fallow" term based on the duration of the Manamgenent node.
+    """
+
     def validate(values: tuple):
         index, blank_node = values
         term = blank_node.get("term", {})

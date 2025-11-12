@@ -92,6 +92,12 @@ def validate_characterisedIndicator_model(node: dict, list_key: str):
 
 
 def _below_occupation(index: int, value: float, blank_nodes: list, suffix: str):
+    """
+    Validate "land transformation" is less than "land occupation"
+
+    Land transformation (i.e. the amount of land you cleared to make space for that crop / some amortization period)
+    should be less than land occupation (i.e. the area that crop is using this year).
+    """
     other_values = list(
         filter(lambda b: b.get("term", {}).get("@id").endswith(suffix), blank_nodes)
     )
@@ -140,6 +146,11 @@ def validate_landTransformation(node: dict, list_key="emissionsResourceUse"):
 
 
 def validate_inonising_compounds_waste(node: dict, list_key="emissionsResourceUse"):
+    """
+    Validate the "inosing compounds" emissions are related to `waste` inputs
+
+    This validation enforces using a `waste` Input as `key` for "Inonising compounds" emissions.
+    """
     blank_nodes = node.get(list_key, [])
     allowed_term_types = [None, TermTermType.WASTE.value]
 
@@ -153,7 +164,7 @@ def validate_inonising_compounds_waste(node: dict, list_key="emissionsResourceUs
             or {
                 "level": "error",
                 "dataPath": f".{list_key}[{index}].key.termType",
-                "message": "should be equal to one of the allowed values",
+                "message": "must be linked to waste input",
                 "params": {"allowedValues": non_empty_list(allowed_term_types)},
             }
         )

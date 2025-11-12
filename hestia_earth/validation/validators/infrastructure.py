@@ -4,6 +4,13 @@ from hestia_earth.validation.utils import _filter_list_errors
 
 
 def validate_lifespan(infrastructure: list):
+    """
+    Validate defaultLifespan
+
+    This validation will give an error if the duration between the start and the end dates is not equal to the
+    `defaultLifespan`.
+    """
+
     def validate(values: tuple):
         index, value = values
         start_date = value.get("startDate")

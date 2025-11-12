@@ -135,7 +135,7 @@ def validate_methodTier_background(node: dict, list_key: str):
             or {
                 "level": "error",
                 "dataPath": f".{list_key}[{index}].methodTier",
-                "message": "should be equal to one of the allowed values",
+                "message": "must not have background methodTier",
                 "params": {"allowedValues": allowed_values},
             }
         )

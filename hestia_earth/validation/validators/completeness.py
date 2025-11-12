@@ -209,7 +209,7 @@ def _validate_animalPopulation(cycle: dict):
     - there are Products with `termType` = `liveAnimal` or `liveAquaticSpecies`;
     - and there are no animal blank nodes.
 
-    To fixthis error, set the completeness to `false`, or add any missing animal blank nodes.
+    To fix this error, set the completeness to `false`, or add any missing animal blank nodes.
     """
     completenes_key = CompletenessField.ANIMALPOPULATION.value
     _validate_completeness_fields([completenes_key])
@@ -257,6 +257,22 @@ def _blank_node_completeness_key(blank_node: dict, site: dict):
 
 
 def _validate_completeness_blank_nodes_key(cycle: dict, site: dict, list_key: str):
+    """
+    Validate blank nodes value when complete
+
+    This validation uses a mapping from a completeness field to a list of blank nodes, and gives an error when any
+    corresponding blank node has been added without a `value`.
+
+    For example:
+    - if `cropResidue` is set as `complete`, then all `cropResidue` products or `cropResidueManagement` practices
+    must contain a `value`;
+    - if `animalFeed` is complete, then all `animalProduct`, `crop`, or `processedFood` inputs must contain a `value`.
+
+    The mapping can be found in the
+    [Completeness yaml source file](https://gitlab.com/hestia-earth/hestia-schema/-/blob/master/yaml/Completeness.yaml).
+
+    To fix this error, make sure all blank nodes with matching completeness have a `value`, when set as `complete`.
+    """
     completeness = cycle.get("completeness", {})
 
     def validate(values: tuple):

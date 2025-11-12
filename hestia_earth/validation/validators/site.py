@@ -13,7 +13,7 @@ from hestia_earth.utils.tools import flatten, safe_parse_date, non_empty_list
 from hestia_earth.validation.gee import get_cached_data
 from hestia_earth.validation.utils import find_linked_node, find_related_nodes
 from .shared import (
-    validate_dates,
+    validate_node_dates,
     validate_list_dates,
     validate_list_dates_format,
     validate_list_min_below_max,
@@ -76,19 +76,6 @@ MEASUREMENT_REQUIRES_VALUE_TERM_TYPES = [
     TermTermType.SOILTYPE,
     TermTermType.USDASOILTYPE,
 ]
-
-
-def validate_site_dates(site: dict):
-    """
-    Validate Site Dates
-
-    This validation ensures that the `endDate` must be later than `startDate`.
-    """
-    return validate_dates(site) or {
-        "level": "error",
-        "dataPath": ".endDate",
-        "message": "must be greater than startDate",
-    }
 
 
 def validate_site_coordinates(site: dict):
@@ -262,7 +249,7 @@ def validate_site(site: dict, node_map: dict = {}):
         node_map, site, related_key="otherSites", related_type=NodeType.CYCLE
     )
     return [
-        validate_site_dates(site),
+        validate_node_dates(site),
         validate_date_lt_today(site, "startDate"),
         validate_date_lt_today(site, "endDate"),
         validate_linked_source_privacy(site, "defaultSource", node_map),

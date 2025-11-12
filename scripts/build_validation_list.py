@@ -2,6 +2,7 @@ import ast
 import json
 import sys
 import os
+from functools import reduce
 import argparse
 
 
@@ -91,6 +92,22 @@ def extract_validations_from_code(source_code: str) -> list:
     return validations
 
 
+def find_duplicated_messages(validations: dict):
+    grouped_validations = reduce(
+        lambda prev, curr: prev
+        | {curr["message"]: prev.get(curr["message"], []) + [curr]},
+        validations,
+        {},
+    )
+    duplicated_validations = [
+        key for key, value in grouped_validations.items() if len(value) > 1
+    ]
+    if duplicated_validations:
+        print(f"\n⚠️  Warning: these messages are duplicated:")
+        for message in duplicated_validations:
+            print(f'- "{message}"')
+
+
 def main():
     """
     Main function to parse arguments, scan files, extract validations,
@@ -136,6 +153,8 @@ def main():
 
     # --- 3. Format and Write Output JSON ---
     output_data = {"validations": all_validations}
+
+    find_duplicated_messages(all_validations)
 
     try:
         with open(args.output_file, "w", encoding="utf-8") as out_f:

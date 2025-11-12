@@ -36,6 +36,14 @@ FEED_SITE_TYPE = [
 
 
 def validate_must_include_id(inputs: list):
+    """
+    Validate inorganic fertilisers nutrients
+
+    Some fertilizers contain more than one nutrient. For example `Monoammonium Phosphate` has the formula (NH4)(H2PO4)
+    and therefore contains both nitrogen (N) and phosphorus (P). If only `Monoammonium Phosphate (as N)` is added,
+    HESTIA will underrepresent the amount of nutrients added.
+    """
+
     def missingRequiredIds(term: dict):
         other_term_ids = (get_lookup_value(term, "complementaryTermIds") or "").split(
             ";"
@@ -75,6 +83,12 @@ def validate_input_country(node: dict, list_key: list = "inputs"):
 
 
 def validate_related_impacts(node: dict, list_key: list, node_map: dict = {}):
+    """
+    Validation Cycle of related Impact Assessment is not the Cycle itself
+
+    This validation ensures that no loop is being created, such as `Cycle` -> `ImpactAssessment` -> `Cycle`,
+    e.g., that it is not possible to link a Cycle back to itself through the `inputs.impactAssessment` field.
+    """
     related_impacts = node_map.get(NodeType.IMPACTASSESSMENT.value)
 
     def validate(values: tuple):
@@ -180,6 +194,17 @@ def validate_input_distribution_value(
 
 
 def validate_animalFeed_requires_isAnimalFeed(cycle: dict, site: dict):
+    """
+    Validate `isAnimalFeed`
+
+    This validation returns an error when:
+    - the `siteType` is `cropland`, `permanent pasture`, or `animal housing`;
+    - the primary product is an animal;
+    - some of the Cycle or animal inputs do not have `isAnimalFeed` set.
+
+    To fix this error, please set `isAnimalFeed` on all relevant inputs.
+    """
+
     site_type = site.get("siteType")
     is_liveAnimal = is_live_animal_cycle(cycle)
 
@@ -220,6 +245,15 @@ def validate_animalFeed_requires_isAnimalFeed(cycle: dict, site: dict):
 
 
 def validate_saplings(cycle: dict, list_key: str = "inputs"):
+    """
+    Validate `saplings`
+
+    This validation will force using the input `saplingsDepreciatedAmountPerCycle` when:
+    - the Cycle `functionalUnit` is equal to `1 ha`;
+    - and the primary Product termType is `Crop`;
+    - and the lookup `is_Plantation` is `TRUE` for the `Crop`;
+    - and there is a `Saplings` input.
+    """
     functional_unit = cycle.get("functionalUnit")
     product = (find_primary_product(cycle) or {}).get("term", {})
     product_term_type = product.get("termType")
@@ -254,6 +288,12 @@ def validate_saplings(cycle: dict, list_key: str = "inputs"):
 
 
 def validate_input_is_product(node: dict, list_key: str = "inputs"):
+    """
+    Validate input must be used a a product
+
+    Some Terms can only be used a Product. When any of these terms are used as Input, an error will be given.
+    """
+
     def validate(values: tuple):
         index, blank_node = values
         term = blank_node.get("term", {})

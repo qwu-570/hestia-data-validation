@@ -5,7 +5,7 @@ Here is the list of validations running on a [Organisation](/schema/Organisation
 """
 
 from .shared import (
-    validate_dates,
+    validate_node_dates,
     need_validate_coordinates,
     validate_coordinates,
     validate_area,
@@ -15,22 +15,9 @@ from .shared import (
 )
 
 
-def validate_organisation_dates(organisation: dict):
-    """
-    Validate Organisation Dates
-
-    This validation ensures that the `endDate` must be later than `startDate`.
-    """
-    return validate_dates(organisation) or {
-        "level": "error",
-        "dataPath": ".endDate",
-        "message": "must be greater than startDate",
-    }
-
-
 def validate_organisation(organisation: dict, node_map: dict = {}):
     return [
-        validate_organisation_dates(organisation),
+        validate_node_dates(organisation),
         validate_date_lt_today(organisation, "startDate"),
         validate_date_lt_today(organisation, "endDate"),
         validate_country_region(organisation),
