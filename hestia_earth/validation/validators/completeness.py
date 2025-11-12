@@ -38,6 +38,11 @@ def _validate_cropland(data_completeness: dict, site: dict):
 
 
 def _validate_all_values(data_completeness: dict):
+    """
+    Validate completeness fields are all set to False
+
+    When all completeness fields are set to False, this might be an error. This validation will give a warning.
+    """
     values = data_completeness.values()
     return next(
         (value for value in values if isinstance(value, bool) and value is True), False
@@ -65,6 +70,16 @@ def _has_terms(blank_nodes: list, term_ids: list, allow_no_value: bool = True):
 
 
 def _validate_material(cycle: dict):
+    """
+    Validate completeness `material`
+
+    This validation will give an error when:
+    - `material` is set as `complete`;
+    - and the Cycle contains `fuel` inputs (like `gasoline` or `petrol`);
+    - but the Cycle does not contain any `material` inputs.
+
+    To fix the error, set the completeness to `false`, or add any missing `material` inputs.
+    """
     completenes_key = CompletenessField.MATERIAL.value
     _validate_completeness_fields([completenes_key])
 
@@ -76,7 +91,7 @@ def _validate_material(cycle: dict):
         or _has_material_terms(cycle)
         or {
             "level": "error",
-            "dataPath": f".completeness.{completenes_key}",
+            "dataPath": ".completeness.material",
             "message": "must be set to false when specifying fuel use",
             "params": {"allowedValues": fuel_ids},
         }
@@ -84,6 +99,17 @@ def _validate_material(cycle: dict):
 
 
 def _validate_freshForage(cycle: dict, site: dict):
+    """
+    Validate completeness `freshForage`
+
+    This validation will give an error when:
+    - `freshForage` is set as `complete`;
+    - the `siteType` is `cropland` or `permanent pasture`;
+    - the Cycle contains grazing animals (see the lookup `isGrazingAnimal` on the animal products);
+    - the Cycle does not contain any `forage` inputs.
+
+    To fix this error, set the completeness to `false`, or add any missing `forage` inputs.
+    """
     completenes_key = CompletenessField.FRESHFORAGE.value
     _validate_completeness_fields([completenes_key])
 
@@ -116,7 +142,7 @@ def _validate_freshForage(cycle: dict, site: dict):
         or has_forage
         or {
             "level": "error",
-            "dataPath": f".completeness.{completenes_key}",
+            "dataPath": ".completeness.freshForage",
             "message": "must have inputs representing the forage when set to true",
             "params": {"siteType": site_type},
         }
@@ -124,6 +150,16 @@ def _validate_freshForage(cycle: dict, site: dict):
 
 
 def _validate_ingredient(cycle: dict, site: dict, other_sites: list = []):
+    """
+    Validate completeness `ingredient`
+
+    This validation will give an error when:
+    - `ingredient` is set as `complete`, and `siteType` = `agri-food processor`, but there are no `inputs`;
+    - or `ingredient` is set as `incomplete`, but the `siteType` is not `agri-food processor`.
+
+    To fix this error, either change the `siteType`,
+    or only set as complete if ingredients have been specified as inputs.
+    """
     completenes_key = CompletenessField.INGREDIENT.value
     _validate_completeness_fields([completenes_key])
 
@@ -145,7 +181,7 @@ def _validate_ingredient(cycle: dict, site: dict, other_sites: list = []):
             or has_inputs
             or {
                 "level": "error",
-                "dataPath": f".completeness.{completenes_key}",
+                "dataPath": ".completeness.ingredient",
                 "message": "must have inputs to represent ingredients",
                 "params": {"siteType": site.get("siteType")},
             }
@@ -156,7 +192,7 @@ def _validate_ingredient(cycle: dict, site: dict, other_sites: list = []):
             is_processor
             or {
                 "level": "error",
-                "dataPath": f".completeness.{completenes_key}",
+                "dataPath": ".completeness.ingredient",
                 "message": "ingredients should be complete",
                 "params": {"siteType": site.get("siteType")},
             }
@@ -165,6 +201,16 @@ def _validate_ingredient(cycle: dict, site: dict, other_sites: list = []):
 
 
 def _validate_animalPopulation(cycle: dict):
+    """
+    Validate completeness `animalPopulation`
+
+    This validation will give an error when:
+    - `animalPopulation` is set as `complete`;
+    - there are Products with `termType` = `liveAnimal` or `liveAquaticSpecies`;
+    - and there are no animal blank nodes.
+
+    To fixthis error, set the completeness to `false`, or add any missing animal blank nodes.
+    """
     completenes_key = CompletenessField.ANIMALPOPULATION.value
     _validate_completeness_fields([completenes_key])
 
@@ -181,7 +227,7 @@ def _validate_animalPopulation(cycle: dict):
         or bool(cycle.get("animals"))
         or {
             "level": "error",
-            "dataPath": f".completeness.{completenes_key}",
+            "dataPath": ".completeness.animalPopulation",
             "message": "animal population must not be complete",
         }
     )

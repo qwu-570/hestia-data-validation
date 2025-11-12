@@ -10,6 +10,11 @@ from hestia_earth.validation.utils import (
 
 
 def validate_has_animals(cycle: dict):
+    """
+    Validate Cycle contains animals blank node
+
+    For `liveAnimal` production Cycles, it is recommended to include animal blank nodes.
+    """
     has_liveAnimal = any(
         p
         for p in cycle.get("products", [])
