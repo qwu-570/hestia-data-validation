@@ -85,6 +85,9 @@ def validate_properties_same_length(
 
 
 def validate_date_lt_today(node: dict, key: str):
+    """
+    Validate that a certain date must be before the current date
+    """
     date = get_dict_key(node, key)
     return (
         date is None

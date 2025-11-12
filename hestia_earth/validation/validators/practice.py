@@ -251,6 +251,11 @@ _TILLAGE_SITE_TYPES = [SiteSiteType.CROPLAND.value]
 
 
 def validate_tillage_site_type(practices: list, site: dict):
+    """
+    Validate set tillage on cropland
+
+    For cropland, it is preferable to set the tillage type.
+    """
     has_tillage = len(filter_list_term_type(practices, TermTermType.TILLAGE)) > 0
     site_type = site.get("siteType")
     return (
@@ -265,6 +270,15 @@ def validate_tillage_site_type(practices: list, site: dict):
 
 
 def validate_tillage_values(practices: list):
+    """
+    Validate tillage values
+
+    Validate these 2 cases:
+    - if `noTillage` is set, the number of tillages must be `0`;
+    - if `fullTillage` is set, the number of tillages can not be `0`.
+
+    To fix this error, you either need to change the tillage, or add the correct number of tillages.
+    """
     tillage_100_index = next(
         (
             index
@@ -286,9 +300,13 @@ def validate_tillage_values(practices: list):
 
     tillage_depth_practice = find_term_match(practices, TILLAGE_DEPTH_ID)
     nb_tillages_practice = find_term_match(practices, NB_TILLAGES_ID)
-    error_message = (
+    return (
         (
-            "cannot use no tillage if depth or number of tillages is not 0"
+            {
+                "level": "error",
+                "dataPath": f".practices[{tillage_100_index}]",
+                "message": "cannot use no tillage if depth or number of tillages is not 0",
+            }
             if all(
                 [
                     tillage_100_term.get("@id") == NO_TILLAGE_ID,
@@ -303,7 +321,11 @@ def validate_tillage_values(practices: list):
                 ]
             )
             else (
-                "cannot use full tillage if depth or number of tillages is 0"
+                {
+                    "level": "error",
+                    "dataPath": f".practices[{tillage_100_index}]",
+                    "message": "cannot use full tillage if depth or number of tillages is 0",
+                }
                 if all(
                     [
                         tillage_100_term.get("@id") == FULL_TILLAGE_ID,
@@ -319,24 +341,20 @@ def validate_tillage_values(practices: list):
                         ),
                     ]
                 )
-                else None
+                else True
             )
         )
         if tillage_100_practice
-        else None
-    )
-    return (
-        {
-            "level": "error",
-            "dataPath": f".practices[{tillage_100_index}]",
-            "message": error_message,
-        }
-        if error_message
         else True
     )
 
 
 def validate_liveAnimal_system(data: dict):
+    """
+    Validate animal production has a `system` practice
+
+    For animal production Cycles, it is recommended to add a `system` Practice.
+    """
     has_animal = (
         len(
             filter_list_term_type(
@@ -363,7 +381,34 @@ def validate_liveAnimal_system(data: dict):
 PASTURE_GRASS_TERM_ID = "pastureGrass"
 
 
+def validate_has_pastureGrass(data: dict, site: dict, list_key: str = "practices"):
+    """
+    Validate `pastureGrass` is specified
+
+    This validation encourages the user to specify the `pastureGrass` practice, when production occurs on a
+    `permanent pasture`.
+    """
+    site_type = site.get("siteType")
+    has_practice = (
+        find_term_match(data.get(list_key, []), PASTURE_GRASS_TERM_ID, None) is not None
+    )
+    return (
+        site_type not in [SiteSiteType.PERMANENT_PASTURE.value]
+        or has_practice
+        or {
+            "level": "warning",
+            "dataPath": f".{list_key}",
+            "message": "should add the term pastureGrass",
+        }
+    )
+
+
 def validate_pastureGrass_key_termType(data: dict, list_key: str = "practices"):
+    """
+    Validate `pastureGrass` practice has a `landCover` key
+
+    When adding the `pastureGrass` practice, you must specify a key using a Term from the `landCover` glossary.
+    """
     validate_key_termType = TermTermType.LANDCOVER.value
 
     def validate(values: tuple):
@@ -392,6 +437,11 @@ def validate_pastureGrass_key_termType(data: dict, list_key: str = "practices"):
 
 
 def validate_pastureGrass_key_value(data: dict, list_key: str = "practices"):
+    """
+    Validate sum of `pastureGrass`
+
+    This validation ensures that the sum of all `pastureGrass.value` is equal to 100%.
+    """
     practices = [
         p
         for p in data.get(list_key, [])
@@ -416,23 +466,13 @@ def validate_pastureGrass_key_value(data: dict, list_key: str = "practices"):
     )
 
 
-def validate_has_pastureGrass(data: dict, site: dict, list_key: str = "practices"):
-    site_type = site.get("siteType")
-    has_practice = (
-        find_term_match(data.get(list_key, []), PASTURE_GRASS_TERM_ID, None) is not None
-    )
-    return (
-        site_type not in [SiteSiteType.PERMANENT_PASTURE.value]
-        or has_practice
-        or {
-            "level": "warning",
-            "dataPath": f".{list_key}",
-            "message": "should add the term pastureGrass",
-        }
-    )
-
-
 def validate_permanent_crop_productive_phase(cycle: dict, list_key: str = "practices"):
+    """
+    Validate productive phase of permanent crops
+
+    This validation makes sure the following term is adding for pemanent crops, when the primary product value is `0`:
+    `productivePhasePermanentCrops`.
+    """
     practice_id = "productivePhasePermanentCrops"
     permanent_crop = is_permanent_crop(cycle)
     primary_product = find_primary_product(cycle) or {}
@@ -460,6 +500,11 @@ def _is_processing_operation(practice: dict):
 
 
 def validate_primaryPercent(cycle: dict, site: dict, list_key: str = "practices"):
+    """
+    Validate using `primaryPercent` based on the `siteType`
+
+    This validation prevents using `primaryPercent` on practices when the `siteType` is not `agri-food processor`.
+    """
     site_type = site.get("siteType")
 
     def validate(values: tuple):
@@ -477,6 +522,12 @@ def validate_primaryPercent(cycle: dict, site: dict, list_key: str = "practices"
 
 
 def validate_processing_operation(cycle: dict, site: dict, list_key: str = "practices"):
+    """
+    Validate requires `primaryPercent`
+
+    When the `siteType`=`agri-food processor`, at least one `operation` Practice with `primaryPercent` must be set.
+    Note: we also use the lookup `isProcessingOperation` on the `operation` to know if they qualify.
+    """
     operations = filter_list_term_type(cycle.get(list_key, []), TermTermType.OPERATION)
     primary_processing_operations = [
         v

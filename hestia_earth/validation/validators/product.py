@@ -15,6 +15,11 @@ from .shared import CROP_SITE_TYPE
 
 
 def validate_economicValueShare(products: list):
+    """
+    Validate sum of `economicValueShare`
+
+    The sum of the `economicValueShare` must be equal or less than 100% across all products.
+    """
     sum = _list_sum(products, "economicValueShare")
     return sum <= 100.5 or {
         "level": "error",
@@ -25,6 +30,12 @@ def validate_economicValueShare(products: list):
 
 
 def validate_value_empty(products: list):
+    """
+    Validate no product value
+
+    This raises a warning for any product that does not have a non-zero value.
+    """
+
     def validate(values: tuple):
         index, product = values
         return len(product.get("value", [])) > 0 or {
@@ -37,6 +48,14 @@ def validate_value_empty(products: list):
 
 
 def validate_value_0(products: list):
+    """
+    Validate product fields when value is `0`
+
+    When the Product value is `0`:
+    - the `economicValueShare` must also be `0`;
+    - the `revenue` must also be `0`.
+    """
+
     def validate(values: tuple):
         index, product = values
         value = list_sum(product.get("value", [-1]), -1)
@@ -68,6 +87,11 @@ MAX_PRIMARY_PRODUCTS = 1
 
 
 def validate_primary(products: list):
+    """
+    Validate single primary product
+
+    It is not allowed in HESTIA to add multiple `primary` product.
+    """
     primary = list(filter(lambda p: p.get("primary", False), products))
     return len(primary) <= MAX_PRIMARY_PRODUCTS or {
         "level": "error",
@@ -77,6 +101,13 @@ def validate_primary(products: list):
 
 
 def validate_product_ha_functional_unit_ha(cycle: dict, list_key: str = "products"):
+    """
+    Validate the product value for `1 ha` functional unit
+
+    When using a `1 ha` [functionalUnit](/schema/Cycle#functionalUnit),
+    all products with `units=ha` must have a value of `0` or `1`.
+    To fix this error, use a different product or change the `functionalUnit`.
+    """
     functional_unit = cycle.get("functionalUnit", CycleFunctionalUnit.RELATIVE.value)
 
     def validate(values: tuple):
@@ -194,6 +225,16 @@ def _grouped_excreta_term_ids(term: dict, group_keys: list):
 
 
 def validate_excreta_product(cycle: dict, list_key: str = "products"):
+    """
+    Validate the excreta Products
+
+    For animal production cycles, it is recommended to specify the `excreta` product as well.
+    This validation will:
+    - check if the `excreta` specified is allowed for the products specify;
+    - give a warning if no `excreta` is set.
+
+    In case of doubt, it is recommended to only set the `system`, and HESTIA will gap-fill the excreta.
+    """
     animal_products = [
         (index, product)
         for index, product in enumerate(cycle.get(list_key, []))
