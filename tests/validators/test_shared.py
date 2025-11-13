@@ -27,7 +27,7 @@ from hestia_earth.validation.validators.shared import (
     is_value_different,
     validate_list_model,
     validate_list_model_config,
-    validate_properties_same_length,
+    validate_list_dates_format,
     validate_list_duplicate_values,
     validate_nodes_duplicates,
     validate_boundary_area,
@@ -700,33 +700,22 @@ def test_validate_list_model_config_invalid():
     }
 
 
-def test_validate_properties_same_length_valid():
+def test_validate_list_dates_format_valid():
     with open(f"{fixtures_folder}/properties-same-length/valid.json") as f:
         data = json.load(f)
-    assert (
-        validate_properties_same_length(data, "products", "endDate", ["startDate"])
-        is True
-    )
+    assert validate_list_dates_format(data, "products") is True
 
     cycle = {"products": [{"endDate": "2019"}]}
-    assert (
-        validate_properties_same_length(cycle, "products", "endDate", ["startDate"])
-        is True
-    )
+    assert validate_list_dates_format(cycle, "products") is True
 
     cycle = {"products": [{"startDate": "2019"}]}
-    assert (
-        validate_properties_same_length(cycle, "products", "endDate", ["startDate"])
-        is True
-    )
+    assert validate_list_dates_format(cycle, "products") is True
 
 
-def test_validate_properties_same_length_invalid():
+def test_validate_list_dates_format_invalid():
     with open(f"{fixtures_folder}/properties-same-length/invalid.json") as f:
         data = json.load(f)
-    assert validate_properties_same_length(
-        data, "products", "endDate", ["startDate"]
-    ) == {
+    assert validate_list_dates_format(data, "products") == {
         "level": "error",
         "dataPath": ".products[1].startDate",
         "message": "must have the same length as endDate",

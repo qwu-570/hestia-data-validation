@@ -22,6 +22,13 @@ PROPERTIES_KEY = "properties"
 
 
 def validate_property_valueType(node: dict, list_key: str):
+    """
+    Validate the Property value type
+
+    This validation checks the type of the Property value, according to the lookup "valueType".
+    To fix this error, you need to change the type of the `value`, according to the expected type.
+    """
+
     def is_valid(values: tuple):
         index, property = values
         term = property.get("term", {})
@@ -55,6 +62,14 @@ def validate_property_valueType(node: dict, list_key: str):
 
 
 def validate_term_type(node: dict, list_key: str):
+    """
+    Validate the termType used with this property
+
+    Some properties can only be used on some term types. When the `termType` is not allowed, an error is given.
+    To fix this error, you either need to use a different property, or you need to change the term of the blank node.
+    Note: this validation uses the lookup `termTypesAllowed` on the property.
+    """
+
     def is_valid(blank_node: dict):
         def check(values: tuple):
             index, property = values
@@ -114,6 +129,12 @@ def _property_default_allowed_values(term: dict):
 
 
 def validate_default_value(node: dict, list_key: str):
+    """
+    Validate the property value based on HESTIA's default value
+
+    For some properties, HESTIA has set a default value. This validation will give a warning when the provided value
+    is more than 25% different that HESTIA's default value.
+    """
     threshold = 0.25
 
     def is_valid(term_id: str):
@@ -188,6 +209,15 @@ def _volatileSolidsContent_error(min: float = None, max: float = None):
 
 
 def validate_volatileSolidsContent(node: dict, list_key: str):
+    """
+    Validate Volatile solids content Property for Excreta terms
+
+    This validation validates these cases:
+    - for Excreta terms with units `kg mass`, `Volatile solids content` must be between 0% and 100%;
+    - for Excreta terms with units `kg VS`, `Volatile solids content` must be 100%;
+    - for Excreta terms with units `kg N`, `Volatile solids content` must be above 0%.
+    """
+
     def is_valid(blank_node: dict):
         units = blank_node.get("term", {}).get("units")
 
@@ -197,12 +227,13 @@ def validate_volatileSolidsContent(node: dict, list_key: str):
             value = property.get("value", 0)
             min = VSC_MIN.get(units)
             max = VSC_MAX.get(units)
+            error_path = f".{PROPERTIES_KEY}[{index}].value"
             return (
                 term_id != VSC_ID
                 or all([is_value_below(value, max), is_value_below(min, value)])
                 or {
                     "level": "error",
-                    "dataPath": f".{PROPERTIES_KEY}[{index}].value",
+                    "dataPath": error_path,
                     "message": _volatileSolidsContent_error(min, max),
                 }
             )
@@ -228,6 +259,13 @@ def validate_volatileSolidsContent(node: dict, list_key: str):
 
 
 def validate_value_min_max(node: dict, list_key: str):
+    """
+    Validate the property value based on minimum and maximum from the Property or lookups
+
+    This validation uses the `min` and `max` fields of the Property, or the lookups `minimum` and `maximum`, to validate
+    the `value`.
+    """
+
     def validate(values: tuple):
         index, blank_node = values
         # handle skip maximum validation for some properties

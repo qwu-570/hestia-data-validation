@@ -28,9 +28,17 @@ def _previous_transformation(
     )
 
 
-def _validate_previous_term(
+def _validate_previous_transformationId(
     cycle: dict, list_key: str, transformation: dict, index: int
 ):
+    """
+    Validate `previousTransformationId`
+
+    The field `previousTransformationId` must point to a transformation that has been included before the current
+    transformation.
+    To fix this error, either change the index of the current transformation so it is after the previous one, or set
+    the correct `previousTransformationId`.
+    """
     previous_transformation = _previous_transformation(
         cycle, list_key, transformation, index
     )
@@ -54,6 +62,16 @@ def _cycle_has_product(cycle: dict, input: dict):
 def _validate_previous_input(
     cycle: dict, list_key: str, transformation: dict, index: int
 ):
+    """
+    Validate transformation Input matches Product
+
+    This validation will ensure that the current transformation contains at least one Product that matches an Input
+    of the previous transformation.
+    Example:
+    - the current transformation has `previousTransformationId`=`tr1`, and contains a single Input=`wheatGrain`;
+    - the transformation with `transformationId`=`tr1` must therefore contain a Product `wheatGrain`,
+    or the transformation is incorrect.
+    """
     has_previous_transformation = (
         transformation.get("previousTransformationId") is not None
     )
@@ -100,6 +118,13 @@ def _validate_previous_input(
 def _validate_previous_product_value(
     cycle: dict, list_key: str, transformation: dict, index: int
 ):
+    """
+    Validate the transformation product value from the previous transformation
+
+    This validation uses the `transformedShare` field to validate that the Input value is correct, using the previous
+    transformation matching Product, and the `transformedShare`.
+    To fix this error, make sure the Input/Product `value` is correct, or change the `transformedShare`.
+    """
     share = transformation.get("transformedShare")
     inputs = transformation.get("inputs", [])
     previous_transformation = _previous_transformation(
@@ -133,7 +158,7 @@ def validate_previous_transformation(cycle: dict, list_key: str = "transformatio
             map(
                 lambda func: func(cycle, list_key, transformation, index),
                 [
-                    _validate_previous_term,
+                    _validate_previous_transformationId,
                     _validate_previous_input,
                     _validate_previous_product_value,
                 ],
@@ -158,6 +183,14 @@ def validate_transformation_excretaManagement(
 
 
 def validate_linked_emission(cycle: dict, list_key: str = "transformations"):
+    """
+    Validate the transformation emissions
+
+    Each emissions added on a transformation must also be present on the Cycle itself.
+    HESTIA will automatically gap-fill the emissions, so this only returns a warning.
+    Note: if you manually add the emissions on the Cycle, you must also set the correct `transformation`.
+    """
+
     emissions = cycle.get("emissions", [])
 
     def validate_emission(transformation_index: int, transformation: dict):
@@ -212,6 +245,16 @@ def _is_generic_excreta(term_id: str):
 
 
 def validate_excreta_inputs_products(transformations: list):
+    """
+    Validate the transformation excreta products
+
+    This validation ensures that the excreta products used are the correct ones, base on the inputs.
+    It is not possible to start with excreta from one animal and get excreta from another.
+    E.g., you cannot go from Excreta, dairy cattle (kg ...) to Excreta, pigs (kg ...).
+    However there are three exceptions.
+    You can get: Excreta (kg ...), Excreta mixtures (kg ...), and Processed excreta (kg ...) from any Inputs.
+    """
+
     def validate_product(transformation_index: int, input_prefix_ids: list):
         def validate(values: tuple):
             index, product = values

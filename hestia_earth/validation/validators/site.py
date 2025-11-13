@@ -88,6 +88,12 @@ def validate_site_coordinates(site: dict):
 
 
 def validate_siteType(site: dict):
+    """
+    Validate the `siteType`
+
+    This validation uses [this layer](https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MCD12Q1)
+    from Google Earth Engine, to validate that the correct `siteType` has been set. This only gives a warning.
+    """
     site_type = site.get("siteType")
     values = SITE_TYPES_VALID_VALUES.get(site_type, [])
     values_str = ", ".join(map(lambda v: str(v), values))

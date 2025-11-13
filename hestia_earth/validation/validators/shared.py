@@ -55,35 +55,6 @@ CROP_SITE_TYPE = [
 OTHER_MODEL_ID = "otherModel"
 
 
-def validate_properties_same_length(
-    node: dict, list_key: str, prop_key: str, prop_keys: list
-):
-    def validate(values: tuple):
-        index, blank_node = values
-        value_len = len(blank_node.get(prop_key, ""))
-        invalid_prop_key = next(
-            (
-                key
-                for key in prop_keys
-                if blank_node.get(key) and len(blank_node.get(key)) != value_len
-            ),
-            None,
-        )
-        return (
-            value_len == 0
-            or invalid_prop_key is None
-            or {
-                "level": "error",
-                "dataPath": f".{list_key}[{index}].{invalid_prop_key}",
-                "message": f"must have the same length as {prop_key}",
-            }
-        )
-
-    return _filter_list_errors(
-        flatten(map(validate, enumerate(node.get(list_key, []))))
-    )
-
-
 def validate_date_lt_today(node: dict, key: str):
     """
     Validate that a certain date must be before the current date
@@ -228,7 +199,36 @@ def validate_list_dates(node: dict, list_key: str):
 
 
 def validate_list_dates_format(node: dict, list_key: str):
-    return validate_properties_same_length(node, list_key, "endDate", ["startDate"])
+    """
+    Validate the format of `endDate` and `startDate`
+
+    This validation is to ensure that the `startDate` and `endDate` formats match, for any blank node.
+    """
+
+    def validate(values: tuple):
+        index, blank_node = values
+        value_len = len(blank_node.get("endDate", ""))
+        invalid_prop_key = next(
+            (
+                key
+                for key in ["startDate"]
+                if blank_node.get(key) and len(blank_node.get(key)) != value_len
+            ),
+            None,
+        )
+        return (
+            value_len == 0
+            or invalid_prop_key is None
+            or {
+                "level": "error",
+                "dataPath": f".{list_key}[{index}].{invalid_prop_key}",
+                "message": "must have the same length as endDate",
+            }
+        )
+
+    return _filter_list_errors(
+        flatten(map(validate, enumerate(node.get(list_key, []))))
+    )
 
 
 def validate_list_dates_length(node: dict, list_key: str):
@@ -287,6 +287,12 @@ def _is_list_value_below(list1: list, list2: list):
 
 
 def validate_list_value_between_min_max(node: dict, list_key: str):
+    """
+    Validate blank node `value` between provided `min` and `max`
+
+    For any blank node, if the `value` is not between the `min` and `max` fields, an error will be given.
+    """
+
     def validate(values: tuple):
         index, blank_node = values
         min = blank_node.get("min")
@@ -304,6 +310,12 @@ def validate_list_value_between_min_max(node: dict, list_key: str):
 
 
 def validate_list_min_below_max(node: dict, list_key: str):
+    """
+    Validate blank node `max` is below provided `min`
+
+    For any blank node, if the `max` is not greater than the `min` field, an error will be given.
+    """
+
     def validate(values: tuple):
         index, blank_node = values
         min = blank_node.get("min")
@@ -333,7 +345,7 @@ def validate_list_min_max_lookup(
     node: dict, list_key: list, list_key_field="value", skip_max_ids: List[str] = []
 ):
     """
-    Validate the minimum and maximum value of a list of blank nodes, based on lookup values
+    Validate blank node `value` between the lookup `minimum` and `maximum`
 
     For some Terms, HESTIA has defined some minimum and maximum value.
     If the specified `value` does not fall within these, an error is raised.
@@ -373,6 +385,11 @@ def validate_list_min_max_lookup(
 
 
 def validate_nodes_duplicates(node: dict, node_by_hash: dict):
+    """
+    Validate duplicated nodes
+
+    This validation gives a warning when 2 identical nodes, with different `id` value`, are detected.
+    """
     node_without_id = _dict_without_key(node, "id")
     key = hash_dict(node_without_id)
     duplicates = _list_except_item(node_by_hash.get(key, []), node)
@@ -542,6 +559,12 @@ def validate_list_valueType(node: dict, list_key: str):
 
 
 def validate_is_region(node: dict, region_key="region"):
+    """
+    Validate that the `region` is not a Country
+
+    When using the `region` field, it must point to GADM Terms that are not countries.
+    This can be identified with the `gadmLevel` field: it must be > `0` to be a region.
+    """
     region_id = node.get(region_key, {}).get("@id", "")
     level = id_to_level(region_id)
     return (
@@ -556,6 +579,11 @@ def validate_is_region(node: dict, region_key="region"):
 
 
 def validate_region_in_country(node: dict, region_key="region"):
+    """
+    Validate that the `region` is within the `country`
+
+    When using both `country` and `region`, the `region` must be within the `country` specified.
+    """
     country = node.get("country", {})
     region_id = node.get(region_key, {}).get("@id", "")
     return (
@@ -571,6 +599,12 @@ def validate_region_in_country(node: dict, region_key="region"):
 
 
 def validate_country(node: dict):
+    """
+    Validate that the `country` is a Country
+
+    When using the `country` field, it must point to GADM Terms that are countries.
+    This can be identified with the `gadmLevel` field: it must be == `0` to be a country.
+    """
     country_id = node.get("country", {}).get("@id", "")
     # handle additional regions used as country, like region-world
     is_region = country_id.startswith("region-")
@@ -615,6 +649,11 @@ def need_validate_coordinates(node: dict):
 
 
 def validate_coordinates(node: dict):
+    """
+    Validate the coordinates are within the `region` or `country`
+
+    When providing `longitude` and `latitude`, the coordinates must fall within the `region` or `country` provided.
+    """
     latitude = node.get("latitude")
     longitude = node.get("longitude")
     country = node.get("country", {})
@@ -640,6 +679,13 @@ def need_validate_area(node: dict):
 
 
 def validate_area(node: dict):
+    """
+    Validate `area` based on `boundary`
+
+    HESTIA will calculate the `boundary` area during upload, and this validation will show a warning when the `area`
+    does not match.
+    Please verify that the `area` provided is correct and in the correct unit.
+    """
     threshold = 0.05
     value = round(node.get("area", 0), 1)
     expected_value = round(node.get("boundaryArea", 0), 1)
@@ -658,6 +704,13 @@ def validate_area(node: dict):
 
 
 def validate_boundary_area(node: dict):
+    """
+    Validate max `boundary` size
+
+    HESTIA will only gap-fill data from Geospatial datasets when the site area is less than 5000km2.
+    If you see this warning, it means the calculation will be incomplete, and the measurements will need to be manually
+    provided. Please provide a smaller polygon instead.
+    """
     area = node.get("boundaryArea", 0) / 100
     return area < MAX_AREA_SIZE or {
         "level": "warning",
@@ -679,6 +732,13 @@ def need_validate_region_size(node: dict):
 
 
 def validate_region_size(node: dict):
+    """
+    Validate max `region`/`country` size
+
+    HESTIA will only gap-fill data from Geospatial datasets when the site area is less than 5000km2.
+    If you see this warning, it means the calculation will be incomplete, and the measurements will need to be manually
+    provided. Please provide a smaller `region`/`country` instead.
+    """
     region_id = node.get("region", node.get("country", {})).get("@id")
     region = download_hestia(region_id) if region_id else {}
     try:
@@ -749,6 +809,11 @@ def validate_linked_source_privacy(node: dict, key: str, node_map: dict = {}):
 
 
 def validate_private_has_source(node: dict, key: str):
+    """
+    Validate private nodes are linked to a Source
+
+    It is recommended to always link a `Cycle`, `Site`, or `ImpactAssessment`, to a `Source`, even when private.
+    """
     node_private = node.get("dataPrivate")
     return any(
         [not _VALIDATE_PRIVATE_SOURCE, not node_private, node.get(key) is not None]
@@ -800,6 +865,14 @@ def _get_term_recalculated_max_delta(term: dict):
 
 
 def _validate_list_model(node: dict, list_key: str):
+    """
+    Validate a blank node value based on HESTIA's model
+
+    This validation will use the models library to recalculate the value of a blank node, and will give an error when
+    the `value` too different from the models value.
+    Note: the default tolerance is 5%, but we use the lookup `valueToleranceToHestiaRecalculatedValue` when available.
+    """
+
     def validate(values: tuple):
         index, blank_node = values
         term = blank_node.get("term", {})
@@ -900,25 +973,6 @@ def _validate_list_model_config(node: dict, list_key: str, conf: dict):
 
 
 def validate_list_model_config(node: dict, list_key: str, conf: dict):
-    """
-    Validates a list using the engine models.
-    This method uses a configuration to determine which `term` in the elements should run.
-    It does not use the `methodModel` that could be found on each element.
-
-    Parameters
-    ----------
-    node : dict
-        The node containing the list to run.
-    list_key : str
-        The property of the node containing the list to run.
-    conf : dict
-        The configuration to decide which models to run.
-
-    Returns
-    -------
-    list
-        List of errors from the models or `True` if no errors.
-    """
     nodes = node.get(list_key, []) if models_is_enabled() else []
     with ThreadPoolExecutor() as executor:
         errors = list(
