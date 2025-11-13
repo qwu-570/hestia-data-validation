@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.37.10](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.9...v0.37.10) (2025-11-13)
+
+
+### Features
+
+* **gee:** update siteType collection to `MODIS/061/MCD12Q1` ([4dd7376](https://gitlab.com/hestia-earth/hestia-data-validation/commit/4dd7376e1083831b76377b2b38317a86f55231be))
+
 ### [0.37.9](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.8...v0.37.9) (2025-11-10)
 
 
