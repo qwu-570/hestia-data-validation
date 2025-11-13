@@ -13,7 +13,7 @@ _caching = {}
 _RASTERS = [
     {
         "name": "siteType",
-        "collection": "MODIS/006/MCD12Q1",
+        "collection": "MODIS/061/MCD12Q1",
         "band_name": "LC_Prop2",
         "year": "2019",
     }
