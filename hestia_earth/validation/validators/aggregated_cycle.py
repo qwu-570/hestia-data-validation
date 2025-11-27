@@ -15,6 +15,8 @@ def validate_linked_impactAssessment(cycle: dict, list_key: str = "inputs"):
     - the lookup `aggregationInputTermIds` has not been set correctly. Please verify the primary product of the Cycle,
     and make sure the lookup `aggregationInputTermIds` has been set correctly.
     """
+    cycle_id = cycle.get("id", "") or cycle.get("@id", "")
+    is_world_aggregation = "world" in cycle_id
     primary_product = find_primary_product(cycle) or {}
     input_term_ids = (
         get_lookup_value(primary_product.get("term"), "aggregationInputTermIds") or ""
@@ -24,7 +26,13 @@ def validate_linked_impactAssessment(cycle: dict, list_key: str = "inputs"):
         index, blank_node = values
         is_aggregation_input = blank_node.get("term", {}).get("@id") in input_term_ids
         linked_id = blank_node.get("impactAssessment", {}).get("@id", "")
-        is_valid = all([linked_id, "world" not in linked_id])
+        is_world_ia = "world" in linked_id
+        is_valid = bool(linked_id) and any(
+            [
+                is_world_aggregation and is_world_ia,
+                not is_world_aggregation and not is_world_ia,
+            ]
+        )
         return (
             not is_aggregation_input
             or is_valid

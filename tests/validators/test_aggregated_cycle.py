@@ -18,6 +18,10 @@ def test_validate_linked_impactAssessment_valid():
         data = json.load(f)
     assert validate_linked_impactAssessment(data, "inputs") is True
 
+    with open(f"{fixtures_folder}/inputs-impactAssessment/valid-world.json") as f:
+        data = json.load(f)
+    assert validate_linked_impactAssessment(data, "inputs") is True
+
 
 def test_validate_linked_impactAssessment_invalid():
     with open(f"{fixtures_folder}/inputs-impactAssessment/invalid-world.json") as f:
