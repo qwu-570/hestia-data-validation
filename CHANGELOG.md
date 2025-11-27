@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.37.11](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.10...v0.37.11) (2025-11-27)
+
+
+### Bug Fixes
+
+* **aggregated-cycle:** allow world aggregation to link to world IA ([4f619ac](https://gitlab.com/hestia-earth/hestia-data-validation/commit/4f619aca056246967092fbd687b562f57e91e26e))
+
 ### [0.37.10](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.9...v0.37.10) (2025-11-13)
 
 
