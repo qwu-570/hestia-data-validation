@@ -10,6 +10,7 @@ from hestia_earth.validation.validators.shared import (
     validate_list_dates,
     validate_list_min_below_max,
     validate_list_min_max_lookup,
+    validate_region_list_value_diff_property_lookup,
     validate_country,
     validate_region_in_country,
     validate_is_region,
@@ -214,7 +215,7 @@ def test_validate_list_value_between_min_max_invalid():
 
 
 def test_validate_list_min_max_lookup_valid():
-    # no measurements should be valid
+    # no blank nodes should be valid
     assert validate_list_min_max_lookup({}, "measurements") is True
 
     with open(f"{fixtures_folder}/min-max/value-valid.json") as f:
@@ -244,6 +245,44 @@ def test_validate_list_min_max_lookup_invalid():
         "params": {
             "max": 25000.0,
             "min": 0.0,
+        },
+    }
+
+
+def test_validate_region_list_value_diff_property_lookup_valid():
+    # no blank nodes should be valid
+    assert (
+        validate_region_list_value_diff_property_lookup(
+            {}, {}, "products", property_id="liveweightPerHead"
+        )
+        is True
+    )
+
+    with open(f"{fixtures_folder}/region-value-lookup/valid.json") as f:
+        data = json.load(f)
+    assert (
+        validate_region_list_value_diff_property_lookup(
+            data["site"]["country"], data, "animals", property_id="liveweightPerHead"
+        )
+        is True
+    )
+
+
+def test_validate_region_list_value_diff_property_lookup_invalid():
+    with open(f"{fixtures_folder}/region-value-lookup/invalid.json") as f:
+        data = json.load(f)
+    assert validate_region_list_value_diff_property_lookup(
+        data["site"]["country"], data, "animals", property_id="liveweightPerHead"
+    ) == {
+        "level": "warning",
+        "dataPath": ".animals[0].value",
+        "message": "should be within acceptable range of the lookup value",
+        "params": {
+            "current": 1300,
+            "delta": 116.67,
+            "expected": 600.0,
+            "threshold": 0.75,
+            "term": {"@id": "liveweightPerHead", "termType": "property"},
         },
     }
 

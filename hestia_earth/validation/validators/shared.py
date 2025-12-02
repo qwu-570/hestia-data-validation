@@ -6,7 +6,13 @@ from typing import List
 import re
 from hestia_earth.schema import TermTermType, SiteSiteType
 from hestia_earth.utils.api import download_hestia
-from hestia_earth.utils.model import filter_list_term_type
+from hestia_earth.utils.model import filter_list_term_type, find_term_match
+from hestia_earth.utils.lookup import (
+    download_lookup,
+    get_table_value,
+    column_name,
+    extract_grouped_data,
+)
 from hestia_earth.utils.tools import (
     flatten,
     list_sum,
@@ -384,6 +390,73 @@ def validate_list_min_max_lookup(
     return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
 
 
+def validate_region_list_value_diff_property_lookup(
+    country: dict, node: dict, list_key: list, property_id: str, threshold=0.75
+):
+    """
+    Validate property value based on a lookup value
+
+    This validation checks if the property value provided is consistent with the value stored in a lookup table.
+    For example, we can use the lookup `region-liveAnimal-liveweightPerHead.csv` file to determine if the
+    `liveweightPerHead` value provided is within 75% of the `high` value contained in the lookup, for the country.
+    """
+
+    country_term_id = country.get("@id")
+
+    def validate(values: tuple):
+        index, blank_node = values
+        term = blank_node.get("term", {})
+        term_id = term.get("@id")
+        term_type = term.get("termType")
+        lookup_name = f"region-{term_type}-{property_id}.csv"
+        lookup = download_lookup(lookup_name)
+        lookup_value = get_table_value(
+            lookup, "term.id", country_term_id, column_name(term_id)
+        )
+        # handle lookups containing `high`
+        expected_value = safe_parse_float(
+            (
+                extract_grouped_data(lookup_value, "high")
+                if "high" in str(lookup_value)
+                else lookup_value
+            ),
+            default=None,
+        )
+        value = find_term_match(blank_node.get("properties", []), property_id).get(
+            "value"
+        )
+        print(
+            lookup_name,
+            country_term_id,
+            column_name(term_id),
+            lookup_value,
+            expected_value,
+            value,
+        )
+        delta = value_difference(value, expected_value)
+        return (
+            value is None
+            or delta < threshold
+            or {
+                "level": "warning",
+                "dataPath": f".{list_key}[{index}].value",
+                "message": "should be within acceptable range of the lookup value",
+                "params": {
+                    "current": value,
+                    "expected": expected_value,
+                    "delta": delta * 100,
+                    "threshold": threshold,
+                    "term": {
+                        "@id": property_id,
+                        "termType": TermTermType.PROPERTY.value,
+                    },
+                },
+            }
+        )
+
+    return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
+
+
 def validate_nodes_duplicates(node: dict, node_by_hash: dict):
     """
     Validate duplicated nodes
@@ -678,7 +751,7 @@ def need_validate_area(node: dict):
     return all(["area" in node, "boundary" in node, "boundaryArea" in node])
 
 
-def validate_area(node: dict):
+def validate_area(node: dict, threshold=0.05):
     """
     Validate `area` based on `boundary`
 
@@ -686,7 +759,6 @@ def validate_area(node: dict):
     does not match.
     Please verify that the `area` provided is correct and in the correct unit.
     """
-    threshold = 0.05
     value = round(node.get("area", 0), 1)
     expected_value = round(node.get("boundaryArea", 0), 1)
     delta = value_difference(value, expected_value)

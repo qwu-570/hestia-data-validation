@@ -1,0 +1,89 @@
+{
+  "name": "cycle",
+  "functionalUnit": "1 ha",
+  "dataPrivate": true,
+  "endDate": "2008-12",
+  "id": "3",
+  "type": "Cycle",
+  "completeness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertiliser": true,
+    "water": true,
+    "cropResidue": true,
+    "animalFeed": true,
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "seed": true,
+    "pesticideVeterinaryDrug": true,
+    "liveAnimalInput": true,
+    "operation": true,
+    "soilAmendment": true,
+    "product": true,
+    "otherChemical": false,
+    "freshForage": false,
+    "ingredient": false,
+    "animalPopulation": false
+  },
+  "defaultMethodClassification": "modelled",
+  "defaultMethodClassificationDescription": "description",
+  "site": {
+    "@id": "site",
+    "@type": "Site",
+    "country": {
+      "@type": "Term",
+      "@id": "GADM-FRA",
+      "termType": "region"
+    }
+  },
+  "animals": [
+    {
+      "animalId": "animal-0",
+      "@type": "Animal",
+      "term": {
+        "@type": "Term",
+        "@id": "beefCattleBull",
+        "termType": "liveAnimal",
+        "units": "number"
+      },
+      "value": 1,
+      "referencePeriod": "average",
+      "properties": [
+        {
+          "@type": "Property",
+          "term": {
+            "@type": "Term",
+            "@id": "liveweightPerHead",
+            "units": "kg"
+          },
+          "value": 1300
+        }
+      ]
+    },
+    {
+      "animalId": "animal-1",
+      "@type": "Animal",
+      "term": {
+        "@type": "Term",
+        "@id": "beefCattleBull",
+        "termType": "liveAnimal",
+        "units": "number"
+      },
+      "value": 1,
+      "referencePeriod": "average",
+      "properties": [
+        {
+          "@type": "Property",
+          "term": {
+            "@type": "Term",
+            "@id": "liveweightPerHead",
+            "units": "kg"
+          },
+          "value": 800
+        }
+      ]
+    }
+  ]
+}

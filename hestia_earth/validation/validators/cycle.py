@@ -56,6 +56,7 @@ from .shared import (
     validate_other_model,
     validate_nested_existing_node,
     validate_list_country_region,
+    validate_region_list_value_diff_property_lookup,
 )
 from .aggregated_cycle import validate_linked_impactAssessment
 from .aggregated_shared import validate_id
@@ -847,6 +848,7 @@ def validate_requires_substrate(cycle: dict, site: dict):
 
 def validate_cycle(cycle: dict, node_map: dict = {}):
     site = find_linked_node(node_map, cycle.get("site", {}))
+    country = (site or {}).get("country")
     source = find_linked_node(node_map, cycle.get("defaultSource", {}))
     other_sites = non_empty_list(
         [find_linked_node(node_map, s) for s in cycle.get("otherSites", [])]
@@ -958,6 +960,13 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
                 ),
                 validate_saplings(cycle, "inputs"),
                 validate_input_is_product(cycle, "inputs"),
+                (
+                    validate_region_list_value_diff_property_lookup(
+                        country, cycle, "inputs", property_id="liveweightPerHead"
+                    )
+                    if country
+                    else True
+                ),
             ]
             if len(cycle.get("inputs", [])) > 0
             else []
@@ -998,6 +1007,13 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
                 validate_has_animals(cycle),
                 validate_duplicated_term_units(
                     cycle, "products", DUPLICATED_TERM_UNITS_TERM_TYPES
+                ),
+                (
+                    validate_region_list_value_diff_property_lookup(
+                        country, cycle, "products", property_id="liveweightPerHead"
+                    )
+                    if country
+                    else True
                 ),
             ]
             if len(cycle.get("products", [])) > 0
@@ -1072,6 +1088,13 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
                 validate_volatileSolidsContent(cycle, "animals"),
                 validate_properties(cycle, "animals"),
                 validate_has_pregnancyRateTotal(cycle),
+                (
+                    validate_region_list_value_diff_property_lookup(
+                        country, cycle, "animals", property_id="liveweightPerHead"
+                    )
+                    if country
+                    else True
+                ),
             ]
             if len(cycle.get("animals", [])) > 0
             else []
