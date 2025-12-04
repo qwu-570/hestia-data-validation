@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.37.12](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.11...v0.37.12) (2025-12-04)
+
+
+### Features
+
+* **cycle:** validate `liveweightPerHead` property value ([9b03881](https://gitlab.com/hestia-earth/hestia-data-validation/commit/9b038815cd5d2d2e4d2150a395aa005864a7d87b))
+
+
+### Bug Fixes
+
+* **cycle:** skip validated linked IA on input from env variable ([96eedb2](https://gitlab.com/hestia-earth/hestia-data-validation/commit/96eedb2fc89d95a6d7766c374cd87aa211f4eef3))
+
 ### [0.37.11](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.10...v0.37.11) (2025-11-27)
 
 
