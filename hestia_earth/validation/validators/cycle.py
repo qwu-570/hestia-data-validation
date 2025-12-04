@@ -895,7 +895,9 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
             is_aggregated or validate_maximum_cycleDuration(cycle),
             validate_nested_existing_node(cycle, "site"),
             validate_nested_existing_node(cycle, "otherSites"),
-            not is_aggregated or validate_linked_impactAssessment(cycle, "inputs"),
+            not is_aggregated
+            or not _VALIDATE_LINKED_IA
+            or validate_linked_impactAssessment(cycle, "inputs"),
             not is_aggregated or validate_id(cycle),
         ]
     ) + flatten(
