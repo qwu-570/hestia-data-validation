@@ -1059,7 +1059,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
                     if site
                     else True
                 ),
-                validate_liveAnimal_system(cycle),
+                validate_liveAnimal_system(cycle, site) if site else True,
                 validate_pastureGrass_key_termType(cycle, "practices"),
                 validate_pastureGrass_key_value(cycle, "practices"),
                 validate_has_pastureGrass(cycle, site, "practices") if site else True,

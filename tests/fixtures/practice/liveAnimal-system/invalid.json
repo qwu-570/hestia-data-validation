@@ -5,7 +5,8 @@
   "functionalUnit": "1 ha",
   "site": {
     "id": "1",
-    "type": "Site"
+    "type": "Site",
+    "siteType": "animal housing"
   },
   "dataPrivate": true,
   "endDate": "2012",
@@ -18,9 +19,7 @@
         "@id": "broilerChicken",
         "termType": "liveAnimal"
       },
-      "value": [
-        32.96
-      ]
+      "value": [32.96]
     },
     {
       "type": "Product",

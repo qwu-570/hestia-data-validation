@@ -349,31 +349,37 @@ def validate_tillage_values(practices: list):
     )
 
 
-def validate_liveAnimal_system(data: dict):
+def validate_liveAnimal_system(cycle: dict, site: dict):
     """
     Validate animal production has a `system` practice
 
-    For animal production Cycles, it is recommended to add a `system` Practice.
+    For animal production Cycles, it is recommended to add a `system` Practice. We are using the lookup
+    `recommendedSystemTermIds` to determine which Practice should be set, according to the primary Product.
     """
-    has_animal = (
-        len(
-            filter_list_term_type(
-                data.get("products", []),
-                [TermTermType.ANIMALPRODUCT, TermTermType.LIVEANIMAL],
-            )
-        )
-        > 0
-    )
-    has_system = (
-        len(filter_list_term_type(data.get("practices", []), TermTermType.SYSTEM)) > 0
+    site_type = site.get("siteType")
+    primary_product = find_primary_product(cycle) or {}
+    recommended_practice_ids = (
+        get_lookup_value(primary_product.get("term"), "recommendedSystemTermIds") or ""
+    ).split(";")
+    has_practice = any(
+        [
+            find_term_match(cycle.get("practices", []), term_id, False)
+            for term_id in recommended_practice_ids
+        ]
     )
     return (
-        not has_animal
-        or has_system
+        site_type
+        not in [
+            SiteSiteType.PERMANENT_PASTURE.value,
+            SiteSiteType.ANIMAL_HOUSING.value,
+        ]
+        or not recommended_practice_ids
+        or has_practice
         or {
             "level": "warning",
             "dataPath": ".practices",
             "message": "should add an animal production system",
+            "params": {"expected": recommended_practice_ids},
         }
     )
 

@@ -239,21 +239,35 @@ def test_validate_tillage_values_invalid():
 
 
 def test_validate_liveAnimal_system_valid():
-    # no practices should be valid
-    assert validate_liveAnimal_system({}) is True
+    # no products should be valid
+    assert validate_liveAnimal_system({}, {}) is True
 
     with open(f"{fixtures_folder}/liveAnimal-system/valid.json") as f:
-        data = json.load(f)
-    assert validate_liveAnimal_system(data) is True
+        cycle = json.load(f)
+    assert validate_liveAnimal_system(cycle, cycle.get("site")) is True
 
 
 def test_validate_liveAnimal_system_invalid():
     with open(f"{fixtures_folder}/liveAnimal-system/invalid.json") as f:
-        data = json.load(f)
-    assert validate_liveAnimal_system(data) == {
+        cycle = json.load(f)
+    assert validate_liveAnimal_system(cycle, cycle.get("site")) == {
         "level": "warning",
         "dataPath": ".practices",
         "message": "should add an animal production system",
+        "params": {
+            "expected": [
+                "indoorAnimalSystem",
+                "batteryCageSystem",
+                "colonyCageSystem",
+                "feedlotSystem",
+                "barnSystem",
+                "freeRangeSystem",
+                "outdoorAnimalSystem",
+                "confinedPastureSystem",
+                "hillyPastureSystem",
+                "openRangeSystem",
+            ]
+        },
     }
 
 
