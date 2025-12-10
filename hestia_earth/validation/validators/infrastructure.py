@@ -1,4 +1,4 @@
-from hestia_earth.utils.date import diff_in_years
+from hestia_earth.utils.date import diff_in, TimeUnit
 
 from hestia_earth.validation.utils import _filter_list_errors
 
@@ -16,7 +16,11 @@ def validate_lifespan(infrastructure: list):
         start_date = value.get("startDate")
         end_date = value.get("endDate")
         lifespan = value.get("defaultLifespan", -1)
-        diff = diff_in_years(start_date, end_date) if start_date and end_date else -1
+        diff = (
+            round(diff_in(start_date, end_date, TimeUnit.YEAR), 1)
+            if start_date and end_date
+            else -1
+        )
         return (
             lifespan == -1
             or diff == -1

@@ -1,2 +1,2 @@
-hestia-earth-schema>=35.0.1
-hestia-earth-utils>=0.16.9
+hestia-earth-schema>=35.2.0
+hestia-earth-utils>=0.16.13

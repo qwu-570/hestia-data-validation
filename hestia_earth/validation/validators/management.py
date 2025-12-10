@@ -1,7 +1,7 @@
 from hestia_earth.schema import TermTermType, SiteSiteType
 from hestia_earth.utils.model import filter_list_term_type
 from hestia_earth.utils.tools import flatten, safe_parse_date
-from hestia_earth.utils.date import diff_in_days
+from hestia_earth.utils.date import diff_in, TimeUnit
 
 from hestia_earth.validation.utils import _filter_list_errors, cycle_start_date
 
@@ -79,7 +79,9 @@ def validate_fallow_dates(data: dict, list_key: str = "management"):
         start_date = blank_node.get("startDate")
         end_date = blank_node.get("endDate")
         days = (
-            diff_in_days(start_date, end_date) if all([start_date, end_date]) else None
+            diff_in(start_date, end_date, TimeUnit.DAY)
+            if all([start_date, end_date])
+            else None
         )
         validation_key = _FALLOW_DATE_VALID_TERM_TO_KEY.get(term_id, "")
         return (

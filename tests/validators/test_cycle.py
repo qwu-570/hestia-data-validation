@@ -531,7 +531,7 @@ def test_validate_maximum_cycleDuration_invalid():
             "comparison": "<=",
             "limit": 731,
             "exclusive": False,
-            "current": 1096,
+            "current": 1095,
         },
     }
 
