@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.37.13](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.12...v0.37.13) (2025-12-10)
+
+
+### Features
+
+* **practice:** update liveAnimal "system" validation ([3621e41](https://gitlab.com/hestia-earth/hestia-data-validation/commit/3621e41c3f67fde4c0e475bacc78efe5a35c3480))
+
 ### [0.37.12](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.11...v0.37.12) (2025-12-04)
 
 

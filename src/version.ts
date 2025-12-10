@@ -1,1 +1,1 @@
-export const DATA_VALIDATION_VERSION = '0.37.12';
+export const DATA_VALIDATION_VERSION = '0.37.13';
