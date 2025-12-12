@@ -36,6 +36,7 @@ from .shared import (
     validate_list_sum_100_percent,
     validate_list_percent_requires_value,
     validate_list_valueType,
+    validate_list_has_properties,
 )
 from .infrastructure import validate_lifespan
 from .measurement import (
@@ -303,6 +304,7 @@ def validate_site(site: dict, node_map: dict = {}):
                     site, "measurements", MEASUREMENT_REQUIRES_VALUE_TERM_TYPES
                 ),
                 validate_list_valueType(site, "measurements"),
+                validate_list_has_properties(site, "measurements"),
                 validate_soilTexture(site.get("measurements")),
                 validate_depths(site.get("measurements")),
                 validate_required_depths(site, "measurements"),
@@ -321,6 +323,7 @@ def validate_site(site: dict, node_map: dict = {}):
             [
                 validate_list_sum_100_percent(site, "management"),
                 validate_list_valueType(site, "management"),
+                validate_list_has_properties(site, "management"),
                 validate_properties(site, "management"),
                 validate_fallow_dates(site, "management"),
                 (

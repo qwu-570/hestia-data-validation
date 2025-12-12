@@ -1,0 +1,69 @@
+{
+  "name": "cycle",
+  "functionalUnit": "1 ha",
+  "site": {
+    "id": "1",
+    "type": "Site"
+  },
+  "dataPrivate": true,
+  "endDate": "2008-12",
+  "id": "3",
+  "type": "Cycle",
+  "completeness": {
+    "type": "Completeness",
+    "electricityFuel": true,
+    "material": true,
+    "fertiliser": true,
+    "water": true,
+    "cropResidue": true,
+    "animalFeed": true,
+    "transport": false,
+    "excreta": true,
+    "waste": true,
+    "seed": true,
+    "pesticideVeterinaryDrug": true,
+    "liveAnimalInput": true,
+    "operation": true,
+    "soilAmendment": true,
+    "product": true,
+    "otherChemical": false,
+    "freshForage": false,
+    "ingredient": false,
+    "animalPopulation": false
+  },
+  "defaultMethodClassification": "modelled",
+  "defaultMethodClassificationDescription": "description",
+  "products": [
+    {
+      "type": "Product",
+      "term": {
+        "@type": "Term",
+        "@id": "milkSheepRaw",
+        "termType": "animalProduct"
+      },
+      "value": [200],
+      "properties": [
+        {
+          "@type": "Property",
+          "term": {
+            "@type": "Term",
+            "termType": "property",
+            "@id": "trueProteinContent",
+            "units": "%"
+          },
+          "value": 4
+        },
+        {
+          "@type": "Property",
+          "term": {
+            "@type": "Term",
+            "termType": "property",
+            "@id": "fatContent",
+            "units": "%"
+          },
+          "value": 4
+        }
+      ]
+    }
+  ]
+}

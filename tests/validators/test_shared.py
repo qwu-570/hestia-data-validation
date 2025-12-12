@@ -43,6 +43,7 @@ from hestia_earth.validation.validators.shared import (
     validate_other_model,
     validate_list_valueType,
     validate_nested_existing_node,
+    validate_list_has_properties,
 )
 from hestia_earth.validation.validators.cycle import (
     PRODUCTS_MODEL_CONFIG,
@@ -1197,3 +1198,24 @@ def test_validate_list_valueType_invalid():
 )
 def test_validate_nested_existing_node(node: dict, expected):
     assert validate_nested_existing_node(node, "nested") == expected
+
+
+def test_validate_list_has_properties_valid():
+    # blank nodes emtpy should be valid
+    node = {"values": []}
+    assert validate_list_has_properties(node, "values") is True
+
+    with open(f"{fixtures_folder}/recommendedProperty/valid.json") as f:
+        cycle = json.load(f)
+    assert validate_list_has_properties(cycle, "products") is True
+
+
+def test_validate_list_has_properties_invalid():
+    with open(f"{fixtures_folder}/recommendedProperty/invalid.json") as f:
+        cycle = json.load(f)
+    assert validate_list_has_properties(cycle, "products") == {
+        "level": "warning",
+        "dataPath": ".products[0]",
+        "message": "should add missing properties",
+        "params": {"expected": ["fatContent"]},
+    }

@@ -20,6 +20,7 @@ from hestia_earth.utils.tools import (
     safe_parse_date,
     get_dict_key,
     to_precision,
+    non_empty_list,
 )
 
 from hestia_earth.validation.gee import (
@@ -627,6 +628,38 @@ def validate_list_valueType(node: dict, list_key: str):
                 "params": {"expected": expected_value_type},
             }
         )
+
+    return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
+
+
+def validate_list_has_properties(node: dict, list_key: str):
+    """
+    Validate that some properties are specified for each blank nodes
+
+    Using the lookup `recommendedPropertyTermIds` on a blank node term, this validation will suggest the user to add
+    any missing Property. These properties are necessary to run the models, and should be specified to prevent HESTIA
+    from using default properties.
+    """
+    lookup_col = "recommendedPropertyTermIds"
+
+    def validate(values: tuple):
+        index, blank_node = values
+        term = blank_node.get("term", {})
+        properties = blank_node.get("properties", [])
+        property_term_ids = non_empty_list(
+            (get_lookup_value(term, lookup_col) or "").split(";")
+        )
+        missing_properties = [
+            term_id
+            for term_id in property_term_ids
+            if not find_term_match(properties, term_id)
+        ]
+        return not missing_properties or {
+            "level": "warning",
+            "dataPath": f".{list_key}[{index}]",
+            "message": "should add missing properties",
+            "params": {"expected": missing_properties},
+        }
 
     return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
 
