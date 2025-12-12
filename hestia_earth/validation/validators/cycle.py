@@ -64,6 +64,7 @@ from .animal import (
     validate_has_animals,
     validate_duplicated_feed_inputs,
     validate_has_pregnancyRateTotal,
+    validate_has_milkYieldPractice,
 )
 from .emission import (
     validate_linked_terms,
@@ -1097,6 +1098,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
                     if country
                     else True
                 ),
+                validate_has_milkYieldPractice(cycle, [site] + other_sites),
             ]
             if len(cycle.get("animals", [])) > 0
             else []

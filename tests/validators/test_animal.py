@@ -6,6 +6,7 @@ from hestia_earth.validation.validators.animal import (
     validate_has_animals,
     validate_duplicated_feed_inputs,
     validate_has_pregnancyRateTotal,
+    validate_has_milkYieldPractice,
 )
 
 
@@ -69,4 +70,24 @@ def test_validate_has_pregnancyRateTotal_invalid():
         "dataPath": ".animals[0].properties",
         "message": "should specify the pregnancy rate",
         "params": {"expected": "pregnancyRateTotal"},
+    }
+
+
+def test_validate_has_milkYieldPractice_valid():
+    # no animals should be valid
+    assert validate_has_milkYieldPractice({}) is True
+
+    with open(f"{fixtures_folder}/milkYieldPractice/valid.json") as f:
+        cycle = json.load(f)
+    assert validate_has_milkYieldPractice(cycle, [cycle["site"]]) is True
+
+
+def test_validate_has_milkYieldPractice_invalid():
+    with open(f"{fixtures_folder}/milkYieldPractice/invalid.json") as f:
+        cycle = json.load(f)
+    assert validate_has_milkYieldPractice(cycle, [cycle["site"]]) == {
+        "level": "warning",
+        "dataPath": ".animals[0]",
+        "message": "should specify the a milkYield practice",
+        "params": {"expected": ["milkYieldPerCowFpcm", "milkYieldPerCowRaw"]},
     }
