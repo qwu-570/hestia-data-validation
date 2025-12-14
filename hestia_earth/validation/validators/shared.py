@@ -668,6 +668,23 @@ def validate_list_has_properties(node: dict, list_key: str):
     return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
 
 
+def validate_sublist_has_properties(node: dict, list_key: str, sub_list_key: str):
+    # same as `validate_list_has_properties` but validating sublists
+    def validate(values: tuple):
+        index, blank_node = values
+        errors = validate_list_has_properties(blank_node, sub_list_key)
+        return _filter_list_errors(
+            [
+                update_error_path(error, list_key, index)
+                for error in (errors if isinstance(errors, list) else [errors])
+                if error is not True
+            ]
+        )
+
+    blank_nodes = enumerate(node.get(list_key, []))
+    return _filter_list_errors(flatten(map(validate, blank_nodes)))
+
+
 def validate_is_region(node: dict, region_key="region"):
     """
     Validate that the `region` is not a Country

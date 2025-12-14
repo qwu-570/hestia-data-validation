@@ -44,6 +44,7 @@ from hestia_earth.validation.validators.shared import (
     validate_list_valueType,
     validate_nested_existing_node,
     validate_list_has_properties,
+    validate_sublist_has_properties,
 )
 from hestia_earth.validation.validators.cycle import (
     PRODUCTS_MODEL_CONFIG,
@@ -1220,6 +1221,31 @@ def test_validate_list_has_properties_invalid():
         "params": {
             "type": "Product",
             "termType": "animalProduct",
+            "expected": ["fatContent"],
+        },
+    }
+
+
+def test_validate_sublist_has_properties_valid():
+    # blank nodes emtpy should be valid
+    node = {"values": []}
+    assert validate_sublist_has_properties(node, "values", "subvalues") is True
+
+    with open(f"{fixtures_folder}/recommendedProperty/valid-sublist.json") as f:
+        cycle = json.load(f)
+    assert validate_sublist_has_properties(cycle, "animals", "practices") is True
+
+
+def test_validate_sublist_has_properties_invalid():
+    with open(f"{fixtures_folder}/recommendedProperty/invalid-sublist.json") as f:
+        cycle = json.load(f)
+    assert validate_sublist_has_properties(cycle, "animals", "practices") == {
+        "level": "warning",
+        "dataPath": ".animals[0].practices[0]",
+        "message": "should add missing properties",
+        "params": {
+            "type": "Practice",
+            "termType": "animalManagement",
             "expected": ["fatContent"],
         },
     }

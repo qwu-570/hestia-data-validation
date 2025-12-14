@@ -54,6 +54,7 @@ from .shared import (
     validate_list_percent_requires_value,
     validate_list_valueType,
     validate_list_has_properties,
+    validate_sublist_has_properties,
     validate_other_model,
     validate_nested_existing_node,
     validate_list_country_region,
@@ -1104,6 +1105,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
                 ),
                 validate_has_milkYieldPractice(cycle, [site] + other_sites),
                 validate_list_has_properties(cycle, "animals"),
+                validate_sublist_has_properties(cycle, "animals", "practices"),
             ]
             if len(cycle.get("animals", [])) > 0
             else []
