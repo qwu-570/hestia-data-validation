@@ -1217,5 +1217,9 @@ def test_validate_list_has_properties_invalid():
         "level": "warning",
         "dataPath": ".products[0]",
         "message": "should add missing properties",
-        "params": {"expected": ["fatContent"]},
+        "params": {
+            "type": "Product",
+            "termType": "animalProduct",
+            "expected": ["fatContent"],
+        },
     }

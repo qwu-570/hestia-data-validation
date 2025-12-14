@@ -1103,6 +1103,7 @@ def validate_cycle(cycle: dict, node_map: dict = {}):
                     else True
                 ),
                 validate_has_milkYieldPractice(cycle, [site] + other_sites),
+                validate_list_has_properties(cycle, "animals"),
             ]
             if len(cycle.get("animals", [])) > 0
             else []

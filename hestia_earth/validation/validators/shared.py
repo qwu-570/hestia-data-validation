@@ -658,7 +658,11 @@ def validate_list_has_properties(node: dict, list_key: str):
             "level": "warning",
             "dataPath": f".{list_key}[{index}]",
             "message": "should add missing properties",
-            "params": {"expected": missing_properties},
+            "params": {
+                "type": blank_node.get("@type") or blank_node.get("type"),
+                "termType": term.get("termType"),
+                "expected": missing_properties,
+            },
         }
 
     return _filter_list_errors(map(validate, enumerate(node.get(list_key, []))))
