@@ -537,10 +537,12 @@ def validate_durations(cycle: dict):
         []
         if not is_relative
         else (
-            [
-                "siteDuration" if siteDuration is None else None,
-                "siteArea" if siteArea is None else None,
-            ]
+            non_empty_list(
+                [
+                    "siteDuration" if siteDuration is None else None,
+                    "siteArea" if siteArea is None else None,
+                ]
+            )
             + non_empty_list(
                 [
                     (
