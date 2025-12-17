@@ -509,11 +509,13 @@ def validate_primaryPercent(cycle: dict, site: dict, list_key: str = "practices"
     """
     Validate using `primaryPercent` based on the `siteType`
 
-    This validation prevents using `primaryPercent` on practices when the `siteType` is not `agri-food processor`.
+    This validation:
+    - prevents using `primaryPercent` on practices when the `siteType` is not `agri-food processor`.
+    - prevents using `primaryPercent` on non-processing practices when the `siteType` is `agri-food processor`.
     """
     site_type = site.get("siteType")
 
-    def validate(values: tuple):
+    def validate_siteType(values: tuple):
         index, practice = values
         return "primaryPercent" not in practice or {
             "level": "error",
@@ -522,9 +524,22 @@ def validate_primaryPercent(cycle: dict, site: dict, list_key: str = "practices"
             "params": {"current": site_type, "expected": _PROCESSING_SITE_TYPES},
         }
 
-    return site_type in _PROCESSING_SITE_TYPES or (
-        _filter_list_errors(map(validate, enumerate(cycle.get(list_key, []))))
+    def validate_operation(values: tuple):
+        index, practice = values
+        return (
+            "primaryPercent" not in practice
+            or _is_processing_operation(practice)
+            or {
+                "level": "error",
+                "dataPath": f".{list_key}[{index}]",
+                "message": "primaryPercent not allowed on this practice",
+            }
+        )
+
+    validator = (
+        validate_operation if site_type in _PROCESSING_SITE_TYPES else validate_siteType
     )
+    return _filter_list_errors(map(validator, enumerate(cycle.get(list_key, []))))
 
 
 def validate_processing_operation(cycle: dict, site: dict, list_key: str = "practices"):

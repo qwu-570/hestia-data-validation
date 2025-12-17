@@ -392,13 +392,21 @@ def test_validate_primaryPercent_valid():
 
 
 def test_validate_primaryPercent_invalid():
-    with open(f"{fixtures_folder}/primaryPercent/invalid.json") as f:
+    with open(f"{fixtures_folder}/primaryPercent/invalid-siteType.json") as f:
         data = json.load(f)
     assert validate_primaryPercent(data, data.get("site"), "practices") == {
         "level": "error",
         "dataPath": ".practices[0]",
         "message": "primaryPercent not allowed on this siteType",
         "params": {"current": "cropland", "expected": ["agri-food processor"]},
+    }
+
+    with open(f"{fixtures_folder}/primaryPercent/invalid-practice.json") as f:
+        data = json.load(f)
+    assert validate_primaryPercent(data, data.get("site"), "practices") == {
+        "level": "error",
+        "dataPath": ".practices[0]",
+        "message": "primaryPercent not allowed on this practice",
     }
 
 
