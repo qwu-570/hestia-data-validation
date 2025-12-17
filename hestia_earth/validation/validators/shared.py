@@ -1149,7 +1149,7 @@ def validate_duplicated_term_units(
         term_id = term.get("@id")
         term_id_suffix = _unique_term_grouping(term_id)
         units = term_ids_to_units.get(term_id_suffix, [])
-        return len(units) <= 1 or {
+        return len(set(units)) <= 1 or {
             "level": "warning",
             "dataPath": f".{list_key}[{index}].term",
             "message": "should not use identical terms with different units",
