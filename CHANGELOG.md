@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.37.14](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.13...v0.37.14) (2025-12-17)
+
+
+### Features
+
+* **animal:** validate add "Milk yield" practice ([3f2a02e](https://gitlab.com/hestia-earth/hestia-data-validation/commit/3f2a02ebdbd72b58549da21fb22588527c7a35c9))
+* **cycle:** validate blank node properties on `Animal` ([83f901f](https://gitlab.com/hestia-earth/hestia-data-validation/commit/83f901ffbe11885bf62405f0646bafec002a3f5d)), closes [#391](https://gitlab.com/hestia-earth/hestia-data-validation/issues/391)
+* **practice:** prevent using `primaryPercent` on non-processing operations ([dc2e3a5](https://gitlab.com/hestia-earth/hestia-data-validation/commit/dc2e3a5cbb260af1a7653942c11d82be8e95d5cc))
+* **shared:** add validation on blank nodes require properties ([20bad2b](https://gitlab.com/hestia-earth/hestia-data-validation/commit/20bad2b3f8bc0becb43c2cf54dd61d916b495012))
+* **shared:** validate recommended properties on sublist ([238081a](https://gitlab.com/hestia-earth/hestia-data-validation/commit/238081abcb9d56313f555fe0cfdd6fafe3cd83af))
+
+
+### Bug Fixes
+
+* **shared:** handle duplicated terms same units ([70cae9e](https://gitlab.com/hestia-earth/hestia-data-validation/commit/70cae9ea2f0598e4b29290e3c9b8f52621581afe)), closes [#487](https://gitlab.com/hestia-earth/hestia-data-validation/issues/487)
+
 ### [0.37.13](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.12...v0.37.13) (2025-12-10)
 
 
