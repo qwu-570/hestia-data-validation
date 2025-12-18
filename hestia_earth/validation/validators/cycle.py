@@ -13,7 +13,12 @@ from hestia_earth.schema import (
     CycleStartDateDefinition,
 )
 from hestia_earth.utils.tools import flatten, list_sum, non_empty_list, safe_parse_float
-from hestia_earth.utils.date import TimeUnit, diff_in, is_in_days
+from hestia_earth.utils.date import (
+    TimeUnit,
+    diff_in,
+    is_in_days,
+    parse_gapfilled_datestr,
+)
 from hestia_earth.utils.model import (
     find_term_match,
     filter_list_term_type,
@@ -360,7 +365,13 @@ def validate_cycleDuration(cycle: dict):
     When the `startDate` and `endDate` of the Cycle are provided, the `cycleDuration` must be equal to the difference
     in days.
     """
-    duration = diff_in(cycle.get("startDate"), cycle.get("endDate"), TimeUnit.DAY)
+    duration = diff_in(
+        parse_gapfilled_datestr(cycle.get("startDate")),
+        parse_gapfilled_datestr(cycle.get("endDate"), "end"),
+        TimeUnit.DAY,
+        add_second=True,
+        calendar=True,
+    )
     return duration == round(cycle.get("cycleDuration"), 1) or {
         "level": "error",
         "dataPath": ".cycleDuration",
@@ -380,7 +391,17 @@ def validate_maximum_cycleDuration(cycle: dict):
     startDate = cycle.get("startDate")
     endDate = cycle.get("endDate")
     use_dates = all([not cycleDuration, endDate, startDate])
-    duration = diff_in(startDate, endDate, TimeUnit.DAY) if use_dates else cycleDuration
+    duration = (
+        diff_in(
+            parse_gapfilled_datestr(cycle.get("startDate")),
+            parse_gapfilled_datestr(cycle.get("endDate"), "end"),
+            TimeUnit.DAY,
+            add_second=True,
+            calendar=True,
+        )
+        if use_dates
+        else cycleDuration
+    )
 
     product = (find_primary_product(cycle) or {}).get("term", {})
     is_crop = product.get("termType") == TermTermType.CROP.value

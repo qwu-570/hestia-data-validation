@@ -45,7 +45,7 @@ def test_validate_cycle_valid(*args):
 
 
 def test_validate_cycleDuration_valid():
-    cycle = {"startDate": "2020-01-02", "endDate": "2021-01-01", "cycleDuration": 365}
+    cycle = {"startDate": "2020-01-02", "endDate": "2021-01-01", "cycleDuration": 366}
     assert validate_cycleDuration(cycle) is True
 
 
@@ -55,7 +55,7 @@ def test_validate_cycleDuration_invalid():
         "level": "error",
         "dataPath": ".cycleDuration",
         "message": "must equal to endDate - startDate in days",
-        "params": {"expected": 365.0},
+        "params": {"expected": 366.0},
     }
 
 
@@ -515,7 +515,7 @@ def test_validate_maximum_cycleDuration_invalid():
             "comparison": "<=",
             "limit": 731,
             "exclusive": False,
-            "current": 3257,
+            "current": 3258,
         },
     }
 
@@ -531,7 +531,7 @@ def test_validate_maximum_cycleDuration_invalid():
             "comparison": "<=",
             "limit": 731,
             "exclusive": False,
-            "current": 1095,
+            "current": 1461,
         },
     }
 
