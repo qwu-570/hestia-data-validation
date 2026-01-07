@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.37.15](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.14...v0.37.15) (2026-01-07)
+
+
+### Bug Fixes
+
+* **cycle:** filter empty values recommended fields ([6dabac8](https://gitlab.com/hestia-earth/hestia-data-validation/commit/6dabac89bada7bd3a0655d5967ddd2d438bf5677)), closes [#493](https://gitlab.com/hestia-earth/hestia-data-validation/issues/493)
+* **cycle:** gapfill `startDate` and `endDate` when validating `cycleDuration` ([4521485](https://gitlab.com/hestia-earth/hestia-data-validation/commit/452148572bda11246325d2c6c2c7f6e3e33a7d5b)), closes [#495](https://gitlab.com/hestia-earth/hestia-data-validation/issues/495)
+* **utils:** fix fetch type in groups ([e7faa23](https://gitlab.com/hestia-earth/hestia-data-validation/commit/e7faa232e480dece0fb13c0cb63927db34f60644))
+
 ### [0.37.14](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.13...v0.37.14) (2025-12-17)
 
 
