@@ -104,19 +104,27 @@ _GROUP_NODE_TYPES = [
 ]
 
 
+def _node_id(node):
+    return node.get("id") or node.get("@id")
+
+
+def _node_type(node):
+    return node.get("type") or node.get("@type")
+
+
 def _is_node(value):
     return (
         isinstance(value, dict)
-        and (value.get("type") or value.get("@type")) in _GROUP_NODE_TYPES
-        and (value.get("id") or value.get("@id"))
+        and _node_type(value) in _GROUP_NODE_TYPES
+        and _node_id(value)
     )
 
 
 def _nodes_grouper(nodes: List[dict], grouping_func):
     def group(groups: dict, node: dict):
         if _is_node(node):
-            id = node.get("id") or node.get("@id")
-            type = node.get("type") or node.get("@type")
+            id = _node_id(node)
+            type = _node_type(node)
             grouping_func(groups, node, type, id)
         return groups
 
@@ -217,8 +225,8 @@ def find_linked_node(node_map: dict, node: dict):
     """
     Find the Node by type and id in the list of nodes.
     """
-    return node_map.get(node.get("type"), {}).get(
-        node.get("id") or node.get("@id")
+    return node_map.get(_node_type(node), {}).get(
+        _node_id(node)
     ) or _download_linked_node(node)
 
 
@@ -322,9 +330,7 @@ def find_by_unique_product(node: dict, product: dict, list_key: str = "products"
 
 
 def find_by_product(node: dict, product: dict, list_key: str = "products"):
-    keys = UNIQUENESS_FIELDS.get(node.get("type", node.get("@type")), {}).get(
-        list_key, ["term.@id"]
-    )
+    keys = UNIQUENESS_FIELDS.get(_node_type(node), {}).get(list_key, ["term.@id"])
     products = node.get(list_key, [])
     return next((p for p in products if _match_el(p, product, keys)), None)
 
