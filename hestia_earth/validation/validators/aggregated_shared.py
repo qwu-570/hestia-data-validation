@@ -6,14 +6,14 @@ def validate_id(node: dict):
     If this validation fails, it indicates an error in the aggregation engine, and an issue must be raised.
     """
     node_id = node.get("id", "")
-    # there should be 4 different components to the id
+    # there should be at least 5 different components to the id
     node_id_length = len(node_id.split("-"))
     return (
         not node_id
-        or node_id_length >= 4
+        or node_id_length >= 5
         or {
             "level": "error",
             "dataPath": ".id",
-            "message": "aggregation id must contain a product, region, start, and end year",
+            "message": "aggregation id must contain a product, region, start, end year, and a timestamp",
         }
     )
