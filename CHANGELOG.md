@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.37.16](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.15...v0.37.16) (2026-01-14)
+
+
+### Bug Fixes
+
+* **aggregated:** fix validate ID account for timestamp ([20b2474](https://gitlab.com/hestia-earth/hestia-data-validation/commit/20b247496f34416d2c965b0ec66a644ce60acd73))
+
 ### [0.37.15](https://gitlab.com/hestia-earth/hestia-data-validation/compare/v0.37.14...v0.37.15) (2026-01-07)
 
 
